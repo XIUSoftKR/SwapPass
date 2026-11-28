@@ -271,9 +271,12 @@ chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
   const reads = req.type === "status" || req.type === "seenSaved";   // these never change cookies
   const run = async () => {
     if (!reads) working++;
-    try { return await handlers[req.type](req); }
-    catch (e) { return { msg: ["msgError", e.message] }; }
+    let r;
+    try { r = await handlers[req.type](req); }
+    catch (e) { r = { msg: ["msgError", e.message] }; }
     finally { if (!reads) working--; }
+    if (r?.msg) { r.kind = kindOf(r.msg); await notify(r.msg, r.kind); }
+    return r;
   };
   const p = reads ? run() : (queue = queue.then(run, run));
   p.then(sendResponse);
@@ -281,8 +284,8 @@ chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
 });
 
 // ---------- Save automatically on sign-in ----------
-// When the browser becomes signed in to an account that is not saved yet, save it and open the popup, which
-// shows the new account. An account that is already saved only gets its cookies refreshed, silently.
+// When the browser becomes signed in to an account that is not saved yet, save it and say so with a notice on the
+// page (see announce). An account that is already saved only gets its cookies refreshed, silently.
 // The popup switch turns this off (storage.local autoSave, on by default).
 //
 // A sign-in is noticed in three ways, because none of them is reliable alone: a session cookie being set,
@@ -329,16 +332,26 @@ async function checkLogin(attempt = 0) {
   }
 }
 
-// Tells the user that an account was just saved: the popup opens by itself and points at the new row.
-// A popup cannot always be opened (no focused window, or one is already open), so the toolbar icon also
-// gets a badge, which stays until the popup has shown the account.
+// Tells the user that an account was just saved: a notice on the Riot page they are on, a badge on the toolbar
+// icon, and a mark on the new row the next time the popup opens (the badge stays until then).
 async function announce(acc) {
   await chrome.storage.session?.set({ lastSaved: { id: acc.id, at: Date.now() } }).catch(() => {});
   try {
     await chrome.action.setBadgeBackgroundColor({ color: "#2b5bc4" });
     await chrome.action.setBadgeText({ text: "+1" });
   } catch {}
-  try { await chrome.action.openPopup(); } catch {}
+  const label = acc.info?.riotId || acc.name || { k: "accountFallback" };
+  const temporary = acc.cookies.some((c) => c.name === "ssid" && (c.session || !c.expirationDate));
+  await notify(temporary ? [["msgSaved", label], ["sessTemp"]] : ["msgSaved", label], temporary ? "warn" : "ok");
+}
+
+// ---------- Notices ----------
+// A result worth telling the user is stored as storage.local "notice". The content script on Riot pages
+// (notice.js) shows it as a bubble on the page, and the popup shows it as a banner. Text is [key, ...args] as above.
+const WARN = new Set(["msgError", "msgNotLoggedIn", "msgNotFound", "msgSwitchFailed"]);
+const kindOf = (msg) => (WARN.has(Array.isArray(msg[0]) ? msg[0][0] : msg[0]) ? "warn" : "ok");
+async function notify(msg, kind = "ok") {
+  await chrome.storage.local.set({ notice: { msg, kind, at: Date.now(), n: crypto.randomUUID() } }).catch(() => {});
 }
 
 let checkTimer = null;

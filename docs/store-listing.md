@@ -270,7 +270,7 @@ After switching accounts, finds open riotgames.com tabs and reloads them so they
 **Host permission (*.riotgames.com)**
 
 ```
-Needed to read and restore cookies for riotgames.com, to request the signed-in user's own account details (Riot ID, linked Xbox status) from account.riotgames.com, and to show a hint next to the "Stay signed in" checkbox on the Riot sign-in page (the content script does not read form input). No other site is accessed.
+Needed to read and restore cookies for riotgames.com, to request the signed-in user's own account details (Riot ID, linked Xbox status) from account.riotgames.com, and to show a hint next to the "Stay signed in" checkbox on the Riot sign-in page and SwapPass's own result notices (for example "account saved") on Riot pages (the content scripts only draw these bubbles and do not read form input or page content). No other site is accessed.
 ```
 
 **Remote code**: No, the extension does not use remote code.

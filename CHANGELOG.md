@@ -12,6 +12,9 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 - An account's state (signed in now, session ended) is written on its second line; only Game Pass keeps a chip.
 - Korean text uses short noun-ending phrases (명사형) instead of full sentences.
 - The "Stay signed in" hint on Riot's sign-in page uses the same design.
+- Results are no longer shown as a small toast at the bottom of the popup. On Riot pages they appear as a bubble in
+  the corner of the page (like the sign-in hint), and the popup shows them in a solid banner under its header.
+- After an automatic save the popup no longer opens by itself: the page shows the notice and the toolbar icon a badge.
 
 ## [1.0.0] - 2026-11-28
 
@@ -21,7 +24,7 @@ First public release.
 
 - Find which saved Riot account has Xbox Game Pass linked and show it at the top.
 - Switch between saved Riot accounts in one click, without signing out.
-- Save an account automatically on Riot sign-in; the popup opens by itself and shows the new account. Can be turned off in the popup.
+- Save an account automatically on Riot sign-in and mark the new account in the popup. Can be turned off in the popup.
 - Help with "Stay signed in": a hint next to the checkbox on Riot's sign-in page, and a mark on accounts that were
   saved from a temporary sign-in.
 - Riot ID, username, region flag and Game Pass status for every account; notes per account.

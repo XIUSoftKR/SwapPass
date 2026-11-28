@@ -93,13 +93,15 @@ const A = { sub: "sub-a", username: "alpha", name: "Alpha", xbox: true, gamePass
 const B = { sub: "sub-b", username: "bravo", name: "Bravo" };
 
 const tests = {
-  async "a sign-in saves a new account and opens the popup to show it"() {
+  async "a sign-in saves a new account and leaves a notice and a badge"() {
     const b = browser({ sessions: { "a-1": A } });
     b.signIn("a-1");
     await b.settle();
     assert.strictEqual(b.local.accounts.length, 1);
     assert.strictEqual(b.local.accounts[0].info.riotId, "Alpha#T1");
-    assert.deepStrictEqual(b.opened, ["popup"]);
+    assert.deepStrictEqual(b.opened, []);
+    assert.deepStrictEqual(b.local.notice.msg, ["msgSaved", "Alpha#T1"]);
+    assert.strictEqual(b.local.notice.kind, "ok");
     assert.strictEqual(b.session.lastSaved.id, b.local.accounts[0].id);
     assert.strictEqual(b.badge.text, "+1");
     assert.strictEqual((await b.send({ type: "status" })).lastSaved.id, b.local.accounts[0].id);
@@ -113,7 +115,7 @@ const tests = {
     await b.settle();
     assert.strictEqual(b.local.accounts.length, 1);
     assert.strictEqual(b.local.accounts[0].sub, "sub-a");
-    assert.strictEqual(b.opened.length, 1);
+    assert.strictEqual(b.badge.text, "+1");
   },
   async "opening the popup saves an unsaved sign-in that was missed"() {
     const b = browser({ sessions: { "a-1": A } });
@@ -130,11 +132,13 @@ const tests = {
     const b = browser({ sessions: { "a-1": A, "a-2": A } });
     b.signIn("a-1");
     await b.settle();
+    const first = b.local.notice.n;
     b.signIn("a-2");
     await b.settle();
     assert.strictEqual(b.local.accounts.length, 1);
     assert.strictEqual(b.local.accounts[0].cookies.find((c) => c.name === "ssid").value, "a-2");
-    assert.strictEqual(b.opened.length, 1);
+    assert.deepStrictEqual(b.local.notice.msg, ["msgSaved", "Alpha#T1"], "the second sign-in adds no new notice");
+    assert.strictEqual(first, b.local.notice.n);
   },
   async "nothing is saved while the switch is off"() {
     const b = browser({ sessions: { "a-1": A } });
@@ -172,6 +176,8 @@ const tests = {
     const r = await b.send({ type: "switch", id: a.id });
     await b.settle();
     assert.strictEqual(r.msg[0], "msgSwitched");
+    assert.strictEqual(r.kind, "ok");
+    assert.strictEqual(JSON.stringify(b.local.notice.msg), JSON.stringify(r.msg));
     assert.strictEqual(b.ssid(), "a-1");
   },
 };

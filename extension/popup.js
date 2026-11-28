@@ -19,28 +19,31 @@ document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("a
 document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t(el.dataset.i18nTitle); el.setAttribute("aria-label", el.title); });
 
 let busy = false;
-// Result messages float above the footer and fade after a few seconds (they stay while something is running).
+// Result and progress messages go in the banner under the header. A result stays for a while, or until it is
+// closed; a progress message stays as long as the work runs.
 let toastTimer = null;
-function toast(text) {
+function toast(text, kind = "ok") {
   if (!text) return;
-  const el = $("#toast");
-  el.textContent = text;
-  el.classList.remove("gone");
+  const el = $("#notice");
+  el.querySelector(".text").textContent = text;
+  el.className = kind;
+  el.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { if (!busy) el.classList.add("gone"); }, 4500);
+  if (kind !== "busy") toastTimer = setTimeout(() => { el.hidden = true; }, 8000);
 }
+$("#noticeClose").onclick = () => { $("#notice").hidden = true; };
 function setBusy(b) {
   busy = b;
   document.querySelectorAll("header button, footer button, footer input, #heroSwitch").forEach((x) => (x.disabled = b));
-  if (!b && $("#toast").textContent) toast($("#toast").textContent);   // start the fade once the work is done
+  if (!b && $("#notice").className === "busy") $("#notice").hidden = true;   // the work ended without a result to show
   $("#scanBtn").classList.toggle("spin", b);
   $("#progress").classList.toggle("on", b);
 }
 
 async function run(type, data, busyKey) {
   setBusy(true);
-  if (busyKey) toast(t(busyKey));
-  try { const r = await send(type, data); toast(tr(r?.msg)); }
+  if (busyKey) toast(t(busyKey), "busy");
+  try { const r = await send(type, data); toast(tr(r?.msg), r?.kind); }
   finally { setBusy(false); render(); }
 }
 
@@ -151,7 +154,7 @@ async function render() {
   const { accounts, currentSub } = st;
   autoOn = st.autoSave !== false;
   $("#autoSave").checked = autoOn;
-  if (st.busy) { setBusy(true); toast(tr(st.progress)); setTimeout(render, 700); }
+  if (st.busy) { setBusy(true); toast(tr(st.progress), "busy"); setTimeout(render, 700); }
 
   const current = accounts.find((a) => a.sub && a.sub === currentSub);
   $("#current").textContent = current ? t("currentIs", labelOf(current)) : (currentSub || st.loggedIn) ? t("currentUnsaved") : t("notLoggedIn");
@@ -165,7 +168,7 @@ async function render() {
   // An account was saved by a sign-in a moment ago (the popup may have opened by itself for this): say so once.
   const fresh = st.lastSaved && Date.now() - st.lastSaved.at < 120000 ? accounts.find((a) => a.id === st.lastSaved.id) : null;
   if (st.lastSaved) send("seenSaved");
-  if (fresh) toast(t("msgSaved", labelOf(fresh)) + (isTemporary(fresh) ? ` · ${t("sessTemp")}` : ""));
+  if (fresh) toast(t("msgSaved", labelOf(fresh)) + (isTemporary(fresh) ? ` · ${t("sessTemp")}` : ""), isTemporary(fresh) ? "warn" : "ok");
   renderHero(accounts);
 
   const sorted = [...accounts].sort((x, y) =>

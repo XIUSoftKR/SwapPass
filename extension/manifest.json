@@ -39,6 +39,15 @@
         "hint.js"
       ],
       "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.riotgames.com/*"
+      ],
+      "js": [
+        "notice.js"
+      ],
+      "run_at": "document_idle"
     }
   ],
   "web_accessible_resources": [
@@ -47,8 +56,7 @@
         "icons/icon48.png"
       ],
       "matches": [
-        "https://authenticate.riotgames.com/*",
-        "https://auth.riotgames.com/*"
+        "*://*.riotgames.com/*"
       ]
     }
   ]

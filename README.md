@@ -75,6 +75,7 @@ SwapPass is a Manifest V3 extension with no server and no dependencies.
 | Service worker | [`extension/background.js`](extension/background.js) | Saves and restores `riotgames.com` cookies, reads account details, runs "check all", saves on sign-in |
 | Popup | [`extension/popup.html`](extension/popup.html), [`popup.js`](extension/popup.js) | The account list and its actions |
 | Sign-in hint | [`extension/hint.js`](extension/hint.js) | Content script on Riot's sign-in page: a bubble next to "Stay signed in" |
+| Notices | [`extension/notice.js`](extension/notice.js) | Content script on Riot pages: shows what SwapPass just did (saved, switched, checked) as a bubble in the corner |
 | Text | [`scripts/build-locales.py`](scripts/build-locales.py) | One table for all nine languages, generates `extension/_locales/` |
 
 Switching works by saving every `riotgames.com` cookie of an account, and later clearing the site's cookies and
@@ -85,6 +86,7 @@ putting the saved set back. The extension never signs you out on Riot's side, wh
 - Sign-in cookies and account details are stored **only in your browser** (`chrome.storage.local`). Nothing is sent to XIUSoft or anyone else.
 - The extension can access **`*.riotgames.com` only** and talks to no other origin. No ads, no analytics, no remote code.
 - On Riot's sign-in page the extension only shows a hint next to the "Stay signed in" checkbox. It does **not read or change** what you type, and it does not tick the box for you.
+- On other Riot pages it only draws its own notice bubble (for example "account saved"). It does not read the page.
 - Saved sessions are **not encrypted**. Anyone who can use your browser profile can use them, so do not use SwapPass on a shared computer.
 - Signing out on the Riot website invalidates the saved copy of that account. Change accounts with SwapPass instead.
 
@@ -92,7 +94,7 @@ The full policy is at [swappass.xiu.kr/privacy](https://swappass.xiu.kr/en/priva
 
 | Permission | Why |
 |---|---|
-| `cookies` + `*.riotgames.com` | Read and restore the Riot session cookies, request your own account details, and show the hint on the sign-in page |
+| `cookies` + `*.riotgames.com` | Read and restore the Riot session cookies, request your own account details, show the hint on the sign-in page and SwapPass notices on Riot pages |
 | `storage` | Keep the saved accounts on this device |
 | `tabs` | Reload open Riot tabs after a switch |
 

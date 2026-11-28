@@ -40,7 +40,7 @@
      only the list scrolls (never the whole popup). */
   body { width:380px; max-height:600px; display:flex; flex-direction:column; overflow:hidden; background:var(--bg); color:var(--text);
          font:14px/1.45 var(--font); overflow-wrap:break-word; -webkit-font-smoothing:antialiased; }
-  header, #progress, footer { flex:none; }
+  header, #progress, #notice, footer { flex:none; }
   :lang(ko) { word-break:keep-all; }  /* Korean breaks between words; Japanese and Chinese keep breaking between characters */
   button { font:inherit; color:inherit; background:none; border:none; cursor:pointer; }
   button:disabled { opacity:.45; cursor:default; }
@@ -158,11 +158,18 @@
                        transition:transform .3s var(--ease); }
   .auto input:checked { background:var(--primary); }
   .auto input:checked::after { transform:translateX(14px); }
-  /* Result messages float just above the footer instead of taking a line of their own */
-  #toast { position:absolute; left:16px; right:16px; bottom:calc(100% + 8px); padding:10px 14px; border-radius:22px; background:var(--inverseBg);
-           color:var(--inverseText); font-size:13px; font-weight:600; line-height:1.45; text-align:center; box-shadow:var(--shadow-toast);
-           transition:opacity .3s var(--ease), transform .3s var(--ease); }
-  #toast:empty, #toast.gone { opacity:0; transform:translateY(4px); pointer-events:none; }
+  /* Result and progress messages: a solid banner under the header, the same inverse look as the bubbles SwapPass
+     shows on Riot pages. It takes its own room, so it is never drawn over the list. */
+  #notice { flex:none; display:flex; align-items:flex-start; gap:10px; margin:10px 16px 0; padding:10px 8px 10px 14px; border-radius:14px;
+            background:var(--inverseBg); color:var(--inverseText); font-size:13px; font-weight:600; line-height:1.45; }
+  #notice[hidden] { display:none; }
+  #notice .d { flex:none; width:8px; height:8px; margin-top:6px; border-radius:50%; background:var(--dotOk); }
+  #notice.warn .d { background:var(--dotWarn); }
+  #notice.busy .d { background:var(--primary); animation:pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity:.3; } }
+  #notice .text { flex:1; min-width:0; }
+  #notice button { flex:none; width:26px; height:26px; margin:-3px 0; border-radius:8px; display:grid; place-items:center; color:inherit; opacity:.7; }
+  #notice button:hover { opacity:1; background:color-mix(in srgb, currentColor 14%, transparent); }
   .foot { display:flex; align-items:center; gap:10px; padding-top:10px; border-top:1px solid var(--divider); }
   .disclaimer { flex:1; min-width:0; font-size:11.5px; line-height:1.4; color:var(--text3); }
   /* Maker credit: a small version of the XIUSoft site logo and name */
@@ -173,7 +180,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     * { transition-property:opacity, background-color, color !important; }
-    #toast:empty, #toast.gone { transform:none; }
+    #notice.busy .d { animation:none; }
     .iconbtn.spin svg { animation:none; }
     #progress.on::after { animation:none; width:100%; }
   }
@@ -188,6 +195,10 @@
     </button>
   </header>
   <div id="progress"></div>
+  <div id="notice" role="status" hidden>
+    <span class="d" aria-hidden="true"></span><span class="text"></span>
+    <button id="noticeClose" data-i18n-title="memoCancel"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+  </div>
 
   <main>
     <section id="hero" class="hero" data-i18n-aria="labelGamePass"></section>
@@ -196,7 +207,6 @@
   </main>
 
   <footer>
-    <div id="toast" role="status"></div>
     <div class="row">
       <button id="saveBtn" class="btn ghost" data-i18n="saveCurrent" hidden></button>
       <button id="newBtn" class="btn primary">
