@@ -62,11 +62,11 @@ Une installation de ce type et une installation depuis le Chrome Web Store sont 
 - Les sessions enregistrées **ne sont pas chiffrées**. Toute personne pouvant utiliser votre profil de navigateur peut s’en servir : n’utilisez pas SwapPass sur un ordinateur partagé.
 - Se déconnecter sur le site de Riot invalide la copie enregistrée de ce compte. Changez de compte avec SwapPass.
 
-La politique complète se trouve sur [swappass.xiu.kr/privacy](https://swappass.xiu.kr/fr/privacy/). Pour signaler une vulnérabilité, voir [SECURITY.md](SECURITY.md).
+La politique complète se trouve sur [swappass.xiu.kr/privacy](https://swappass.xiu.kr/fr/privacy/). Pour signaler une vulnérabilité, voir [SECURITY.md](../../../SECURITY.md).
 
 ## Développement et contribution
 
-Le fonctionnement, la raison de chaque autorisation et le développement sont décrits dans le [README anglais](../../../README.md), la contribution dans [CONTRIBUTING.md](CONTRIBUTING.md). Si cette traduction diffère du texte anglais, celui-ci fait foi.
+Le fonctionnement, la raison de chaque autorisation et le développement sont décrits dans le [README anglais](../../../README.md), la contribution dans [CONTRIBUTING.md](../../../CONTRIBUTING.md) (en anglais). Si cette traduction diffère du texte anglais, celui-ci fait foi.
 
 ## Licence
 

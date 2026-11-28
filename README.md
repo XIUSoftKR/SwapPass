@@ -109,7 +109,7 @@ You need Node.js (for syntax checks) and Python 3. There is nothing to install.
 ```sh
 sh scripts/check.sh          # syntax, generated locales, manifest and file references, background logic tests
 python3 scripts/build-locales.py   # regenerate extension/_locales after editing text
-python3 scripts/build-docs.py      # regenerate translated documents and issue forms after editing docs/i18n/strings
+python3 scripts/build-docs.py      # regenerate the translated READMEs after editing docs/i18n/strings
 sh scripts/package.sh        # dist/SwapPass-<version>.zip
 ```
 
@@ -122,7 +122,7 @@ extension/        the extension itself (this folder is what gets packaged)
   flags/ fonts/   third-party assets (see THIRD_PARTY_NOTICES.md)
 scripts/          text source, checks, packaging
 docs/             store listing text, images
-  i18n/           translated documents (generated from i18n/strings/ by scripts/build-docs.py)
+  i18n/           translated READMEs (generated from i18n/strings/ by scripts/build-docs.py)
 ```
 
 ## Contributing

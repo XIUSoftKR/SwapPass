@@ -62,11 +62,11 @@ Uma instalação desse tipo e uma feita pela Chrome Web Store são extensões se
 - As sessões salvas **não são criptografadas**. Qualquer pessoa que possa usar o seu perfil do navegador pode usá-las; por isso, não use o SwapPass em um computador compartilhado.
 - Sair no site da Riot invalida a cópia salva dessa conta. Troque de conta pelo SwapPass.
 
-A política completa está em [swappass.xiu.kr/privacy](https://swappass.xiu.kr/pt-br/privacy/). Para relatar uma vulnerabilidade, veja [SECURITY.md](SECURITY.md).
+A política completa está em [swappass.xiu.kr/privacy](https://swappass.xiu.kr/pt-br/privacy/). Para relatar uma vulnerabilidade, veja [SECURITY.md](../../../SECURITY.md).
 
 ## Desenvolvimento e contribuição
 
-O funcionamento, o motivo de cada permissão e o desenvolvimento estão no [README em inglês](../../../README.md), e como contribuir em [CONTRIBUTING.md](CONTRIBUTING.md). Se esta tradução divergir do texto em inglês, vale o inglês.
+O funcionamento, o motivo de cada permissão e o desenvolvimento estão no [README em inglês](../../../README.md), e como contribuir em [CONTRIBUTING.md](../../../CONTRIBUTING.md) (em inglês). Se esta tradução divergir do texto em inglês, vale o inglês.
 
 ## Licença
 

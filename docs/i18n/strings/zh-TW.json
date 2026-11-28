@@ -1,217 +1,75 @@
 {
- "readme": {
-  "tag": "管理 Riot 帳號的 Xbox Game Pass 連結。",
-  "lead": "找出已連結 Game Pass 的帳號，並且不必登出即可切換 Riot 帳號，方便轉移連結。",
-  "links": [
-   "網站",
-   "隱私權政策",
-   "回報問題"
+ "tag": "管理 Riot 帳號的 Xbox Game Pass 連結。",
+ "lead": "找出已連結 Game Pass 的帳號，並且不必登出即可切換 Riot 帳號，方便轉移連結。",
+ "links": [
+  "網站",
+  "隱私權政策",
+  "回報問題"
+ ],
+ "hero_alt": "SwapPass 彈出視窗：最上方是已連結 Game Pass 的帳號，下方是已儲存的 Riot 帳號清單",
+ "note": "SwapPass 是非官方工具，與 Riot Games 和 Microsoft 沒有關聯，也未獲得其認可或贊助。",
+ "why_h": "為什麼需要它",
+ "why_p": "Xbox Game Pass 權益只能連結一個 Riot 帳號。如果您有多個帳號，每次轉移連結都要登出、登入已連結的帳號並解除連結、再次登出、登入另一個帳號再連結。SwapPass 省去了其中的登出和登入步驟。",
+ "steps": [
+  "顯示已儲存的帳號中目前連結了 Game Pass 的那一個。",
+  "點一下即可切換到該帳號，然後由您在 Riot 帳號頁面解除連結。",
+  "再點一下切換到要連結的帳號，在那裡進行連結。"
+ ],
+ "why_end": "連結與解除連結由您本人在 [account.riotgames.com](https://account.riotgames.com/) 完成。SwapPass 不會自行變更連結。",
+ "feat_h": "功能",
+ "feats": [
+  [
+   "尋找已連結的帳號",
+   "檢查所有已儲存的帳號，把連結了 Game Pass 的帳號顯示在最上方。"
   ],
-  "hero_alt": "SwapPass 彈出視窗：最上方是已連結 Game Pass 的帳號，下方是已儲存的 Riot 帳號清單",
-  "note": "SwapPass 是非官方工具，與 Riot Games 和 Microsoft 沒有關聯，也未獲得其認可或贊助。",
-  "why_h": "為什麼需要它",
-  "why_p": "Xbox Game Pass 權益只能連結一個 Riot 帳號。如果您有多個帳號，每次轉移連結都要登出、登入已連結的帳號並解除連結、再次登出、登入另一個帳號再連結。SwapPass 省去了其中的登出和登入步驟。",
-  "steps": [
-   "顯示已儲存的帳號中目前連結了 Game Pass 的那一個。",
-   "點一下即可切換到該帳號，然後由您在 Riot 帳號頁面解除連結。",
-   "再點一下切換到要連結的帳號，在那裡進行連結。"
+  [
+   "一鍵切換",
+   "不必登出，也不必重新登入。已開啟的 Riot 分頁會以新帳號重新載入。"
   ],
-  "why_end": "連結與解除連結由您本人在 [account.riotgames.com](https://account.riotgames.com/) 完成。SwapPass 不會自行變更連結。",
-  "feat_h": "功能",
-  "feats": [
-   [
-    "尋找已連結的帳號",
-    "檢查所有已儲存的帳號，把連結了 Game Pass 的帳號顯示在最上方。"
-   ],
-   [
-    "一鍵切換",
-    "不必登出，也不必重新登入。已開啟的 Riot 分頁會以新帳號重新載入。"
-   ],
-   [
-    "登入時自動儲存",
-    "登入 Riot 後帳號會被儲存，並在您正在檢視的頁面上顯示通知。可以關閉。"
-   ],
-   [
-    "協助取得長期有效的登入",
-    "只有勾選「保持登入狀態」，Riot 才會長期保持登入。SwapPass 會在登入頁面提示該核取方塊，並標記以暫時登入儲存的帳號。"
-   ],
-   [
-    "醒目的結果通知",
-    "儲存、切換和檢查的結果顯示在您正在檢視的頁面頂端，而不是彈出視窗裡。"
-   ],
-   [
-    "帳號再多也一目了然",
-    "清單放不下時每個帳號只占一行，從 10 個帳號起會出現搜尋欄。顯示 Riot ID、使用者名稱、國旗、Game Pass 狀態和備註。"
-   ],
-   [
-    "淺色與深色主題，9 種語言",
-    "韓文、英文、日文、簡體中文、繁體中文、德文、法文、西班牙文、葡萄牙文（巴西）。"
-   ]
+  [
+   "登入時自動儲存",
+   "登入 Riot 後帳號會被儲存，並在您正在檢視的頁面上顯示通知。可以關閉。"
   ],
-  "inst_h": "安裝",
-  "store_h": "Chrome 線上應用程式商店",
-  "store_p": "商店資訊正在審查中。發布後會在這裡加上連結。",
-  "src_h": "從原始碼安裝",
-  "src": [
-   "從[最新發行版本](https://github.com/XIUSoftKR/SwapPass/releases/latest)下載 `SwapPass-<版本>.zip` 並解壓縮，或複製本存放區。",
-   "開啟 `chrome://extensions`，開啟**開發人員模式**。",
-   "按一下**載入未封裝項目**，選擇解壓縮後的資料夾（如果是複製的，選擇 `extension/` 資料夾）。"
+  [
+   "協助取得長期有效的登入",
+   "只有勾選「保持登入狀態」，Riot 才會長期保持登入。SwapPass 會在登入頁面提示該核取方塊，並標記以暫時登入儲存的帳號。"
   ],
-  "src_note": "這樣安裝的擴充功能與從 Chrome 線上應用程式商店安裝的是兩個不同的擴充功能，不共用已儲存的帳號。",
-  "priv_h": "隱私與安全",
-  "priv": [
-   "登入 Cookie 和帳號資訊**僅儲存在此瀏覽器中**（`chrome.storage.local`），不會傳送給 XIUSoft 或任何其他人。",
-   "擴充功能**只與 `*.riotgames.com` 通訊**。沒有廣告、分析工具或遠端程式碼。",
-   "在 Riot 登入頁面，擴充功能只會在「保持登入狀態」旁顯示提示。它**不會讀取或變更**您輸入的內容，也不會替您勾選核取方塊。",
-   "結果通知繪製在您正在檢視的頁面上：Riot 頁面，以及在其他網站上僅當您在該分頁開啟過彈出視窗之後。指令碼只繪製通知，**不讀取頁面內容**。",
-   "已儲存的登入資訊**未加密**。能使用此瀏覽器設定檔的人都能使用這些帳號，因此請勿在共用電腦上使用 SwapPass。",
-   "在 Riot 網站上直接登出會使該帳號的儲存副本失效。請使用 SwapPass 切換帳號。"
+  [
+   "醒目的結果通知",
+   "儲存、切換和檢查的結果顯示在您正在檢視的頁面頂端，而不是彈出視窗裡。"
   ],
-  "policy": "完整政策請見 [swappass.xiu.kr/privacy]({site}privacy/)。回報漏洞請參閱 [SECURITY.md](SECURITY.md)。",
-  "more_h": "開發與貢獻",
-  "more": "運作方式、各項權限的用途和開發方法請見[英文 README](../../../README.md)，貢獻方式請見 [CONTRIBUTING.md](CONTRIBUTING.md)。本譯文與英文版不一致時，以英文版為準。",
-  "lic_h": "授權",
-  "lic": "程式碼以 [MIT 授權](../../../LICENSE)發布。SwapPass 和 XIUSoft 的名稱、標誌以及吉祥物圖畫不在其範圍內。",
-  "made": "製作"
- },
- "issue": {
-  "bug": {
-   "name": "錯誤回報",
-   "description": "某項功能沒有照預期運作",
-   "intro": "感謝您的回報。**請勿在此貼上 Cookie、工作階段值或密碼。**\n不想公開的 Riot ID 請遮蔽或縮寫。",
-   "what_label": "發生了什麼事",
-   "what_desc": "您做了什麼、預期的結果是什麼，以及實際看到了什麼。",
-   "what_placeholder": "我點了一個已儲存的帳號。原本應該切換到該帳號，但通知顯示「工作階段已過期」。",
-   "steps_label": "重現步驟",
-   "steps_placeholder": "1. 儲存兩個帳號\n2. 點擊第二個帳號\n3. ...",
-   "area_label": "發生位置",
-   "area_options": [
-    "儲存帳號",
-    "登入時自動儲存",
-    "切換帳號",
-    "檢查所有帳號 / Game Pass 狀態",
-    "帳號詳細資料（Riot ID、國旗）",
-    "頁面上的通知、「保持登入狀態」提示",
-    "彈出視窗的版面或文字",
-    "其他"
-   ],
-   "version_label": "SwapPass 版本",
-   "version_desc": "顯示在 chrome://extensions 的 SwapPass 卡片上",
-   "source_label": "安裝來源",
-   "source_options": [
-    "Chrome 線上應用程式商店",
-    "從發行版本的 zip 載入未封裝項目",
-    "從複製的存放區載入未封裝項目"
-   ],
-   "browser_label": "瀏覽器與作業系統",
-   "browser_placeholder": "Windows 11 上的 Chrome 131",
-   "language_label": "瀏覽器語言",
-   "language_placeholder": "繁體中文",
-   "errors_label": "錯誤",
-   "errors_desc": "如果 chrome://extensions 的 SwapPass 卡片上（「錯誤」按鈕）或 Service Worker 主控台中有錯誤，請貼到這裡。請先移除任何看起來像權杖或 Cookie 值的內容。",
-   "checks_label": "提交之前",
-   "check_duplicate": "我已搜尋現有的 issue，這不是重複回報",
-   "check_secrets": "此回報不包含 Cookie、工作階段值或密碼"
-  },
-  "feature": {
-   "name": "功能建議",
-   "description": "提出改進建議",
-   "intro": "SwapPass 只有一個用途：管理 Xbox Game Pass 連結到哪個 Riot 帳號。\n對其他網站的支援、遊戲操作自動化、新的主機權限、分析工具和廣告都不在範圍內。",
-   "problem_label": "問題",
-   "problem_desc": "您想做什麼？目前是什麼造成了阻礙？",
-   "idea_label": "您希望的改進",
-   "idea_desc": "請描述行為，而不是實作方式。附上草圖或螢幕截圖會有幫助。",
-   "alternatives_label": "您考慮過的替代方案",
-   "scope_label": "範圍",
-   "scope_permission": "這不需要新的權限，也不需要存取 riotgames.com 以外的網站",
-   "scope_self": "我願意自己來實作"
-  }
- },
- "docs": {
-  "english_is_source": "本文為譯文。如與[英文版]({en})不一致，以英文版為準。",
-  "security": {
-   "title": "安全性政策",
-   "intro": "SwapPass 會在瀏覽器中儲存 Riot 登入 Cookie，因此我們會認真看待安全性回報。",
-   "report_h": "回報漏洞",
-   "report_no_issue": "請**不要**為安全性問題建立公開的 issue。",
-   "report_email": "請寄電子郵件至 **contact@xiu.kr**，主旨填寫 `SwapPass security`，或者",
-   "report_github": "使用 GitHub 的[私人漏洞回報](https://github.com/XIUSoftKR/SwapPass/security/advisories/new)。",
-   "report_include": "請寫明擴充功能版本、瀏覽器版本、您觀察到的現象，並盡可能附上重現步驟。請勿在回報中包含真實的 Cookie、工作階段值或帳號憑證。",
-   "report_reply": "您會在 7 天內收到首次回覆。修正發布後，除非您另有要求，否則會在變更記錄中向回報者致謝。",
-   "supported_h": "支援的版本",
-   "supported_p": "僅支援在 Chrome 線上應用程式商店和本存放區中發布的最新版本。",
-   "design_h": "關於設計需要瞭解的事項",
-   "design": [
-    "已儲存的工作階段存放在裝置上的 `chrome.storage.local` 中。它們**未加密**：任何能存取該瀏覽器設定檔的人都可以使用它們。請勿在共用電腦上使用 SwapPass。",
-    "擴充功能只擁有對 `*.riotgames.com` 的主機存取權，不會向任何其他來源發出要求。",
-    "Riot 登入頁面上的內容指令碼（`extension/hint.js`）只會找出「保持登入狀態」核取方塊，並在其旁邊繪製一個提示泡泡。它不讀取表單欄位，不變更頁面本身的元素，也不傳送任何內容。",
-    "`extension/notice.js` 只根據 `chrome.storage.local` 中的一個值繪製 SwapPass 自己的通知泡泡。它不讀取頁面。它在 Riot 頁面上執行，並透過 `activeTab` 在使用者開啟彈出視窗的分頁上執行；擴充功能對其他網站沒有常駐的存取權。",
-    "沒有遠端程式碼，沒有分析工具，也沒有伺服器元件。"
-   ]
-  },
-  "conduct": {
-   "title": "行為準則",
-   "follows": "本專案遵循 [Contributor Covenant 2.1 版](https://www.contributor-covenant.org/version/2/1/code_of_conduct/)。",
-   "in_short": "簡而言之：",
-   "items": [
-    "互相尊重，並假定他人出於善意。批評想法和程式碼，而不是人。",
-    "不得騷擾、歧視、進行人身攻擊，也不得使用帶有性意味的言語或圖像。",
-    "討論請圍繞主題：SwapPass、它的程式碼和它的使用者。",
-    "請勿張貼他人的私人資訊，也絕對不要張貼工作階段 Cookie 或帳號憑證，無論是您自己的還是別人的。"
-   ],
-   "report_h": "檢舉",
-   "report_p": "請將不可接受的行為檢舉至 **contact@xiu.kr**。檢舉會以保密方式處理。維護者可以編輯或移除違反這些規則的留言、提交、issue 和提取要求，並可以封鎖屢次違規的貢獻者。"
-  },
-  "contributing": {
-   "title": "為 SwapPass 做出貢獻",
-   "intro": "感謝您撥出時間。這是一個小專案，所以流程很簡單。issue 和提取要求可以用您自己的語言撰寫；程式碼、註解和提交訊息使用英文。",
-   "before_h": "開始之前",
-   "before": [
-    "**錯誤和想法**：除了小修正以外的任何變更，請先建立 [issue](https://github.com/XIUSoftKR/SwapPass/issues/new/choose)，讓我們能就方向達成共識。",
-    "**安全性問題**：請勿建立 issue。請遵循[安全性政策](SECURITY.md)。",
-    "**請勿在 issue、提取要求或螢幕截圖中分享真實的 Cookie、工作階段值或帳號憑證。**不想公開的 Riot ID 請遮蔽。"
-   ],
-   "fits_h": "適合本專案的變更",
-   "fits_p": "SwapPass 只有一個用途：管理 Xbox Game Pass 連結到哪個 Riot 帳號。適合的變更：",
-   "fits": [
-    "對切換、儲存和「檢查所有帳號」的修正",
-    "因應 Riot 帳號網站的變動",
-    "翻譯修正",
-    "無障礙和小幅的介面改進"
-   ],
-   "out_p": "不在範圍內的變更：",
-   "out": [
-    "任何將遊戲操作、遊戲用戶端或 Riot 登入表單自動化的內容",
-    "新的主機權限、遠端程式碼、分析工具或廣告",
-    "對其他網站的支援"
-   ],
-   "setup_h": "環境設定",
-   "setup_p": "除了 Node.js 和 Python 3 之外，不需要安裝任何東西。",
-   "setup": [
-    "Fork 並複製存放區。",
-    "開啟 `chrome://extensions`，開啟**開發人員模式**，按一下**載入未封裝項目**，然後選擇 `extension/` 資料夾。",
-    "每次變更後，按下 SwapPass 卡片上的重新載入按鈕。"
-   ],
-   "change_h": "進行變更",
-   "change": [
-    "**文字**：所有使用者看得到的字串都在 `scripts/build-locales.py` 中，每則訊息一列，共九個項目。請編輯該表格並執行 `python3 scripts/build-locales.py`。請勿手動編輯 `extension/_locales/`。",
-    "**文件**：翻譯後的文件和 issue 表單由 `python3 scripts/build-docs.py` 根據 `docs/i18n/strings/` 產生。請編輯字串，而不是產生的檔案。",
-    "**風格**：純 JavaScript，沒有建置步驟，沒有相依套件。請遵循您變更之處周圍的程式碼風格。",
-    "**權限**：新增權限或主機的提取要求必須說明為什麼範圍更小的做法行不通。",
-    "**檢查**：推送之前請執行 `sh scripts/check.sh`。CI 執行的是同一個指令碼。請在提取要求中說明您在真實瀏覽器中試過什麼。"
-   ],
-   "commit_h": "提交訊息",
-   "commit_p": "提交遵循 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)：`type(scope): summary`，使用英文、小寫、祈使語氣，最多約 72 個字元。類型：`feat`、`fix`、`docs`、`style`、`refactor`、`test`、`build`、`ci`、`chore`。範例：`fix(session): restore the renewed cookie after a check`。",
-   "pr_h": "提取要求",
-   "pr": [
-    "每個提取要求只處理一個主題。",
-    "標題請寫得像提交訊息；它會成為合併提交。",
-    "請填寫範本。只要是看得見的變更，附上螢幕截圖會有幫助。",
-    "對於使用者看得到的變更，請在 `CHANGELOG.md` 的「Unreleased」下方加上一行。",
-    "請保持 `extension/manifest.json` 中的版本不變；維護者會在發行時修改它。"
-   ],
-   "license_h": "授權",
-   "license_p": "參與貢獻即表示您同意您的貢獻以 [MIT 授權](../../../LICENSE)發布。"
-  }
- }
+  [
+   "帳號再多也一目了然",
+   "清單放不下時每個帳號只占一行，從 10 個帳號起會出現搜尋欄。顯示 Riot ID、使用者名稱、國旗、Game Pass 狀態和備註。"
+  ],
+  [
+   "淺色與深色主題，9 種語言",
+   "韓文、英文、日文、簡體中文、繁體中文、德文、法文、西班牙文、葡萄牙文（巴西）。"
+  ]
+ ],
+ "inst_h": "安裝",
+ "store_h": "Chrome 線上應用程式商店",
+ "store_p": "商店資訊正在審查中。發布後會在這裡加上連結。",
+ "src_h": "從原始碼安裝",
+ "src": [
+  "從[最新發行版本](https://github.com/XIUSoftKR/SwapPass/releases/latest)下載 `SwapPass-<版本>.zip` 並解壓縮，或複製本存放區。",
+  "開啟 `chrome://extensions`，開啟**開發人員模式**。",
+  "按一下**載入未封裝項目**，選擇解壓縮後的資料夾（如果是複製的，選擇 `extension/` 資料夾）。"
+ ],
+ "src_note": "這樣安裝的擴充功能與從 Chrome 線上應用程式商店安裝的是兩個不同的擴充功能，不共用已儲存的帳號。",
+ "priv_h": "隱私與安全",
+ "priv": [
+  "登入 Cookie 和帳號資訊**僅儲存在此瀏覽器中**（`chrome.storage.local`），不會傳送給 XIUSoft 或任何其他人。",
+  "擴充功能**只與 `*.riotgames.com` 通訊**。沒有廣告、分析工具或遠端程式碼。",
+  "在 Riot 登入頁面，擴充功能只會在「保持登入狀態」旁顯示提示。它**不會讀取或變更**您輸入的內容，也不會替您勾選核取方塊。",
+  "結果通知繪製在您正在檢視的頁面上：Riot 頁面，以及在其他網站上僅當您在該分頁開啟過彈出視窗之後。指令碼只繪製通知，**不讀取頁面內容**。",
+  "已儲存的登入資訊**未加密**。能使用此瀏覽器設定檔的人都能使用這些帳號，因此請勿在共用電腦上使用 SwapPass。",
+  "在 Riot 網站上直接登出會使該帳號的儲存副本失效。請使用 SwapPass 切換帳號。"
+ ],
+ "policy": "完整政策請見 [swappass.xiu.kr/privacy]({site}privacy/)。回報漏洞請參閱 [SECURITY.md](../../../SECURITY.md)。",
+ "more_h": "開發與貢獻",
+ "more": "運作方式、各項權限的用途和開發方法請見[英文 README](../../../README.md)，貢獻方式請見 [CONTRIBUTING.md](../../../CONTRIBUTING.md)（英文）。本譯文與英文版不一致時，以英文版為準。",
+ "lic_h": "授權",
+ "lic": "程式碼以 [MIT 授權](../../../LICENSE)發布。SwapPass 和 XIUSoft 的名稱、標誌以及吉祥物圖畫不在其範圍內。",
+ "made": "製作"
 }

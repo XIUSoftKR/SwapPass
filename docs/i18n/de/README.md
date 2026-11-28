@@ -62,11 +62,11 @@ Eine so installierte Erweiterung und eine aus dem Chrome Web Store sind getrennt
 - Gespeicherte Sitzungen sind **nicht verschlüsselt**. Wer dein Browserprofil nutzen kann, kann sie verwenden. Nutze SwapPass daher nicht auf einem gemeinsam genutzten Computer.
 - Wenn du dich auf der Riot-Website abmeldest, wird die gespeicherte Kopie dieses Kontos ungültig. Wechsle Konten stattdessen mit SwapPass.
 
-Die vollständige Erklärung steht unter [swappass.xiu.kr/privacy](https://swappass.xiu.kr/de/privacy/). Sicherheitslücken meldest du wie in [SECURITY.md](SECURITY.md) beschrieben.
+Die vollständige Erklärung steht unter [swappass.xiu.kr/privacy](https://swappass.xiu.kr/de/privacy/). Sicherheitslücken meldest du wie in [SECURITY.md](../../../SECURITY.md) beschrieben.
 
 ## Entwicklung und Mitarbeit
 
-Funktionsweise, Gründe für die Berechtigungen und Entwicklung stehen im [englischen README](../../../README.md), Hinweise zur Mitarbeit in [CONTRIBUTING.md](CONTRIBUTING.md). Weicht diese Übersetzung vom englischen Text ab, gilt der englische.
+Funktionsweise, Gründe für die Berechtigungen und Entwicklung stehen im [englischen README](../../../README.md), Hinweise zur Mitarbeit in [CONTRIBUTING.md](../../../CONTRIBUTING.md) (Englisch). Weicht diese Übersetzung vom englischen Text ab, gilt der englische.
 
 ## Lizenz
 

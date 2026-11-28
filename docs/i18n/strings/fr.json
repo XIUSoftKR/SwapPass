@@ -1,217 +1,75 @@
 {
- "readme": {
-  "tag": "Gérez l’association Xbox Game Pass de vos comptes Riot.",
-  "lead": "Trouve le compte auquel votre Game Pass est associé et passe d’un compte Riot à l’autre sans déconnexion, pour déplacer l’association.",
-  "links": [
-   "Site web",
-   "Politique de confidentialité",
-   "Signaler un bug"
+ "tag": "Gérez l’association Xbox Game Pass de vos comptes Riot.",
+ "lead": "Trouve le compte auquel votre Game Pass est associé et passe d’un compte Riot à l’autre sans déconnexion, pour déplacer l’association.",
+ "links": [
+  "Site web",
+  "Politique de confidentialité",
+  "Signaler un bug"
+ ],
+ "hero_alt": "La fenêtre de SwapPass : en haut le compte associé au Game Pass, puis la liste des comptes Riot enregistrés",
+ "note": "SwapPass est un outil non officiel. Il n’est ni affilié à Riot Games ou Microsoft, ni approuvé ou sponsorisé par eux.",
+ "why_h": "Pourquoi",
+ "why_p": "Les avantages du Xbox Game Pass ne peuvent être associés qu’à un seul compte Riot. Si vous jouez sur plusieurs comptes, déplacer l’association oblige à se déconnecter, se connecter au compte associé, le dissocier, se déconnecter de nouveau, se connecter à l’autre compte et l’associer. SwapPass supprime les déconnexions et reconnexions.",
+ "steps": [
+  "Il indique lequel de vos comptes enregistrés est actuellement associé au Game Pass.",
+  "Un clic vous place sur ce compte, où vous le dissociez vous-même sur la page de compte de Riot.",
+  "Un autre clic vous place sur le compte qui doit le recevoir, où vous l’associez."
+ ],
+ "why_end": "L’association et la dissociation sont faites par vous sur [account.riotgames.com](https://account.riotgames.com/). SwapPass ne modifie jamais l’association de lui-même.",
+ "feat_h": "Fonctionnalités",
+ "feats": [
+  [
+   "Trouve le compte associé",
+   "Vérifie tous les comptes enregistrés et affiche en haut celui qui a le Game Pass."
   ],
-  "hero_alt": "La fenêtre de SwapPass : en haut le compte associé au Game Pass, puis la liste des comptes Riot enregistrés",
-  "note": "SwapPass est un outil non officiel. Il n’est ni affilié à Riot Games ou Microsoft, ni approuvé ou sponsorisé par eux.",
-  "why_h": "Pourquoi",
-  "why_p": "Les avantages du Xbox Game Pass ne peuvent être associés qu’à un seul compte Riot. Si vous jouez sur plusieurs comptes, déplacer l’association oblige à se déconnecter, se connecter au compte associé, le dissocier, se déconnecter de nouveau, se connecter à l’autre compte et l’associer. SwapPass supprime les déconnexions et reconnexions.",
-  "steps": [
-   "Il indique lequel de vos comptes enregistrés est actuellement associé au Game Pass.",
-   "Un clic vous place sur ce compte, où vous le dissociez vous-même sur la page de compte de Riot.",
-   "Un autre clic vous place sur le compte qui doit le recevoir, où vous l’associez."
+  [
+   "Changement en un clic",
+   "Ni déconnexion ni reconnexion. Les onglets Riot ouverts se rechargent avec le nouveau compte."
   ],
-  "why_end": "L’association et la dissociation sont faites par vous sur [account.riotgames.com](https://account.riotgames.com/). SwapPass ne modifie jamais l’association de lui-même.",
-  "feat_h": "Fonctionnalités",
-  "feats": [
-   [
-    "Trouve le compte associé",
-    "Vérifie tous les comptes enregistrés et affiche en haut celui qui a le Game Pass."
-   ],
-   [
-    "Changement en un clic",
-    "Ni déconnexion ni reconnexion. Les onglets Riot ouverts se rechargent avec le nouveau compte."
-   ],
-   [
-    "Enregistre les comptes à la connexion",
-    "Un nouveau compte est enregistré automatiquement et une notification sur la page vous le dit. Désactivable."
-   ],
-   [
-    "Aide à obtenir une connexion durable",
-    "Riot ne vous garde connecté que si « Rester connecté » est coché. SwapPass montre la case sur la page de connexion et marque les comptes enregistrés depuis une connexion temporaire."
-   ],
-   [
-    "Des résultats bien visibles",
-    "Enregistré, changé, vérifié : le résultat s’affiche en haut de la page que vous regardez, pas dans la fenêtre."
-   ],
-   [
-    "Lisible même avec beaucoup de comptes",
-    "Quand la liste ne tient plus, chaque compte occupe une ligne, et un champ de recherche apparaît à partir de 10 comptes. Riot ID, nom d’utilisateur, drapeau, état du Game Pass et votre note sont affichés."
-   ],
-   [
-    "Thèmes clair et sombre, neuf langues",
-    "Coréen, anglais, japonais, chinois (simplifié et traditionnel), allemand, français, espagnol et portugais du Brésil."
-   ]
+  [
+   "Enregistre les comptes à la connexion",
+   "Un nouveau compte est enregistré automatiquement et une notification sur la page vous le dit. Désactivable."
   ],
-  "inst_h": "Installation",
-  "store_h": "Chrome Web Store",
-  "store_p": "La fiche est en cours d’examen. Le lien sera ajouté ici après publication.",
-  "src_h": "Depuis les sources",
-  "src": [
-   "Téléchargez `SwapPass-<version>.zip` depuis la [dernière version](https://github.com/XIUSoftKR/SwapPass/releases/latest) et décompressez-le, ou clonez ce dépôt.",
-   "Ouvrez `chrome://extensions` et activez le **Mode développeur**.",
-   "Cliquez sur **Charger l’extension non empaquetée** et choisissez le dossier décompressé (ou le dossier `extension/` du clone)."
+  [
+   "Aide à obtenir une connexion durable",
+   "Riot ne vous garde connecté que si « Rester connecté » est coché. SwapPass montre la case sur la page de connexion et marque les comptes enregistrés depuis une connexion temporaire."
   ],
-  "src_note": "Une installation de ce type et une installation depuis le Chrome Web Store sont deux extensions distinctes qui ne partagent pas les comptes enregistrés.",
-  "priv_h": "Confidentialité et sécurité",
-  "priv": [
-   "Les cookies de connexion et les informations de compte sont stockés **uniquement dans votre navigateur** (`chrome.storage.local`). Rien n’est envoyé à XIUSoft ni à qui que ce soit.",
-   "L’extension ne communique **qu’avec `*.riotgames.com`**. Pas de publicité, pas d’outil d’analyse, pas de code distant.",
-   "Sur la page de connexion de Riot, l’extension affiche seulement une aide à côté de « Rester connecté ». Elle **ne lit ni ne modifie** ce que vous saisissez et ne coche pas la case à votre place.",
-   "Les notifications de résultat sont dessinées sur la page que vous regardez : sur les pages de Riot, et sur un autre site seulement après y avoir ouvert la fenêtre. Le script dessine la notification et **ne lit pas la page**.",
-   "Les sessions enregistrées **ne sont pas chiffrées**. Toute personne pouvant utiliser votre profil de navigateur peut s’en servir : n’utilisez pas SwapPass sur un ordinateur partagé.",
-   "Se déconnecter sur le site de Riot invalide la copie enregistrée de ce compte. Changez de compte avec SwapPass."
+  [
+   "Des résultats bien visibles",
+   "Enregistré, changé, vérifié : le résultat s’affiche en haut de la page que vous regardez, pas dans la fenêtre."
   ],
-  "policy": "La politique complète se trouve sur [swappass.xiu.kr/privacy]({site}privacy/). Pour signaler une vulnérabilité, voir [SECURITY.md](SECURITY.md).",
-  "more_h": "Développement et contribution",
-  "more": "Le fonctionnement, la raison de chaque autorisation et le développement sont décrits dans le [README anglais](../../../README.md), la contribution dans [CONTRIBUTING.md](CONTRIBUTING.md). Si cette traduction diffère du texte anglais, celui-ci fait foi.",
-  "lic_h": "Licence",
-  "lic": "Le code est publié sous [licence MIT](../../../LICENSE). Les noms et logos SwapPass et XIUSoft ainsi que l’illustration de la mascotte n’en font pas partie.",
-  "made": "Créé par"
- },
- "issue": {
-  "bug": {
-   "name": "Rapport de bug",
-   "description": "Quelque chose ne fonctionne pas comme prévu",
-   "intro": "Merci pour ce rapport. **Ne collez jamais ici de cookies, de valeurs de session ni de mots de passe.**\nFloutez ou abrégez les Riot ID que vous ne voulez pas rendre publics.",
-   "what_label": "Ce qui s’est passé",
-   "what_desc": "Ce que vous avez fait, ce que vous attendiez et ce que vous avez vu à la place.",
-   "what_placeholder": "J’ai cliqué sur un compte enregistré. Je m’attendais à passer sur ce compte, mais la notification indiquait « Session expirée ».",
-   "steps_label": "Étapes pour reproduire",
-   "steps_placeholder": "1. Enregistrer deux comptes\n2. Cliquer sur le second\n3. ...",
-   "area_label": "Où",
-   "area_options": [
-    "Enregistrement d’un compte",
-    "Enregistrement automatique à la connexion",
-    "Changement de compte",
-    "Vérifier tous les comptes / état du Game Pass",
-    "Détails du compte (Riot ID, drapeau)",
-    "Notifications sur la page, aide « Rester connecté »",
-    "Mise en page ou texte de la fenêtre",
-    "Autre chose"
-   ],
-   "version_label": "Version de SwapPass",
-   "version_desc": "Affichée sur la carte SwapPass dans chrome://extensions",
-   "source_label": "Installé depuis",
-   "source_options": [
-    "Chrome Web Store",
-    "Extension non empaquetée chargée depuis le zip d’une version",
-    "Extension non empaquetée chargée depuis un clone"
-   ],
-   "browser_label": "Navigateur et système d’exploitation",
-   "browser_placeholder": "Chrome 131 sous Windows 11",
-   "language_label": "Langue du navigateur",
-   "language_placeholder": "Français",
-   "errors_label": "Erreurs",
-   "errors_desc": "S’il y a des erreurs sur la carte SwapPass dans chrome://extensions (bouton « Erreurs ») ou dans la console du service worker, collez-les ici. Supprimez d’abord tout ce qui ressemble à un jeton ou à une valeur de cookie.",
-   "checks_label": "Avant d’envoyer",
-   "check_duplicate": "J’ai cherché dans les issues existantes et ce n’est pas un doublon",
-   "check_secrets": "Ce rapport ne contient ni cookies, ni valeurs de session, ni mots de passe"
-  },
-  "feature": {
-   "name": "Demande de fonctionnalité",
-   "description": "Proposer une amélioration",
-   "intro": "SwapPass n’a qu’un seul but : gérer le compte Riot auquel un Xbox Game Pass est associé.\nLa prise en charge d’autres sites, l’automatisation du jeu, de nouvelles autorisations d’hôte, les outils d’analyse et la publicité sont hors du périmètre.",
-   "problem_label": "Le problème",
-   "problem_desc": "Que cherchez-vous à faire, et qu’est-ce qui vous en empêche aujourd’hui ?",
-   "idea_label": "Ce que vous souhaitez",
-   "idea_desc": "Décrivez le comportement, pas l’implémentation. Un croquis ou une capture d’écran aide.",
-   "alternatives_label": "Alternatives envisagées",
-   "scope_label": "Périmètre",
-   "scope_permission": "Cela ne demande aucune nouvelle autorisation ni aucun accès à d’autres sites que riotgames.com",
-   "scope_self": "J’aimerais y travailler moi-même"
-  }
- },
- "docs": {
-  "english_is_source": "Ceci est une traduction. Si elle diffère de la [version anglaise]({en}), la version anglaise fait foi.",
-  "security": {
-   "title": "Politique de sécurité",
-   "intro": "SwapPass stocke des cookies de connexion Riot dans le navigateur ; les signalements de sécurité sont donc pris au sérieux.",
-   "report_h": "Signaler une vulnérabilité",
-   "report_no_issue": "Merci de **ne pas** ouvrir d’issue publique pour un problème de sécurité.",
-   "report_email": "Écrivez à **contact@xiu.kr** avec l’objet `SwapPass security`, ou",
-   "report_github": "utilisez le [signalement privé de vulnérabilités](https://github.com/XIUSoftKR/SwapPass/security/advisories/new) de GitHub.",
-   "report_include": "Indiquez la version de l’extension, la version de votre navigateur, ce que vous avez observé et, si possible, les étapes pour le reproduire. N’incluez jamais de vrais cookies, de valeurs de session ni d’identifiants de compte dans un signalement.",
-   "report_reply": "Vous pouvez attendre une première réponse sous 7 jours. Une fois le correctif publié, le signalement est crédité dans le journal des modifications, sauf si vous préférez qu’il ne le soit pas.",
-   "supported_h": "Versions prises en charge",
-   "supported_p": "Seule la dernière version publiée sur le Chrome Web Store et dans ce dépôt est prise en charge.",
-   "design_h": "Ce qu’il faut savoir sur la conception",
-   "design": [
-    "Les sessions enregistrées se trouvent dans `chrome.storage.local`, sur l’appareil. Elles **ne sont pas chiffrées** : toute personne ayant accès au profil du navigateur peut s’en servir. N’utilisez pas SwapPass sur un ordinateur partagé.",
-    "L’extension n’a d’accès d’hôte qu’à `*.riotgames.com` et n’envoie aucune requête à une autre origine.",
-    "Le script de contenu sur la page de connexion de Riot (`extension/hint.js`) se contente de repérer la case « Rester connecté » et de dessiner une bulle à côté. Il ne lit pas les champs du formulaire, ne modifie pas les éléments de la page et n’envoie rien.",
-    "`extension/notice.js` se contente de dessiner la bulle de notification de SwapPass à partir d’une valeur de `chrome.storage.local`. Il ne lit pas la page. Il s’exécute sur les pages de Riot et, via `activeTab`, dans l’onglet où l’utilisateur a ouvert la fenêtre ; l’extension n’a aucun accès permanent aux autres sites.",
-    "Il n’y a ni code distant, ni outil d’analyse, ni composant serveur."
-   ]
-  },
-  "conduct": {
-   "title": "Code de conduite",
-   "follows": "Ce projet suit le [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).",
-   "in_short": "En bref :",
-   "items": [
-    "Soyez respectueux et présumez la bonne foi. Critiquez les idées et le code, pas les personnes.",
-    "Pas de harcèlement, de discrimination, d’attaques personnelles, ni de langage ou d’images à caractère sexuel.",
-    "Restez dans le sujet : SwapPass, son code et ses utilisateurs.",
-    "Ne publiez pas les informations privées d’autrui, et ne publiez jamais de cookies de session ni d’identifiants de compte, les vôtres ou ceux de quelqu’un d’autre."
-   ],
-   "report_h": "Signalement",
-   "report_p": "Signalez tout comportement inacceptable à **contact@xiu.kr**. Les signalements sont traités de manière confidentielle. Les mainteneurs peuvent modifier ou supprimer les commentaires, commits, issues et pull requests qui enfreignent ces règles, et bloquer les contributeurs qui les enfreignent de façon répétée."
-  },
-  "contributing": {
-   "title": "Contribuer à SwapPass",
-   "intro": "Merci d’y consacrer du temps. C’est un petit projet, le processus est donc léger. Vous pouvez rédiger les issues et les pull requests dans votre langue ; le code, les commentaires et les messages de commit sont en anglais.",
-   "before_h": "Avant de commencer",
-   "before": [
-    "**Bugs et idées** : ouvrez d’abord une [issue](https://github.com/XIUSoftKR/SwapPass/issues/new/choose) pour tout ce qui dépasse un petit correctif, afin que nous puissions nous accorder sur la direction.",
-    "**Problèmes de sécurité** : n’ouvrez pas d’issue. Suivez la [politique de sécurité](SECURITY.md).",
-    "**Ne partagez jamais de vrais cookies, de valeurs de session ni d’identifiants de compte** dans les issues, les pull requests ou les captures d’écran. Floutez les Riot ID que vous ne voulez pas rendre publics."
-   ],
-   "fits_h": "Ce qui correspond au projet",
-   "fits_p": "SwapPass n’a qu’un seul but : gérer le compte Riot auquel un Xbox Game Pass est associé. Les modifications qui y correspondent :",
-   "fits": [
-    "les correctifs pour le changement de compte, l’enregistrement et « tout vérifier »",
-    "la prise en compte des changements du site de compte de Riot",
-    "les corrections de traduction",
-    "l’accessibilité et les petites améliorations de l’interface"
-   ],
-   "out_p": "Les modifications hors du périmètre :",
-   "out": [
-    "tout ce qui automatise le jeu, le client de jeu ou le formulaire de connexion de Riot",
-    "de nouvelles autorisations d’hôte, du code distant, des outils d’analyse ou de la publicité",
-    "la prise en charge d’autres sites"
-   ],
-   "setup_h": "Mise en place",
-   "setup_p": "Il n’y a rien à installer en dehors de Node.js et de Python 3.",
-   "setup": [
-    "Forkez et clonez le dépôt.",
-    "Ouvrez `chrome://extensions`, activez le **Mode développeur**, cliquez sur **Charger l’extension non empaquetée** et choisissez le dossier `extension/`.",
-    "Après chaque modification, appuyez sur le bouton d’actualisation de la carte SwapPass."
-   ],
-   "change_h": "Faire une modification",
-   "change": [
-    "**Texte** : chaque chaîne visible par l’utilisateur se trouve dans `scripts/build-locales.py`, une ligne par message avec neuf entrées. Modifiez le tableau et exécutez `python3 scripts/build-locales.py`. Ne modifiez pas `extension/_locales/` à la main.",
-    "**Documents** : les documents traduits et les formulaires d’issue sont générés à partir de `docs/i18n/strings/` par `python3 scripts/build-docs.py`. Modifiez les chaînes, pas les fichiers générés.",
-    "**Style** : JavaScript simple, sans étape de build ni dépendances. Suivez le code qui entoure votre modification.",
-    "**Autorisations** : une pull request qui ajoute une autorisation ou un hôte doit expliquer pourquoi rien de plus restreint ne convient.",
-    "**Vérifications** : exécutez `sh scripts/check.sh` avant de pousser. La CI exécute le même script. Décrivez dans la pull request ce que vous avez essayé dans un vrai navigateur."
-   ],
-   "commit_h": "Messages de commit",
-   "commit_p": "Les commits suivent [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) : `type(scope): summary`, en anglais, en minuscules, à l’impératif, d’environ 72 caractères au plus. Types : `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `build`, `ci`, `chore`. Exemple : `fix(session): restore the renewed cookie after a check`.",
-   "pr_h": "Pull requests",
-   "pr": [
-    "Un seul sujet par pull request.",
-    "Rédigez le titre comme un message de commit ; il devient le commit de fusion.",
-    "Remplissez le modèle. Les captures d’écran aident pour tout ce qui est visible.",
-    "Ajoutez une ligne à `CHANGELOG.md` sous « Unreleased » pour les changements visibles par l’utilisateur.",
-    "Laissez la version de `extension/manifest.json` telle quelle ; les mainteneurs la modifient au moment de la publication."
-   ],
-   "license_h": "Licence",
-   "license_p": "En contribuant, vous acceptez que votre contribution soit publiée sous la [licence MIT](../../../LICENSE)."
-  }
- }
+  [
+   "Lisible même avec beaucoup de comptes",
+   "Quand la liste ne tient plus, chaque compte occupe une ligne, et un champ de recherche apparaît à partir de 10 comptes. Riot ID, nom d’utilisateur, drapeau, état du Game Pass et votre note sont affichés."
+  ],
+  [
+   "Thèmes clair et sombre, neuf langues",
+   "Coréen, anglais, japonais, chinois (simplifié et traditionnel), allemand, français, espagnol et portugais du Brésil."
+  ]
+ ],
+ "inst_h": "Installation",
+ "store_h": "Chrome Web Store",
+ "store_p": "La fiche est en cours d’examen. Le lien sera ajouté ici après publication.",
+ "src_h": "Depuis les sources",
+ "src": [
+  "Téléchargez `SwapPass-<version>.zip` depuis la [dernière version](https://github.com/XIUSoftKR/SwapPass/releases/latest) et décompressez-le, ou clonez ce dépôt.",
+  "Ouvrez `chrome://extensions` et activez le **Mode développeur**.",
+  "Cliquez sur **Charger l’extension non empaquetée** et choisissez le dossier décompressé (ou le dossier `extension/` du clone)."
+ ],
+ "src_note": "Une installation de ce type et une installation depuis le Chrome Web Store sont deux extensions distinctes qui ne partagent pas les comptes enregistrés.",
+ "priv_h": "Confidentialité et sécurité",
+ "priv": [
+  "Les cookies de connexion et les informations de compte sont stockés **uniquement dans votre navigateur** (`chrome.storage.local`). Rien n’est envoyé à XIUSoft ni à qui que ce soit.",
+  "L’extension ne communique **qu’avec `*.riotgames.com`**. Pas de publicité, pas d’outil d’analyse, pas de code distant.",
+  "Sur la page de connexion de Riot, l’extension affiche seulement une aide à côté de « Rester connecté ». Elle **ne lit ni ne modifie** ce que vous saisissez et ne coche pas la case à votre place.",
+  "Les notifications de résultat sont dessinées sur la page que vous regardez : sur les pages de Riot, et sur un autre site seulement après y avoir ouvert la fenêtre. Le script dessine la notification et **ne lit pas la page**.",
+  "Les sessions enregistrées **ne sont pas chiffrées**. Toute personne pouvant utiliser votre profil de navigateur peut s’en servir : n’utilisez pas SwapPass sur un ordinateur partagé.",
+  "Se déconnecter sur le site de Riot invalide la copie enregistrée de ce compte. Changez de compte avec SwapPass."
+ ],
+ "policy": "La politique complète se trouve sur [swappass.xiu.kr/privacy]({site}privacy/). Pour signaler une vulnérabilité, voir [SECURITY.md](../../../SECURITY.md).",
+ "more_h": "Développement et contribution",
+ "more": "Le fonctionnement, la raison de chaque autorisation et le développement sont décrits dans le [README anglais](../../../README.md), la contribution dans [CONTRIBUTING.md](../../../CONTRIBUTING.md) (en anglais). Si cette traduction diffère du texte anglais, celui-ci fait foi.",
+ "lic_h": "Licence",
+ "lic": "Le code est publié sous [licence MIT](../../../LICENSE). Les noms et logos SwapPass et XIUSoft ainsi que l’illustration de la mascotte n’en font pas partie.",
+ "made": "Créé par"
 }

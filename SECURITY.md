@@ -1,7 +1,5 @@
 # Security policy
 
-**English** · [한국어](docs/i18n/ko/SECURITY.md) · [日本語](docs/i18n/ja/SECURITY.md) · [简体中文](docs/i18n/zh-CN/SECURITY.md) · [繁體中文](docs/i18n/zh-TW/SECURITY.md) · [Deutsch](docs/i18n/de/SECURITY.md) · [Français](docs/i18n/fr/SECURITY.md) · [Español](docs/i18n/es/SECURITY.md) · [Português (Brasil)](docs/i18n/pt-BR/SECURITY.md)
-
 SwapPass stores Riot sign-in cookies in the browser, so security reports are taken seriously.
 
 ## Reporting a vulnerability

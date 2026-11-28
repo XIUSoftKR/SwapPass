@@ -62,11 +62,11 @@ Xbox Game Pass 혜택은 Riot 계정 하나에만 연결할 수 있습니다. �
 - 저장된 로그인 정보는 **암호화되지 않습니다**. 이 브라우저 프로필을 쓸 수 있는 사람은 그 계정을 쓸 수 있으니, 여러 사람이 쓰는 컴퓨터에서는 SwapPass를 쓰지 마십시오.
 - Riot 사이트에서 직접 로그아웃하면 그 계정의 저장본은 쓸 수 없게 됩니다. 계정은 SwapPass로 바꾸십시오.
 
-전체 방침은 [swappass.xiu.kr/privacy](https://swappass.xiu.kr/privacy/)에 있습니다. 취약점 신고는 [SECURITY.md](SECURITY.md)를 보십시오.
+전체 방침은 [swappass.xiu.kr/privacy](https://swappass.xiu.kr/privacy/)에 있습니다. 취약점 신고는 [SECURITY.md](../../../SECURITY.md)를 보십시오.
 
 ## 개발과 기여
 
-동작 방식, 권한별 이유, 개발 방법은 [영어 README](../../../README.md)에, 기여 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)에 있습니다. 이 번역이 영어본과 다르면 영어본이 기준입니다.
+동작 방식, 권한별 이유, 개발 방법은 [영어 README](../../../README.md)에, 기여 방법은 [CONTRIBUTING.md](../../../CONTRIBUTING.md)에 있습니다(영어). 이 번역이 영어본과 다르면 영어본이 기준입니다.
 
 ## 라이선스
 

@@ -62,11 +62,11 @@ Una instalación de este tipo y una desde Chrome Web Store son extensiones disti
 - Las sesiones guardadas **no están cifradas**. Cualquiera que pueda usar tu perfil del navegador puede usarlas, así que no uses SwapPass en un ordenador compartido.
 - Cerrar sesión en el sitio de Riot invalida la copia guardada de esa cuenta. Cambia de cuenta con SwapPass.
 
-La política completa está en [swappass.xiu.kr/privacy](https://swappass.xiu.kr/es/privacy/). Para informar de una vulnerabilidad, consulta [SECURITY.md](SECURITY.md).
+La política completa está en [swappass.xiu.kr/privacy](https://swappass.xiu.kr/es/privacy/). Para informar de una vulnerabilidad, consulta [SECURITY.md](../../../SECURITY.md).
 
 ## Desarrollo y contribución
 
-El funcionamiento, el motivo de cada permiso y el desarrollo están en el [README en inglés](../../../README.md), y cómo contribuir en [CONTRIBUTING.md](CONTRIBUTING.md). Si esta traducción difiere del texto en inglés, prevalece el inglés.
+El funcionamiento, el motivo de cada permiso y el desarrollo están en el [README en inglés](../../../README.md), y cómo contribuir en [CONTRIBUTING.md](../../../CONTRIBUTING.md) (en inglés). Si esta traducción difiere del texto en inglés, prevalece el inglés.
 
 ## Licencia
 

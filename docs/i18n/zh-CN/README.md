@@ -62,11 +62,11 @@ Xbox Game Pass 权益只能关联一个 Riot 账号。如果您有多个账号�
 - 已保存的登录信息**未加密**。能使用此浏览器个人资料的人都能使用这些账号，因此请勿在共用电脑上使用 SwapPass。
 - 在 Riot 网站上直接退出登录会使该账号的保存副本失效。请使用 SwapPass 切换账号。
 
-完整政策见 [swappass.xiu.kr/privacy](https://swappass.xiu.kr/zh-hans/privacy/)。报告漏洞请参阅 [SECURITY.md](SECURITY.md)。
+完整政策见 [swappass.xiu.kr/privacy](https://swappass.xiu.kr/zh-hans/privacy/)。报告漏洞请参阅 [SECURITY.md](../../../SECURITY.md)。
 
 ## 开发与贡献
 
-工作原理、各项权限的用途和开发方法见[英文 README](../../../README.md)，贡献方法见 [CONTRIBUTING.md](CONTRIBUTING.md)。本译文与英文版不一致时，以英文版为准。
+工作原理、各项权限的用途和开发方法见[英文 README](../../../README.md)，贡献方法见 [CONTRIBUTING.md](../../../CONTRIBUTING.md)（英文）。本译文与英文版不一致时，以英文版为准。
 
 ## 许可证
 

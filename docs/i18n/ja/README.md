@@ -62,11 +62,11 @@ Xbox Game Pass の特典は Riot アカウント 1 つにしか連携できま�
 - 保存されたログイン情報は**暗号化されません**。このブラウザのプロファイルを使える人はそのアカウントを使えるため、共用のコンピューターでは SwapPass を使わないでください。
 - Riot のサイトで直接ログアウトすると、そのアカウントの保存データは使えなくなります。アカウントの切り替えは SwapPass で行ってください。
 
-ポリシーの全文は [swappass.xiu.kr/privacy](https://swappass.xiu.kr/ja/privacy/) にあります。脆弱性の報告は [SECURITY.md](SECURITY.md) をご覧ください。
+ポリシーの全文は [swappass.xiu.kr/privacy](https://swappass.xiu.kr/ja/privacy/) にあります。脆弱性の報告は [SECURITY.md](../../../SECURITY.md) をご覧ください。
 
 ## 開発とコントリビュート
 
-仕組み、各権限の理由、開発方法は[英語の README](../../../README.md)に、コントリビュートの方法は [CONTRIBUTING.md](CONTRIBUTING.md) にあります。この翻訳が英語版と異なる場合は英語版が基準です。
+仕組み、各権限の理由、開発方法は[英語の README](../../../README.md)に、コントリビュートの方法は [CONTRIBUTING.md](../../../CONTRIBUTING.md) にあります（英語）。この翻訳が英語版と異なる場合は英語版が基準です。
 
 ## ライセンス
 
