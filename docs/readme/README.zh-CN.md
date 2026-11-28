@@ -1,0 +1,77 @@
+<div align="center">
+
+<img src="../../extension/icons/icon128.png" width="96" height="96" alt="SwapPass">
+
+# SwapPass
+
+**管理 Riot 账号的 Xbox Game Pass 关联。**
+
+找出已关联 Game Pass 的账号，并且无需退出登录即可切换 Riot 账号，方便转移关联。
+
+[English](../../README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
+
+[网站](https://swappass.xiu.kr/zh-hans/) · [隐私政策](https://swappass.xiu.kr/zh-hans/privacy/) · [报告问题](https://github.com/XIUSoftKR/SwapPass/issues/new/choose)
+
+<img src="../images/hero.png" width="820" alt="SwapPass 弹出窗口：最上方是已关联 Game Pass 的账号，下方是已保存的 Riot 账号列表">
+
+</div>
+
+> [!NOTE]
+> SwapPass 是非官方工具，与 Riot Games 和 Microsoft 没有关联，也未获得其认可或赞助。
+
+## 为什么需要它
+
+Xbox Game Pass 权益只能关联一个 Riot 账号。如果您有多个账号，每次转移关联都要退出登录、登录已关联的账号并解除关联、再次退出、登录另一个账号再关联。SwapPass 省去了其中的退出和登录步骤。
+
+1. 显示已保存的账号中当前关联了 Game Pass 的那一个。
+2. 点击一次即可切换到该账号，然后由您在 Riot 账号页面解除关联。
+3. 再点击一次切换到要关联的账号，在那里进行关联。
+
+关联和解除关联由您本人在 [account.riotgames.com](https://account.riotgames.com/) 完成。SwapPass 不会自行更改关联。
+
+## 功能
+
+- **查找已关联的账号**：检查所有已保存的账号，把关联了 Game Pass 的账号显示在最上方。
+- **一键切换**：无需退出，也无需重新登录。已打开的 Riot 标签页会以新账号重新加载。
+- **登录时自动保存**：登录 Riot 后账号会被保存，并在您正在查看的页面上显示通知。可以关闭。
+- **帮助获得长期有效的登录**：只有勾选“保持登录状态”，Riot 才会长期保持登录。SwapPass 会在登录页面提示该复选框，并标记以临时登录保存的账号。
+- **醒目的结果通知**：保存、切换和检查的结果显示在您正在查看的页面顶部，而不是弹出窗口里。
+- **账号再多也一目了然**：列表放不下时每个账号只占一行，从 10 个账号起会出现搜索框。显示 Riot ID、用户名、国旗、Game Pass 状态和备注。
+- **浅色和深色主题，9 种语言**：韩语、英语、日语、简体中文、繁体中文、德语、法语、西班牙语、葡萄牙语（巴西）。
+
+## 安装
+
+### Chrome 应用商店
+
+商品详情正在审核中。发布后会在这里添加链接。
+
+### 从源代码安装
+
+1. 从[最新发布版本](https://github.com/XIUSoftKR/SwapPass/releases/latest)下载 `SwapPass-<版本>.zip` 并解压，或克隆本仓库。
+2. 打开 `chrome://extensions`，开启**开发者模式**。
+3. 点击**加载已解压的扩展程序**，选择解压后的文件夹（如果是克隆的，选择 `extension/` 文件夹）。
+
+这样安装的扩展与从 Chrome 应用商店安装的是两个不同的扩展，不共享已保存的账号。
+
+## 隐私与安全
+
+- 登录 Cookie 和账号信息**仅保存在此浏览器中**（`chrome.storage.local`），不会发送给 XIUSoft 或任何其他人。
+- 扩展程序**只与 `*.riotgames.com` 通信**。没有广告、分析工具或远程代码。
+- 在 Riot 登录页面，扩展只会在“保持登录状态”旁显示提示。它**不会读取或更改**您输入的内容，也不会替您勾选复选框。
+- 结果通知绘制在您正在查看的页面上：Riot 页面，以及在其他网站上仅当您在该标签页打开过弹出窗口之后。脚本只绘制通知，**不读取页面内容**。
+- 已保存的登录信息**未加密**。能使用此浏览器个人资料的人都能使用这些账号，因此请勿在共用电脑上使用 SwapPass。
+- 在 Riot 网站上直接退出登录会使该账号的保存副本失效。请使用 SwapPass 切换账号。
+
+完整政策见 [swappass.xiu.kr/privacy](https://swappass.xiu.kr/zh-hans/privacy/)。报告漏洞请参阅 [SECURITY.md](../../SECURITY.md)。
+
+## 开发与贡献
+
+工作原理、各项权限的用途和开发方法见[英文 README](../../README.md)，贡献方法见 [CONTRIBUTING.md](../../CONTRIBUTING.md)（英文）。本译文与英文版不一致时，以英文版为准。
+
+## 许可证
+
+代码以 [MIT 许可证](../../LICENSE)发布。SwapPass 和 XIUSoft 的名称、标志以及吉祥物图画不在其范围内。
+
+<div align="center">
+<sub>制作 <a href="https://xiu.kr/zh-hans/">XIUSoft</a></sub>
+</div>

@@ -1,0 +1,77 @@
+<div align="center">
+
+<img src="../../extension/icons/icon128.png" width="96" height="96" alt="SwapPass">
+
+# SwapPass
+
+**Riot 계정의 Xbox Game Pass 연동을 관리합니다.**
+
+Game Pass가 연결된 계정을 찾아 주고, 로그아웃 없이 Riot 계정을 바꿔 연결을 옮길 수 있게 해 줍니다.
+
+[English](../../README.md) · **한국어** · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
+
+[웹사이트](https://swappass.xiu.kr/) · [개인정보처리방침](https://swappass.xiu.kr/privacy/) · [버그 신고](https://github.com/XIUSoftKR/SwapPass/issues/new/choose)
+
+<img src="../images/hero.png" width="820" alt="SwapPass 팝업: 맨 위에 Game Pass가 연결된 계정, 그 아래에 저장한 Riot 계정 목록">
+
+</div>
+
+> [!NOTE]
+> SwapPass는 비공식 도구입니다. Riot Games, Microsoft와 제휴하거나 후원·승인을 받은 것이 아닙니다.
+
+## 왜 필요한가
+
+Xbox Game Pass 혜택은 Riot 계정 하나에만 연결할 수 있습니다. 계정이 여러 개라면 연결을 옮길 때마다 로그아웃하고, 연결된 계정으로 로그인해 연결을 풀고, 다시 로그아웃하고, 다른 계정으로 로그인해 연결해야 합니다. SwapPass는 이 가운데 로그아웃과 로그인을 없애 줍니다.
+
+1. 저장한 계정 가운데 지금 Game Pass가 연결된 계정을 보여 줍니다.
+2. 클릭 한 번으로 그 계정으로 바뀌고, Riot 계정 페이지에서 직접 연결을 해제합니다.
+3. 다시 클릭 한 번으로 연결할 계정으로 바뀌고, 그곳에서 연결합니다.
+
+연결과 해제는 이용자가 [account.riotgames.com](https://account.riotgames.com/)에서 직접 합니다. SwapPass가 연결을 대신 바꾸지는 않습니다.
+
+## 기능
+
+- **연결된 계정 찾기**: 저장한 계정을 모두 확인해 Game Pass가 연결된 계정을 맨 위에 보여 줍니다.
+- **클릭 한 번으로 전환**: 로그아웃도 재로그인도 없습니다. 열려 있는 Riot 탭은 새 계정으로 새로 고쳐집니다.
+- **로그인하면 자동 저장**: Riot에 로그인하면 계정이 저장되고, 보고 있는 페이지에 알림이 뜹니다. 끌 수 있습니다.
+- **오래 가는 로그인 돕기**: Riot은 "로그인 상태 유지"를 체크해야 로그인을 오래 유지합니다. SwapPass는 로그인 페이지에서 그 체크박스를 알려 주고, 임시 로그인으로 저장된 계정을 표시합니다.
+- **잘 보이는 결과 알림**: 저장, 전환, 확인 결과가 팝업 안이 아니라 보고 있는 페이지 위쪽에 뜹니다.
+- **계정이 많아도 한눈에**: 목록이 넘치면 계정을 한 줄씩 보여 주고, 10개부터는 검색창이 생깁니다. Riot ID, 아이디, 국기, Game Pass 상태와 메모를 보여 줍니다.
+- **라이트·다크 테마, 9개 언어**: 한국어, 영어, 일본어, 중국어(간체·번체), 독일어, 프랑스어, 스페인어, 포르투갈어(브라질).
+
+## 설치
+
+### Chrome 웹 스토어
+
+등록정보가 심사 중입니다. 게시되면 이 자리에 링크를 넣습니다.
+
+### 소스에서 설치
+
+1. [최신 릴리스](https://github.com/XIUSoftKR/SwapPass/releases/latest)에서 `SwapPass-<버전>.zip`을 받아 압축을 풀거나, 이 저장소를 복제합니다.
+2. `chrome://extensions`를 열고 **개발자 모드**를 켭니다.
+3. **압축해제된 확장 프로그램을 로드합니다**를 눌러 압축을 푼 폴더(복제했다면 `extension/` 폴더)를 고릅니다.
+
+이렇게 설치한 것과 Chrome 웹 스토어에서 설치한 것은 서로 다른 확장 프로그램이라 저장한 계정을 공유하지 않습니다.
+
+## 개인정보와 보안
+
+- 로그인 쿠키와 계정 정보는 **이 브라우저에만** 저장됩니다(`chrome.storage.local`). XIUSoft나 다른 누구에게도 보내지 않습니다.
+- 확장 프로그램은 **`*.riotgames.com`하고만** 통신합니다. 광고, 분석 도구, 원격 코드가 없습니다.
+- Riot 로그인 페이지에서는 "로그인 상태 유지" 옆에 안내만 보여 줍니다. 입력한 내용을 **읽거나 바꾸지 않고**, 체크박스를 대신 누르지도 않습니다.
+- 결과 알림은 보고 있는 페이지에 그려집니다. Riot 페이지, 그리고 다른 사이트에서는 그 탭에서 팝업을 연 뒤에만 뜹니다. 알림만 그릴 뿐 **페이지 내용은 읽지 않습니다**.
+- 저장된 로그인 정보는 **암호화되지 않습니다**. 이 브라우저 프로필을 쓸 수 있는 사람은 그 계정을 쓸 수 있으니, 여러 사람이 쓰는 컴퓨터에서는 SwapPass를 쓰지 마십시오.
+- Riot 사이트에서 직접 로그아웃하면 그 계정의 저장본은 쓸 수 없게 됩니다. 계정은 SwapPass로 바꾸십시오.
+
+전체 방침은 [swappass.xiu.kr/privacy](https://swappass.xiu.kr/privacy/)에 있습니다. 취약점 신고는 [SECURITY.md](../../SECURITY.md)를 보십시오.
+
+## 개발과 기여
+
+동작 방식, 권한별 이유, 개발 방법은 [영어 README](../../README.md)에, 기여 방법은 [CONTRIBUTING.md](../../CONTRIBUTING.md)에 있습니다(영어). 이 번역이 영어본과 다르면 영어본이 기준입니다.
+
+## 라이선스
+
+코드는 [MIT 라이선스](../../LICENSE)로 공개합니다. SwapPass와 XIUSoft의 이름·로고, 마스코트 그림은 여기에 포함되지 않습니다.
+
+<div align="center">
+<sub>만든 곳 <a href="https://xiu.kr/">XIUSoft</a></sub>
+</div>

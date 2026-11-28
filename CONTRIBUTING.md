@@ -36,6 +36,8 @@ There is nothing to install besides Node.js and Python 3.
 - **Text**: every user-facing string lives in [`scripts/build-locales.py`](scripts/build-locales.py), one row per message with nine
   entries. Edit the table and run `python3 scripts/build-locales.py`. Do not edit `extension/_locales/` by hand.
   If you add a message and cannot translate it into every language, add your best English and say so in the pull request.
+- **README**: `README.md` (English) is the source. The translations in `docs/readme/` cover the user-facing parts;
+  if you change those parts and cannot update a translation, say so in the pull request.
 - **Style**: plain JavaScript, no build step, no dependencies. Follow the code around your change. Colors come from the
   `--xs-*` tokens in the stylesheets; do not add one-off colors.
 - **Permissions**: a pull request that adds a permission or a host must explain why nothing narrower works.

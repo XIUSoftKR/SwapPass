@@ -14,6 +14,8 @@ Find the account your Game Pass is linked to, and switch between Riot accounts w
 ![Languages: 9](https://img.shields.io/badge/languages-9-ffd36b.svg)
 ![Chrome Web Store: in review](https://img.shields.io/badge/chrome%20web%20store-in%20review-lightgrey.svg)
 
+**English** · [한국어](docs/readme/README.ko.md) · [日本語](docs/readme/README.ja.md) · [简体中文](docs/readme/README.zh-CN.md) · [繁體中文](docs/readme/README.zh-TW.md) · [Deutsch](docs/readme/README.de.md) · [Français](docs/readme/README.fr.md) · [Español](docs/readme/README.es.md) · [Português (Brasil)](docs/readme/README.pt-BR.md)
+
 [Website](https://swappass.xiu.kr/en/) · [Privacy Policy](https://swappass.xiu.kr/en/privacy/) · [Report a bug](https://github.com/XIUSoftKR/SwapPass/issues/new/choose)
 
 <img src="docs/images/hero.png" width="820" alt="The SwapPass popup: the account linked to Game Pass on top, then the list of saved Riot accounts">
@@ -40,9 +42,10 @@ SwapPass never changes the link on its own.
 
 - **Finds the linked account.** Checks every saved account and shows the one with Game Pass at the top.
 - **One-click switching.** No sign-out, no sign-in. Open Riot tabs reload on the new account.
-- **Saves accounts when you sign in.** A new account is saved automatically and the popup opens to show it. This can be turned off.
+- **Saves accounts when you sign in.** A new account is saved automatically and a notice on the page tells you. This can be turned off.
 - **Helps you get a sign-in that lasts.** Riot keeps you signed in only if "Stay signed in" is ticked. SwapPass points at the checkbox on Riot's page and marks accounts that were saved from a temporary sign-in.
-- **Easy to tell apart.** Riot ID, username, region flag and Game Pass status for each account, plus your own note.
+- **Results where you can see them.** Saved, switched, checked: the result appears at the top of the page you are looking at, not inside the popup.
+- **Clear even with many accounts.** When the list no longer fits, each account takes one line, and from 10 accounts there is a search field. Riot ID, username, flag, Game Pass status and your own note are shown.
 - **Shows expired sessions**, so you know which account needs a fresh sign-in.
 - **Light and dark themes** that follow your system, and **nine languages**: Korean, English, Japanese, Simplified and Traditional Chinese, German, French, Spanish and Brazilian Portuguese.
 
@@ -117,7 +120,7 @@ extension/        the extension itself (this folder is what gets packaged)
   art/ icons/     brand assets (see LICENSE)
   flags/ fonts/   third-party assets (see THIRD_PARTY_NOTICES.md)
 scripts/          text source, checks, packaging
-docs/             store listing text and images
+docs/             store listing text, images, translated READMEs (docs/readme/)
 ```
 
 ## Contributing

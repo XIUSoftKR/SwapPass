@@ -1,0 +1,77 @@
+<div align="center">
+
+<img src="../../extension/icons/icon128.png" width="96" height="96" alt="SwapPass">
+
+# SwapPass
+
+**Gestiona la vinculación de Xbox Game Pass de tus cuentas de Riot.**
+
+Encuentra la cuenta a la que está vinculado tu Game Pass y cambia entre cuentas de Riot sin cerrar sesión, para que puedas mover la vinculación.
+
+[English](../../README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Español** · [Português (Brasil)](README.pt-BR.md)
+
+[Sitio web](https://swappass.xiu.kr/es/) · [Política de privacidad](https://swappass.xiu.kr/es/privacy/) · [Informar de un error](https://github.com/XIUSoftKR/SwapPass/issues/new/choose)
+
+<img src="../images/hero.png" width="820" alt="La ventana de SwapPass: arriba la cuenta vinculada a Game Pass y debajo la lista de cuentas de Riot guardadas">
+
+</div>
+
+> [!NOTE]
+> SwapPass es una herramienta no oficial. No está afiliada a Riot Games ni a Microsoft, ni cuenta con su aprobación o patrocinio.
+
+## Por qué
+
+Las ventajas de Xbox Game Pass solo se pueden vincular a una cuenta de Riot. Si juegas con varias cuentas, mover la vinculación implica cerrar sesión, entrar en la cuenta vinculada, desvincularla, cerrar sesión otra vez, entrar en la otra cuenta y vincularla. SwapPass elimina los cierres e inicios de sesión.
+
+1. Muestra cuál de tus cuentas guardadas tiene Game Pass vinculado ahora.
+2. Un clic te pone en esa cuenta, donde tú mismo la desvinculas en la página de cuenta de Riot.
+3. Otro clic te pone en la cuenta que debe recibirlo, donde la vinculas.
+
+La vinculación y la desvinculación las haces tú en [account.riotgames.com](https://account.riotgames.com/). SwapPass nunca cambia la vinculación por su cuenta.
+
+## Funciones
+
+- **Encuentra la cuenta vinculada.** Comprueba todas las cuentas guardadas y muestra arriba la que tiene Game Pass.
+- **Cambio con un clic.** Sin cerrar ni iniciar sesión. Las pestañas de Riot abiertas se recargan con la nueva cuenta.
+- **Guarda las cuentas al iniciar sesión.** Una cuenta nueva se guarda automáticamente y un aviso en la página te lo dice. Se puede desactivar.
+- **Ayuda a conseguir una sesión que dure.** Riot solo mantiene la sesión si «Mantener sesión iniciada» está marcada. SwapPass señala la casilla en la página de inicio de sesión y marca las cuentas guardadas desde una sesión temporal.
+- **Resultados bien visibles.** Guardada, cambiada, comprobada: el resultado aparece en la parte superior de la página que estás viendo, no dentro de la ventana.
+- **Clara incluso con muchas cuentas.** Cuando la lista no cabe, cada cuenta ocupa una línea, y a partir de 10 cuentas aparece un campo de búsqueda. Se muestran Riot ID, nombre de usuario, bandera, estado de Game Pass y tu nota.
+- **Temas claro y oscuro, nueve idiomas.** Coreano, inglés, japonés, chino (simplificado y tradicional), alemán, francés, español y portugués de Brasil.
+
+## Instalación
+
+### Chrome Web Store
+
+La ficha está en revisión. El enlace se añadirá aquí cuando se publique.
+
+### Desde el código fuente
+
+1. Descarga `SwapPass-<versión>.zip` de la [última versión](https://github.com/XIUSoftKR/SwapPass/releases/latest) y descomprímelo, o clona este repositorio.
+2. Abre `chrome://extensions` y activa el **Modo de desarrollador**.
+3. Haz clic en **Cargar descomprimida** y elige la carpeta descomprimida (o la carpeta `extension/` del clon).
+
+Una instalación de este tipo y una desde Chrome Web Store son extensiones distintas y no comparten las cuentas guardadas.
+
+## Privacidad y seguridad
+
+- Las cookies de inicio de sesión y los datos de la cuenta se guardan **solo en tu navegador** (`chrome.storage.local`). No se envía nada a XIUSoft ni a nadie más.
+- La extensión se comunica **solo con `*.riotgames.com`**. Sin anuncios, sin analítica, sin código remoto.
+- En la página de inicio de sesión de Riot, la extensión solo muestra una ayuda junto a «Mantener sesión iniciada». **No lee ni cambia** lo que escribes y no marca la casilla por ti.
+- Los avisos de resultado se dibujan en la página que estás viendo: en las páginas de Riot, y en otro sitio solo después de abrir allí la ventana. El script dibuja el aviso y **no lee la página**.
+- Las sesiones guardadas **no están cifradas**. Cualquiera que pueda usar tu perfil del navegador puede usarlas, así que no uses SwapPass en un ordenador compartido.
+- Cerrar sesión en el sitio de Riot invalida la copia guardada de esa cuenta. Cambia de cuenta con SwapPass.
+
+La política completa está en [swappass.xiu.kr/privacy](https://swappass.xiu.kr/es/privacy/). Para informar de una vulnerabilidad, consulta [SECURITY.md](../../SECURITY.md).
+
+## Desarrollo y contribución
+
+El funcionamiento, el motivo de cada permiso y el desarrollo están en el [README en inglés](../../README.md), y cómo contribuir en [CONTRIBUTING.md](../../CONTRIBUTING.md) (en inglés). Si esta traducción difiere del texto en inglés, prevalece el inglés.
+
+## Licencia
+
+El código se publica bajo la [licencia MIT](../../LICENSE). Los nombres y logotipos de SwapPass y XIUSoft y la ilustración de la mascota no están incluidos.
+
+<div align="center">
+<sub>Creado por <a href="https://xiu.kr/es/">XIUSoft</a></sub>
+</div>
