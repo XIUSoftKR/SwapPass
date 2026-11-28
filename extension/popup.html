@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <link rel="stylesheet" href="fonts/pretendard.css">
 <style>
-  /* XIUSoft design tokens (v4, solid surfaces). Dark by default, light when the system is light.
-     Depth comes from surface brightness (bg → surface → card → raised → raised2), not shadows or gradients.
-     primary fills only the one main action (Add account). */
+  /* XIUSoft design tokens (v4). Dark by default, light when the system is light.
+     Depth comes from surface brightness (bg → surface → card → raised → raised2), not shadows.
+     The brand gradient (--grad) is kept for the two things that matter most: the Game Pass account and the one
+     main action (Add account). */
   :root {
     --bg:#101114; --surface:#17181c; --card:#1c1d22; --cardHover:#26282e; --cardSelected:#1e2737;
     --raised:#26282e; --raised2:#2e3138; --field:#26282e; --onBg:#26282e; --border:#26282e; --divider:#26282e; --switchOff:#3e4045;
@@ -17,6 +18,7 @@
     --warn:#f0ba59; --warnTint:#3e362b; --dotWarn:#ffb547;
     --danger:#f66d67; --dangerFill:#d63a41; --onDanger:#fff;
     --shadow-toast:0 6px 30px rgba(0,0,0,.5);
+    --grad:linear-gradient(135deg, #1f49b4 0%, #2f6fe0 55%, #4f8df5 100%); --onGrad:#fff; --onGrad2:rgba(255,255,255,.84); --onGrad3:rgba(255,255,255,.68);
     --ease:cubic-bezier(.2,.8,.2,1);
     --font:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", system-ui, sans-serif;
     color-scheme:dark;
@@ -68,27 +70,39 @@
 
   main { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:14px; padding:6px 16px 12px; }
   main > * { flex:none; }
-  .label { padding:0 2px; margin-bottom:-8px; font-size:12px; font-weight:700; line-height:1.2; color:var(--text3); }
+  .label { padding:0 2px; font-size:12px; font-weight:700; line-height:1.2; color:var(--text3); }
 
   /* Game Pass card */
-  .hero { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:14px 16px 16px; display:flex; flex-direction:column; gap:12px; }
-  .hero-k { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; line-height:1.2; color:var(--ok); }
+  .hero { background:var(--grad); color:var(--onGrad); border-radius:16px; padding:14px 16px 16px; display:flex; flex-direction:column; gap:12px; }
+  .hero-k { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; line-height:1.2; color:var(--onGrad2); }
+  .hero .dot { background:#5ff0a8; }
+  .hero .rid .tag { color:var(--onGrad3); }
+  .hero .flag { box-shadow:0 0 0 1px rgba(255,255,255,.35); }
   .dot { flex:none; width:7px; height:7px; border-radius:50%; background:var(--dotOk); }
   .hero-id { display:flex; align-items:center; gap:10px; margin-top:4px; min-width:0; }
   .hero-id .rid { flex:1; min-width:0; font-size:20px; line-height:1.3; font-weight:700; letter-spacing:-.2px; }
   .hero-id .flag { width:22px; height:16.5px; margin:0; }
-  .hero-meta { margin-top:2px; font-size:13px; line-height:1.45; color:var(--text2); }
-  .hero-meta .hint { display:block; color:var(--text3); }
+  .hero-meta { margin-top:2px; font-size:13px; line-height:1.45; color:var(--onGrad2); }
+  .hero-meta .hint { display:block; color:var(--onGrad3); }
   .hero-acts { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
   .btn2 { height:40px; padding:0 10px; border-radius:12px; display:flex; align-items:center; justify-content:center; gap:6px; min-width:0;
           font-size:13px; font-weight:600; white-space:nowrap; text-decoration:none; transition:background-color .2s var(--ease), border-color .2s var(--ease); }
   .btn2 span { overflow:hidden; text-overflow:ellipsis; }
-  .btn2.fill { background:var(--raised); color:var(--text); }
-  .btn2.fill:hover:not(:disabled) { background:var(--raised2); }
-  .btn2.line { border:1px solid var(--raised2); color:var(--text2); }
-  .btn2.line:hover { background:var(--raised); color:var(--text); }
+  .btn2.fill { background:#fff; color:#1f49b4; }
+  .btn2.fill:hover:not(:disabled) { background:#e8f0ff; }
+  .btn2.line { border:1px solid rgba(255,255,255,.4); color:var(--onGrad); }
+  .btn2.line:hover { background:rgba(255,255,255,.14); }
+  /* Many accounts: the card becomes one slim band, so the list gets the room */
+  .hero.slim { flex-direction:row; align-items:center; gap:10px; padding:8px 8px 8px 12px; border-radius:14px; }
+  .hero.slim .who { flex:1; min-width:0; }
+  .hero.slim .hero-k { font-size:11px; }
+  .hero.slim .hero-id { margin-top:3px; gap:8px; }
+  .hero.slim .hero-id .rid { font-size:15px; }
+  .hero.slim .hero-id .flag { width:18px; height:13.5px; }
+  .hero.slim .btn2 { flex:none; height:34px; max-width:132px; border-radius:10px; }
+  .hero.slim .btn2.line { width:34px; padding:0; }
   /* No linked account: a quiet notice. No saved account at all: the mascot. */
-  .hero.empty { gap:4px; padding:12px 14px; font-size:13px; line-height:1.45; color:var(--text2); }
+  .hero.empty { background:var(--card); border:1px solid var(--border); gap:4px; padding:12px 14px; font-size:13px; line-height:1.45; color:var(--text2); }
   .hero.empty b { font-size:14px; font-weight:700; color:var(--text); }
   .hero.first { flex:1 1 auto; justify-content:center; align-items:center; text-align:center; gap:6px; padding:24px 20px; border-radius:22px; }
   .hero.first .siwoo { width:104px; height:104px; margin-bottom:6px; }
@@ -127,6 +141,33 @@
   .act.del:hover { color:var(--danger); }
   .act.danger, .act.danger:hover { width:auto; padding:0 12px; background:var(--dangerFill); color:var(--onDanger); font-size:12px; font-weight:700; }
   .none { text-align:center; color:var(--text3); font-size:13px; padding:24px 12px; }
+  .none[hidden], .acc[hidden] { display:none; }
+  /* The list's heading, with a search field once there are many accounts */
+  .listhead { display:flex; align-items:center; gap:10px; min-height:16px; margin-bottom:-8px; }
+  .listhead[hidden], #search[hidden] { display:none; }
+  .listhead .label { flex:1; margin:0; }
+  #search { flex:none; width:170px; height:28px; padding:0 10px; border-radius:999px; border:1px solid var(--border); background:var(--field); color:var(--text);
+            font:inherit; font-size:12.5px; outline:none; }
+  #search::placeholder { color:var(--placeholder); }
+  #search:focus { border-color:var(--primaryText); }
+  /* Many accounts (body.dense): one line per account, and a tighter footer */
+  .dense .listhead { margin-bottom:-4px; }
+  .dense .acc { min-height:30px; gap:8px; padding:2px 8px 2px 10px; }
+  .dense .ft { width:20px; height:20px; background:none; border-radius:0; }
+  .dense .info { display:flex; align-items:baseline; gap:8px; }
+  .dense .acc .rid { flex:0 1 auto; max-width:72%; font-size:13.5px; }
+  .dense .sub { flex:1 1 0; min-width:0; font-size:12px; }
+  .dense .chip { height:20px; padding:0 6px; font-size:11px; }
+  .dense .act { width:26px; height:26px; border-radius:8px; }
+  .dense .acc.editing .info { display:block; padding:3px 0; }
+  .dense main { gap:8px; padding-bottom:8px; }
+  /* The switch moves next to the button, so the footer is one row shorter */
+  .dense footer { display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:center; gap:8px 12px; padding:10px 16px; }
+  .dense .auto { max-width:150px; gap:8px; font-size:11.5px; line-height:1.3; }
+  .dense .foot { grid-column:1 / -1; }
+  .dense .btn { height:40px; border-radius:14px; }
+  .dense .foot { padding-top:8px; }
+  .dense .disclaimer { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   /* Editing a note: the row gives its whole width to the field and its two buttons */
   .acc.editing { cursor:default; }
   .acc.editing .chip, .acc.editing .acts { display:none; }
@@ -145,7 +186,7 @@
   .row { display:flex; gap:8px; }
   .btn { flex:1 1 0; min-width:0; height:44px; padding:0 14px; border-radius:16px; display:flex; align-items:center; justify-content:center; gap:6px;
          font-size:15px; font-weight:600; white-space:nowrap; transition:background-color .2s var(--ease), filter .2s var(--ease); }
-  .btn.primary { background:var(--primary); color:var(--onPrimary); }
+  .btn.primary { background:var(--grad); color:var(--onGrad); }
   .btn.primary:hover:not(:disabled) { filter:brightness(1.08); }
   .btn.ghost { background:var(--raised); color:var(--text); }
   .btn.ghost:hover:not(:disabled) { background:var(--raised2); }
@@ -161,7 +202,7 @@
   /* Results are shown on the page behind the popup. This banner is the fallback for browser pages that take no
      script (the new tab page): the same inverse look, under the header, in its own room. */
   #notice { flex:none; display:flex; align-items:flex-start; gap:10px; margin:10px 16px 0; padding:10px 8px 10px 14px; border-radius:14px;
-            background:var(--inverseBg); color:var(--inverseText); font-size:13px; font-weight:600; line-height:1.45; }
+            background:var(--grad); color:var(--onGrad); font-size:13px; font-weight:600; line-height:1.45; }
   #notice[hidden] { display:none; }
   #notice .d { flex:none; width:8px; height:8px; margin-top:6px; border-radius:50%; background:var(--dotOk); }
   #notice.warn .d { background:var(--dotWarn); }
@@ -178,7 +219,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     * { transition-property:opacity, background-color, color !important; }
-    #notice.busy .d { animation:none; }
     .iconbtn.spin svg { animation:none; }
     #progress.on::after { animation:none; width:100%; }
   }
@@ -200,7 +240,7 @@
 
   <main>
     <section id="hero" class="hero" data-i18n-aria="labelGamePass"></section>
-    <div class="label" id="count"></div>
+    <div class="listhead" id="listhead"><div class="label" id="count"></div><input id="search" type="search" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchPlaceholder" hidden></div>
     <ul id="list"></ul>
   </main>
 

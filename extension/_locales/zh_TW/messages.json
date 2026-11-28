@@ -68,6 +68,12 @@
   "deleteConfirm": {
     "message": "刪除？"
   },
+  "searchPlaceholder": {
+    "message": "搜尋帳號"
+  },
+  "searchNone": {
+    "message": "沒有符合的帳號"
+  },
   "deleted": {
     "message": "已刪除 $1"
   },

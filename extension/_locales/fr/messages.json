@@ -68,6 +68,12 @@
   "deleteConfirm": {
     "message": "Supprimer ?"
   },
+  "searchPlaceholder": {
+    "message": "Rechercher un compte"
+  },
+  "searchNone": {
+    "message": "Aucun compte trouvé"
+  },
   "deleted": {
     "message": "$1 supprimé"
   },

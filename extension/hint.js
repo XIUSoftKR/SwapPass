@@ -90,9 +90,9 @@
     root = host.attachShadow({ mode: "closed" });
     root.innerHTML = `
       <style>
-        /* XIUSoft v4: an inverse popover. Done turns to the ok fill with its dark text. */
+        /* The brand gradient. Done turns to the ok fill with its dark text. */
         .bubble { position:relative; display:flex; align-items:flex-start; gap:10px; padding:12px 10px 12px 14px; border-radius:16px;
-                  background:#191f28; color:#fff; font:500 13.5px/1.5 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
+                  background:linear-gradient(135deg, #16213d 0%, #1b3f9c 60%, #2f6fe0 100%); color:#fff; font:500 13.5px/1.5 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
                   box-shadow:0 12px 48px rgba(20,24,40,.18); word-break:keep-all; overflow-wrap:break-word;
                   transition:opacity .26s, transform .26s, background-color .2s; }
         .bubble.out { opacity:0; transform:scale(.94); }
@@ -110,12 +110,13 @@
           .bubble { transition:none; } .bubble.done, .mark circle { animation:none; }
           .mark path { animation:none; stroke-dashoffset:0; }
         }
-        .bubble::before { content:""; position:absolute; top:-6px; left:22px; width:12px; height:12px; background:inherit; border-radius:2px; transform:rotate(45deg); }
+        .bubble::before { content:""; position:absolute; top:-6px; left:22px; width:12px; height:12px; background:#16213d; border-radius:2px; transform:rotate(45deg); }
+        .bubble.done::before { background:#22c77a; }
         .bubble.beside::before { top:16px; left:-6px; }
         .bubble.done { background:#22c77a; color:#04210f; }
         img { flex:none; width:22px; height:22px; border-radius:6px; }
         .text { flex:1; }
-        .name { display:block; font-size:12px; font-weight:700; color:#77a9f0; }
+        .name { display:block; font-size:12px; font-weight:700; color:#b3ceff; }
         .done .name { color:#04210f; }
         button { pointer-events:auto; flex:none; width:28px; height:28px; margin:-4px -2px 0 0; padding:0; border:0; border-radius:8px; background:transparent;
                  color:inherit; display:grid; place-items:center; cursor:pointer; opacity:.75; }

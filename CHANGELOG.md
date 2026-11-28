@@ -15,6 +15,10 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 - Results are no longer shown as a small toast at the bottom of the popup. They appear as a large bubble at the top
   of the page you are on, with a check mark that draws itself. The popup shows the text itself only on browser pages
   that take no script, such as the new tab page. This adds the `activeTab` and `scripting` permissions.
+- Many accounts no longer mean a long scroll: when the list does not fit, the Game Pass card becomes a slim band,
+  and if that is not enough each account takes one line and the footer gets shorter (about 11 accounts in view).
+  From 10 accounts there is a search field (Riot ID, username, note, region).
+- The Game Pass card, the main button and the notices use the brand gradient instead of a flat fill.
 - Ticking "Stay signed in" turns the hint into a short "done" confirmation with a check animation, then it goes away.
 - After an automatic save the popup no longer opens by itself: the page shows the notice and the toolbar icon a badge.
 

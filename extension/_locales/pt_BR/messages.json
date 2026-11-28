@@ -68,6 +68,12 @@
   "deleteConfirm": {
     "message": "Excluir?"
   },
+  "searchPlaceholder": {
+    "message": "Buscar contas"
+  },
+  "searchNone": {
+    "message": "Nenhuma conta encontrada"
+  },
   "deleted": {
     "message": "$1 excluída"
   },

@@ -68,6 +68,12 @@
   "deleteConfirm": {
     "message": "삭제?"
   },
+  "searchPlaceholder": {
+    "message": "계정 검색"
+  },
+  "searchNone": {
+    "message": "검색 결과 없음"
+  },
   "deleted": {
     "message": "$1 삭제됨"
   },

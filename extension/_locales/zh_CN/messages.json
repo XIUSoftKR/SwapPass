@@ -68,6 +68,12 @@
   "deleteConfirm": {
     "message": "删除？"
   },
+  "searchPlaceholder": {
+    "message": "搜索账号"
+  },
+  "searchNone": {
+    "message": "没有匹配的账号"
+  },
   "deleted": {
     "message": "已删除 $1"
   },

@@ -120,7 +120,12 @@ function sublineHtml(a, isNow, note) {
   return `<div class="sub${isNow ? " now" : ""}">${isNow ? '<span class="d" aria-hidden="true"></span>' : ""}<span>${esc(text)}${soon}</span></div>`;
 }
 
-function renderHero(accounts) {
+// While every account fits, the popup keeps its roomy layout. When the list would have to scroll, the Game Pass
+// card first becomes a slim band; if that is not enough the popup turns dense: one line per account and a tighter
+// footer. From SEARCH_AT accounts a search field appears as well.
+const SEARCH_AT = 10;
+
+function renderHero(accounts, dense) {
   const hero = $("#hero");
   const linked = accounts.find((a) => a.info?.ok !== false && a.info?.xbox);
   if (!linked) {
@@ -134,8 +139,14 @@ function renderHero(accounts) {
   const inf = linked.info;
   const gp = inf.gamePass === "ACTIVE" ? "Game Pass Ultimate" : inf.gamePass ? `Game Pass ${inf.gamePass}` : t("xboxLinked");
   const meta = [linked.name, gp, inf.gamertag && `Xbox ${inf.gamertag}`].filter(Boolean).join(" · ");
-  hero.className = "hero";
-  hero.innerHTML = `
+  hero.className = dense ? "hero slim" : "hero";
+  hero.innerHTML = dense ? `
+    <div class="who">
+      <div class="hero-k"><span class="dot" aria-hidden="true"></span>${esc(t("heroLinked"))}</div>
+      <div class="hero-id" title="${esc(meta)}">${serverBadge(linked)}<div class="rid">${ridHtml(linked)}</div></div>
+    </div>
+    <button class="btn2 fill" id="heroSwitch" title="${esc(t("heroHint"))}"><span>${esc(t("heroSwitch"))}</span>${icon("arrow", 14)}</button>
+    <a class="btn2 line" href="https://account.riotgames.com/" target="_blank" rel="noopener" title="${esc(t("heroManage"))}" aria-label="${esc(t("heroManage"))}">${icon("out", 15)}</a>` : `
     <div>
       <div class="hero-k"><span class="dot" aria-hidden="true"></span>${esc(t("heroLinked"))}</div>
       <div class="hero-id">${serverBadge(linked)}<div class="rid">${ridHtml(linked)}</div></div>
@@ -162,7 +173,10 @@ async function render() {
   $("#current").textContent = st.busy && st.progress ? tr(st.progress) : current ? t("currentIs", labelOf(current)) : (currentSub || st.loggedIn) ? t("currentUnsaved") : t("notLoggedIn");
   $("#count").textContent = t("savedCount", accounts.length);
   // With nothing saved the Game Pass card shows the first-run message, so the list and its label step aside.
-  $("#count").hidden = $("#list").hidden = !accounts.length;
+  $("#listhead").hidden = $("#list").hidden = !accounts.length;
+  document.body.classList.remove("dense");
+  $("#search").hidden = accounts.length < SEARCH_AT;
+  if ($("#search").hidden) $("#search").value = "";
   // "Save current" is only for when automatic saving is switched off and the browser is signed in to an
   // account that is not saved yet. Otherwise the footer has the one "add account" button.
   $("#saveBtn").hidden = !(st.loggedIn && !current && !autoOn);
@@ -170,7 +184,7 @@ async function render() {
   // An account was saved by a sign-in a moment ago: the page already said so, here its row is marked once.
   const fresh = st.lastSaved && Date.now() - st.lastSaved.at < 120000 ? accounts.find((a) => a.id === st.lastSaved.id) : null;
   if (st.lastSaved) send("seenSaved");
-  renderHero(accounts);
+  renderHero(accounts, false);
 
   const sorted = [...accounts].sort((x, y) =>
     (y.info?.xbox ? 1 : 0) - (x.info?.xbox ? 1 : 0) ||
@@ -178,6 +192,7 @@ async function render() {
 
   const ul = $("#list");
   ul.innerHTML = "";
+  if (document.activeElement !== $("#search")) ul.style.minHeight = "";
   if (!sorted.length) { ul.innerHTML = `<div class="none">${esc(t("listEmpty"))}</div>`; }
 
   for (const a of sorted) {
@@ -186,6 +201,8 @@ async function render() {
     li.className = "acc" + (isNow ? " now" : "") + (fresh && fresh.id === a.id ? " fresh" : "");
     const note = sessionNote(a);
     li.title = note ? note.hint : t("rowTitle");
+    const inf = a.info || {};
+    li.dataset.k = [inf.riotId, inf.username, a.name, inf.country, inf.region, inf.gamertag, inf.xbox ? "game pass xbox" : ""].filter(Boolean).join(" ").toLowerCase();
     li.innerHTML = `
       <span class="ft">${serverBadge(a)}</span>
       <div class="info"><div class="rid">${ridHtml(a)}</div>${sublineHtml(a, isNow, note)}</div>
@@ -234,8 +251,32 @@ async function render() {
     };
     ul.appendChild(li);
   }
+  const none = document.createElement("div");
+  none.className = "none"; none.id = "noMatch"; none.hidden = true;
+  none.textContent = t("searchNone");
+  ul.appendChild(none);
+  // Measured, not counted: how many rows fit depends on the card above and on the language.
+  const overflows = () => ul.scrollHeight > ul.clientHeight + 1;
+  if (overflows()) renderHero(accounts, true);
+  const dense = overflows();
+  document.body.classList.toggle("dense", dense);
+  $(".disclaimer").title = dense ? t("disclaimer") : "";
+  filter();
   if (!st.busy && busy) setBusy(false);
 }
+
+// Search: hides the rows that do not contain what was typed (Riot ID, username, note, region).
+function filter() {
+  const q = $("#search").hidden ? "" : $("#search").value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll("#list .acc").forEach((li) => { li.hidden = !!q && !li.dataset.k.includes(q); if (!li.hidden) shown++; });
+  const none = $("#noMatch");
+  if (none) none.hidden = !q || shown > 0;
+}
+$("#search").oninput = filter;
+// The popup keeps its height while searching, so it does not jump with every letter.
+$("#search").onfocus = () => { $("#list").style.minHeight = `${$("#list").clientHeight}px`; };
+$("#search").onblur = () => { if (!$("#search").value) $("#list").style.minHeight = ""; };
 
 $("#saveBtn").onclick = () => run("save", { memo: "" }, "saving");
 // Add an account: clear the session (without signing out) and open the Riot sign-in page.

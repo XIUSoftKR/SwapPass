@@ -68,6 +68,12 @@
   "deleteConfirm": {
     "message": "削除？"
   },
+  "searchPlaceholder": {
+    "message": "アカウントを検索"
+  },
+  "searchNone": {
+    "message": "一致するアカウントなし"
+  },
   "deleted": {
     "message": "$1 を削除しました"
   },

@@ -74,6 +74,8 @@ M = {
     "editMemo": ["메모 수정", "Edit note", "メモを編集", "编辑备注", "編輯備註", "Notiz bearbeiten", "Modifier la note", "Editar nota", "Editar nota"],
     "delete": ["삭제", "Delete", "削除", "删除", "刪除", "Löschen", "Supprimer", "Eliminar", "Excluir"],
     "deleteConfirm": ["삭제?", "Delete?", "削除？", "删除？", "刪除？", "Löschen?", "Supprimer ?", "¿Eliminar?", "Excluir?"],
+    "searchPlaceholder": ["계정 검색", "Search accounts", "アカウントを検索", "搜索账号", "搜尋帳號", "Konten suchen", "Rechercher un compte", "Buscar cuentas", "Buscar contas"],
+    "searchNone": ["검색 결과 없음", "No matching account", "一致するアカウントなし", "没有匹配的账号", "沒有符合的帳號", "Kein passendes Konto", "Aucun compte trouvé", "Ninguna cuenta coincide", "Nenhuma conta encontrada"],
     "deleted": ["$1 삭제됨", "Deleted $1", "$1 を削除しました", "已删除 $1", "已刪除 $1", "$1 gelöscht", "$1 supprimé", "$1 eliminada", "$1 excluída"],
     "memoEditPlaceholder": [
         "메모 (비우면 삭제)", "Note (leave empty to remove)", "メモ（空にすると削除）", "备注（留空则删除）", "備註（留空則刪除）", "Notiz (leer lassen zum Entfernen)",
