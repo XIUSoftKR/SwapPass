@@ -15,6 +15,7 @@ function tr(m) {
 document.documentElement.lang = chrome.i18n.getUILanguage();
 document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
 document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => (el.placeholder = t(el.dataset.i18nPlaceholder)));
+document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
 document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t(el.dataset.i18nTitle); el.setAttribute("aria-label", el.title); });
 
 let busy = false;
@@ -30,7 +31,7 @@ function toast(text) {
 }
 function setBusy(b) {
   busy = b;
-  document.querySelectorAll("header button, footer button, footer input").forEach((x) => (x.disabled = b));
+  document.querySelectorAll("header button, footer button, footer input, #heroSwitch").forEach((x) => (x.disabled = b));
   if (!b && $("#toast").textContent) toast($("#toast").textContent);   // start the fade once the work is done
   $("#scanBtn").classList.toggle("spin", b);
   $("#progress").classList.toggle("on", b);
@@ -43,6 +44,17 @@ async function run(type, data, busyKey) {
   finally { setBusy(false); render(); }
 }
 
+// Phosphor Icons (Regular, MIT), 256 x 256 paths
+const ICONS = {
+  arrow: "M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z",
+  out: "M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z",
+  pencil: "M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z",
+  trash: "M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z",
+  check: "M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z",
+  x: "M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z",
+};
+const icon = (n, size = 16) => `<svg width="${size}" height="${size}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
+
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function splitId(a) {
@@ -53,10 +65,6 @@ function splitId(a) {
 }
 const ridHtml = (a) => { const { name, tag } = splitId(a); return `${esc(name)}<span class="tag">${esc(tag)}</span>`; };
 const labelOf = (a) => a.info?.riotId || a.name || t("accountFallback");
-
-function subline(a) {
-  return [a.info?.username, a.name && a.info?.riotId ? a.name : null].filter(Boolean).join(" · ") || t("tapToLoad");
-}
 
 // Flag icon. Codes without a matching flag (AP, ...) are shown as text. Empty string when there is no data.
 function serverBadge(a) {
@@ -83,38 +91,52 @@ function sessionNote(a) {
 // Why a check failed.
 const errorText = (e) => t(e === "expired" ? "errExpired" : "errFailed");
 
-function statusPill(a, isNow) {
-  if (isNow) return `<span class="pill now">${esc(t("pillNow"))}</span>`;
+// Only a Game Pass link gets a chip; the other states are words (and a dot) on the second line.
+const gpChip = (a) => (a.info?.ok !== false && a.info?.xbox ? '<span class="chip"><span class="dot" aria-hidden="true"></span>Game Pass</span>' : "");
+
+// The second line of a row: the account's details, then its state.
+function sublineHtml(a, isNow, note) {
   const inf = a.info;
-  if (!inf) return `<span class="pill unk">${esc(t("pillUnknown"))}</span>`;
-  if (!inf.ok) return `<span class="pill warn">${esc(errorText(inf.error))}</span>`;
-  if (inf.xbox) return '<span class="pill gp">Game Pass</span>';
-  return `<span class="pill off">${esc(t("pillOff"))}</span>`;
+  if (inf && !inf.ok) {
+    const msg = inf.error === "expired" ? t("errExpiredLong") : errorText(inf.error);
+    return `<div class="sub warn"><span class="d" aria-hidden="true"></span><span>${esc(msg)}</span></div>`;
+  }
+  const parts = [a.name || inf?.username || (inf ? "" : t("tapToLoad"))];
+  if (isNow) parts.push(t("subNow"));
+  else if (!inf && a.name) parts.push(t("pillUnknown"));
+  const text = parts.filter(Boolean).join(" · ");
+  const soon = note ? `<span class="soon">${text ? " · " : ""}${esc(note.text)}</span>` : "";
+  return `<div class="sub${isNow ? " now" : ""}">${isNow ? '<span class="d" aria-hidden="true"></span>' : ""}<span>${esc(text)}${soon}</span></div>`;
 }
 
 function renderHero(accounts) {
   const hero = $("#hero");
   const linked = accounts.find((a) => a.info?.ok !== false && a.info?.xbox);
   if (!linked) {
-    hero.className = "hero empty";
-    hero.onclick = null;
-    // The mascot (next to an empty safe) is shown only when no account is saved
-    hero.classList.toggle("slim", accounts.length > 0);
-    $("#gpLabel").hidden = accounts.length > 0;   // the slim notice says it already; the room goes to the list
+    // No saved account: the mascot (next to an empty safe). Accounts but no link: a quiet notice.
+    hero.className = accounts.length ? "hero empty" : "hero empty first";
     hero.innerHTML = accounts.length
       ? `<b>${esc(t("heroNoneTitle"))}</b>${esc(t("heroNoneBody"))}`
-      : `<img class="siwoo" src="art/siwoo-empty.webp" width="96" height="96" alt=""><b>${esc(t("heroEmptyTitle"))}</b>${esc(t(autoOn ? "heroEmptyBodyAuto" : "heroEmptyBody"))}`;
+      : `<img class="siwoo" src="art/siwoo-empty.webp" width="104" height="104" alt=""><b>${esc(t("heroEmptyTitle"))}</b>${esc(t(autoOn ? "heroEmptyBodyAuto" : "heroEmptyBody"))}`;
     return;
   }
   const inf = linked.info;
-  const gp = inf.gamePass === "ACTIVE" ? t("gpActive") : inf.gamePass ? `Game Pass ${inf.gamePass}` : t("xboxLinked");
+  const gp = inf.gamePass === "ACTIVE" ? "Game Pass Ultimate" : inf.gamePass ? `Game Pass ${inf.gamePass}` : t("xboxLinked");
+  const meta = [linked.name, gp, inf.gamertag && `Xbox ${inf.gamertag}`].filter(Boolean).join(" · ");
   hero.className = "hero";
-  $("#gpLabel").hidden = false;
   hero.innerHTML = `
-    <div class="top"><span class="dot"></span>${esc(gp)}</div>
-    <div class="rid">${ridHtml(linked)}</div>
-    <div class="meta">${serverBadge(linked)}${esc([inf.gamertag && `Xbox ${inf.gamertag}`, inf.username].filter(Boolean).join(" · "))}</div>`;
-  hero.onclick = () => !busy && run("switch", { id: linked.id }, "switching");
+    <div>
+      <div class="hero-k"><span class="dot" aria-hidden="true"></span>${esc(t("heroLinked"))}</div>
+      <div class="hero-id">${serverBadge(linked)}<div class="rid">${ridHtml(linked)}</div></div>
+      <div class="hero-meta">${esc(meta)}<span class="hint">${esc(t("heroHint"))}</span></div>
+    </div>
+    <div class="hero-acts">
+      <button class="btn2 fill" id="heroSwitch"><span>${esc(t("heroSwitch"))}</span>${icon("arrow", 15)}</button>
+      <a class="btn2 line" href="https://account.riotgames.com/" target="_blank" rel="noopener"><span>${esc(t("heroManage"))}</span>${icon("out", 15)}</a>
+    </div>`;
+  const sw = hero.querySelector("#heroSwitch");
+  sw.disabled = busy;
+  sw.onclick = () => !busy && run("switch", { id: linked.id }, "switching");
 }
 
 let autoOn = true;   // save automatically on sign-in (the switch in the footer)
@@ -127,7 +149,9 @@ async function render() {
 
   const current = accounts.find((a) => a.sub && a.sub === currentSub);
   $("#current").textContent = current ? t("currentIs", labelOf(current)) : (currentSub || st.loggedIn) ? t("currentUnsaved") : t("notLoggedIn");
-  $("#count").textContent = accounts.length ? t("count", accounts.length) : "";
+  $("#count").textContent = t("savedCount", accounts.length);
+  // With nothing saved the Game Pass card shows the first-run message, so the list and its label step aside.
+  $("#count").hidden = $("#list").hidden = !accounts.length;
   // "Save current" is only needed when the browser is signed in to an account that is not saved yet
   // (automatic saving is off, or it has not happened). Otherwise the footer has the one "add account" button.
   $("#saveBtn").hidden = !(st.loggedIn && !current);
@@ -148,11 +172,12 @@ async function render() {
     const note = sessionNote(a);
     li.title = note ? note.hint : t("rowTitle");
     li.innerHTML = `
-      <div class="info"><div class="rid">${ridHtml(a)}</div><div class="sub">${serverBadge(a)}${esc(subline(a))}${note ? `<span class="soon"> · ${esc(note.text)}</span>` : ""}</div></div>
-      ${statusPill(a, isNow)}
+      <span class="ft">${serverBadge(a)}</span>
+      <div class="info"><div class="rid">${ridHtml(a)}</div>${sublineHtml(a, isNow, note)}</div>
+      ${gpChip(a)}
       <div class="acts">
-        <button class="act ren" title="${esc(t("editMemo"))}" aria-label="${esc(t("editMemo"))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
-        <button class="act del" title="${esc(t("delete"))}" aria-label="${esc(t("delete"))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>
+        <button class="act ren" title="${esc(t("editMemo"))}" aria-label="${esc(t("editMemo"))}">${icon("pencil")}</button>
+        <button class="act del" title="${esc(t("delete"))}" aria-label="${esc(t("delete"))}">${icon("trash")}</button>
       </div>`;
 
     li.onclick = (e) => { if (!busy && !e.target.closest(".acts") && !li.classList.contains("editing")) run("switch", { id: a.id }, "switching"); };
@@ -165,8 +190,8 @@ async function render() {
       const sub = li.querySelector(".sub");
       sub.outerHTML = `<div class="memo-edit">
         <input class="memo-in" maxlength="40" placeholder="${esc(t("memoEditPlaceholder"))}" value="${esc(a.name || "")}" aria-label="${esc(t("editMemo"))}">
-        <button class="mini ok" title="${esc(t("memoSave"))}" aria-label="${esc(t("memoSave"))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
-        <button class="mini no" title="${esc(t("memoCancel"))}" aria-label="${esc(t("memoCancel"))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <button class="mini ok" title="${esc(t("memoSave"))}" aria-label="${esc(t("memoSave"))}">${icon("check", 14)}</button>
+        <button class="mini no" title="${esc(t("memoCancel"))}" aria-label="${esc(t("memoCancel"))}">${icon("x", 14)}</button>
       </div>`;
       const edit = li.querySelector(".memo-edit");
       const inp = edit.querySelector("input");

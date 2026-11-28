@@ -107,6 +107,24 @@
   "heroEmptyBody": {
     "message": "透過［新增帳號］登入 Riot，然後點擊［儲存目前帳號］"
   },
+  "heroLinked": {
+    "message": "Game Pass 已連結到此帳號"
+  },
+  "heroHint": {
+    "message": "要轉移，請切換到此帳號後在 Riot 解除連結"
+  },
+  "heroSwitch": {
+    "message": "切換到此帳號"
+  },
+  "heroManage": {
+    "message": "在 Riot 管理"
+  },
+  "subNow": {
+    "message": "目前登入"
+  },
+  "errExpiredLong": {
+    "message": "工作階段已結束，請重新登入"
+  },
   "switching": {
     "message": "正在切換…"
   },

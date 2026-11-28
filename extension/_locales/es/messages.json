@@ -107,6 +107,24 @@
   "heroEmptyBody": {
     "message": "Inicia sesión en Riot con [Añadir cuenta] y pulsa [Guardar cuenta]"
   },
+  "heroLinked": {
+    "message": "Game Pass está vinculado aquí"
+  },
+  "heroHint": {
+    "message": "Para moverlo, cambia a esta cuenta y desvincúlalo en Riot"
+  },
+  "heroSwitch": {
+    "message": "Cambiar"
+  },
+  "heroManage": {
+    "message": "Gestionar en Riot"
+  },
+  "subNow": {
+    "message": "Sesión actual"
+  },
+  "errExpiredLong": {
+    "message": "La sesión terminó. Vuelve a iniciar sesión"
+  },
   "switching": {
     "message": "Cambiando…"
   },

@@ -81,10 +81,10 @@
     "message": "$1"
   },
   "currentIs": {
-    "message": "Now · $1"
+    "message": "Signed in as $1"
   },
   "currentUnsaved": {
-    "message": "Now · unsaved account"
+    "message": "Signed in to an unsaved account"
   },
   "notLoggedIn": {
     "message": "Not signed in"
@@ -106,6 +106,24 @@
   },
   "heroEmptyBody": {
     "message": "Use [Add account] to sign in to Riot, then press [Save current]"
+  },
+  "heroLinked": {
+    "message": "Game Pass is linked here"
+  },
+  "heroHint": {
+    "message": "To move it, switch to this account and unlink it on Riot"
+  },
+  "heroSwitch": {
+    "message": "Switch to it"
+  },
+  "heroManage": {
+    "message": "Manage on Riot"
+  },
+  "subNow": {
+    "message": "Signed in now"
+  },
+  "errExpiredLong": {
+    "message": "Session ended. Sign in again"
   },
   "switching": {
     "message": "Switching…"

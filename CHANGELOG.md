@@ -2,6 +2,16 @@
 
 All notable changes to SwapPass are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- Redesigned the popup on the XIUSoft design system: solid surfaces instead of the cobalt card and yellow pills,
+  one blue button for the main action, Phosphor icons and a light theme that follows the system.
+- The Game Pass card now has its own "Switch to it" button and a link to the Riot account page, with a line on how to move the link.
+- An account's state (signed in now, session ended) is written on its second line; only Game Pass keeps a chip.
+- Korean text reads friendlier (해요체).
+
 ## [1.0.0] - 2026-11-28
 
 First public release.

@@ -48,7 +48,7 @@ M = {
     "memoSave": ["저장", "Save", "保存", "保存", "儲存", "Speichern", "Enregistrer", "Guardar", "Salvar"],
     "memoCancel": ["취소", "Cancel", "キャンセル", "取消", "取消", "Abbrechen", "Annuler", "Cancelar", "Cancelar"],
     "disclaimer": [
-        "비공식 도구 · Riot Games 및 Microsoft와 무관 · 세션은 이 기기에만 저장",
+        "비공식 도구예요. Riot Games, Microsoft와 관계없고 로그인 정보는 이 기기에만 남아요.",
         "Unofficial tool · Not affiliated with Riot Games or Microsoft · Sessions stay on this device",
         "非公式ツール · Riot Games、Microsoft とは無関係 · セッションはこの端末にのみ保存",
         "非官方工具 · 与 Riot Games 和 Microsoft 无关 · 会话仅保存在本设备",
@@ -85,12 +85,12 @@ M = {
     ],
     "count": ["$1개", "$1", "$1件", "$1 个", "$1 個", "$1", "$1", "$1", "$1"],
     # ---- popup: header and Game Pass card ----
-    "currentIs": ["현재 · $1", "Now · $1", "現在 · $1", "当前 · $1", "目前 · $1", "Jetzt · $1", "Actuel · $1", "Ahora · $1", "Agora · $1"],
+    "currentIs": ["$1 로그인 중", "Signed in as $1", "現在 · $1", "当前 · $1", "目前 · $1", "Jetzt · $1", "Actuel · $1", "Ahora · $1", "Agora · $1"],
     "currentUnsaved": [
-        "현재 · 저장 안 된 계정", "Now · unsaved account", "現在 · 未保存のアカウント", "当前 · 未保存的账号", "目前 · 未儲存的帳號", "Jetzt · nicht gespeichertes Konto",
+        "저장하지 않은 계정으로 로그인 중", "Signed in to an unsaved account", "現在 · 未保存のアカウント", "当前 · 未保存的账号", "目前 · 未儲存的帳號", "Jetzt · nicht gespeichertes Konto",
         "Actuel · compte non enregistré", "Ahora · cuenta sin guardar", "Agora · conta não salva",
     ],
-    "notLoggedIn": ["로그인 안 됨", "Not signed in", "未ログイン", "未登录", "未登入", "Nicht angemeldet", "Non connecté", "Sin sesión iniciada", "Sem sessão iniciada"],
+    "notLoggedIn": ["로그인하지 않았어요", "Not signed in", "未ログイン", "未登录", "未登入", "Nicht angemeldet", "Non connecté", "Sin sesión iniciada", "Sem sessão iniciada"],
     "gpActive": ["Game Pass 활성", "Game Pass active", "Game Pass 有効", "Game Pass 已生效", "Game Pass 已生效", "Game Pass aktiv", "Game Pass actif", "Game Pass activo", "Game Pass ativo"],
     "xboxLinked": ["Xbox 연결됨", "Xbox linked", "Xbox 連携済み", "已关联 Xbox", "已連結 Xbox", "Xbox verknüpft", "Xbox lié", "Xbox vinculado", "Xbox vinculado"],
     "heroNoneTitle": [
@@ -104,13 +104,30 @@ M = {
         "Usa el botón de actualizar de arriba a la derecha para comprobar todas las cuentas", "Use o botão de atualizar no canto superior direito para verificar todas as contas",
     ],
     "heroEmptyTitle": [
-        "아직 저장된 계정이 없어요", "No saved accounts yet", "保存したアカウントはまだありません", "还没有保存的账号", "還沒有儲存的帳號", "Noch keine gespeicherten Konten",
+        "아직 저장한 계정이 없어요", "No saved accounts yet", "保存したアカウントはまだありません", "还没有保存的账号", "還沒有儲存的帳號", "Noch keine gespeicherten Konten",
         "Aucun compte enregistré", "Aún no hay cuentas guardadas", "Ainda não há contas salvas",
     ],
     "heroEmptyBody": [
         "[계정 추가]로 Riot에 로그인한 뒤 [현재 계정 저장]을 누르세요", "Use [Add account] to sign in to Riot, then press [Save current]", "［アカウントを追加］で Riot にログインし、［アカウントを保存］を押してください",
         "通过［添加账号］登录 Riot，然后点击［保存当前账号］", "透過［新增帳號］登入 Riot，然後點擊［儲存目前帳號］", "Melde dich über [Konto hinzufügen] bei Riot an und klicke dann auf [Konto speichern]",
         "Connectez-vous à Riot avec [Ajouter un compte], puis cliquez sur [Enregistrer]", "Inicia sesión en Riot con [Añadir cuenta] y pulsa [Guardar cuenta]", "Entre na Riot com [Adicionar conta] e clique em [Salvar conta]",
+    ],
+    # ---- popup: redesigned Game Pass card and account rows ----
+    "heroLinked": [
+        "Game Pass가 여기에 연결돼 있어요", "Game Pass is linked here", "Game Pass はここに連携されています", "Game Pass 已关联到此账号", "Game Pass 已連結到此帳號",
+        "Game Pass ist hier verknüpft", "Game Pass est lié ici", "Game Pass está vinculado aquí", "O Game Pass está vinculado aqui",
+    ],
+    "heroHint": [
+        "옮기려면 이 계정으로 바꾼 뒤 Riot에서 해제하세요", "To move it, switch to this account and unlink it on Riot", "移すには、このアカウントに切り替えて Riot で解除します",
+        "要转移，请切换到此账号后在 Riot 解除关联", "要轉移，請切換到此帳號後在 Riot 解除連結", "Zum Verschieben zu diesem Konto wechseln und die Verknüpfung bei Riot lösen",
+        "Pour le déplacer, passez sur ce compte puis déliez-le chez Riot", "Para moverlo, cambia a esta cuenta y desvincúlalo en Riot", "Para movê-lo, alterne para esta conta e desvincule na Riot",
+    ],
+    "heroSwitch": ["이 계정으로 전환", "Switch to it", "切り替える", "切换到此账号", "切換到此帳號", "Wechseln", "Y passer", "Cambiar", "Alternar"],
+    "heroManage": ["Riot에서 관리", "Manage on Riot", "Riot で管理", "在 Riot 管理", "在 Riot 管理", "Bei Riot verwalten", "Gérer chez Riot", "Gestionar en Riot", "Gerenciar na Riot"],
+    "subNow": ["지금 로그인 중", "Signed in now", "ログイン中", "当前登录", "目前登入", "Gerade angemeldet", "Connecté", "Sesión actual", "Conectada agora"],
+    "errExpiredLong": [
+        "세션이 끝났어요. 다시 로그인해 주세요", "Session ended. Sign in again", "セッションが切れました。ログインし直してください", "会话已结束，请重新登录", "工作階段已結束，請重新登入",
+        "Sitzung beendet. Bitte neu anmelden", "Session terminée. Reconnectez-vous", "La sesión terminó. Vuelve a iniciar sesión", "A sessão terminou. Entre de novo",
     ],
     # ---- progress text ----
     "switching": ["전환 중…", "Switching…", "切り替え中…", "正在切换…", "正在切換…", "Wechsle…", "Changement…", "Cambiando…", "Alternando…"],
@@ -130,7 +147,7 @@ M = {
         "Du bist nicht angemeldet. Melde dich zuerst bei einem Riot-Konto an.", "Vous n’êtes pas connecté. Connectez-vous d’abord à un compte Riot.",
         "No has iniciado sesión. Inicia sesión primero en una cuenta de Riot.", "Você não está conectado. Entre primeiro em uma conta Riot.",
     ],
-    "msgSaved": ["$1 저장 완료.", "Saved $1.", "$1 を保存しました。", "已保存 $1。", "已儲存 $1。", "$1 gespeichert.", "$1 enregistré.", "$1 guardada.", "$1 salva."],
+    "msgSaved": ["$1 저장했어요.", "Saved $1.", "$1 を保存しました。", "已保存 $1。", "已儲存 $1。", "$1 gespeichert.", "$1 enregistré.", "$1 guardada.", "$1 salva."],
     "msgRefreshed": [
         "$1 세션을 갱신했어요.", "Refreshed the session for $1.", "$1 のセッションを更新しました。", "已更新 $1 的会话。", "已更新 $1 的工作階段。",
         "Sitzung für $1 aktualisiert.", "Session de $1 actualisée.", "Sesión de $1 actualizada.", "Sessão de $1 atualizada.",
@@ -162,9 +179,9 @@ M = {
     ],
     "msgError": ["오류: $1", "Error: $1", "エラー: $1", "错误：$1", "錯誤：$1", "Fehler: $1", "Erreur : $1", "Error: $1", "Erro: $1"],
     # ---- save on sign-in, confirmation page (saved.html) ----
-    "autoSaveLabel": ["로그인하면 자동으로 저장", "Save automatically when I sign in", "ログインしたら自動で保存", "登录后自动保存", "登入後自動儲存", "Beim Anmelden automatisch speichern", "Enregistrer automatiquement à la connexion", "Guardar automáticamente al iniciar sesión", "Salvar automaticamente ao entrar"],
+    "autoSaveLabel": ["로그인하면 알아서 저장하기", "Save automatically when I sign in", "ログインしたら自動で保存", "登录后自动保存", "登入後自動儲存", "Beim Anmelden automatisch speichern", "Enregistrer automatiquement à la connexion", "Guardar automáticamente al iniciar sesión", "Salvar automaticamente ao entrar"],
     "heroEmptyBodyAuto": [
-        "[계정 추가]로 Riot에 로그인하면 자동으로 저장돼요", "Use [Add account] to sign in to Riot and the account is saved automatically", "［アカウントを追加］で Riot にログインすると自動で保存されます",
+        "[계정 추가]를 누르고 Riot에 로그인하면 알아서 저장돼요", "Use [Add account] to sign in to Riot and the account is saved automatically", "［アカウントを追加］で Riot にログインすると自動で保存されます",
         "通过［添加账号］登录 Riot 后会自动保存", "透過［新增帳號］登入 Riot 後會自動儲存", "Melde dich über [Konto hinzufügen] bei Riot an, dann wird das Konto automatisch gespeichert",
         "Connectez-vous à Riot avec [Ajouter un compte] : le compte est enregistré automatiquement", "Inicia sesión en Riot con [Añadir cuenta] y la cuenta se guarda automáticamente", "Entre na Riot com [Adicionar conta] e a conta é salva automaticamente",
     ],
@@ -174,7 +191,7 @@ M = {
         "现在可以在 SwapPass 中一键切换到此账号。", "現在可以在 SwapPass 中一鍵切換到此帳號。", "Du kannst jetzt in SwapPass mit einem Klick zu diesem Konto wechseln.",
         "Vous pouvez maintenant passer à ce compte en un clic depuis SwapPass.", "Ahora puedes cambiar a esta cuenta con un clic desde SwapPass.", "Agora você pode alternar para esta conta com um clique no SwapPass.",
     ],
-    "savedCount": ["저장된 계정 $1개", "$1 saved accounts", "保存済みアカウント $1件", "已保存 $1 个账号", "已儲存 $1 個帳號", "$1 gespeicherte Konten", "$1 comptes enregistrés", "$1 cuentas guardadas", "$1 contas salvas"],
+    "savedCount": ["저장한 계정 $1개", "$1 saved accounts", "保存済みアカウント $1件", "已保存 $1 个账号", "已儲存 $1 個帳號", "$1 gespeicherte Konten", "$1 comptes enregistrés", "$1 cuentas guardadas", "$1 contas salvas"],
     "savedNoInfo": [
         "계정 정보는 아직 불러오지 못했어요. SwapPass 팝업의 새로고침 버튼을 누르면 채워져요.", "The account details could not be loaded yet. Use the refresh button in the SwapPass popup to fill them in.",
         "アカウント情報はまだ読み込めていません。SwapPass ポップアップの更新ボタンで読み込めます。", "账号信息尚未加载。点击 SwapPass 弹窗中的刷新按钮即可补全。", "帳號資訊尚未載入。點擊 SwapPass 彈出視窗中的重新整理按鈕即可補齊。",

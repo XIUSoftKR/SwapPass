@@ -107,6 +107,24 @@
   "heroEmptyBody": {
     "message": "Entre na Riot com [Adicionar conta] e clique em [Salvar conta]"
   },
+  "heroLinked": {
+    "message": "O Game Pass está vinculado aqui"
+  },
+  "heroHint": {
+    "message": "Para movê-lo, alterne para esta conta e desvincule na Riot"
+  },
+  "heroSwitch": {
+    "message": "Alternar"
+  },
+  "heroManage": {
+    "message": "Gerenciar na Riot"
+  },
+  "subNow": {
+    "message": "Conectada agora"
+  },
+  "errExpiredLong": {
+    "message": "A sessão terminou. Entre de novo"
+  },
   "switching": {
     "message": "Alternando…"
   },
