@@ -60,7 +60,7 @@ Xbox Game Pass 혜택은 Riot 계정 하나에만 연결됩니다. 계정이 여
 • 광고와 분석 도구가 없습니다.
 
 알아 둘 점
-• Riot 사이트에서 직접 로그아웃하면 그 계정의 저장본은 쓸 수 없게 됩니다. 계정을 바꿀 때는 SwapPass를 쓰세요.
+• Riot 사이트에서 직접 로그아웃하면 그 계정의 저장본은 쓸 수 없게 됩니다. 계정을 바꿀 때는 SwapPass를 쓰십시오.
 • 비공식 도구입니다. Riot Games, Microsoft와 관련이 없습니다.
 ```
 
@@ -288,4 +288,5 @@ unrelated to the single purpose, no use for creditworthiness.
 | `docs/images/screenshot-ko.png` | Localized screenshot for Korean |
 | `docs/images/promo-440x280.png` | Small promo tile |
 
-The screenshots show the real popup with sample accounts. Re-render them when the popup changes.
+The screenshots show the real popup with sample accounts. Re-render them when the popup changes:
+`node scripts/render-images.js` (needs Playwright) rewrites these and the README images in `docs/images`.

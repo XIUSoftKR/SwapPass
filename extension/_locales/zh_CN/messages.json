@@ -107,6 +107,24 @@
   "heroEmptyBody": {
     "message": "通过［添加账号］登录 Riot，然后点击［保存当前账号］"
   },
+  "heroLinked": {
+    "message": "Game Pass 已关联到此账号"
+  },
+  "heroHint": {
+    "message": "要转移，请切换到此账号后在 Riot 解除关联"
+  },
+  "heroSwitch": {
+    "message": "切换到此账号"
+  },
+  "heroManage": {
+    "message": "在 Riot 管理"
+  },
+  "subNow": {
+    "message": "当前登录"
+  },
+  "errExpiredLong": {
+    "message": "会话已结束，请重新登录"
+  },
   "switching": {
     "message": "正在切换…"
   },
@@ -160,6 +178,9 @@
   },
   "heroEmptyBodyAuto": {
     "message": "通过［添加账号］登录 Riot 后会自动保存"
+  },
+  "savedCount": {
+    "message": "已保存 $1 个账号"
   },
   "sessDays": {
     "message": "$1 天后过期"

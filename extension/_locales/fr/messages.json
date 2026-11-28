@@ -107,6 +107,24 @@
   "heroEmptyBody": {
     "message": "Connectez-vous à Riot avec [Ajouter un compte], puis cliquez sur [Enregistrer]"
   },
+  "heroLinked": {
+    "message": "Game Pass est lié ici"
+  },
+  "heroHint": {
+    "message": "Pour le déplacer, passez sur ce compte puis déliez-le chez Riot"
+  },
+  "heroSwitch": {
+    "message": "Y passer"
+  },
+  "heroManage": {
+    "message": "Gérer chez Riot"
+  },
+  "subNow": {
+    "message": "Connecté"
+  },
+  "errExpiredLong": {
+    "message": "Session terminée. Reconnectez-vous"
+  },
   "switching": {
     "message": "Changement…"
   },
@@ -160,6 +178,9 @@
   },
   "heroEmptyBodyAuto": {
     "message": "Connectez-vous à Riot avec [Ajouter un compte] : le compte est enregistré automatiquement"
+  },
+  "savedCount": {
+    "message": "$1 comptes enregistrés"
   },
   "sessDays": {
     "message": "Expire dans $1 j"

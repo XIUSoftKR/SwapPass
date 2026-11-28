@@ -107,6 +107,24 @@
   "heroEmptyBody": {
     "message": "［アカウントを追加］で Riot にログインし、［アカウントを保存］を押してください"
   },
+  "heroLinked": {
+    "message": "Game Pass はここに連携されています"
+  },
+  "heroHint": {
+    "message": "移すには、このアカウントに切り替えて Riot で解除します"
+  },
+  "heroSwitch": {
+    "message": "切り替える"
+  },
+  "heroManage": {
+    "message": "Riot で管理"
+  },
+  "subNow": {
+    "message": "ログイン中"
+  },
+  "errExpiredLong": {
+    "message": "セッションが切れました。ログインし直してください"
+  },
   "switching": {
     "message": "切り替え中…"
   },
@@ -160,6 +178,9 @@
   },
   "heroEmptyBodyAuto": {
     "message": "［アカウントを追加］で Riot にログインすると自動で保存されます"
+  },
+  "savedCount": {
+    "message": "保存済みアカウント $1件"
   },
   "sessDays": {
     "message": "あと$1日で期限切れ"

@@ -107,6 +107,24 @@
   "heroEmptyBody": {
     "message": "Melde dich über [Konto hinzufügen] bei Riot an und klicke dann auf [Konto speichern]"
   },
+  "heroLinked": {
+    "message": "Game Pass ist hier verknüpft"
+  },
+  "heroHint": {
+    "message": "Zum Verschieben zu diesem Konto wechseln und die Verknüpfung bei Riot lösen"
+  },
+  "heroSwitch": {
+    "message": "Wechseln"
+  },
+  "heroManage": {
+    "message": "Bei Riot verwalten"
+  },
+  "subNow": {
+    "message": "Gerade angemeldet"
+  },
+  "errExpiredLong": {
+    "message": "Sitzung beendet. Bitte neu anmelden"
+  },
   "switching": {
     "message": "Wechsle…"
   },
@@ -160,6 +178,9 @@
   },
   "heroEmptyBodyAuto": {
     "message": "Melde dich über [Konto hinzufügen] bei Riot an, dann wird das Konto automatisch gespeichert"
+  },
+  "savedCount": {
+    "message": "$1 gespeicherte Konten"
   },
   "sessDays": {
     "message": "Läuft in $1 T. ab"
