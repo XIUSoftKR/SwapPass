@@ -48,7 +48,7 @@ M = {
     "memoSave": ["저장", "Save", "保存", "保存", "儲存", "Speichern", "Enregistrer", "Guardar", "Salvar"],
     "memoCancel": ["취소", "Cancel", "キャンセル", "取消", "取消", "Abbrechen", "Annuler", "Cancelar", "Cancelar"],
     "disclaimer": [
-        "비공식 도구입니다. Riot Games, Microsoft와 관계없으며 로그인 정보는 이 기기에만 저장됩니다.",
+        "비공식 도구 · Riot Games, Microsoft와 무관 · 로그인 정보는 이 기기에만 저장",
         "Unofficial tool · Not affiliated with Riot Games or Microsoft · Sessions stay on this device",
         "非公式ツール · Riot Games、Microsoft とは無関係 · セッションはこの端末にのみ保存",
         "非官方工具 · 与 Riot Games 和 Microsoft 无关 · 会话仅保存在本设备",
@@ -80,7 +80,7 @@ M = {
         "Note (laisser vide pour retirer)", "Nota (déjala vacía para quitarla)", "Nota (deixe em branco para remover)",
     ],
     "listEmpty": [
-        "계정을 저장하면 여기에 표시됩니다", "Saved accounts appear here", "保存したアカウントがここに表示されます", "保存的账号会显示在这里", "儲存的帳號會顯示在這裡",
+        "저장한 계정이 여기에 표시됨", "Saved accounts appear here", "保存したアカウントがここに表示されます", "保存的账号会显示在这里", "儲存的帳號會顯示在這裡",
         "Gespeicherte Konten erscheinen hier", "Les comptes enregistrés apparaissent ici", "Las cuentas guardadas aparecen aquí", "As contas salvas aparecem aqui",
     ],
     "count": ["$1개", "$1", "$1件", "$1 个", "$1 個", "$1", "$1", "$1", "$1"],
@@ -90,35 +90,35 @@ M = {
         "저장하지 않은 계정으로 로그인 중", "Signed in to an unsaved account", "現在 · 未保存のアカウント", "当前 · 未保存的账号", "目前 · 未儲存的帳號", "Jetzt · nicht gespeichertes Konto",
         "Actuel · compte non enregistré", "Ahora · cuenta sin guardar", "Agora · conta não salva",
     ],
-    "notLoggedIn": ["로그인하지 않았습니다", "Not signed in", "未ログイン", "未登录", "未登入", "Nicht angemeldet", "Non connecté", "Sin sesión iniciada", "Sem sessão iniciada"],
+    "notLoggedIn": ["로그인 안 됨", "Not signed in", "未ログイン", "未登录", "未登入", "Nicht angemeldet", "Non connecté", "Sin sesión iniciada", "Sem sessão iniciada"],
     "gpActive": ["Game Pass 활성", "Game Pass active", "Game Pass 有効", "Game Pass 已生效", "Game Pass 已生效", "Game Pass aktiv", "Game Pass actif", "Game Pass activo", "Game Pass ativo"],
     "xboxLinked": ["Xbox 연결됨", "Xbox linked", "Xbox 連携済み", "已关联 Xbox", "已連結 Xbox", "Xbox verknüpft", "Xbox lié", "Xbox vinculado", "Xbox vinculado"],
     "heroNoneTitle": [
-        "연결된 계정을 찾지 못했습니다", "No linked account found", "連携中のアカウントが見つかりません", "未找到已关联的账号", "找不到已連結的帳號", "Kein verknüpftes Konto gefunden",
+        "연결된 계정 없음", "No linked account found", "連携中のアカウントが見つかりません", "未找到已关联的账号", "找不到已連結的帳號", "Kein verknüpftes Konto gefunden",
         "Aucun compte lié trouvé", "No se encontró ninguna cuenta vinculada", "Nenhuma conta vinculada encontrada",
     ],
     "heroNoneBody": [
-        "오른쪽 위 새로고침 버튼을 눌러 전체 계정을 확인하십시오", "Use the refresh button at the top right to check all accounts",
+        "오른쪽 위 새로고침 버튼으로 전체 계정 확인", "Use the refresh button at the top right to check all accounts",
         "右上の更新ボタンですべてのアカウントを確認してください", "点击右上角的刷新按钮检查所有账号", "點擊右上角的重新整理按鈕檢查所有帳號",
         "Prüfe alle Konten mit der Aktualisieren-Schaltfläche oben rechts", "Utilisez le bouton d’actualisation en haut à droite pour vérifier tous les comptes",
         "Usa el botón de actualizar de arriba a la derecha para comprobar todas las cuentas", "Use o botão de atualizar no canto superior direito para verificar todas as contas",
     ],
     "heroEmptyTitle": [
-        "저장한 계정이 없습니다", "No saved accounts yet", "保存したアカウントはまだありません", "还没有保存的账号", "還沒有儲存的帳號", "Noch keine gespeicherten Konten",
+        "저장한 계정 없음", "No saved accounts yet", "保存したアカウントはまだありません", "还没有保存的账号", "還沒有儲存的帳號", "Noch keine gespeicherten Konten",
         "Aucun compte enregistré", "Aún no hay cuentas guardadas", "Ainda não há contas salvas",
     ],
     "heroEmptyBody": [
-        "[계정 추가]로 Riot에 로그인한 뒤 [현재 계정 저장]을 누르십시오", "Use [Add account] to sign in to Riot, then press [Save current]", "［アカウントを追加］で Riot にログインし、［アカウントを保存］を押してください",
+        "[계정 추가]로 Riot에 로그인한 뒤 [현재 계정 저장] 누르기", "Use [Add account] to sign in to Riot, then press [Save current]", "［アカウントを追加］で Riot にログインし、［アカウントを保存］を押してください",
         "通过［添加账号］登录 Riot，然后点击［保存当前账号］", "透過［新增帳號］登入 Riot，然後點擊［儲存目前帳號］", "Melde dich über [Konto hinzufügen] bei Riot an und klicke dann auf [Konto speichern]",
         "Connectez-vous à Riot avec [Ajouter un compte], puis cliquez sur [Enregistrer]", "Inicia sesión en Riot con [Añadir cuenta] y pulsa [Guardar cuenta]", "Entre na Riot com [Adicionar conta] e clique em [Salvar conta]",
     ],
     # ---- popup: redesigned Game Pass card and account rows ----
     "heroLinked": [
-        "Game Pass가 이 계정에 연결되어 있습니다", "Game Pass is linked here", "Game Pass はここに連携されています", "Game Pass 已关联到此账号", "Game Pass 已連結到此帳號",
+        "Game Pass 연결 계정", "Game Pass is linked here", "Game Pass はここに連携されています", "Game Pass 已关联到此账号", "Game Pass 已連結到此帳號",
         "Game Pass ist hier verknüpft", "Game Pass est lié ici", "Game Pass está vinculado aquí", "O Game Pass está vinculado aqui",
     ],
     "heroHint": [
-        "옮기려면 이 계정으로 전환한 뒤 Riot에서 연결을 해제하십시오", "To move it, switch to this account and unlink it on Riot", "移すには、このアカウントに切り替えて Riot で解除します",
+        "옮기려면 이 계정으로 전환 후 Riot에서 연결 해제", "To move it, switch to this account and unlink it on Riot", "移すには、このアカウントに切り替えて Riot で解除します",
         "要转移，请切换到此账号后在 Riot 解除关联", "要轉移，請切換到此帳號後在 Riot 解除連結", "Zum Verschieben zu diesem Konto wechseln und die Verknüpfung bei Riot lösen",
         "Pour le déplacer, passez sur ce compte puis déliez-le chez Riot", "Para moverlo, cambia a esta cuenta y desvincúlalo en Riot", "Para movê-lo, alterne para esta conta e desvincule na Riot",
     ],
@@ -126,14 +126,14 @@ M = {
     "heroManage": ["Riot에서 관리", "Manage on Riot", "Riot で管理", "在 Riot 管理", "在 Riot 管理", "Bei Riot verwalten", "Gérer chez Riot", "Gestionar en Riot", "Gerenciar na Riot"],
     "subNow": ["지금 로그인 중", "Signed in now", "ログイン中", "当前登录", "目前登入", "Gerade angemeldet", "Connecté", "Sesión actual", "Conectada agora"],
     "errExpiredLong": [
-        "세션이 만료되었습니다. 다시 로그인하십시오", "Session ended. Sign in again", "セッションが切れました。ログインし直してください", "会话已结束，请重新登录", "工作階段已結束，請重新登入",
+        "세션 만료 · 다시 로그인 필요", "Session ended. Sign in again", "セッションが切れました。ログインし直してください", "会话已结束，请重新登录", "工作階段已結束，請重新登入",
         "Sitzung beendet. Bitte neu anmelden", "Session terminée. Reconnectez-vous", "La sesión terminó. Vuelve a iniciar sesión", "A sessão terminou. Entre de novo",
     ],
     # ---- progress text ----
     "switching": ["전환 중…", "Switching…", "切り替え中…", "正在切换…", "正在切換…", "Wechsle…", "Changement…", "Cambiando…", "Alternando…"],
     "saving": ["저장 중…", "Saving…", "保存中…", "正在保存…", "正在儲存…", "Speichere…", "Enregistrement…", "Guardando…", "Salvando…"],
     "scanning": [
-        "전체 계정 확인 중… 팝업을 닫아도 계속 진행됩니다", "Checking all accounts… this continues even if you close the popup",
+        "전체 계정 확인 중… 팝업을 닫아도 계속 진행", "Checking all accounts… this continues even if you close the popup",
         "すべてのアカウントを確認中… ポップアップを閉じても続行します", "正在检查所有账号… 关闭弹窗也会继续", "正在檢查所有帳號… 關閉彈出視窗也會繼續",
         "Prüfe alle Konten… läuft weiter, auch wenn du das Popup schließt", "Vérification de tous les comptes… elle continue même si vous fermez la fenêtre",
         "Comprobando todas las cuentas… sigue aunque cierres la ventana", "Verificando todas as contas… continua mesmo se você fechar a janela",
@@ -142,32 +142,32 @@ M = {
     # ---- results (background.js returns these keys) ----
     "accountFallback": ["계정", "Account", "アカウント", "账号", "帳號", "Konto", "Compte", "Cuenta", "Conta"],
     "msgNotLoggedIn": [
-        "로그인 상태가 아닙니다. 먼저 Riot 계정에 로그인하십시오.", "You are not signed in. Sign in to a Riot account first.",
+        "로그인 상태 아님 · 먼저 Riot 계정에 로그인 필요", "You are not signed in. Sign in to a Riot account first.",
         "ログインしていません。先に Riot アカウントにログインしてください。", "尚未登录。请先登录 Riot 账号。", "尚未登入。請先登入 Riot 帳號。",
         "Du bist nicht angemeldet. Melde dich zuerst bei einem Riot-Konto an.", "Vous n’êtes pas connecté. Connectez-vous d’abord à un compte Riot.",
         "No has iniciado sesión. Inicia sesión primero en una cuenta de Riot.", "Você não está conectado. Entre primeiro em uma conta Riot.",
     ],
-    "msgSaved": ["$1 계정을 저장했습니다.", "Saved $1.", "$1 を保存しました。", "已保存 $1。", "已儲存 $1。", "$1 gespeichert.", "$1 enregistré.", "$1 guardada.", "$1 salva."],
+    "msgSaved": ["$1 저장 완료", "Saved $1.", "$1 を保存しました。", "已保存 $1。", "已儲存 $1。", "$1 gespeichert.", "$1 enregistré.", "$1 guardada.", "$1 salva."],
     "msgRefreshed": [
-        "$1 세션을 갱신했습니다.", "Refreshed the session for $1.", "$1 のセッションを更新しました。", "已更新 $1 的会话。", "已更新 $1 的工作階段。",
+        "$1 세션 갱신 완료", "Refreshed the session for $1.", "$1 のセッションを更新しました。", "已更新 $1 的会话。", "已更新 $1 的工作階段。",
         "Sitzung für $1 aktualisiert.", "Session de $1 actualisée.", "Sesión de $1 actualizada.", "Sessão de $1 atualizada.",
     ],
-    "msgNotFound": ["계정을 찾을 수 없습니다.", "Account not found.", "アカウントが見つかりません。", "找不到该账号。", "找不到該帳號。", "Konto nicht gefunden.", "Compte introuvable.", "No se encontró la cuenta.", "Conta não encontrada."],
+    "msgNotFound": ["계정을 찾을 수 없음", "Account not found.", "アカウントが見つかりません。", "找不到该账号。", "找不到該帳號。", "Konto nicht gefunden.", "Compte introuvable.", "No se encontró la cuenta.", "Conta não encontrada."],
     "msgSwitched": [
-        "$1 계정으로 전환했습니다.", "Switched to $1.", "$1 に切り替えました。", "已切换到 $1。", "已切換到 $1。", "Zu $1 gewechselt.", "Passage à $1 effectué.", "Has cambiado a $1.", "Você alternou para $1.",
+        "$1 계정으로 전환 완료", "Switched to $1.", "$1 に切り替えました。", "已切换到 $1。", "已切換到 $1。", "Zu $1 gewechselt.", "Passage à $1 effectué.", "Has cambiado a $1.", "Você alternou para $1.",
     ],
     "msgSwitchFailed": [
-        "$1: $2. 다시 로그인한 뒤 저장하십시오.", "$1: $2. Sign in again and save.", "$1: $2。ログインし直して保存してください。", "$1：$2。请重新登录后保存。", "$1：$2。請重新登入後儲存。",
+        "$1: $2 · 다시 로그인 후 저장 필요", "$1: $2. Sign in again and save.", "$1: $2。ログインし直して保存してください。", "$1：$2。请重新登录后保存。", "$1：$2。請重新登入後儲存。",
         "$1: $2. Melde dich erneut an und speichere.", "$1 : $2. Reconnectez-vous puis enregistrez.", "$1: $2. Vuelve a iniciar sesión y guarda.", "$1: $2. Entre de novo e salve.",
     ],
     "msgXboxLinked": ["Xbox 연결: $1", "Linked to Xbox: $1", "Xbox 連携: $1", "已关联 Xbox：$1", "已連結 Xbox：$1", "Mit Xbox verknüpft: $1", "Lié à Xbox : $1", "Vinculada a Xbox: $1", "Vinculada ao Xbox: $1"],
     "msgNoXbox": [
-        "Xbox에 연결된 계정이 없습니다.", "No account is linked to Xbox.", "Xbox に連携中のアカウントはありません。", "没有已关联 Xbox 的账号。", "沒有已連結 Xbox 的帳號。",
+        "Xbox에 연결된 계정 없음", "No account is linked to Xbox.", "Xbox に連携中のアカウントはありません。", "没有已关联 Xbox 的账号。", "沒有已連結 Xbox 的帳號。",
         "Kein Konto ist mit Xbox verknüpft.", "Aucun compte n’est lié à Xbox.", "Ninguna cuenta está vinculada a Xbox.", "Nenhuma conta está vinculada ao Xbox.",
     ],
     "msgFailedCount": ["확인 실패 $1개", "$1 failed to check", "確認失敗 $1件", "$1 个检查失败", "$1 個檢查失敗", "$1 nicht prüfbar", "$1 en échec", "$1 sin comprobar", "$1 com falha"],
     "msgNewLogin": [
-        "로그아웃 없이 세션을 비웠습니다. 추가할 계정으로 로그인하십시오.",
+        "세션 비움(로그아웃 아님) · 추가할 계정으로 로그인 필요",
         "Cleared the session without signing out. Sign in to the account you want to add.",
         "ログアウトせずにセッションを消去しました。追加するアカウントでログインしてください。",
         "已在不退出登录的情况下清空会话。请登录要添加的账号。",
@@ -179,9 +179,9 @@ M = {
     ],
     "msgError": ["오류: $1", "Error: $1", "エラー: $1", "错误：$1", "錯誤：$1", "Fehler: $1", "Erreur : $1", "Error: $1", "Erro: $1"],
     # ---- save on sign-in, confirmation page (saved.html) ----
-    "autoSaveLabel": ["로그인하면 자동으로 저장", "Save automatically when I sign in", "ログインしたら自動で保存", "登录后自动保存", "登入後自動儲存", "Beim Anmelden automatisch speichern", "Enregistrer automatiquement à la connexion", "Guardar automáticamente al iniciar sesión", "Salvar automaticamente ao entrar"],
+    "autoSaveLabel": ["로그인 시 자동 저장", "Save automatically when I sign in", "ログインしたら自動で保存", "登录后自动保存", "登入後自動儲存", "Beim Anmelden automatisch speichern", "Enregistrer automatiquement à la connexion", "Guardar automáticamente al iniciar sesión", "Salvar automaticamente ao entrar"],
     "heroEmptyBodyAuto": [
-        "[계정 추가]를 누르고 Riot에 로그인하면 자동으로 저장됩니다", "Use [Add account] to sign in to Riot and the account is saved automatically", "［アカウントを追加］で Riot にログインすると自動で保存されます",
+        "[계정 추가]로 Riot에 로그인하면 자동 저장", "Use [Add account] to sign in to Riot and the account is saved automatically", "［アカウントを追加］で Riot にログインすると自動で保存されます",
         "通过［添加账号］登录 Riot 后会自动保存", "透過［新增帳號］登入 Riot 後會自動儲存", "Melde dich über [Konto hinzufügen] bei Riot an, dann wird das Konto automatisch gespeichert",
         "Connectez-vous à Riot avec [Ajouter un compte] : le compte est enregistré automatiquement", "Inicia sesión en Riot con [Añadir cuenta] y la cuenta se guarda automáticamente", "Entre na Riot com [Adicionar conta] e a conta é salva automaticamente",
     ],
@@ -190,7 +190,7 @@ M = {
     "sessDays": ["$1일 뒤 만료", "Expires in $1 d", "あと$1日で期限切れ", "$1 天后过期", "$1 天後過期", "Läuft in $1 T. ab", "Expire dans $1 j", "Caduca en $1 d", "Expira em $1 d"],
     "sessToday": ["오늘 만료", "Expires today", "本日期限切れ", "今天过期", "今天過期", "Läuft heute ab", "Expire aujourd’hui", "Caduca hoy", "Expira hoje"],
     "sessDaysHint": [
-        "저장된 로그인이 곧 만료됩니다. 이 계정으로 한 번 전환하거나 전체 계정 확인을 하면 갱신됩니다.",
+        "저장된 로그인 곧 만료 · 이 계정으로 한 번 전환하거나 전체 계정 확인 시 갱신",
         "The saved sign-in expires soon. Switch to this account once, or run the check on all accounts, to renew it.",
         "保存したログインがまもなく期限切れになります。このアカウントに一度切り替えるか、すべてのアカウントを確認すると更新されます。",
         "保存的登录即将过期。切换到此账号一次，或检查所有账号，即可续期。",
@@ -202,7 +202,7 @@ M = {
     ],
     "sessTemp": ["임시 로그인", "Temporary sign-in", "一時ログイン", "临时登录", "臨時登入", "Temporäre Anmeldung", "Session temporaire", "Sesión temporal", "Sessão temporária"],
     "sessTempHint": [
-        "이 로그인은 만료일이 없는 임시 세션이라 오래 유지되지 않을 수 있습니다. Riot 로그인 화면에서 로그인 상태 유지를 체크하고 다시 로그인하면 더 오래 유지됩니다.",
+        "만료일이 없는 임시 세션이라 오래 유지되지 않을 수 있음 · Riot 로그인 화면에서 로그인 상태 유지를 체크하고 다시 로그인하면 더 오래 유지",
         "This sign-in is a temporary session with no expiry date and may not last long. Sign in again with \"Stay signed in\" checked on the Riot sign-in page to keep it longer.",
         "このログインは有効期限のない一時セッションのため、長く保持されない場合があります。Riot のログイン画面で「ログイン状態を保持」にチェックして再ログインすると長持ちします。",
         "此登录是没有到期日的临时会话，可能无法长期保持。在 Riot 登录页面勾选“保持登录状态”后重新登录，可保持更久。",
@@ -214,12 +214,12 @@ M = {
     ],
     # ---- result on the confirmation page, hint on the Riot sign-in page (hint.js) ----
     "hintStay": [
-        "이 항목을 체크하면 저장한 계정이 오래 유지됩니다.", "Tick this box and your saved account keeps working for a long time.", "この項目にチェックすると、保存したアカウントが長く使えます。",
+        "이 항목 체크 시 저장한 계정이 오래 유지됨", "Tick this box and your saved account keeps working for a long time.", "この項目にチェックすると、保存したアカウントが長く使えます。",
         "勾选此项，保存的账号可以长期使用。", "勾選此項，儲存的帳號可以長期使用。", "Kreuze dieses Feld an, dann funktioniert dein gespeichertes Konto lange.",
         "Cochez cette case : votre compte enregistré restera utilisable longtemps.", "Marca esta casilla y tu cuenta guardada seguirá funcionando mucho tiempo.", "Marque esta caixa e sua conta salva continuará funcionando por muito tempo.",
     ],
     "hintDone": [
-        "체크했습니다. 이제 로그인하면 계정이 오래 유지됩니다.", "Good. Sign in now and the account will last.", "OK です。このままログインすると長く使えます。", "好了！现在登录，账号即可长期保持。", "好了！現在登入，帳號即可長期保持。",
+        "체크 완료 · 이제 로그인하면 계정이 오래 유지됨", "Good. Sign in now and the account will last.", "OK です。このままログインすると長く使えます。", "好了！现在登录，账号即可长期保持。", "好了！現在登入，帳號即可長期保持。",
         "Gut. Melde dich jetzt an, dann hält das Konto lange.", "Parfait. Connectez-vous, le compte restera actif longtemps.", "Listo. Inicia sesión ahora y la cuenta durará.", "Pronto. Entre agora e a conta vai durar.",
     ],
     "hintClose": ["이 안내 다시 보지 않기", "Do not show this again", "今後表示しない", "不再显示", "不再顯示", "Nicht mehr anzeigen", "Ne plus afficher", "No volver a mostrar", "Não mostrar novamente"],

@@ -30,7 +30,7 @@
     "message": "취소"
   },
   "disclaimer": {
-    "message": "비공식 도구입니다. Riot Games, Microsoft와 관계없으며 로그인 정보는 이 기기에만 저장됩니다."
+    "message": "비공식 도구 · Riot Games, Microsoft와 무관 · 로그인 정보는 이 기기에만 저장"
   },
   "noInfo": {
     "message": "정보 없음"
@@ -75,7 +75,7 @@
     "message": "메모 (비우면 삭제)"
   },
   "listEmpty": {
-    "message": "계정을 저장하면 여기에 표시됩니다"
+    "message": "저장한 계정이 여기에 표시됨"
   },
   "count": {
     "message": "$1개"
@@ -87,7 +87,7 @@
     "message": "저장하지 않은 계정으로 로그인 중"
   },
   "notLoggedIn": {
-    "message": "로그인하지 않았습니다"
+    "message": "로그인 안 됨"
   },
   "gpActive": {
     "message": "Game Pass 활성"
@@ -96,22 +96,22 @@
     "message": "Xbox 연결됨"
   },
   "heroNoneTitle": {
-    "message": "연결된 계정을 찾지 못했습니다"
+    "message": "연결된 계정 없음"
   },
   "heroNoneBody": {
-    "message": "오른쪽 위 새로고침 버튼을 눌러 전체 계정을 확인하십시오"
+    "message": "오른쪽 위 새로고침 버튼으로 전체 계정 확인"
   },
   "heroEmptyTitle": {
-    "message": "저장한 계정이 없습니다"
+    "message": "저장한 계정 없음"
   },
   "heroEmptyBody": {
-    "message": "[계정 추가]로 Riot에 로그인한 뒤 [현재 계정 저장]을 누르십시오"
+    "message": "[계정 추가]로 Riot에 로그인한 뒤 [현재 계정 저장] 누르기"
   },
   "heroLinked": {
-    "message": "Game Pass가 이 계정에 연결되어 있습니다"
+    "message": "Game Pass 연결 계정"
   },
   "heroHint": {
-    "message": "옮기려면 이 계정으로 전환한 뒤 Riot에서 연결을 해제하십시오"
+    "message": "옮기려면 이 계정으로 전환 후 Riot에서 연결 해제"
   },
   "heroSwitch": {
     "message": "이 계정으로 전환"
@@ -123,7 +123,7 @@
     "message": "지금 로그인 중"
   },
   "errExpiredLong": {
-    "message": "세션이 만료되었습니다. 다시 로그인하십시오"
+    "message": "세션 만료 · 다시 로그인 필요"
   },
   "switching": {
     "message": "전환 중…"
@@ -132,7 +132,7 @@
     "message": "저장 중…"
   },
   "scanning": {
-    "message": "전체 계정 확인 중… 팝업을 닫아도 계속 진행됩니다"
+    "message": "전체 계정 확인 중… 팝업을 닫아도 계속 진행"
   },
   "progressScan": {
     "message": "확인 중… $1/$2"
@@ -141,43 +141,43 @@
     "message": "계정"
   },
   "msgNotLoggedIn": {
-    "message": "로그인 상태가 아닙니다. 먼저 Riot 계정에 로그인하십시오."
+    "message": "로그인 상태 아님 · 먼저 Riot 계정에 로그인 필요"
   },
   "msgSaved": {
-    "message": "$1 계정을 저장했습니다."
+    "message": "$1 저장 완료"
   },
   "msgRefreshed": {
-    "message": "$1 세션을 갱신했습니다."
+    "message": "$1 세션 갱신 완료"
   },
   "msgNotFound": {
-    "message": "계정을 찾을 수 없습니다."
+    "message": "계정을 찾을 수 없음"
   },
   "msgSwitched": {
-    "message": "$1 계정으로 전환했습니다."
+    "message": "$1 계정으로 전환 완료"
   },
   "msgSwitchFailed": {
-    "message": "$1: $2. 다시 로그인한 뒤 저장하십시오."
+    "message": "$1: $2 · 다시 로그인 후 저장 필요"
   },
   "msgXboxLinked": {
     "message": "Xbox 연결: $1"
   },
   "msgNoXbox": {
-    "message": "Xbox에 연결된 계정이 없습니다."
+    "message": "Xbox에 연결된 계정 없음"
   },
   "msgFailedCount": {
     "message": "확인 실패 $1개"
   },
   "msgNewLogin": {
-    "message": "로그아웃 없이 세션을 비웠습니다. 추가할 계정으로 로그인하십시오."
+    "message": "세션 비움(로그아웃 아님) · 추가할 계정으로 로그인 필요"
   },
   "msgError": {
     "message": "오류: $1"
   },
   "autoSaveLabel": {
-    "message": "로그인하면 자동으로 저장"
+    "message": "로그인 시 자동 저장"
   },
   "heroEmptyBodyAuto": {
-    "message": "[계정 추가]를 누르고 Riot에 로그인하면 자동으로 저장됩니다"
+    "message": "[계정 추가]로 Riot에 로그인하면 자동 저장"
   },
   "savedCount": {
     "message": "저장한 계정 $1개"
@@ -189,19 +189,19 @@
     "message": "오늘 만료"
   },
   "sessDaysHint": {
-    "message": "저장된 로그인이 곧 만료됩니다. 이 계정으로 한 번 전환하거나 전체 계정 확인을 하면 갱신됩니다."
+    "message": "저장된 로그인 곧 만료 · 이 계정으로 한 번 전환하거나 전체 계정 확인 시 갱신"
   },
   "sessTemp": {
     "message": "임시 로그인"
   },
   "sessTempHint": {
-    "message": "이 로그인은 만료일이 없는 임시 세션이라 오래 유지되지 않을 수 있습니다. Riot 로그인 화면에서 로그인 상태 유지를 체크하고 다시 로그인하면 더 오래 유지됩니다."
+    "message": "만료일이 없는 임시 세션이라 오래 유지되지 않을 수 있음 · Riot 로그인 화면에서 로그인 상태 유지를 체크하고 다시 로그인하면 더 오래 유지"
   },
   "hintStay": {
-    "message": "이 항목을 체크하면 저장한 계정이 오래 유지됩니다."
+    "message": "이 항목 체크 시 저장한 계정이 오래 유지됨"
   },
   "hintDone": {
-    "message": "체크했습니다. 이제 로그인하면 계정이 오래 유지됩니다."
+    "message": "체크 완료 · 이제 로그인하면 계정이 오래 유지됨"
   },
   "hintClose": {
     "message": "이 안내 다시 보지 않기"

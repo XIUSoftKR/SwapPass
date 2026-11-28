@@ -10,7 +10,7 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
   one blue button for the main action, Phosphor icons and a light theme that follows the system.
 - The Game Pass card now has its own "Switch to it" button and a link to the Riot account page, with a line on how to move the link.
 - An account's state (signed in now, session ended) is written on its second line; only Game Pass keeps a chip.
-- Korean text uses the formal polite style (합니다체).
+- Korean text uses short noun-ending phrases (명사형) instead of full sentences.
 - The "Stay signed in" hint on Riot's sign-in page uses the same design.
 
 ## [1.0.0] - 2026-11-28
