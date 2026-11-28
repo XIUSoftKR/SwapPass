@@ -1,0 +1,35 @@
+name: "Sugestão de recurso (Português (Brasil))"
+description: "Sugira uma melhoria"
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O SwapPass tem um único propósito: gerenciar a qual conta Riot um Xbox Game Pass está vinculado.
+        Suporte a outros sites, automação do jogo, novas permissões de host, análise e anúncios estão fora do escopo.
+  - type: textarea
+    id: problem
+    attributes:
+      label: "O problema"
+      description: "O que você está tentando fazer e o que atrapalha hoje?"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "O que você gostaria"
+      description: "Descreva o comportamento, não a implementação. Um esboço ou uma captura de tela ajuda."
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternativas que você considerou"
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: "Escopo"
+      options:
+        - label: "Isto não precisa de nenhuma permissão nova nem de acesso a sites além de riotgames.com"
+        - label: "Eu gostaria de trabalhar nisto por conta própria"

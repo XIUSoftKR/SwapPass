@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../../extension/icons/icon128.png" width="96" height="96" alt="SwapPass">
+<img src="../../../extension/icons/icon128.png" width="96" height="96" alt="SwapPass">
 
 # SwapPass
 
@@ -8,11 +8,11 @@
 
 Game Pass が連携されているアカウントを見つけ、ログアウトせずに Riot アカウントを切り替えて連携を移せるようにします。
 
-[English](../../README.md) · [한국어](README.ko.md) · **日本語** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
+[English](../../../README.md) · [한국어](../ko/README.md) · **日本語** · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Português (Brasil)](../pt-BR/README.md)
 
 [ウェブサイト](https://swappass.xiu.kr/ja/) · [プライバシーポリシー](https://swappass.xiu.kr/ja/privacy/) · [バグを報告](https://github.com/XIUSoftKR/SwapPass/issues/new/choose)
 
-<img src="../images/hero.png" width="820" alt="SwapPass のポップアップ: 一番上に Game Pass 連携中のアカウント、その下に保存した Riot アカウントの一覧">
+<img src="../../images/hero.png" width="820" alt="SwapPass のポップアップ: 一番上に Game Pass 連携中のアカウント、その下に保存した Riot アカウントの一覧">
 
 </div>
 
@@ -62,15 +62,15 @@ Xbox Game Pass の特典は Riot アカウント 1 つにしか連携できま�
 - 保存されたログイン情報は**暗号化されません**。このブラウザのプロファイルを使える人はそのアカウントを使えるため、共用のコンピューターでは SwapPass を使わないでください。
 - Riot のサイトで直接ログアウトすると、そのアカウントの保存データは使えなくなります。アカウントの切り替えは SwapPass で行ってください。
 
-ポリシーの全文は [swappass.xiu.kr/privacy](https://swappass.xiu.kr/ja/privacy/) にあります。脆弱性の報告は [SECURITY.md](../../SECURITY.md) をご覧ください。
+ポリシーの全文は [swappass.xiu.kr/privacy](https://swappass.xiu.kr/ja/privacy/) にあります。脆弱性の報告は [SECURITY.md](SECURITY.md) をご覧ください。
 
 ## 開発とコントリビュート
 
-仕組み、各権限の理由、開発方法は[英語の README](../../README.md)に、コントリビュートの方法は [CONTRIBUTING.md](../../CONTRIBUTING.md) にあります（英語）。この翻訳が英語版と異なる場合は英語版が基準です。
+仕組み、各権限の理由、開発方法は[英語の README](../../../README.md)に、コントリビュートの方法は [CONTRIBUTING.md](CONTRIBUTING.md) にあります。この翻訳が英語版と異なる場合は英語版が基準です。
 
 ## ライセンス
 
-コードは [MIT ライセンス](../../LICENSE)で公開しています。SwapPass と XIUSoft の名称・ロゴ、マスコットのイラストは対象外です。
+コードは [MIT ライセンス](../../../LICENSE)で公開しています。SwapPass と XIUSoft の名称・ロゴ、マスコットのイラストは対象外です。
 
 <div align="center">
 <sub>制作 <a href="https://xiu.kr/ja/">XIUSoft</a></sub>

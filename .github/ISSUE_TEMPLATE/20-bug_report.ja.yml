@@ -1,0 +1,88 @@
+name: "バグ報告 (日本語)"
+description: "期待どおりに動作しないことがある"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ご報告ありがとうございます。**Cookie、セッションの値、パスワードは絶対に貼り付けないでください。**
+        公開したくない Riot ID は、ぼかすか一部を省略してください。
+  - type: textarea
+    id: what
+    attributes:
+      label: "何が起きたか"
+      description: "何をしたか、何を期待したか、実際にはどうなったかを書いてください。"
+      placeholder: "保存したアカウントをクリックしました。そのアカウントに切り替わると思いましたが、お知らせに「セッション切れ」と表示されました。"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "再現手順"
+      placeholder: |
+        1. アカウントを 2 つ保存する
+        2. 2 つ目をクリックする
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "発生箇所"
+      options:
+        - "アカウントの保存"
+        - "ログイン時の自動保存"
+        - "アカウントの切り替え"
+        - "すべてのアカウントを確認 / Game Pass の状態"
+        - "アカウントの詳細（Riot ID、国旗）"
+        - "ページ上のお知らせ、「ログイン状態を保持」の案内"
+        - "ポップアップのレイアウトや文言"
+        - "その他"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "SwapPass のバージョン"
+      description: "chrome://extensions の SwapPass のカードに表示されています"
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: "インストール元"
+      options:
+        - "Chrome ウェブストア"
+        - "リリースの zip からパッケージ化されていない拡張機能として読み込み"
+        - "クローンからパッケージ化されていない拡張機能として読み込み"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: "ブラウザと OS"
+      placeholder: "Chrome 131、Windows 11"
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: "ブラウザの言語"
+      placeholder: "日本語"
+  - type: textarea
+    id: errors
+    attributes:
+      label: "エラー"
+      description: "chrome://extensions の SwapPass のカード（「エラー」ボタン）または Service Worker のコンソールにエラーが出ている場合は、ここに貼り付けてください。その前に、トークンや Cookie の値と思われるものはすべて削除してください。"
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "送信する前に"
+      options:
+        - label: "既存の Issue を検索し、重複していないことを確認しました"
+          required: true
+        - label: "この報告には Cookie、セッションの値、パスワードが含まれていません"
+          required: true

@@ -1,0 +1,217 @@
+{
+ "readme": {
+  "tag": "管理 Riot 账号的 Xbox Game Pass 关联。",
+  "lead": "找出已关联 Game Pass 的账号，并且无需退出登录即可切换 Riot 账号，方便转移关联。",
+  "links": [
+   "网站",
+   "隐私政策",
+   "报告问题"
+  ],
+  "hero_alt": "SwapPass 弹出窗口：最上方是已关联 Game Pass 的账号，下方是已保存的 Riot 账号列表",
+  "note": "SwapPass 是非官方工具，与 Riot Games 和 Microsoft 没有关联，也未获得其认可或赞助。",
+  "why_h": "为什么需要它",
+  "why_p": "Xbox Game Pass 权益只能关联一个 Riot 账号。如果您有多个账号，每次转移关联都要退出登录、登录已关联的账号并解除关联、再次退出、登录另一个账号再关联。SwapPass 省去了其中的退出和登录步骤。",
+  "steps": [
+   "显示已保存的账号中当前关联了 Game Pass 的那一个。",
+   "点击一次即可切换到该账号，然后由您在 Riot 账号页面解除关联。",
+   "再点击一次切换到要关联的账号，在那里进行关联。"
+  ],
+  "why_end": "关联和解除关联由您本人在 [account.riotgames.com](https://account.riotgames.com/) 完成。SwapPass 不会自行更改关联。",
+  "feat_h": "功能",
+  "feats": [
+   [
+    "查找已关联的账号",
+    "检查所有已保存的账号，把关联了 Game Pass 的账号显示在最上方。"
+   ],
+   [
+    "一键切换",
+    "无需退出，也无需重新登录。已打开的 Riot 标签页会以新账号重新加载。"
+   ],
+   [
+    "登录时自动保存",
+    "登录 Riot 后账号会被保存，并在您正在查看的页面上显示通知。可以关闭。"
+   ],
+   [
+    "帮助获得长期有效的登录",
+    "只有勾选“保持登录状态”，Riot 才会长期保持登录。SwapPass 会在登录页面提示该复选框，并标记以临时登录保存的账号。"
+   ],
+   [
+    "醒目的结果通知",
+    "保存、切换和检查的结果显示在您正在查看的页面顶部，而不是弹出窗口里。"
+   ],
+   [
+    "账号再多也一目了然",
+    "列表放不下时每个账号只占一行，从 10 个账号起会出现搜索框。显示 Riot ID、用户名、国旗、Game Pass 状态和备注。"
+   ],
+   [
+    "浅色和深色主题，9 种语言",
+    "韩语、英语、日语、简体中文、繁体中文、德语、法语、西班牙语、葡萄牙语（巴西）。"
+   ]
+  ],
+  "inst_h": "安装",
+  "store_h": "Chrome 应用商店",
+  "store_p": "商品详情正在审核中。发布后会在这里添加链接。",
+  "src_h": "从源代码安装",
+  "src": [
+   "从[最新发布版本](https://github.com/XIUSoftKR/SwapPass/releases/latest)下载 `SwapPass-<版本>.zip` 并解压，或克隆本仓库。",
+   "打开 `chrome://extensions`，开启**开发者模式**。",
+   "点击**加载已解压的扩展程序**，选择解压后的文件夹（如果是克隆的，选择 `extension/` 文件夹）。"
+  ],
+  "src_note": "这样安装的扩展与从 Chrome 应用商店安装的是两个不同的扩展，不共享已保存的账号。",
+  "priv_h": "隐私与安全",
+  "priv": [
+   "登录 Cookie 和账号信息**仅保存在此浏览器中**（`chrome.storage.local`），不会发送给 XIUSoft 或任何其他人。",
+   "扩展程序**只与 `*.riotgames.com` 通信**。没有广告、分析工具或远程代码。",
+   "在 Riot 登录页面，扩展只会在“保持登录状态”旁显示提示。它**不会读取或更改**您输入的内容，也不会替您勾选复选框。",
+   "结果通知绘制在您正在查看的页面上：Riot 页面，以及在其他网站上仅当您在该标签页打开过弹出窗口之后。脚本只绘制通知，**不读取页面内容**。",
+   "已保存的登录信息**未加密**。能使用此浏览器个人资料的人都能使用这些账号，因此请勿在共用电脑上使用 SwapPass。",
+   "在 Riot 网站上直接退出登录会使该账号的保存副本失效。请使用 SwapPass 切换账号。"
+  ],
+  "policy": "完整政策见 [swappass.xiu.kr/privacy]({site}privacy/)。报告漏洞请参阅 [SECURITY.md](SECURITY.md)。",
+  "more_h": "开发与贡献",
+  "more": "工作原理、各项权限的用途和开发方法见[英文 README](../../../README.md)，贡献方法见 [CONTRIBUTING.md](CONTRIBUTING.md)。本译文与英文版不一致时，以英文版为准。",
+  "lic_h": "许可证",
+  "lic": "代码以 [MIT 许可证](../../../LICENSE)发布。SwapPass 和 XIUSoft 的名称、标志以及吉祥物图画不在其范围内。",
+  "made": "制作"
+ },
+ "issue": {
+  "bug": {
+   "name": "错误报告",
+   "description": "某项功能没有按预期工作",
+   "intro": "感谢您的报告。**请勿在此粘贴 Cookie、会话值或密码。**\n不想公开的 Riot ID 请打码或缩写。",
+   "what_label": "发生了什么",
+   "what_desc": "您做了什么、预期的结果是什么，以及实际看到了什么。",
+   "what_placeholder": "我点击了一个已保存的账号。本应切换到该账号，但通知显示“会话已过期”。",
+   "steps_label": "重现步骤",
+   "steps_placeholder": "1. 保存两个账号\n2. 点击第二个账号\n3. ...",
+   "area_label": "出现位置",
+   "area_options": [
+    "保存账号",
+    "登录时自动保存",
+    "切换账号",
+    "检查所有账号 / Game Pass 状态",
+    "账号详情（Riot ID、国旗）",
+    "页面上的通知、“保持登录状态”提示",
+    "弹出窗口的布局或文字",
+    "其他"
+   ],
+   "version_label": "SwapPass 版本",
+   "version_desc": "显示在 chrome://extensions 的 SwapPass 卡片上",
+   "source_label": "安装来源",
+   "source_options": [
+    "Chrome 应用商店",
+    "从发布版本的 zip 加载已解压的扩展程序",
+    "从克隆的仓库加载已解压的扩展程序"
+   ],
+   "browser_label": "浏览器和操作系统",
+   "browser_placeholder": "Windows 11 上的 Chrome 131",
+   "language_label": "浏览器语言",
+   "language_placeholder": "简体中文",
+   "errors_label": "错误",
+   "errors_desc": "如果 chrome://extensions 的 SwapPass 卡片上（“错误”按钮）或 Service Worker 控制台中有错误，请粘贴到这里。请先删除任何看起来像令牌或 Cookie 值的内容。",
+   "checks_label": "提交之前",
+   "check_duplicate": "我已搜索现有 issue，这不是重复报告",
+   "check_secrets": "此报告不包含 Cookie、会话值或密码"
+  },
+  "feature": {
+   "name": "功能请求",
+   "description": "提出改进建议",
+   "intro": "SwapPass 只有一个用途：管理 Xbox Game Pass 关联到哪个 Riot 账号。\n对其他网站的支持、游戏操作自动化、新的主机权限、分析工具和广告都不在范围内。",
+   "problem_label": "问题",
+   "problem_desc": "您想做什么？目前是什么妨碍了您？",
+   "idea_label": "您希望的改进",
+   "idea_desc": "请描述行为，而不是实现方式。附上草图或截图会有帮助。",
+   "alternatives_label": "您考虑过的替代方案",
+   "scope_label": "范围",
+   "scope_permission": "这不需要新的权限，也不需要访问 riotgames.com 以外的网站",
+   "scope_self": "我愿意自己来实现"
+  }
+ },
+ "docs": {
+  "english_is_source": "本文为译文。如与[英文版]({en})不一致，以英文版为准。",
+  "security": {
+   "title": "安全政策",
+   "intro": "SwapPass 会在浏览器中保存 Riot 登录 Cookie，因此我们会认真对待安全报告。",
+   "report_h": "报告漏洞",
+   "report_no_issue": "请**不要**为安全问题创建公开的 issue。",
+   "report_email": "请发送邮件至 **contact@xiu.kr**，主题写 `SwapPass security`，或者",
+   "report_github": "使用 GitHub 的[私密漏洞报告](https://github.com/XIUSoftKR/SwapPass/security/advisories/new)。",
+   "report_include": "请写明扩展程序版本、浏览器版本、您观察到的现象，并尽可能附上重现步骤。请勿在报告中包含真实的 Cookie、会话值或账号凭据。",
+   "report_reply": "您会在 7 天内收到首次回复。修复发布后，除非您另有要求，否则会在更新日志中对报告者致谢。",
+   "supported_h": "支持的版本",
+   "supported_p": "仅支持在 Chrome 应用商店和本仓库中发布的最新版本。",
+   "design_h": "关于设计需要了解的事项",
+   "design": [
+    "已保存的会话存放在设备上的 `chrome.storage.local` 中。它们**未加密**：任何能访问该浏览器个人资料的人都可以使用它们。请勿在共用电脑上使用 SwapPass。",
+    "扩展程序只拥有对 `*.riotgames.com` 的主机访问权限，不会向任何其他来源发出请求。",
+    "Riot 登录页面上的内容脚本（`extension/hint.js`）只会找到“保持登录状态”复选框，并在其旁边绘制一个气泡。它不读取表单字段，不更改页面自身的元素，也不发送任何内容。",
+    "`extension/notice.js` 只根据 `chrome.storage.local` 中的一个值绘制 SwapPass 自己的通知气泡。它不读取页面。它在 Riot 页面上运行，并通过 `activeTab` 在用户打开弹出窗口的标签页上运行；扩展程序对其他网站没有常驻访问权限。",
+    "没有远程代码，没有分析工具，也没有服务器组件。"
+   ]
+  },
+  "conduct": {
+   "title": "行为准则",
+   "follows": "本项目遵循 [Contributor Covenant 2.1 版](https://www.contributor-covenant.org/version/2/1/code_of_conduct/)。",
+   "in_short": "简而言之：",
+   "items": [
+    "相互尊重，并假定他人出于善意。批评想法和代码，而不是人。",
+    "不得骚扰、歧视、进行人身攻击，也不得使用带有性意味的语言或图像。",
+    "讨论请围绕主题：SwapPass、它的代码和它的用户。",
+    "请勿发布他人的隐私信息，也绝不要发布会话 Cookie 或账号凭据，无论是您自己的还是别人的。"
+   ],
+   "report_h": "举报",
+   "report_p": "请将不可接受的行为举报至 **contact@xiu.kr**。举报会被保密处理。维护者可以编辑或删除违反这些规则的评论、提交、issue 和拉取请求，并可以屏蔽屡次违规的贡献者。"
+  },
+  "contributing": {
+   "title": "为 SwapPass 做贡献",
+   "intro": "感谢您抽出时间。这是一个小项目，所以流程很简单。issue 和拉取请求可以用您自己的语言撰写；代码、注释和提交信息使用英文。",
+   "before_h": "开始之前",
+   "before": [
+    "**错误和想法**：除小修复以外的任何改动，请先创建 [issue](https://github.com/XIUSoftKR/SwapPass/issues/new/choose)，以便我们就方向达成一致。",
+    "**安全问题**：请勿创建 issue。请遵循[安全政策](SECURITY.md)。",
+    "**请勿在 issue、拉取请求或截图中分享真实的 Cookie、会话值或账号凭据。**不想公开的 Riot ID 请打码。"
+   ],
+   "fits_h": "适合本项目的改动",
+   "fits_p": "SwapPass 只有一个用途：管理 Xbox Game Pass 关联到哪个 Riot 账号。适合的改动：",
+   "fits": [
+    "对切换、保存和“检查所有账号”的修复",
+    "应对 Riot 账号网站的变化",
+    "翻译更正",
+    "无障碍和小的界面改进"
+   ],
+   "out_p": "不在范围内的改动：",
+   "out": [
+    "任何对游戏操作、游戏客户端或 Riot 登录表单进行自动化的内容",
+    "新的主机权限、远程代码、分析工具或广告",
+    "对其他网站的支持"
+   ],
+   "setup_h": "环境设置",
+   "setup_p": "除了 Node.js 和 Python 3 之外，不需要安装任何东西。",
+   "setup": [
+    "Fork 并克隆仓库。",
+    "打开 `chrome://extensions`，开启**开发者模式**，点击**加载已解压的扩展程序**，然后选择 `extension/` 文件夹。",
+    "每次修改后，按 SwapPass 卡片上的重新加载按钮。"
+   ],
+   "change_h": "进行修改",
+   "change": [
+    "**文本**：所有面向用户的字符串都在 `scripts/build-locales.py` 中，每条消息一行，共九个条目。请编辑该表格并运行 `python3 scripts/build-locales.py`。请勿手动编辑 `extension/_locales/`。",
+    "**文档**：翻译后的文档和 issue 表单由 `python3 scripts/build-docs.py` 根据 `docs/i18n/strings/` 生成。请编辑字符串，而不是生成的文件。",
+    "**风格**：纯 JavaScript，没有构建步骤，没有依赖项。请遵循您所修改之处周围的代码风格。",
+    "**权限**：添加权限或主机的拉取请求必须说明为什么范围更小的方案行不通。",
+    "**检查**：推送之前请运行 `sh scripts/check.sh`。CI 运行的是同一个脚本。请在拉取请求中说明您在真实浏览器中试过什么。"
+   ],
+   "commit_h": "提交信息",
+   "commit_p": "提交遵循 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)：`type(scope): summary`，使用英文、小写、祈使语气，最多约 72 个字符。类型：`feat`、`fix`、`docs`、`style`、`refactor`、`test`、`build`、`ci`、`chore`。示例：`fix(session): restore the renewed cookie after a check`。",
+   "pr_h": "拉取请求",
+   "pr": [
+    "每个拉取请求只包含一个主题。",
+    "标题请写得像提交信息；它会成为合并提交。",
+    "请填写模板。凡是看得见的改动，附上截图会有帮助。",
+    "对于用户可见的改动，请在 `CHANGELOG.md` 的“Unreleased”下添加一行。",
+    "请保持 `extension/manifest.json` 中的版本不变；维护者会在发布时修改它。"
+   ],
+   "license_h": "许可证",
+   "license_p": "参与贡献即表示您同意您的贡献以 [MIT 许可证](../../../LICENSE)发布。"
+  }
+ }
+}

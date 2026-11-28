@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../../extension/icons/icon128.png" width="96" height="96" alt="SwapPass">
+<img src="../../../extension/icons/icon128.png" width="96" height="96" alt="SwapPass">
 
 # SwapPass
 
@@ -8,11 +8,11 @@
 
 Game Pass가 연결된 계정을 찾아 주고, 로그아웃 없이 Riot 계정을 바꿔 연결을 옮길 수 있게 해 줍니다.
 
-[English](../../README.md) · **한국어** · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
+[English](../../../README.md) · **한국어** · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Português (Brasil)](../pt-BR/README.md)
 
 [웹사이트](https://swappass.xiu.kr/) · [개인정보처리방침](https://swappass.xiu.kr/privacy/) · [버그 신고](https://github.com/XIUSoftKR/SwapPass/issues/new/choose)
 
-<img src="../images/hero.png" width="820" alt="SwapPass 팝업: 맨 위에 Game Pass가 연결된 계정, 그 아래에 저장한 Riot 계정 목록">
+<img src="../../images/hero.png" width="820" alt="SwapPass 팝업: 맨 위에 Game Pass가 연결된 계정, 그 아래에 저장한 Riot 계정 목록">
 
 </div>
 
@@ -62,15 +62,15 @@ Xbox Game Pass 혜택은 Riot 계정 하나에만 연결할 수 있습니다. �
 - 저장된 로그인 정보는 **암호화되지 않습니다**. 이 브라우저 프로필을 쓸 수 있는 사람은 그 계정을 쓸 수 있으니, 여러 사람이 쓰는 컴퓨터에서는 SwapPass를 쓰지 마십시오.
 - Riot 사이트에서 직접 로그아웃하면 그 계정의 저장본은 쓸 수 없게 됩니다. 계정은 SwapPass로 바꾸십시오.
 
-전체 방침은 [swappass.xiu.kr/privacy](https://swappass.xiu.kr/privacy/)에 있습니다. 취약점 신고는 [SECURITY.md](../../SECURITY.md)를 보십시오.
+전체 방침은 [swappass.xiu.kr/privacy](https://swappass.xiu.kr/privacy/)에 있습니다. 취약점 신고는 [SECURITY.md](SECURITY.md)를 보십시오.
 
 ## 개발과 기여
 
-동작 방식, 권한별 이유, 개발 방법은 [영어 README](../../README.md)에, 기여 방법은 [CONTRIBUTING.md](../../CONTRIBUTING.md)에 있습니다(영어). 이 번역이 영어본과 다르면 영어본이 기준입니다.
+동작 방식, 권한별 이유, 개발 방법은 [영어 README](../../../README.md)에, 기여 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)에 있습니다. 이 번역이 영어본과 다르면 영어본이 기준입니다.
 
 ## 라이선스
 
-코드는 [MIT 라이선스](../../LICENSE)로 공개합니다. SwapPass와 XIUSoft의 이름·로고, 마스코트 그림은 여기에 포함되지 않습니다.
+코드는 [MIT 라이선스](../../../LICENSE)로 공개합니다. SwapPass와 XIUSoft의 이름·로고, 마스코트 그림은 여기에 포함되지 않습니다.
 
 <div align="center">
 <sub>만든 곳 <a href="https://xiu.kr/">XIUSoft</a></sub>

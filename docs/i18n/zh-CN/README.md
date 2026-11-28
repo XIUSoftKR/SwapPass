@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../../extension/icons/icon128.png" width="96" height="96" alt="SwapPass">
+<img src="../../../extension/icons/icon128.png" width="96" height="96" alt="SwapPass">
 
 # SwapPass
 
@@ -8,11 +8,11 @@
 
 找出已关联 Game Pass 的账号，并且无需退出登录即可切换 Riot 账号，方便转移关联。
 
-[English](../../README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
+[English](../../../README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · **简体中文** · [繁體中文](../zh-TW/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Português (Brasil)](../pt-BR/README.md)
 
 [网站](https://swappass.xiu.kr/zh-hans/) · [隐私政策](https://swappass.xiu.kr/zh-hans/privacy/) · [报告问题](https://github.com/XIUSoftKR/SwapPass/issues/new/choose)
 
-<img src="../images/hero.png" width="820" alt="SwapPass 弹出窗口：最上方是已关联 Game Pass 的账号，下方是已保存的 Riot 账号列表">
+<img src="../../images/hero.png" width="820" alt="SwapPass 弹出窗口：最上方是已关联 Game Pass 的账号，下方是已保存的 Riot 账号列表">
 
 </div>
 
@@ -62,15 +62,15 @@ Xbox Game Pass 权益只能关联一个 Riot 账号。如果您有多个账号�
 - 已保存的登录信息**未加密**。能使用此浏览器个人资料的人都能使用这些账号，因此请勿在共用电脑上使用 SwapPass。
 - 在 Riot 网站上直接退出登录会使该账号的保存副本失效。请使用 SwapPass 切换账号。
 
-完整政策见 [swappass.xiu.kr/privacy](https://swappass.xiu.kr/zh-hans/privacy/)。报告漏洞请参阅 [SECURITY.md](../../SECURITY.md)。
+完整政策见 [swappass.xiu.kr/privacy](https://swappass.xiu.kr/zh-hans/privacy/)。报告漏洞请参阅 [SECURITY.md](SECURITY.md)。
 
 ## 开发与贡献
 
-工作原理、各项权限的用途和开发方法见[英文 README](../../README.md)，贡献方法见 [CONTRIBUTING.md](../../CONTRIBUTING.md)（英文）。本译文与英文版不一致时，以英文版为准。
+工作原理、各项权限的用途和开发方法见[英文 README](../../../README.md)，贡献方法见 [CONTRIBUTING.md](CONTRIBUTING.md)。本译文与英文版不一致时，以英文版为准。
 
 ## 许可证
 
-代码以 [MIT 许可证](../../LICENSE)发布。SwapPass 和 XIUSoft 的名称、标志以及吉祥物图画不在其范围内。
+代码以 [MIT 许可证](../../../LICENSE)发布。SwapPass 和 XIUSoft 的名称、标志以及吉祥物图画不在其范围内。
 
 <div align="center">
 <sub>制作 <a href="https://xiu.kr/zh-hans/">XIUSoft</a></sub>

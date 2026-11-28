@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../../extension/icons/icon128.png" width="96" height="96" alt="SwapPass">
+<img src="../../../extension/icons/icon128.png" width="96" height="96" alt="SwapPass">
 
 # SwapPass
 
@@ -8,11 +8,11 @@
 
 Findet das Konto, mit dem dein Game Pass verknüpft ist, und wechselt ohne Abmelden zwischen Riot-Konten, damit du die Verknüpfung umziehen kannst.
 
-[English](../../README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **Deutsch** · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
+[English](../../../README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · **Deutsch** · [Français](../fr/README.md) · [Español](../es/README.md) · [Português (Brasil)](../pt-BR/README.md)
 
 [Website](https://swappass.xiu.kr/de/) · [Datenschutzerklärung](https://swappass.xiu.kr/de/privacy/) · [Fehler melden](https://github.com/XIUSoftKR/SwapPass/issues/new/choose)
 
-<img src="../images/hero.png" width="820" alt="Das SwapPass-Popup: oben das mit Game Pass verknüpfte Konto, darunter die Liste der gespeicherten Riot-Konten">
+<img src="../../images/hero.png" width="820" alt="Das SwapPass-Popup: oben das mit Game Pass verknüpfte Konto, darunter die Liste der gespeicherten Riot-Konten">
 
 </div>
 
@@ -62,15 +62,15 @@ Eine so installierte Erweiterung und eine aus dem Chrome Web Store sind getrennt
 - Gespeicherte Sitzungen sind **nicht verschlüsselt**. Wer dein Browserprofil nutzen kann, kann sie verwenden. Nutze SwapPass daher nicht auf einem gemeinsam genutzten Computer.
 - Wenn du dich auf der Riot-Website abmeldest, wird die gespeicherte Kopie dieses Kontos ungültig. Wechsle Konten stattdessen mit SwapPass.
 
-Die vollständige Erklärung steht unter [swappass.xiu.kr/privacy](https://swappass.xiu.kr/de/privacy/). Sicherheitslücken meldest du wie in [SECURITY.md](../../SECURITY.md) beschrieben.
+Die vollständige Erklärung steht unter [swappass.xiu.kr/privacy](https://swappass.xiu.kr/de/privacy/). Sicherheitslücken meldest du wie in [SECURITY.md](SECURITY.md) beschrieben.
 
 ## Entwicklung und Mitarbeit
 
-Funktionsweise, Gründe für die Berechtigungen und Entwicklung stehen im [englischen README](../../README.md), Hinweise zur Mitarbeit in [CONTRIBUTING.md](../../CONTRIBUTING.md) (Englisch). Weicht diese Übersetzung vom englischen Text ab, gilt der englische.
+Funktionsweise, Gründe für die Berechtigungen und Entwicklung stehen im [englischen README](../../../README.md), Hinweise zur Mitarbeit in [CONTRIBUTING.md](CONTRIBUTING.md). Weicht diese Übersetzung vom englischen Text ab, gilt der englische.
 
 ## Lizenz
 
-Der Code steht unter der [MIT-Lizenz](../../LICENSE). Die Namen und Logos von SwapPass und XIUSoft sowie die Maskottchen-Grafik sind davon ausgenommen.
+Der Code steht unter der [MIT-Lizenz](../../../LICENSE). Die Namen und Logos von SwapPass und XIUSoft sowie die Maskottchen-Grafik sind davon ausgenommen.
 
 <div align="center">
 <sub>Entwickelt von <a href="https://xiu.kr/de/">XIUSoft</a></sub>

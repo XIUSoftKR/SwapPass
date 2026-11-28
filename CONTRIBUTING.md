@@ -1,6 +1,9 @@
 # Contributing to SwapPass
 
-Thanks for taking the time. This is a small project, so the process is light.
+**English** · [한국어](docs/i18n/ko/CONTRIBUTING.md) · [日本語](docs/i18n/ja/CONTRIBUTING.md) · [简体中文](docs/i18n/zh-CN/CONTRIBUTING.md) · [繁體中文](docs/i18n/zh-TW/CONTRIBUTING.md) · [Deutsch](docs/i18n/de/CONTRIBUTING.md) · [Français](docs/i18n/fr/CONTRIBUTING.md) · [Español](docs/i18n/es/CONTRIBUTING.md) · [Português (Brasil)](docs/i18n/pt-BR/CONTRIBUTING.md)
+
+Thanks for taking the time. This is a small project, so the process is light. You can write issues and pull
+requests in your own language; code, comments and commit messages are in English.
 
 ## Before you start
 
@@ -36,8 +39,10 @@ There is nothing to install besides Node.js and Python 3.
 - **Text**: every user-facing string lives in [`scripts/build-locales.py`](scripts/build-locales.py), one row per message with nine
   entries. Edit the table and run `python3 scripts/build-locales.py`. Do not edit `extension/_locales/` by hand.
   If you add a message and cannot translate it into every language, add your best English and say so in the pull request.
-- **README**: `README.md` (English) is the source. The translations in `docs/readme/` cover the user-facing parts;
-  if you change those parts and cannot update a translation, say so in the pull request.
+- **Documents**: the English documents at the repository root are the source. The translations in `docs/i18n/` and
+  the issue forms in `.github/ISSUE_TEMPLATE/` (except `03-translation.yml`) are generated from
+  `docs/i18n/strings/<lang>.json` by `python3 scripts/build-docs.py`; edit the strings, not the generated files.
+  If you change a document and cannot update a translation, say so in the pull request.
 - **Style**: plain JavaScript, no build step, no dependencies. Follow the code around your change. Colors come from the
   `--xs-*` tokens in the stylesheets; do not add one-off colors.
 - **Permissions**: a pull request that adds a permission or a host must explain why nothing narrower works.

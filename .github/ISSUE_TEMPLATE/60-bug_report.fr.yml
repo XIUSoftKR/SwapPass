@@ -1,0 +1,88 @@
+name: "Rapport de bug (Français)"
+description: "Quelque chose ne fonctionne pas comme prévu"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci pour ce rapport. **Ne collez jamais ici de cookies, de valeurs de session ni de mots de passe.**
+        Floutez ou abrégez les Riot ID que vous ne voulez pas rendre publics.
+  - type: textarea
+    id: what
+    attributes:
+      label: "Ce qui s’est passé"
+      description: "Ce que vous avez fait, ce que vous attendiez et ce que vous avez vu à la place."
+      placeholder: "J’ai cliqué sur un compte enregistré. Je m’attendais à passer sur ce compte, mais la notification indiquait « Session expirée »."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Étapes pour reproduire"
+      placeholder: |
+        1. Enregistrer deux comptes
+        2. Cliquer sur le second
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Où"
+      options:
+        - "Enregistrement d’un compte"
+        - "Enregistrement automatique à la connexion"
+        - "Changement de compte"
+        - "Vérifier tous les comptes / état du Game Pass"
+        - "Détails du compte (Riot ID, drapeau)"
+        - "Notifications sur la page, aide « Rester connecté »"
+        - "Mise en page ou texte de la fenêtre"
+        - "Autre chose"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Version de SwapPass"
+      description: "Affichée sur la carte SwapPass dans chrome://extensions"
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: "Installé depuis"
+      options:
+        - "Chrome Web Store"
+        - "Extension non empaquetée chargée depuis le zip d’une version"
+        - "Extension non empaquetée chargée depuis un clone"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: "Navigateur et système d’exploitation"
+      placeholder: "Chrome 131 sous Windows 11"
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: "Langue du navigateur"
+      placeholder: "Français"
+  - type: textarea
+    id: errors
+    attributes:
+      label: "Erreurs"
+      description: "S’il y a des erreurs sur la carte SwapPass dans chrome://extensions (bouton « Erreurs ») ou dans la console du service worker, collez-les ici. Supprimez d’abord tout ce qui ressemble à un jeton ou à une valeur de cookie."
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "Avant d’envoyer"
+      options:
+        - label: "J’ai cherché dans les issues existantes et ce n’est pas un doublon"
+          required: true
+        - label: "Ce rapport ne contient ni cookies, ni valeurs de session, ni mots de passe"
+          required: true

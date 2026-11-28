@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../../extension/icons/icon128.png" width="96" height="96" alt="SwapPass">
+<img src="../../../extension/icons/icon128.png" width="96" height="96" alt="SwapPass">
 
 # SwapPass
 
@@ -8,11 +8,11 @@
 
 Encuentra la cuenta a la que está vinculado tu Game Pass y cambia entre cuentas de Riot sin cerrar sesión, para que puedas mover la vinculación.
 
-[English](../../README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Español** · [Português (Brasil)](README.pt-BR.md)
+[English](../../../README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · **Español** · [Português (Brasil)](../pt-BR/README.md)
 
 [Sitio web](https://swappass.xiu.kr/es/) · [Política de privacidad](https://swappass.xiu.kr/es/privacy/) · [Informar de un error](https://github.com/XIUSoftKR/SwapPass/issues/new/choose)
 
-<img src="../images/hero.png" width="820" alt="La ventana de SwapPass: arriba la cuenta vinculada a Game Pass y debajo la lista de cuentas de Riot guardadas">
+<img src="../../images/hero.png" width="820" alt="La ventana de SwapPass: arriba la cuenta vinculada a Game Pass y debajo la lista de cuentas de Riot guardadas">
 
 </div>
 
@@ -62,15 +62,15 @@ Una instalación de este tipo y una desde Chrome Web Store son extensiones disti
 - Las sesiones guardadas **no están cifradas**. Cualquiera que pueda usar tu perfil del navegador puede usarlas, así que no uses SwapPass en un ordenador compartido.
 - Cerrar sesión en el sitio de Riot invalida la copia guardada de esa cuenta. Cambia de cuenta con SwapPass.
 
-La política completa está en [swappass.xiu.kr/privacy](https://swappass.xiu.kr/es/privacy/). Para informar de una vulnerabilidad, consulta [SECURITY.md](../../SECURITY.md).
+La política completa está en [swappass.xiu.kr/privacy](https://swappass.xiu.kr/es/privacy/). Para informar de una vulnerabilidad, consulta [SECURITY.md](SECURITY.md).
 
 ## Desarrollo y contribución
 
-El funcionamiento, el motivo de cada permiso y el desarrollo están en el [README en inglés](../../README.md), y cómo contribuir en [CONTRIBUTING.md](../../CONTRIBUTING.md) (en inglés). Si esta traducción difiere del texto en inglés, prevalece el inglés.
+El funcionamiento, el motivo de cada permiso y el desarrollo están en el [README en inglés](../../../README.md), y cómo contribuir en [CONTRIBUTING.md](CONTRIBUTING.md). Si esta traducción difiere del texto en inglés, prevalece el inglés.
 
 ## Licencia
 
-El código se publica bajo la [licencia MIT](../../LICENSE). Los nombres y logotipos de SwapPass y XIUSoft y la ilustración de la mascota no están incluidos.
+El código se publica bajo la [licencia MIT](../../../LICENSE). Los nombres y logotipos de SwapPass y XIUSoft y la ilustración de la mascota no están incluidos.
 
 <div align="center">
 <sub>Creado por <a href="https://xiu.kr/es/">XIUSoft</a></sub>

@@ -1,5 +1,7 @@
 # Code of conduct
 
+**English** · [한국어](docs/i18n/ko/CODE_OF_CONDUCT.md) · [日本語](docs/i18n/ja/CODE_OF_CONDUCT.md) · [简体中文](docs/i18n/zh-CN/CODE_OF_CONDUCT.md) · [繁體中文](docs/i18n/zh-TW/CODE_OF_CONDUCT.md) · [Deutsch](docs/i18n/de/CODE_OF_CONDUCT.md) · [Français](docs/i18n/fr/CODE_OF_CONDUCT.md) · [Español](docs/i18n/es/CODE_OF_CONDUCT.md) · [Português (Brasil)](docs/i18n/pt-BR/CODE_OF_CONDUCT.md)
+
 This project follows the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
 
 In short:

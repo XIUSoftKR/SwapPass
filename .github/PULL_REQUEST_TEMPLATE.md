@@ -1,3 +1,5 @@
+<!-- You can write this in your own language. Commit messages and code comments are in English. -->
+
 ## What changed
 
 <!-- One or two sentences. Link the issue if there is one: "Closes #123". -->

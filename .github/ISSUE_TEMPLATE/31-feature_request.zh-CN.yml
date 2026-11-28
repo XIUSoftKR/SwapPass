@@ -1,0 +1,35 @@
+name: "功能请求 (简体中文)"
+description: "提出改进建议"
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        SwapPass 只有一个用途：管理 Xbox Game Pass 关联到哪个 Riot 账号。
+        对其他网站的支持、游戏操作自动化、新的主机权限、分析工具和广告都不在范围内。
+  - type: textarea
+    id: problem
+    attributes:
+      label: "问题"
+      description: "您想做什么？目前是什么妨碍了您？"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "您希望的改进"
+      description: "请描述行为，而不是实现方式。附上草图或截图会有帮助。"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "您考虑过的替代方案"
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: "范围"
+      options:
+        - label: "这不需要新的权限，也不需要访问 riotgames.com 以外的网站"
+        - label: "我愿意自己来实现"

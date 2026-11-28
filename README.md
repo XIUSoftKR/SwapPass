@@ -14,7 +14,7 @@ Find the account your Game Pass is linked to, and switch between Riot accounts w
 ![Languages: 9](https://img.shields.io/badge/languages-9-ffd36b.svg)
 ![Chrome Web Store: in review](https://img.shields.io/badge/chrome%20web%20store-in%20review-lightgrey.svg)
 
-**English** · [한국어](docs/readme/README.ko.md) · [日本語](docs/readme/README.ja.md) · [简体中文](docs/readme/README.zh-CN.md) · [繁體中文](docs/readme/README.zh-TW.md) · [Deutsch](docs/readme/README.de.md) · [Français](docs/readme/README.fr.md) · [Español](docs/readme/README.es.md) · [Português (Brasil)](docs/readme/README.pt-BR.md)
+**English** · [한국어](docs/i18n/ko/README.md) · [日本語](docs/i18n/ja/README.md) · [简体中文](docs/i18n/zh-CN/README.md) · [繁體中文](docs/i18n/zh-TW/README.md) · [Deutsch](docs/i18n/de/README.md) · [Français](docs/i18n/fr/README.md) · [Español](docs/i18n/es/README.md) · [Português (Brasil)](docs/i18n/pt-BR/README.md)
 
 [Website](https://swappass.xiu.kr/en/) · [Privacy Policy](https://swappass.xiu.kr/en/privacy/) · [Report a bug](https://github.com/XIUSoftKR/SwapPass/issues/new/choose)
 
@@ -109,6 +109,7 @@ You need Node.js (for syntax checks) and Python 3. There is nothing to install.
 ```sh
 sh scripts/check.sh          # syntax, generated locales, manifest and file references, background logic tests
 python3 scripts/build-locales.py   # regenerate extension/_locales after editing text
+python3 scripts/build-docs.py      # regenerate translated documents and issue forms after editing docs/i18n/strings
 sh scripts/package.sh        # dist/SwapPass-<version>.zip
 ```
 
@@ -120,7 +121,8 @@ extension/        the extension itself (this folder is what gets packaged)
   art/ icons/     brand assets (see LICENSE)
   flags/ fonts/   third-party assets (see THIRD_PARTY_NOTICES.md)
 scripts/          text source, checks, packaging
-docs/             store listing text, images, translated READMEs (docs/readme/)
+docs/             store listing text, images
+  i18n/           translated documents (generated from i18n/strings/ by scripts/build-docs.py)
 ```
 
 ## Contributing

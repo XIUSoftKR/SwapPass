@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../../extension/icons/icon128.png" width="96" height="96" alt="SwapPass">
+<img src="../../../extension/icons/icon128.png" width="96" height="96" alt="SwapPass">
 
 # SwapPass
 
@@ -8,11 +8,11 @@
 
 Encontra a conta à qual o seu Game Pass está vinculado e alterna entre contas Riot sem sair, para você mover o vínculo.
 
-[English](../../README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · **Português (Brasil)**
+[English](../../../README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · **Português (Brasil)**
 
 [Site](https://swappass.xiu.kr/pt-br/) · [Política de Privacidade](https://swappass.xiu.kr/pt-br/privacy/) · [Relatar um bug](https://github.com/XIUSoftKR/SwapPass/issues/new/choose)
 
-<img src="../images/hero.png" width="820" alt="A janela do SwapPass: no topo a conta vinculada ao Game Pass e, abaixo, a lista de contas Riot salvas">
+<img src="../../images/hero.png" width="820" alt="A janela do SwapPass: no topo a conta vinculada ao Game Pass e, abaixo, a lista de contas Riot salvas">
 
 </div>
 
@@ -62,15 +62,15 @@ Uma instalação desse tipo e uma feita pela Chrome Web Store são extensões se
 - As sessões salvas **não são criptografadas**. Qualquer pessoa que possa usar o seu perfil do navegador pode usá-las; por isso, não use o SwapPass em um computador compartilhado.
 - Sair no site da Riot invalida a cópia salva dessa conta. Troque de conta pelo SwapPass.
 
-A política completa está em [swappass.xiu.kr/privacy](https://swappass.xiu.kr/pt-br/privacy/). Para relatar uma vulnerabilidade, veja [SECURITY.md](../../SECURITY.md).
+A política completa está em [swappass.xiu.kr/privacy](https://swappass.xiu.kr/pt-br/privacy/). Para relatar uma vulnerabilidade, veja [SECURITY.md](SECURITY.md).
 
 ## Desenvolvimento e contribuição
 
-O funcionamento, o motivo de cada permissão e o desenvolvimento estão no [README em inglês](../../README.md), e como contribuir em [CONTRIBUTING.md](../../CONTRIBUTING.md) (em inglês). Se esta tradução divergir do texto em inglês, vale o inglês.
+O funcionamento, o motivo de cada permissão e o desenvolvimento estão no [README em inglês](../../../README.md), e como contribuir em [CONTRIBUTING.md](CONTRIBUTING.md). Se esta tradução divergir do texto em inglês, vale o inglês.
 
 ## Licença
 
-O código é publicado sob a [Licença MIT](../../LICENSE). Os nomes e logotipos SwapPass e XIUSoft e a ilustração do mascote não estão incluídos.
+O código é publicado sob a [Licença MIT](../../../LICENSE). Os nomes e logotipos SwapPass e XIUSoft e a ilustração do mascote não estão incluídos.
 
 <div align="center">
 <sub>Feito por <a href="https://xiu.kr/pt-br/">XIUSoft</a></sub>

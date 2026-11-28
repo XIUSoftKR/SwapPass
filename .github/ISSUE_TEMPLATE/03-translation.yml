@@ -24,7 +24,7 @@ body:
     id: current
     attributes:
       label: Current text
-      description: The text as it appears, and where (popup, confirmation page, store listing).
+      description: The text as it appears, and where (popup, notice on the page, store listing, a document).
     validations:
       required: true
   - type: textarea

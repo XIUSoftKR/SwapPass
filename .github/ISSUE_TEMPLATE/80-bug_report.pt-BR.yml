@@ -1,0 +1,88 @@
+name: "Relato de bug (Português (Brasil))"
+description: "Algo não funciona como deveria"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado pelo relato. **Nunca cole cookies, valores de sessão ou senhas aqui.**
+        Desfoque ou encurte os Riot IDs que você não quer tornar públicos.
+  - type: textarea
+    id: what
+    attributes:
+      label: "O que aconteceu"
+      description: "O que você fez, o que esperava e o que viu no lugar."
+      placeholder: "Cliquei em uma conta salva. Esperava alternar para ela, mas o aviso dizia “Sessão expirada”."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Passos para reproduzir"
+      placeholder: |
+        1. Salve duas contas
+        2. Clique na segunda
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Onde"
+      options:
+        - "Salvar uma conta"
+        - "Salvamento automático ao entrar"
+        - "Alternar entre contas"
+        - "Verificar todas as contas / status do Game Pass"
+        - "Dados da conta (Riot ID, bandeira)"
+        - "Avisos na página, dica de “Manter-me conectado”"
+        - "Layout ou texto da janela"
+        - "Outra coisa"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Versão do SwapPass"
+      description: "Aparece no cartão do SwapPass em chrome://extensions"
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: "Instalada a partir de"
+      options:
+        - "Chrome Web Store"
+        - "Carregada sem compactação a partir do zip de uma versão"
+        - "Carregada sem compactação a partir de um clone"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: "Navegador e sistema operacional"
+      placeholder: "Chrome 131 no Windows 11"
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: "Idioma do navegador"
+      placeholder: "Português"
+  - type: textarea
+    id: errors
+    attributes:
+      label: "Erros"
+      description: "Se houver erros no cartão do SwapPass em chrome://extensions (botão “Erros”) ou no console do service worker, cole-os aqui. Antes, remova tudo o que pareça um token ou o valor de um cookie."
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "Antes de enviar"
+      options:
+        - label: "Pesquisei as issues existentes e esta não é uma duplicata"
+          required: true
+        - label: "Este relato não contém cookies, valores de sessão nem senhas"
+          required: true

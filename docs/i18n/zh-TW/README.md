@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../../extension/icons/icon128.png" width="96" height="96" alt="SwapPass">
+<img src="../../../extension/icons/icon128.png" width="96" height="96" alt="SwapPass">
 
 # SwapPass
 
@@ -8,11 +8,11 @@
 
 找出已連結 Game Pass 的帳號，並且不必登出即可切換 Riot 帳號，方便轉移連結。
 
-[English](../../README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · **繁體中文** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
+[English](../../../README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · **繁體中文** · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Português (Brasil)](../pt-BR/README.md)
 
 [網站](https://swappass.xiu.kr/zh-hant/) · [隱私權政策](https://swappass.xiu.kr/zh-hant/privacy/) · [回報問題](https://github.com/XIUSoftKR/SwapPass/issues/new/choose)
 
-<img src="../images/hero.png" width="820" alt="SwapPass 彈出視窗：最上方是已連結 Game Pass 的帳號，下方是已儲存的 Riot 帳號清單">
+<img src="../../images/hero.png" width="820" alt="SwapPass 彈出視窗：最上方是已連結 Game Pass 的帳號，下方是已儲存的 Riot 帳號清單">
 
 </div>
 
@@ -62,15 +62,15 @@ Xbox Game Pass 權益只能連結一個 Riot 帳號。如果您有多個帳號�
 - 已儲存的登入資訊**未加密**。能使用此瀏覽器設定檔的人都能使用這些帳號，因此請勿在共用電腦上使用 SwapPass。
 - 在 Riot 網站上直接登出會使該帳號的儲存副本失效。請使用 SwapPass 切換帳號。
 
-完整政策請見 [swappass.xiu.kr/privacy](https://swappass.xiu.kr/zh-hant/privacy/)。回報漏洞請參閱 [SECURITY.md](../../SECURITY.md)。
+完整政策請見 [swappass.xiu.kr/privacy](https://swappass.xiu.kr/zh-hant/privacy/)。回報漏洞請參閱 [SECURITY.md](SECURITY.md)。
 
 ## 開發與貢獻
 
-運作方式、各項權限的用途和開發方法請見[英文 README](../../README.md)，貢獻方式請見 [CONTRIBUTING.md](../../CONTRIBUTING.md)（英文）。本譯文與英文版不一致時，以英文版為準。
+運作方式、各項權限的用途和開發方法請見[英文 README](../../../README.md)，貢獻方式請見 [CONTRIBUTING.md](CONTRIBUTING.md)。本譯文與英文版不一致時，以英文版為準。
 
 ## 授權
 
-程式碼以 [MIT 授權](../../LICENSE)發布。SwapPass 和 XIUSoft 的名稱、標誌以及吉祥物圖畫不在其範圍內。
+程式碼以 [MIT 授權](../../../LICENSE)發布。SwapPass 和 XIUSoft 的名稱、標誌以及吉祥物圖畫不在其範圍內。
 
 <div align="center">
 <sub>製作 <a href="https://xiu.kr/zh-hant/">XIUSoft</a></sub>
