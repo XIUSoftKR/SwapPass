@@ -288,4 +288,5 @@ unrelated to the single purpose, no use for creditworthiness.
 | `docs/images/screenshot-ko.png` | Localized screenshot for Korean |
 | `docs/images/promo-440x280.png` | Small promo tile |
 
-The screenshots show the real popup with sample accounts. Re-render them when the popup changes.
+The screenshots show the real popup with sample accounts. Re-render them when the popup changes:
+`node scripts/render-images.js` (needs Playwright) rewrites these and the README images in `docs/images`.
