@@ -29,9 +29,6 @@
   "memoCancel": {
     "message": "Cancelar"
   },
-  "disclaimer": {
-    "message": "Herramienta no oficial · Sin relación con Riot Games ni Microsoft · Las sesiones se guardan solo en este dispositivo"
-  },
   "noInfo": {
     "message": "Sin datos"
   },

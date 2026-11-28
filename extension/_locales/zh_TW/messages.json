@@ -29,9 +29,6 @@
   "memoCancel": {
     "message": "取消"
   },
-  "disclaimer": {
-    "message": "非官方工具 · 與 Riot Games 和 Microsoft 無關 · 工作階段僅儲存在本裝置"
-  },
   "noInfo": {
     "message": "無資訊"
   },

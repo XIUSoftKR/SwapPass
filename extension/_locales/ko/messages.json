@@ -29,9 +29,6 @@
   "memoCancel": {
     "message": "취소"
   },
-  "disclaimer": {
-    "message": "비공식 도구 · Riot Games, Microsoft와 무관 · 로그인 정보는 이 기기에만 저장"
-  },
   "noInfo": {
     "message": "정보 없음"
   },

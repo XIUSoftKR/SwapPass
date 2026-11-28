@@ -260,7 +260,6 @@ async function render() {
   if (overflows()) renderHero(accounts, true);
   const dense = overflows();
   document.body.classList.toggle("dense", dense);
-  $(".disclaimer").title = dense ? t("disclaimer") : "";
   filter();
   if (!st.busy && busy) setBusy(false);
 }

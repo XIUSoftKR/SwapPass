@@ -47,17 +47,6 @@ M = {
     "addAccount": ["계정 추가", "Add account", "アカウントを追加", "添加账号", "新增帳號", "Konto hinzufügen", "Ajouter un compte", "Añadir cuenta", "Adicionar conta"],
     "memoSave": ["저장", "Save", "保存", "保存", "儲存", "Speichern", "Enregistrer", "Guardar", "Salvar"],
     "memoCancel": ["취소", "Cancel", "キャンセル", "取消", "取消", "Abbrechen", "Annuler", "Cancelar", "Cancelar"],
-    "disclaimer": [
-        "비공식 도구 · Riot Games, Microsoft와 무관 · 로그인 정보는 이 기기에만 저장",
-        "Unofficial tool · Not affiliated with Riot Games or Microsoft · Sessions stay on this device",
-        "非公式ツール · Riot Games、Microsoft とは無関係 · セッションはこの端末にのみ保存",
-        "非官方工具 · 与 Riot Games 和 Microsoft 无关 · 会话仅保存在本设备",
-        "非官方工具 · 與 Riot Games 和 Microsoft 無關 · 工作階段僅儲存在本裝置",
-        "Inoffizielles Tool · Keine Verbindung zu Riot Games oder Microsoft · Sitzungen bleiben auf diesem Gerät",
-        "Outil non officiel · Sans lien avec Riot Games ni Microsoft · Les sessions restent sur cet appareil",
-        "Herramienta no oficial · Sin relación con Riot Games ni Microsoft · Las sesiones se guardan solo en este dispositivo",
-        "Ferramenta não oficial · Sem vínculo com a Riot Games ou a Microsoft · As sessões ficam só neste dispositivo",
-    ],
     # ---- popup: account rows ----
     "noInfo": ["정보 없음", "No info", "情報なし", "无信息", "無資訊", "Keine Angaben", "Aucune info", "Sin datos", "Sem dados"],
     "tapToLoad": [

@@ -167,7 +167,6 @@
   .dense .foot { grid-column:1 / -1; }
   .dense .btn { height:40px; border-radius:14px; }
   .dense .foot { padding-top:8px; }
-  .dense .disclaimer { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   /* Editing a note: the row gives its whole width to the field and its two buttons */
   .acc.editing { cursor:default; }
   .acc.editing .chip, .acc.editing .acts { display:none; }
@@ -209,8 +208,7 @@
   #notice .text { flex:1; min-width:0; }
   #notice button { flex:none; width:26px; height:26px; margin:-3px 0; border-radius:8px; display:grid; place-items:center; color:inherit; opacity:.7; }
   #notice button:hover { opacity:1; background:color-mix(in srgb, currentColor 14%, transparent); }
-  .foot { display:flex; align-items:center; gap:10px; padding-top:10px; border-top:1px solid var(--divider); }
-  .disclaimer { flex:1; min-width:0; font-size:11.5px; line-height:1.4; color:var(--text3); }
+  .foot { display:flex; align-items:center; justify-content:center; gap:10px; padding-top:10px; border-top:1px solid var(--divider); }
   /* Maker credit: a small version of the XIUSoft site logo and name */
   .maker { flex:none; display:flex; align-items:center; gap:6px; padding:4px 6px; margin:-4px -6px; border-radius:8px;
            color:var(--text3); font-size:11.5px; font-weight:700; text-decoration:none; transition:color .2s var(--ease); }
@@ -254,7 +252,6 @@
     </div>
     <label class="auto"><span data-i18n="autoSaveLabel"></span><input id="autoSave" type="checkbox" checked></label>
     <div class="foot">
-      <span class="disclaimer" data-i18n="disclaimer"></span>
       <a class="maker" href="https://xiu.kr" target="_blank" rel="noopener" title="xiu.kr">
         <img src="icons/xiusoft.png" alt=""><span>XIUSoft</span>
       </a>

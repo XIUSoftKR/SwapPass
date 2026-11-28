@@ -29,9 +29,6 @@
   "memoCancel": {
     "message": "キャンセル"
   },
-  "disclaimer": {
-    "message": "非公式ツール · Riot Games、Microsoft とは無関係 · セッションはこの端末にのみ保存"
-  },
   "noInfo": {
     "message": "情報なし"
   },

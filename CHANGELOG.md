@@ -19,6 +19,7 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
   and if that is not enough each account takes one line and the footer gets shorter (about 11 accounts in view).
   From 10 accounts there is a search field (Riot ID, username, note, region).
 - The Game Pass card, the main button and the notices use the brand gradient instead of a flat fill.
+- The popup footer shows only the XIUSoft credit, centered. The "unofficial tool" line stays in the README and the store listing.
 - Ticking "Stay signed in" turns the hint into a short "done" confirmation with a check animation, then it goes away.
 - After an automatic save the popup no longer opens by itself: the page shows the notice and the toolbar icon a badge.
 
