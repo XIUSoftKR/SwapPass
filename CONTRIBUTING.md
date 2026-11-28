@@ -45,10 +45,28 @@ There is nothing to install besides Node.js and Python 3.
 - **Testing**: there is no automated browser test. Describe in the pull request what you tried in a real browser
   (saving, switching, "check all", both themes).
 
+## Commit messages
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
+
+```
+<type>(<scope>): <summary>
+
+<body: what changed and why, wrapped at about 72 columns>
+```
+
+- **type**: `feat` (something a user can see or do), `fix` (a bug), `docs`, `style` (look only, no behaviour),
+  `refactor`, `test`, `build` (packaging, scripts), `ci`, `chore`.
+- **scope** is optional and names the part that changed: `popup`, `notice`, `hint`, `session`, `i18n`, `store`, `images`.
+- **summary**: lower case, imperative ("add", not "added"), no full stop, at most about 72 characters.
+- A change that breaks saved data or removes a feature has `!` after the type or scope and a `BREAKING CHANGE:` line in the body.
+
+Examples: `feat(popup): add a search field for long account lists`, `fix(session): restore the renewed cookie after a check`.
+
 ## Pull requests
 
 - Keep one topic per pull request.
-- Write the title as a short sentence describing the change.
+- Write the title like a commit message (`type(scope): summary`); it becomes the merge commit.
 - Fill in the template. Screenshots help for anything visible.
 - Add a line to [CHANGELOG.md](CHANGELOG.md) under an "Unreleased" heading for user-visible changes.
 
