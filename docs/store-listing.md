@@ -31,7 +31,7 @@ Features
 
 Privacy
 • Sign-in data is stored only in this browser and is never sent to any external server.
-• The extension accesses no site other than riotgames.com.
+• The extension reads no site other than riotgames.com.
 • No ads, no analytics.
 
 Good to know
@@ -56,7 +56,7 @@ Xbox Game Pass 혜택은 Riot 계정 하나에만 연결됩니다. 계정이 여
 
 개인정보
 • 로그인 정보는 이 브라우저에만 저장되며 외부 서버로 보내지 않습니다.
-• riotgames.com 외의 사이트에는 접근하지 않습니다.
+• riotgames.com 외의 사이트 내용은 읽지 않습니다.
 • 광고와 분석 도구가 없습니다.
 
 알아 둘 점
@@ -81,7 +81,7 @@ Xbox Game Pass の特典を連携できる Riot アカウントは 1 つだけ�
 
 プライバシー
 • ログイン情報はこのブラウザにのみ保存され、外部のサーバーには送信しません。
-• riotgames.com 以外のサイトにはアクセスしません。
+• riotgames.com 以外のサイトの内容は読み取りません。
 • 広告も解析ツールもありません。
 
 ご注意
@@ -106,7 +106,7 @@ Xbox Game Pass 权益只能关联一个 Riot 账号。如果你有多个账号�
 
 隐私
 • 登录信息仅保存在此浏览器中，不会发送到任何外部服务器。
-• 除 riotgames.com 外不访问任何网站。
+• 不读取 riotgames.com 以外任何网站的内容。
 • 无广告，无统计分析。
 
 注意事项
@@ -131,7 +131,7 @@ Xbox Game Pass 權益只能連結一個 Riot 帳號。如果你有多個帳號�
 
 隱私
 • 登入資訊僅儲存在此瀏覽器中，不會傳送到任何外部伺服器。
-• 除 riotgames.com 外不存取任何網站。
+• 不讀取 riotgames.com 以外任何網站的內容。
 • 沒有廣告，沒有分析工具。
 
 注意事項
@@ -156,7 +156,7 @@ Funktionen
 
 Datenschutz
 • Anmeldedaten werden nur in diesem Browser gespeichert und an keinen externen Server gesendet.
-• Die Erweiterung greift auf keine andere Website als riotgames.com zu.
+• Die Erweiterung liest keine andere Website als riotgames.com.
 • Keine Werbung, keine Analyse-Tools.
 
 Gut zu wissen
@@ -181,7 +181,7 @@ Fonctionnalités
 
 Confidentialité
 • Les données de connexion sont stockées uniquement dans ce navigateur et ne sont envoyées à aucun serveur externe.
-• L’extension n’accède à aucun autre site que riotgames.com.
+• L’extension ne lit aucun autre site que riotgames.com.
 • Ni publicité ni outil d’analyse.
 
 Bon à savoir
@@ -206,7 +206,7 @@ Funciones
 
 Privacidad
 • Los datos de inicio de sesión se guardan solo en este navegador y no se envían a ningún servidor externo.
-• La extensión no accede a ningún sitio que no sea riotgames.com.
+• La extensión no lee ningún sitio que no sea riotgames.com.
 • Sin anuncios ni herramientas de análisis.
 
 Ten en cuenta
@@ -231,7 +231,7 @@ Recursos
 
 Privacidade
 • Os dados de login ficam salvos apenas neste navegador e não são enviados a nenhum servidor externo.
-• A extensão não acessa nenhum site além de riotgames.com.
+• A extensão não lê nenhum site além de riotgames.com.
 • Sem anúncios e sem ferramentas de análise.
 
 Bom saber
@@ -282,7 +282,7 @@ Inserts the extension's own bundled notice.js into that tab to draw the notice. 
 **Host permission (*.riotgames.com)**
 
 ```
-Needed to read and restore cookies for riotgames.com, to request the signed-in user's own account details (Riot ID, linked Xbox status) from account.riotgames.com, and to show a hint next to the "Stay signed in" checkbox on the Riot sign-in page and SwapPass's own result notices (for example "account saved") on Riot pages (the content scripts only draw these bubbles and do not read form input or page content). No other site is accessed.
+Needed to read and restore cookies for riotgames.com, to request the signed-in user's own account details (Riot ID, linked Xbox status) from account.riotgames.com, and to show a hint next to the "Stay signed in" checkbox on the Riot sign-in page and SwapPass's own result notices (for example "account saved") on Riot pages (the content scripts only draw these bubbles and do not read form input or page content). The host permission covers no other site.
 ```
 
 **Remote code**: No, the extension does not use remote code.
