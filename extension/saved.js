@@ -7,6 +7,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 document.documentElement.lang = chrome.i18n.getUILanguage();
 document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
 document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => (el.placeholder = t(el.dataset.i18nPlaceholder)));
+document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
 document.title = `${t("savedTitle")} - SwapPass`;
 
 // Flag icon (countries.js flagOf). Text code when no flag matches, empty string when there is no data.
@@ -38,9 +39,10 @@ async function render() {
   } else {
     $("#rid").textContent = acc.name || t("noInfo");
   }
-  $("#meta").innerHTML = regionBadge(inf) + esc([inf?.gamertag && `Xbox ${inf.gamertag}`, inf?.username].filter(Boolean).join(" · "));
+  $("#who").insertAdjacentHTML("afterbegin", regionBadge(inf));
+  $("#meta").textContent = [inf?.gamertag && `Xbox ${inf.gamertag}`, inf?.username].filter(Boolean).join(" · ");
   if (inf?.ok && inf.xbox) {
-    $("#gpText").textContent = inf.gamePass === "ACTIVE" ? t("gpActive") : inf.gamePass ? `Game Pass ${inf.gamePass}` : t("xboxLinked");
+    $("#gpText").textContent = inf.gamePass === "ACTIVE" ? t("heroLinked") : inf.gamePass ? `Game Pass ${inf.gamePass}` : t("xboxLinked");
     $("#gp").hidden = false;
   }
   $("#card").hidden = false;

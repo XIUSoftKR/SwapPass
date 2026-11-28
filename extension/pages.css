@@ -1,70 +1,67 @@
 /* The confirmation page (saved.html).
-   Colors are the same XIUSoft tokens (--xs-*) as the popup (popup.html). */
+   Colors are the same XIUSoft v4 tokens as the popup (popup.html): solid surfaces, one blue accent. */
 :root {
-  --xs-bg:#0f1f4a; --xs-bg-deep:#0b1839; --xs-panel:#162960; --xs-soft:#1f3573;
-  --xs-line:#26407f; --xs-line-strong:#3a56a0; --xs-dots:#26407f;
-  --xs-text:#e8eefc; --xs-head:#fff; --xs-muted:#a9bbe6; --xs-body:#c6d3f2;
-  --xs-hl:#ffd36b; --xs-link:#8fb8ff; --xs-focus:#ffd36b;
-  --xs-ink:#0b1a3f; --xs-cobalt:#1f46a1; --xs-cobalt2:#2b5bc4; --xs-sun:#ffd36b; --xs-sun2:#ffc24a; --xs-ok:#1f9d55;
-  --xs-font:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", system-ui, sans-serif;
+  --bg:#101114; --card:#1c1d22; --onBg:#26282e; --raised:#26282e; --raised2:#2e3138; --field:#26282e; --border:#26282e; --divider:#26282e;
+  --text:#f2f3f5; --text2:#b0b8c1; --text3:#9aa3ae; --placeholder:#8a92a6;
+  --primary:#3072d0; --onPrimary:#fff; --primaryText:#77a9f0;
+  --ok:#6ad18a; --dotOk:#3dd68c; --warnSurface:#3e362b; --onWarnSurface:#f0ba59; --dotWarn:#ffb547;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --font:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", system-ui, sans-serif;
   color-scheme:dark;
 }
 @media (prefers-color-scheme: light) {
   :root {
-    --xs-bg:#eef4ff; --xs-bg-deep:#e3ecff; --xs-panel:#fff; --xs-soft:#dbe7ff;
-    --xs-line:#c9d8f5; --xs-line-strong:#a9c1ee; --xs-dots:#c9d8f5;
-    --xs-text:#0b1a3f; --xs-head:#0b1a3f; --xs-muted:#4a5d88; --xs-body:#3b4c74;
-    --xs-hl:#1f46a1; --xs-link:#1f46a1; --xs-focus:#1f46a1;
+    --bg:#f2f4f6; --card:#fff; --onBg:#fff; --raised:#f2f4f6; --raised2:#e5e8eb; --field:#fff; --border:#e5e8eb; --divider:#e5e8eb;
+    --text:#191f28; --text2:#4e5968; --text3:#5e6875; --placeholder:#62666e;
+    --primary:#3368d0; --primaryText:#2750a0;
+    --ok:#007332; --dotOk:#12a15e; --warnSurface:#fff4e0; --onWarnSurface:#6e4700; --dotWarn:#c77a00;
     color-scheme:light;
   }
 }
 * { box-sizing:border-box; margin:0; padding:0; }
-body { min-height:100vh; display:grid; place-items:center; padding:32px 16px; background:var(--xs-bg); color:var(--xs-text);
-       background-image:radial-gradient(var(--xs-dots) 1.2px, transparent 1.2px); background-size:28px 28px;
-       font:16px/1.6 var(--xs-font); letter-spacing:-.01em; overflow-wrap:break-word; -webkit-font-smoothing:antialiased; }
+body { min-height:100vh; display:grid; place-items:center; padding:40px 20px; background:var(--bg); color:var(--text);
+       font:15px/1.5 var(--font); overflow-wrap:break-word; -webkit-font-smoothing:antialiased; }
 :lang(ko) { word-break:keep-all; }
-button { font:inherit; letter-spacing:inherit; cursor:pointer; }
-:focus-visible { outline:3px solid var(--xs-focus); outline-offset:3px; }
-
-main { width:100%; max-width:460px; text-align:center; }
-.siwoo { display:block; width:160px; height:160px; margin:0 auto 4px; }
-h1 { font-size:30px; line-height:1.2; font-weight:900; letter-spacing:-.03em; color:var(--xs-head); }
-.lead { margin-top:8px; color:var(--xs-body); }
-
-/* The saved account: the same cobalt card as the Game Pass card in the popup */
-.card { margin:24px 0 10px; padding:18px 20px; border-radius:20px; background:var(--xs-cobalt); color:#fff; text-align:start;
-        box-shadow:0 10px 26px rgba(31,70,161,.3); }
-.card .top { display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px; background:var(--xs-sun);
-             color:var(--xs-ink); font-size:12.5px; font-weight:800; line-height:1.4; }
-.card .top[hidden] { display:none; }
-.dot { width:7px; height:7px; border-radius:50%; background:var(--xs-ok); }
-.rid { margin-top:10px; font-size:22px; line-height:1.3; font-weight:800; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.card .top[hidden] + .rid { margin-top:0; }
-.rid .tag { color:rgba(255,255,255,.72); }
-.meta { margin-top:2px; font-size:13.5px; color:#c6d3f2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.flag { display:inline-block; width:18px; height:13.5px; margin-inline-end:6px; vertical-align:-2px; border-radius:3px; object-fit:cover;
-        box-shadow:0 0 0 1px rgba(255,255,255,.35); }
-.flag.code { width:auto; height:auto; padding:0 5px; vertical-align:0; box-shadow:none; background:rgba(255,255,255,.18); font-size:11px; font-weight:800; line-height:1.5; }
-.memo { display:block; width:100%; min-height:44px; margin:0 0 10px; padding:0 14px; border:1.5px solid var(--xs-line-strong); border-radius:12px;
-        background:var(--xs-panel); color:var(--xs-text); font:inherit; letter-spacing:inherit; outline:none; transition:border-color .15s; }
-.memo::placeholder { color:var(--xs-muted); }
-.memo:focus { border-color:var(--xs-hl); }
-.note { font-size:13.5px; color:var(--xs-muted); }
-.count { font-size:13.5px; font-weight:700; color:var(--xs-link); }
-
-.actions { display:grid; gap:10px; margin-top:26px; }
-.btn { min-height:48px; padding:0 22px; border-radius:999px; border:1.5px solid var(--xs-sun); background:var(--xs-sun); color:var(--xs-ink);
-       font-weight:800; transition:background-color .15s, border-color .15s, transform .15s; }
-.btn:hover:not(:disabled) { background:var(--xs-sun2); border-color:var(--xs-sun2); transform:translateY(-1px); }
-.btn.line { background:transparent; border-color:var(--xs-line-strong); color:var(--xs-text); font-weight:700; }
-.btn.line:hover:not(:disabled) { background:transparent; border-color:var(--xs-hl); }
-.btn:disabled { opacity:.5; cursor:default; }
-.hint { margin-top:10px; font-size:12.5px; line-height:1.55; color:var(--xs-muted); }
-.hint + .hint { margin-top:18px; }
-@media (prefers-reduced-motion: reduce) { * { transition:none !important; } .btn:hover:not(:disabled) { transform:none; } }
-
-/* Result line on the confirmation page, and the warning when the sign-in is temporary */
-.keeps { margin-top:6px; font-size:13.5px; color:var(--xs-muted); }
-.warnbox { margin:18px 0 0; padding:14px 16px; border:1.5px dashed var(--xs-line-strong); border-radius:16px; font-size:14px; line-height:1.6;
-           color:var(--xs-body); text-align:start; }
+button { font:inherit; cursor:pointer; border:none; }
+:focus-visible { outline:2px solid var(--primaryText); outline-offset:2px; }
 [hidden] { display:none !important; }
+
+main { width:100%; max-width:420px; display:flex; flex-direction:column; }
+.siwoo { display:block; width:140px; height:140px; margin:0 auto 8px; }
+h1 { font-size:26px; line-height:1.2; font-weight:700; letter-spacing:-.5px; text-align:center; }
+.lead { margin-top:8px; color:var(--text2); text-align:center; }
+
+/* The saved account, with its note */
+.card { margin-top:28px; padding:16px; border-radius:16px; background:var(--card); border:1px solid var(--border); }
+.gp { display:flex; align-items:center; gap:6px; margin-bottom:6px; font-size:12px; line-height:1.2; font-weight:700; color:var(--ok); }
+.dot { flex:none; width:7px; height:7px; border-radius:50%; background:var(--dotOk); }
+.who { display:flex; align-items:center; gap:10px; min-width:0; }
+.rid { flex:1; min-width:0; font-size:20px; line-height:1.3; font-weight:700; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rid .tag { color:var(--text3); font-weight:500; }
+.meta { margin-top:2px; font-size:13px; line-height:1.45; color:var(--text2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.meta:empty { display:none; }
+.flag { display:block; flex:none; width:22px; height:16.5px; border-radius:3px; object-fit:cover; box-shadow:0 0 0 1px var(--raised2); }
+.flag.code { width:auto; height:auto; padding:0 6px; border-radius:6px; box-shadow:none; background:var(--raised); color:var(--text2);
+             font-size:11px; font-weight:700; line-height:1.6; }
+.memo { display:block; width:100%; height:44px; margin-top:14px; padding:0 14px; border:2px solid transparent; border-radius:16px;
+        background:var(--raised); color:var(--text); font:inherit; font-size:14px; outline:none; transition:border-color .3s var(--ease), background-color .3s var(--ease); }
+.memo::placeholder { color:var(--placeholder); }
+.memo:focus { border-color:var(--primaryText); background:var(--field); }
+
+.note, .keeps { margin-top:12px; font-size:13px; line-height:1.45; color:var(--text3); text-align:center; }
+.count { margin-top:12px; font-size:13px; font-weight:600; color:var(--text3); text-align:center; }
+/* The sign-in is temporary ("Stay signed in" was not ticked) */
+.warnbox { display:flex; gap:10px; margin-top:20px; padding:14px 16px; border-radius:16px; background:var(--warnSurface); color:var(--onWarnSurface);
+           font-size:14px; line-height:1.5; }
+.warnbox::before { content:""; flex:none; width:8px; height:8px; margin-top:7px; border-radius:50%; border:2px solid var(--dotWarn); }
+
+.actions { display:grid; gap:8px; margin-top:28px; }
+.btn { height:52px; padding:0 20px; border-radius:16px; background:var(--primary); color:var(--onPrimary); font-size:15px; font-weight:600;
+       transition:filter .2s var(--ease), background-color .2s var(--ease); }
+.btn:hover:not(:disabled) { filter:brightness(1.08); }
+.btn.line { height:48px; background:var(--onBg); color:var(--text); }
+.btn.line:hover:not(:disabled) { filter:none; background:var(--raised2); }
+.btn:disabled { opacity:.45; cursor:default; }
+.hints { margin-top:20px; padding-top:16px; border-top:1px solid var(--divider); display:grid; gap:8px; }
+.hint { font-size:13px; line-height:1.5; color:var(--text3); }
+@media (prefers-reduced-motion: reduce) { * { transition-property:opacity, background-color, color, border-color !important; } }

@@ -73,25 +73,27 @@
     root = host.attachShadow({ mode: "closed" });
     root.innerHTML = `
       <style>
-        .bubble { position:relative; display:flex; align-items:flex-start; gap:10px; padding:12px 12px 12px 14px; border-radius:16px;
-                  background:#1f46a1; color:#fff; font:600 13.5px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing:-.01em;
-                  box-shadow:0 12px 30px rgba(11,26,63,.35); word-break:keep-all; overflow-wrap:break-word; }
-        .bubble::before { content:""; position:absolute; top:-6px; left:22px; width:12px; height:12px; background:inherit; transform:rotate(45deg); }
+        /* XIUSoft v4: an inverse popover. Done turns to the ok fill with its dark text. */
+        .bubble { position:relative; display:flex; align-items:flex-start; gap:10px; padding:12px 10px 12px 14px; border-radius:16px;
+                  background:#191f28; color:#fff; font:500 13.5px/1.5 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
+                  box-shadow:0 12px 48px rgba(20,24,40,.18); word-break:keep-all; overflow-wrap:break-word; }
+        .bubble::before { content:""; position:absolute; top:-6px; left:22px; width:12px; height:12px; background:inherit; border-radius:2px; transform:rotate(45deg); }
         .bubble.beside::before { top:16px; left:-6px; }
-        .bubble.done { background:#1f9d55; }
+        .bubble.done { background:#22c77a; color:#04210f; }
         img { flex:none; width:22px; height:22px; border-radius:6px; }
         .text { flex:1; }
-        .name { display:block; font-size:11.5px; font-weight:800; color:#ffd36b; }
-        .done .name { color:#fff; }
-        button { pointer-events:auto; flex:none; width:24px; height:24px; margin:-2px -2px 0 0; padding:0; border:0; border-radius:50%; background:transparent;
-                 color:#fff; font:400 18px/1 system-ui, sans-serif; cursor:pointer; opacity:.8; }
-        button:hover { opacity:1; background:rgba(255,255,255,.18); }
-        button:focus-visible { outline:2px solid #ffd36b; outline-offset:1px; }
+        .name { display:block; font-size:12px; font-weight:700; color:#77a9f0; }
+        .done .name { color:#04210f; }
+        button { pointer-events:auto; flex:none; width:28px; height:28px; margin:-4px -2px 0 0; padding:0; border:0; border-radius:8px; background:transparent;
+                 color:inherit; display:grid; place-items:center; cursor:pointer; opacity:.75; }
+        button:hover { opacity:1; background:rgba(255,255,255,.14); }
+        .done button:hover { background:rgba(4,33,15,.12); }
+        button:focus-visible { outline:2px solid #77a9f0; outline-offset:1px; }
       </style>
       <div class="bubble" role="note">
         <img src="${chrome.runtime.getURL("icons/icon48.png")}" alt="">
         <div><span class="name">SwapPass</span><span class="text"></span></div>
-        <button type="button">×</button>
+        <button type="button"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
       </div>`;
     const close = root.querySelector("button");
     close.title = t("hintClose");

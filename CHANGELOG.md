@@ -11,6 +11,7 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 - The Game Pass card now has its own "Switch to it" button and a link to the Riot account page, with a line on how to move the link.
 - An account's state (signed in now, session ended) is written on its second line; only Game Pass keeps a chip.
 - Korean text reads friendlier (해요체).
+- The confirmation page after saving an account and the "Stay signed in" hint on Riot's sign-in page use the same design.
 
 ## [1.0.0] - 2026-11-28
 

@@ -10,19 +10,19 @@
 </head>
 <body>
   <main>
-    <img class="siwoo" id="siwoo" src="art/siwoo-saved.webp" width="160" height="160" alt="">
+    <img class="siwoo" id="siwoo" src="art/siwoo-saved.webp" width="140" height="140" alt="">
     <h1 id="title" data-i18n="savedTitle"></h1>
     <p class="lead" id="lead" data-i18n="savedLead"></p>
+    <p class="warnbox" id="temp" hidden data-i18n="savedTempLead"></p>
 
-    <div class="card" id="card" hidden>
-      <div class="top" id="gp" hidden><span class="dot"></span><span id="gpText"></span></div>
-      <div class="rid" id="rid"></div>
+    <section class="card" id="card" hidden>
+      <div class="gp" id="gp" hidden><span class="dot" aria-hidden="true"></span><span id="gpText"></span></div>
+      <div class="who" id="who"><div class="rid" id="rid"></div></div>
       <div class="meta" id="meta"></div>
-    </div>
-    <input class="memo" id="memo" maxlength="40" data-i18n-placeholder="memoPlaceholder" hidden>
+      <input class="memo" id="memo" maxlength="40" data-i18n-placeholder="memoPlaceholder" data-i18n-aria="editMemo" hidden>
+    </section>
     <p class="note" id="note" hidden></p>
     <p class="keeps" id="keeps" hidden></p>
-    <p class="warnbox" id="temp" hidden data-i18n="savedTempLead"></p>
     <p class="count" id="count"></p>
 
     <div class="actions">
@@ -30,8 +30,10 @@
       <button class="btn" id="another" data-i18n="savedAnother"></button>
       <button class="btn line" id="close" data-i18n="savedClose"></button>
     </div>
-    <p class="hint" data-i18n="savedAnotherHint"></p>
-    <p class="hint" data-i18n="savedAutoHint"></p>
+    <div class="hints">
+      <p class="hint" data-i18n="savedAnotherHint"></p>
+      <p class="hint" data-i18n="savedAutoHint"></p>
+    </div>
   </main>
   <script src="countries.js"></script>
   <script src="saved.js"></script>
