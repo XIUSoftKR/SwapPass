@@ -161,33 +161,6 @@
   "heroEmptyBodyAuto": {
     "message": "通过［添加账号］登录 Riot 后会自动保存"
   },
-  "savedTitle": {
-    "message": "账号已保存"
-  },
-  "savedLead": {
-    "message": "现在可以在 SwapPass 中一键切换到此账号。"
-  },
-  "savedCount": {
-    "message": "已保存 $1 个账号"
-  },
-  "savedNoInfo": {
-    "message": "账号信息尚未加载。点击 SwapPass 弹窗中的刷新按钮即可补全。"
-  },
-  "savedGone": {
-    "message": "此账号不在已保存列表中。"
-  },
-  "savedAnother": {
-    "message": "再保存一个账号"
-  },
-  "savedAnotherHint": {
-    "message": "这会清空当前登录状态并打开 Riot 登录页面。不会退出登录，刚保存的账号仍然有效。"
-  },
-  "savedClose": {
-    "message": "关闭"
-  },
-  "savedAutoHint": {
-    "message": "可以用 SwapPass 弹窗底部的开关关闭自动保存。"
-  },
   "sessDays": {
     "message": "$1 天后过期"
   },
@@ -202,18 +175,6 @@
   },
   "sessTempHint": {
     "message": "此登录是没有到期日的临时会话，可能无法长期保持。在 Riot 登录页面勾选“保持登录状态”后重新登录，可保持更久。"
-  },
-  "savedKeeps": {
-    "message": "此登录可保持约 $1 天。"
-  },
-  "savedTempTitle": {
-    "message": "已保存为临时登录"
-  },
-  "savedTempLead": {
-    "message": "此次登录未勾选“保持登录状态”，可能很快失效。勾选后重新登录即可长期保持。"
-  },
-  "savedRelogin": {
-    "message": "重新登录"
   },
   "hintStay": {
     "message": "勾选此项，保存的账号可以长期使用。"

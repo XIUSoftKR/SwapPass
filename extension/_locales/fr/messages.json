@@ -161,33 +161,6 @@
   "heroEmptyBodyAuto": {
     "message": "Connectez-vous à Riot avec [Ajouter un compte] : le compte est enregistré automatiquement"
   },
-  "savedTitle": {
-    "message": "Compte enregistré"
-  },
-  "savedLead": {
-    "message": "Vous pouvez maintenant passer à ce compte en un clic depuis SwapPass."
-  },
-  "savedCount": {
-    "message": "$1 comptes enregistrés"
-  },
-  "savedNoInfo": {
-    "message": "Les informations du compte n’ont pas encore pu être chargées. Le bouton d’actualisation de la fenêtre SwapPass les récupère."
-  },
-  "savedGone": {
-    "message": "Ce compte ne figure pas dans la liste enregistrée."
-  },
-  "savedAnother": {
-    "message": "Enregistrer un autre compte"
-  },
-  "savedAnotherHint": {
-    "message": "Cela vide la session actuelle et ouvre la page de connexion de Riot. Vous n’êtes pas déconnecté, le compte que vous venez d’enregistrer reste valide."
-  },
-  "savedClose": {
-    "message": "Fermer"
-  },
-  "savedAutoHint": {
-    "message": "L’enregistrement automatique se désactive avec l’interrupteur en bas de la fenêtre SwapPass."
-  },
   "sessDays": {
     "message": "Expire dans $1 j"
   },
@@ -202,18 +175,6 @@
   },
   "sessTempHint": {
     "message": "Cette connexion est une session temporaire sans date d’expiration et peut ne pas durer. Reconnectez-vous en cochant « Rester connecté » sur la page de connexion de Riot pour la garder plus longtemps."
-  },
-  "savedKeeps": {
-    "message": "Cette session dure environ $1 jours."
-  },
-  "savedTempTitle": {
-    "message": "Enregistré comme session temporaire"
-  },
-  "savedTempLead": {
-    "message": "« Rester connecté » n’était pas coché : cette session peut cesser de fonctionner rapidement. Reconnectez-vous en cochant la case pour la garder longtemps."
-  },
-  "savedRelogin": {
-    "message": "Se reconnecter"
   },
   "hintStay": {
     "message": "Cochez cette case : votre compte enregistré restera utilisable longtemps."

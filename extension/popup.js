@@ -58,9 +58,12 @@ function subline(a) {
   return [a.info?.username, a.name && a.info?.riotId ? a.name : null].filter(Boolean).join(" · ") || t("tapToLoad");
 }
 
-// Flag icon. Codes without a matching flag (AP, ...) are shown as text. Empty string when there is no data.
+// Flag icon. Riot gives two values: the country the account is registered in, and a region that for some
+// accounts is a game server (BR1) rather than a country. The country is shown when it has a flag, because the
+// server of one game says little about the account. Codes without a flag (AP, ...) are shown as text.
 function serverBadge(a) {
-  const code = a.info?.region || a.info?.country;
+  const { country, region } = a.info || {};
+  const code = (country && flagOf(country) ? country : null) || region || country;
   if (!code) return "";
   const flag = flagOf(code);
   const title = t("regionTitle", code);
@@ -71,10 +74,13 @@ function serverBadge(a) {
 
 // A hint when the saved sign-in will not last: the session cookie expires within three days, or it has no
 // expiry date at all (a browser-session cookie, set when "Stay signed in" was not checked at sign-in).
+const sessionCookie = (a) => a.cookies?.find((x) => x.name === "ssid");
+const isTemporary = (a) => { const c = sessionCookie(a); return !!c && (c.session || !c.expirationDate); };
+
 function sessionNote(a) {
-  const c = a.cookies?.find((x) => x.name === "ssid");
+  const c = sessionCookie(a);
   if (!c || a.info?.ok === false) return null;
-  if (c.session || !c.expirationDate) return { text: t("sessTemp"), hint: t("sessTempHint") };
+  if (isTemporary(a)) return { text: t("sessTemp"), hint: t("sessTempHint") };
   const days = Math.floor((c.expirationDate * 1000 - Date.now()) / 864e5);
   if (days > 3) return null;
   return { text: days <= 0 ? t("sessToday") : t("sessDays", days), hint: t("sessDaysHint") };
@@ -128,9 +134,14 @@ async function render() {
   const current = accounts.find((a) => a.sub && a.sub === currentSub);
   $("#current").textContent = current ? t("currentIs", labelOf(current)) : (currentSub || st.loggedIn) ? t("currentUnsaved") : t("notLoggedIn");
   $("#count").textContent = accounts.length ? t("count", accounts.length) : "";
-  // "Save current" is only needed when the browser is signed in to an account that is not saved yet
-  // (automatic saving is off, or it has not happened). Otherwise the footer has the one "add account" button.
-  $("#saveBtn").hidden = !(st.loggedIn && !current);
+  // "Save current" is only for when automatic saving is switched off and the browser is signed in to an
+  // account that is not saved yet. Otherwise the footer has the one "add account" button.
+  $("#saveBtn").hidden = !(st.loggedIn && !current && !autoOn);
+
+  // An account was saved by a sign-in a moment ago (the popup may have opened by itself for this): say so once.
+  const fresh = st.lastSaved && Date.now() - st.lastSaved.at < 120000 ? accounts.find((a) => a.id === st.lastSaved.id) : null;
+  if (st.lastSaved) send("seenSaved");
+  if (fresh) toast(t("msgSaved", labelOf(fresh)) + (isTemporary(fresh) ? ` · ${t("sessTemp")}` : ""));
   renderHero(accounts);
 
   const sorted = [...accounts].sort((x, y) =>
@@ -144,7 +155,7 @@ async function render() {
   for (const a of sorted) {
     const isNow = current && current.id === a.id;
     const li = document.createElement("li");
-    li.className = "acc" + (isNow ? " now" : "");
+    li.className = "acc" + (isNow ? " now" : "") + (fresh && fresh.id === a.id ? " fresh" : "");
     const note = sessionNote(a);
     li.title = note ? note.hint : t("rowTitle");
     li.innerHTML = `

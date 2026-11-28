@@ -161,33 +161,6 @@
   "heroEmptyBodyAuto": {
     "message": "[계정 추가]로 Riot에 로그인하면 자동으로 저장돼요"
   },
-  "savedTitle": {
-    "message": "계정을 저장했어요"
-  },
-  "savedLead": {
-    "message": "이제 SwapPass에서 클릭 한 번으로 이 계정으로 바꿀 수 있어요."
-  },
-  "savedCount": {
-    "message": "저장된 계정 $1개"
-  },
-  "savedNoInfo": {
-    "message": "계정 정보는 아직 불러오지 못했어요. SwapPass 팝업의 새로고침 버튼을 누르면 채워져요."
-  },
-  "savedGone": {
-    "message": "이 계정은 저장 목록에 없어요."
-  },
-  "savedAnother": {
-    "message": "다른 계정도 저장하기"
-  },
-  "savedAnotherHint": {
-    "message": "지금 로그인 상태를 비우고 Riot 로그인 화면을 열어요. 로그아웃은 하지 않으니 방금 저장한 계정은 그대로 남아요."
-  },
-  "savedClose": {
-    "message": "닫기"
-  },
-  "savedAutoHint": {
-    "message": "자동 저장은 SwapPass 팝업 아래의 스위치로 끌 수 있어요."
-  },
   "sessDays": {
     "message": "$1일 뒤 만료"
   },
@@ -202,18 +175,6 @@
   },
   "sessTempHint": {
     "message": "이 로그인은 만료일이 없는 임시 세션이라 오래 유지되지 않을 수 있어요. Riot 로그인 화면에서 로그인 상태 유지를 체크하고 다시 로그인하면 더 오래가요."
-  },
-  "savedKeeps": {
-    "message": "이 로그인은 약 $1일 동안 유지돼요."
-  },
-  "savedTempTitle": {
-    "message": "임시 로그인으로 저장했어요"
-  },
-  "savedTempLead": {
-    "message": "로그인 상태 유지를 체크하지 않은 로그인이라 금방 풀릴 수 있어요. 체크하고 다시 로그인하면 오래 유지돼요."
-  },
-  "savedRelogin": {
-    "message": "다시 로그인하기"
   },
   "hintStay": {
     "message": "이 항목을 체크하면 저장한 계정이 오래 유지돼요."

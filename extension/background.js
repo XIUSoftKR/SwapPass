@@ -164,12 +164,19 @@ function progress(msg) {
 const handlers = {
   async status() {
     const cookies = await getRiotCookies();
-    const { progress: p = "" } = (await chrome.storage.session?.get("progress")) || {};
+    const { progress: p = "", lastSaved = null } = (await chrome.storage.session?.get(["progress", "lastSaved"])) || {};
     const accounts = await getAccounts();
     const currentSub = isLoggedIn(cookies) ? subOf(cookies) : null;
     // Opening the popup while signed in to an unsaved account is one more chance to save it (see checkLogin).
     if (isLoggedIn(cookies) && !p && !accounts.some((a) => a.sub && a.sub === currentSub)) scheduleCheck(0);
-    return { accounts, currentSub, loggedIn: isLoggedIn(cookies), busy: !!p, progress: p, autoSave: await autoSaveOn() };
+    return { accounts, currentSub, loggedIn: isLoggedIn(cookies), busy: !!p, progress: p, autoSave: await autoSaveOn(), lastSaved };
+  },
+
+  // The popup has shown the account that was just saved.
+  async seenSaved() {
+    await chrome.storage.session?.remove("lastSaved").catch(() => {});
+    try { await chrome.action.setBadgeText({ text: "" }); } catch {}
+    return {};
   },
 
   async setAutoSave({ on }) {
@@ -261,7 +268,7 @@ let queue = Promise.resolve();
 // Greater than zero while the extension itself is changing cookies (switch, check all, save). Cookie changes in that time are not treated as a sign-in.
 let working = 0;
 chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
-  const reads = req.type === "status";   // reading status never changes cookies
+  const reads = req.type === "status" || req.type === "seenSaved";   // these never change cookies
   const run = async () => {
     if (!reads) working++;
     try { return await handlers[req.type](req); }
@@ -274,8 +281,8 @@ chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
 });
 
 // ---------- Save automatically on sign-in ----------
-// When the browser becomes signed in to an account that is not saved yet, save it and open the confirmation
-// page (saved.html). An account that is already saved only gets its cookies refreshed, with no page.
+// When the browser becomes signed in to an account that is not saved yet, save it and open the popup, which
+// shows the new account. An account that is already saved only gets its cookies refreshed, silently.
 // The popup switch turns this off (storage.local autoSave, on by default).
 //
 // A sign-in is noticed in three ways, because none of them is reliable alone: a session cookie being set,
@@ -316,10 +323,22 @@ async function checkLogin(attempt = 0) {
     setCookies(acc, fresh);
     if (info) applyInfo(acc, info);
     await saveAccounts(accounts);
-    if (isNew) chrome.tabs.create({ url: chrome.runtime.getURL(`saved.html?id=${acc.id}`) });
+    if (isNew) await announce(acc);
   } finally {
     working--;
   }
+}
+
+// Tells the user that an account was just saved: the popup opens by itself and points at the new row.
+// A popup cannot always be opened (no focused window, or one is already open), so the toolbar icon also
+// gets a badge, which stays until the popup has shown the account.
+async function announce(acc) {
+  await chrome.storage.session?.set({ lastSaved: { id: acc.id, at: Date.now() } }).catch(() => {});
+  try {
+    await chrome.action.setBadgeBackgroundColor({ color: "#2b5bc4" });
+    await chrome.action.setBadgeText({ text: "+1" });
+  } catch {}
+  try { await chrome.action.openPopup(); } catch {}
 }
 
 let checkTimer = null;

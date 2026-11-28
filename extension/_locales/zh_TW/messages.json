@@ -161,33 +161,6 @@
   "heroEmptyBodyAuto": {
     "message": "透過［新增帳號］登入 Riot 後會自動儲存"
   },
-  "savedTitle": {
-    "message": "帳號已儲存"
-  },
-  "savedLead": {
-    "message": "現在可以在 SwapPass 中一鍵切換到此帳號。"
-  },
-  "savedCount": {
-    "message": "已儲存 $1 個帳號"
-  },
-  "savedNoInfo": {
-    "message": "帳號資訊尚未載入。點擊 SwapPass 彈出視窗中的重新整理按鈕即可補齊。"
-  },
-  "savedGone": {
-    "message": "此帳號不在已儲存清單中。"
-  },
-  "savedAnother": {
-    "message": "再儲存一個帳號"
-  },
-  "savedAnotherHint": {
-    "message": "這會清空目前的登入狀態並開啟 Riot 登入頁面。不會登出，剛儲存的帳號仍然有效。"
-  },
-  "savedClose": {
-    "message": "關閉"
-  },
-  "savedAutoHint": {
-    "message": "可以用 SwapPass 彈出視窗底部的開關關閉自動儲存。"
-  },
   "sessDays": {
     "message": "$1 天後過期"
   },
@@ -202,18 +175,6 @@
   },
   "sessTempHint": {
     "message": "此登入是沒有到期日的臨時工作階段，可能無法長期保持。在 Riot 登入頁面勾選「保持登入狀態」後重新登入，可保持更久。"
-  },
-  "savedKeeps": {
-    "message": "此登入可保持約 $1 天。"
-  },
-  "savedTempTitle": {
-    "message": "已儲存為臨時登入"
-  },
-  "savedTempLead": {
-    "message": "此次登入未勾選「保持登入狀態」，可能很快失效。勾選後重新登入即可長期保持。"
-  },
-  "savedRelogin": {
-    "message": "重新登入"
   },
   "hintStay": {
     "message": "勾選此項，儲存的帳號可以長期使用。"

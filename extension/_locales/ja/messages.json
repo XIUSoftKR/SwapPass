@@ -161,33 +161,6 @@
   "heroEmptyBodyAuto": {
     "message": "［アカウントを追加］で Riot にログインすると自動で保存されます"
   },
-  "savedTitle": {
-    "message": "アカウントを保存しました"
-  },
-  "savedLead": {
-    "message": "これで SwapPass からワンクリックでこのアカウントに切り替えられます。"
-  },
-  "savedCount": {
-    "message": "保存済みアカウント $1件"
-  },
-  "savedNoInfo": {
-    "message": "アカウント情報はまだ読み込めていません。SwapPass ポップアップの更新ボタンで読み込めます。"
-  },
-  "savedGone": {
-    "message": "このアカウントは保存リストにありません。"
-  },
-  "savedAnother": {
-    "message": "別のアカウントも保存する"
-  },
-  "savedAnotherHint": {
-    "message": "現在のログイン状態を消去して Riot のログイン画面を開きます。ログアウトはしないので、保存したアカウントはそのまま残ります。"
-  },
-  "savedClose": {
-    "message": "閉じる"
-  },
-  "savedAutoHint": {
-    "message": "自動保存は SwapPass ポップアップ下部のスイッチでオフにできます。"
-  },
   "sessDays": {
     "message": "あと$1日で期限切れ"
   },
@@ -202,18 +175,6 @@
   },
   "sessTempHint": {
     "message": "このログインは有効期限のない一時セッションのため、長く保持されない場合があります。Riot のログイン画面で「ログイン状態を保持」にチェックして再ログインすると長持ちします。"
-  },
-  "savedKeeps": {
-    "message": "このログインは約$1日間保持されます。"
-  },
-  "savedTempTitle": {
-    "message": "一時ログインとして保存しました"
-  },
-  "savedTempLead": {
-    "message": "「ログイン状態を保持」にチェックしていないログインのため、すぐに切れることがあります。チェックしてログインし直すと長く使えます。"
-  },
-  "savedRelogin": {
-    "message": "ログインし直す"
   },
   "hintStay": {
     "message": "この項目にチェックすると、保存したアカウントが長く使えます。"

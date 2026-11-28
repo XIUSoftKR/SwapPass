@@ -161,45 +161,12 @@ M = {
         "Sessão limpa sem sair da conta. Entre com a conta que deseja adicionar.",
     ],
     "msgError": ["오류: $1", "Error: $1", "エラー: $1", "错误：$1", "錯誤：$1", "Fehler: $1", "Erreur : $1", "Error: $1", "Erro: $1"],
-    # ---- save on sign-in, confirmation page (saved.html) ----
+    # ---- save on sign-in ----
     "autoSaveLabel": ["로그인하면 자동으로 저장", "Save automatically when I sign in", "ログインしたら自動で保存", "登录后自动保存", "登入後自動儲存", "Beim Anmelden automatisch speichern", "Enregistrer automatiquement à la connexion", "Guardar automáticamente al iniciar sesión", "Salvar automaticamente ao entrar"],
     "heroEmptyBodyAuto": [
         "[계정 추가]로 Riot에 로그인하면 자동으로 저장돼요", "Use [Add account] to sign in to Riot and the account is saved automatically", "［アカウントを追加］で Riot にログインすると自動で保存されます",
         "通过［添加账号］登录 Riot 后会自动保存", "透過［新增帳號］登入 Riot 後會自動儲存", "Melde dich über [Konto hinzufügen] bei Riot an, dann wird das Konto automatisch gespeichert",
         "Connectez-vous à Riot avec [Ajouter un compte] : le compte est enregistré automatiquement", "Inicia sesión en Riot con [Añadir cuenta] y la cuenta se guarda automáticamente", "Entre na Riot com [Adicionar conta] e a conta é salva automaticamente",
-    ],
-    "savedTitle": ["계정을 저장했어요", "Account saved", "アカウントを保存しました", "账号已保存", "帳號已儲存", "Konto gespeichert", "Compte enregistré", "Cuenta guardada", "Conta salva"],
-    "savedLead": [
-        "이제 SwapPass에서 클릭 한 번으로 이 계정으로 바꿀 수 있어요.", "You can now switch to this account in one click from SwapPass.", "これで SwapPass からワンクリックでこのアカウントに切り替えられます。",
-        "现在可以在 SwapPass 中一键切换到此账号。", "現在可以在 SwapPass 中一鍵切換到此帳號。", "Du kannst jetzt in SwapPass mit einem Klick zu diesem Konto wechseln.",
-        "Vous pouvez maintenant passer à ce compte en un clic depuis SwapPass.", "Ahora puedes cambiar a esta cuenta con un clic desde SwapPass.", "Agora você pode alternar para esta conta com um clique no SwapPass.",
-    ],
-    "savedCount": ["저장된 계정 $1개", "$1 saved accounts", "保存済みアカウント $1件", "已保存 $1 个账号", "已儲存 $1 個帳號", "$1 gespeicherte Konten", "$1 comptes enregistrés", "$1 cuentas guardadas", "$1 contas salvas"],
-    "savedNoInfo": [
-        "계정 정보는 아직 불러오지 못했어요. SwapPass 팝업의 새로고침 버튼을 누르면 채워져요.", "The account details could not be loaded yet. Use the refresh button in the SwapPass popup to fill them in.",
-        "アカウント情報はまだ読み込めていません。SwapPass ポップアップの更新ボタンで読み込めます。", "账号信息尚未加载。点击 SwapPass 弹窗中的刷新按钮即可补全。", "帳號資訊尚未載入。點擊 SwapPass 彈出視窗中的重新整理按鈕即可補齊。",
-        "Die Kontodaten konnten noch nicht geladen werden. Die Aktualisieren-Schaltfläche im SwapPass-Popup holt sie nach.", "Les informations du compte n’ont pas encore pu être chargées. Le bouton d’actualisation de la fenêtre SwapPass les récupère.",
-        "Aún no se han podido cargar los datos de la cuenta. El botón de actualizar de la ventana de SwapPass los completa.", "Os dados da conta ainda não puderam ser carregados. O botão de atualizar da janela do SwapPass os preenche.",
-    ],
-    "savedGone": ["이 계정은 저장 목록에 없어요.", "This account is not in the saved list.", "このアカウントは保存リストにありません。", "此账号不在已保存列表中。", "此帳號不在已儲存清單中。", "Dieses Konto ist nicht in der gespeicherten Liste.", "Ce compte ne figure pas dans la liste enregistrée.", "Esta cuenta no está en la lista guardada.", "Esta conta não está na lista salva."],
-    "savedAnother": ["다른 계정도 저장하기", "Save another account", "別のアカウントも保存する", "再保存一个账号", "再儲存一個帳號", "Weiteres Konto speichern", "Enregistrer un autre compte", "Guardar otra cuenta", "Salvar outra conta"],
-    "savedAnotherHint": [
-        "지금 로그인 상태를 비우고 Riot 로그인 화면을 열어요. 로그아웃은 하지 않으니 방금 저장한 계정은 그대로 남아요.",
-        "This clears the current sign-in and opens the Riot sign-in page. It does not sign you out, so the account you just saved stays valid.",
-        "現在のログイン状態を消去して Riot のログイン画面を開きます。ログアウトはしないので、保存したアカウントはそのまま残ります。",
-        "这会清空当前登录状态并打开 Riot 登录页面。不会退出登录，刚保存的账号仍然有效。",
-        "這會清空目前的登入狀態並開啟 Riot 登入頁面。不會登出，剛儲存的帳號仍然有效。",
-        "Das leert die aktuelle Anmeldung und öffnet die Riot-Anmeldeseite. Du wirst nicht abgemeldet, das eben gespeicherte Konto bleibt gültig.",
-        "Cela vide la session actuelle et ouvre la page de connexion de Riot. Vous n’êtes pas déconnecté, le compte que vous venez d’enregistrer reste valide.",
-        "Esto vacía la sesión actual y abre la página de inicio de sesión de Riot. No cierra tu sesión, así que la cuenta que acabas de guardar sigue siendo válida.",
-        "Isso limpa a sessão atual e abre a página de login da Riot. Você não é desconectado, então a conta que acabou de salvar continua válida.",
-    ],
-    "savedClose": ["닫기", "Close", "閉じる", "关闭", "關閉", "Schließen", "Fermer", "Cerrar", "Fechar"],
-    "savedAutoHint": [
-        "자동 저장은 SwapPass 팝업 아래의 스위치로 끌 수 있어요.", "You can turn automatic saving off with the switch at the bottom of the SwapPass popup.", "自動保存は SwapPass ポップアップ下部のスイッチでオフにできます。",
-        "可以用 SwapPass 弹窗底部的开关关闭自动保存。", "可以用 SwapPass 彈出視窗底部的開關關閉自動儲存。", "Das automatische Speichern lässt sich mit dem Schalter unten im SwapPass-Popup ausschalten.",
-        "L’enregistrement automatique se désactive avec l’interrupteur en bas de la fenêtre SwapPass.", "Puedes desactivar el guardado automático con el interruptor de la parte inferior de la ventana de SwapPass.",
-        "Você pode desativar o salvamento automático com o botão na parte inferior da janela do SwapPass.",
     ],
     # ---- session lifetime hints (popup rows) ----
     "sessDays": ["$1일 뒤 만료", "Expires in $1 d", "あと$1日で期限切れ", "$1 天后过期", "$1 天後過期", "Läuft in $1 T. ab", "Expire dans $1 j", "Caduca en $1 d", "Expira em $1 d"],
@@ -227,21 +194,7 @@ M = {
         "Este inicio de sesión es una sesión temporal sin fecha de caducidad y puede no durar. Vuelve a iniciar sesión marcando «Mantener la sesión iniciada» en la página de Riot para conservarla más tiempo.",
         "Este login é uma sessão temporária sem data de validade e pode não durar. Entre de novo marcando \"Manter conectado\" na página de login da Riot para mantê-la por mais tempo.",
     ],
-    # ---- result on the confirmation page, hint on the Riot sign-in page (hint.js) ----
-    "savedKeeps": ["이 로그인은 약 $1일 동안 유지돼요.", "This sign-in lasts about $1 days.", "このログインは約$1日間保持されます。", "此登录可保持约 $1 天。", "此登入可保持約 $1 天。", "Diese Anmeldung hält etwa $1 Tage.", "Cette session dure environ $1 jours.", "Esta sesión dura unos $1 días.", "Esta sessão dura cerca de $1 dias."],
-    "savedTempTitle": ["임시 로그인으로 저장했어요", "Saved as a temporary sign-in", "一時ログインとして保存しました", "已保存为临时登录", "已儲存為臨時登入", "Als temporäre Anmeldung gespeichert", "Enregistré comme session temporaire", "Guardada como sesión temporal", "Salva como sessão temporária"],
-    "savedTempLead": [
-        "로그인 상태 유지를 체크하지 않은 로그인이라 금방 풀릴 수 있어요. 체크하고 다시 로그인하면 오래 유지돼요.",
-        "“Stay signed in” was not ticked, so this sign-in may stop working soon. Sign in again with the box ticked to keep it for a long time.",
-        "「ログイン状態を保持」にチェックしていないログインのため、すぐに切れることがあります。チェックしてログインし直すと長く使えます。",
-        "此次登录未勾选“保持登录状态”，可能很快失效。勾选后重新登录即可长期保持。",
-        "此次登入未勾選「保持登入狀態」，可能很快失效。勾選後重新登入即可長期保持。",
-        "„Angemeldet bleiben“ war nicht angekreuzt, daher kann diese Anmeldung bald ablaufen. Melde dich mit Häkchen erneut an, damit sie lange hält.",
-        "« Rester connecté » n’était pas coché : cette session peut cesser de fonctionner rapidement. Reconnectez-vous en cochant la case pour la garder longtemps.",
-        "No se marcó «Mantener la sesión iniciada», así que esta sesión puede dejar de funcionar pronto. Vuelve a iniciar sesión con la casilla marcada para conservarla mucho tiempo.",
-        "“Manter conectado” não foi marcado, então esta sessão pode parar de funcionar logo. Entre de novo com a caixa marcada para mantê-la por muito tempo.",
-    ],
-    "savedRelogin": ["다시 로그인하기", "Sign in again", "ログインし直す", "重新登录", "重新登入", "Erneut anmelden", "Se reconnecter", "Volver a iniciar sesión", "Entrar de novo"],
+    # ---- hint on the Riot sign-in page (hint.js) ----
     "hintStay": [
         "이 항목을 체크하면 저장한 계정이 오래 유지돼요.", "Tick this box and your saved account keeps working for a long time.", "この項目にチェックすると、保存したアカウントが長く使えます。",
         "勾选此项，保存的账号可以长期使用。", "勾選此項，儲存的帳號可以長期使用。", "Kreuze dieses Feld an, dann funktioniert dein gespeichertes Konto lange.",

@@ -161,33 +161,6 @@
   "heroEmptyBodyAuto": {
     "message": "Inicia sesión en Riot con [Añadir cuenta] y la cuenta se guarda automáticamente"
   },
-  "savedTitle": {
-    "message": "Cuenta guardada"
-  },
-  "savedLead": {
-    "message": "Ahora puedes cambiar a esta cuenta con un clic desde SwapPass."
-  },
-  "savedCount": {
-    "message": "$1 cuentas guardadas"
-  },
-  "savedNoInfo": {
-    "message": "Aún no se han podido cargar los datos de la cuenta. El botón de actualizar de la ventana de SwapPass los completa."
-  },
-  "savedGone": {
-    "message": "Esta cuenta no está en la lista guardada."
-  },
-  "savedAnother": {
-    "message": "Guardar otra cuenta"
-  },
-  "savedAnotherHint": {
-    "message": "Esto vacía la sesión actual y abre la página de inicio de sesión de Riot. No cierra tu sesión, así que la cuenta que acabas de guardar sigue siendo válida."
-  },
-  "savedClose": {
-    "message": "Cerrar"
-  },
-  "savedAutoHint": {
-    "message": "Puedes desactivar el guardado automático con el interruptor de la parte inferior de la ventana de SwapPass."
-  },
   "sessDays": {
     "message": "Caduca en $1 d"
   },
@@ -202,18 +175,6 @@
   },
   "sessTempHint": {
     "message": "Este inicio de sesión es una sesión temporal sin fecha de caducidad y puede no durar. Vuelve a iniciar sesión marcando «Mantener la sesión iniciada» en la página de Riot para conservarla más tiempo."
-  },
-  "savedKeeps": {
-    "message": "Esta sesión dura unos $1 días."
-  },
-  "savedTempTitle": {
-    "message": "Guardada como sesión temporal"
-  },
-  "savedTempLead": {
-    "message": "No se marcó «Mantener la sesión iniciada», así que esta sesión puede dejar de funcionar pronto. Vuelve a iniciar sesión con la casilla marcada para conservarla mucho tiempo."
-  },
-  "savedRelogin": {
-    "message": "Volver a iniciar sesión"
   },
   "hintStay": {
     "message": "Marca esta casilla y tu cuenta guardada seguirá funcionando mucho tiempo."

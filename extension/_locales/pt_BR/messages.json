@@ -161,33 +161,6 @@
   "heroEmptyBodyAuto": {
     "message": "Entre na Riot com [Adicionar conta] e a conta é salva automaticamente"
   },
-  "savedTitle": {
-    "message": "Conta salva"
-  },
-  "savedLead": {
-    "message": "Agora você pode alternar para esta conta com um clique no SwapPass."
-  },
-  "savedCount": {
-    "message": "$1 contas salvas"
-  },
-  "savedNoInfo": {
-    "message": "Os dados da conta ainda não puderam ser carregados. O botão de atualizar da janela do SwapPass os preenche."
-  },
-  "savedGone": {
-    "message": "Esta conta não está na lista salva."
-  },
-  "savedAnother": {
-    "message": "Salvar outra conta"
-  },
-  "savedAnotherHint": {
-    "message": "Isso limpa a sessão atual e abre a página de login da Riot. Você não é desconectado, então a conta que acabou de salvar continua válida."
-  },
-  "savedClose": {
-    "message": "Fechar"
-  },
-  "savedAutoHint": {
-    "message": "Você pode desativar o salvamento automático com o botão na parte inferior da janela do SwapPass."
-  },
   "sessDays": {
     "message": "Expira em $1 d"
   },
@@ -202,18 +175,6 @@
   },
   "sessTempHint": {
     "message": "Este login é uma sessão temporária sem data de validade e pode não durar. Entre de novo marcando \"Manter conectado\" na página de login da Riot para mantê-la por mais tempo."
-  },
-  "savedKeeps": {
-    "message": "Esta sessão dura cerca de $1 dias."
-  },
-  "savedTempTitle": {
-    "message": "Salva como sessão temporária"
-  },
-  "savedTempLead": {
-    "message": "“Manter conectado” não foi marcado, então esta sessão pode parar de funcionar logo. Entre de novo com a caixa marcada para mantê-la por muito tempo."
-  },
-  "savedRelogin": {
-    "message": "Entrar de novo"
   },
   "hintStay": {
     "message": "Marque esta caixa e sua conta salva continuará funcionando por muito tempo."

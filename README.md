@@ -40,8 +40,8 @@ SwapPass never changes the link on its own.
 
 - **Finds the linked account.** Checks every saved account and shows the one with Game Pass at the top.
 - **One-click switching.** No sign-out, no sign-in. Open Riot tabs reload on the new account.
-- **Saves accounts when you sign in.** A new account is saved automatically and confirmed on its own page. This can be turned off.
-- **Helps you get a sign-in that lasts.** Riot keeps you signed in only if "Stay signed in" is ticked. SwapPass points at the checkbox on Riot's page and tells you afterwards whether the saved sign-in is long-lived or temporary.
+- **Saves accounts when you sign in.** A new account is saved automatically and the popup opens to show it. This can be turned off.
+- **Helps you get a sign-in that lasts.** Riot keeps you signed in only if "Stay signed in" is ticked. SwapPass points at the checkbox on Riot's page and marks accounts that were saved from a temporary sign-in.
 - **Easy to tell apart.** Riot ID, username, region flag and Game Pass status for each account, plus your own note.
 - **Shows expired sessions**, so you know which account needs a fresh sign-in.
 - **Light and dark themes** that follow your system, and **nine languages**: Korean, English, Japanese, Simplified and Traditional Chinese, German, French, Spanish and Brazilian Portuguese.
@@ -49,7 +49,7 @@ SwapPass never changes the link on its own.
 <div align="center">
 <img src="docs/images/popup-light.png" width="270" alt="Popup in the light theme">
 <img src="docs/images/popup-empty.png" width="270" alt="Popup before any account is saved">
-<img src="docs/images/saved.png" width="270" alt="Confirmation page after an account is saved">
+<img src="docs/images/popup-saved.png" width="270" alt="Popup right after a sign-in saved a new account">
 </div>
 
 ## Install
@@ -74,7 +74,6 @@ SwapPass is a Manifest V3 extension with no server and no dependencies.
 |---|---|---|
 | Service worker | [`extension/background.js`](extension/background.js) | Saves and restores `riotgames.com` cookies, reads account details, runs "check all", saves on sign-in |
 | Popup | [`extension/popup.html`](extension/popup.html), [`popup.js`](extension/popup.js) | The account list and its actions |
-| Confirmation page | [`extension/saved.html`](extension/saved.html), [`saved.js`](extension/saved.js) | Opens when a sign-in saved a new account |
 | Sign-in hint | [`extension/hint.js`](extension/hint.js) | Content script on Riot's sign-in page: a bubble next to "Stay signed in" |
 | Text | [`scripts/build-locales.py`](scripts/build-locales.py) | One table for all nine languages, generates `extension/_locales/` |
 

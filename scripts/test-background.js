@@ -15,6 +15,7 @@ function browser({ sessions, rotate = false }) {
   const local = {}, session = {};
   const listeners = { cookies: [], tabs: [], message: [] };
   const opened = [];
+  const badge = { text: "" };
   let serial = 0;
   const key = (c) => `${c.domain}|${c.name}`;
   const put = (c, notify = true) => {
@@ -22,7 +23,7 @@ function browser({ sessions, rotate = false }) {
     if (notify) listeners.cookies.forEach((f) => f({ cookie: c, removed: false }));
   };
   const store = (bag) => ({
-    get: async (k) => (typeof k === "string" ? { [k]: bag[k] } : { ...bag }),
+    get: async (k) => (typeof k === "string" ? { [k]: bag[k] } : Array.isArray(k) ? Object.fromEntries(k.filter((x) => x in bag).map((x) => [x, bag[x]])) : { ...bag }),
     set: async (v) => Object.assign(bag, JSON.parse(JSON.stringify(v))),
     remove: async (k) => { delete bag[k]; },
   });
@@ -41,6 +42,11 @@ function browser({ sessions, rotate = false }) {
       create: (t) => { opened.push(t.url); },
       update: () => {},
       onUpdated: { addListener: (f) => listeners.tabs.push(f) },
+    },
+    action: {
+      openPopup: async () => { opened.push("popup"); },
+      setBadgeText: async ({ text }) => { badge.text = text; },
+      setBadgeBackgroundColor: async () => {},
     },
     runtime: {
       getURL: (p) => `chrome-extension://test/${p}`,
@@ -80,20 +86,26 @@ function browser({ sessions, rotate = false }) {
           session: false, expirationDate: Date.now() / 1000 + 86400 * 30 });
   };
   const ssid = () => [...jar.values()].find((c) => c.name === "ssid")?.value;
-  return { local, opened, send, settle, signIn, ssid, sessions };
+  return { local, session, badge, opened, send, settle, signIn, ssid, sessions };
 }
 
 const A = { sub: "sub-a", username: "alpha", name: "Alpha", xbox: true, gamePass: "ACTIVE" };
 const B = { sub: "sub-b", username: "bravo", name: "Bravo" };
 
 const tests = {
-  async "a sign-in saves a new account and opens the confirmation page"() {
+  async "a sign-in saves a new account and opens the popup to show it"() {
     const b = browser({ sessions: { "a-1": A } });
     b.signIn("a-1");
     await b.settle();
     assert.strictEqual(b.local.accounts.length, 1);
     assert.strictEqual(b.local.accounts[0].info.riotId, "Alpha#T1");
-    assert.deepStrictEqual(b.opened, [`chrome-extension://test/saved.html?id=${b.local.accounts[0].id}`]);
+    assert.deepStrictEqual(b.opened, ["popup"]);
+    assert.strictEqual(b.session.lastSaved.id, b.local.accounts[0].id);
+    assert.strictEqual(b.badge.text, "+1");
+    assert.strictEqual((await b.send({ type: "status" })).lastSaved.id, b.local.accounts[0].id);
+    await b.send({ type: "seenSaved" });
+    assert.strictEqual(b.badge.text, "");
+    assert.strictEqual((await b.send({ type: "status" })).lastSaved, null);
   },
   async "a sign-in is saved even when there is no sub cookie"() {
     const b = browser({ sessions: { "a-1": A } });
@@ -114,7 +126,7 @@ const tests = {
     await b.settle();
     assert.strictEqual(b.local.accounts.length, 1);
   },
-  async "an account that is already saved is refreshed without a page"() {
+  async "an account that is already saved is refreshed silently"() {
     const b = browser({ sessions: { "a-1": A, "a-2": A } });
     b.signIn("a-1");
     await b.settle();
