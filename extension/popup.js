@@ -59,6 +59,17 @@ function serverBadge(a) {
     : `<span class="flag code" title="${esc(title)}">${esc(code)}</span>`;
 }
 
+// A hint when the saved sign-in will not last: the session cookie expires within three days, or it has no
+// expiry date at all (a browser-session cookie, set when "Stay signed in" was not checked at sign-in).
+function sessionNote(a) {
+  const c = a.cookies?.find((x) => x.name === "ssid");
+  if (!c || a.info?.ok === false) return null;
+  if (c.session || !c.expirationDate) return { text: t("sessTemp"), hint: t("sessTempHint") };
+  const days = Math.floor((c.expirationDate * 1000 - Date.now()) / 864e5);
+  if (days > 3) return null;
+  return { text: days <= 0 ? t("sessToday") : t("sessDays", days), hint: t("sessDaysHint") };
+}
+
 // Why a check failed.
 const errorText = (e) => t(e === "expired" ? "errExpired" : "errFailed");
 
@@ -118,9 +129,10 @@ async function render() {
     const isNow = current && current.id === a.id;
     const li = document.createElement("li");
     li.className = "acc" + (isNow ? " now" : "");
-    li.title = t("rowTitle");
+    const note = sessionNote(a);
+    li.title = note ? note.hint : t("rowTitle");
     li.innerHTML = `
-      <div class="info"><div class="rid">${ridHtml(a)}</div><div class="sub">${serverBadge(a)}${esc(subline(a))}</div></div>
+      <div class="info"><div class="rid">${ridHtml(a)}</div><div class="sub">${serverBadge(a)}${esc(subline(a))}${note ? `<span class="soon"> · ${esc(note.text)}</span>` : ""}</div></div>
       ${statusPill(a, isNow)}
       <div class="acts">
         <button class="act ren" title="${esc(t("editMemo"))}" aria-label="${esc(t("editMemo"))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>

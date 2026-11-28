@@ -52,9 +52,26 @@ async function restoreCookies(list) {
   }
 }
 
+// Puts a saved session into the browser. Returns false if the session cookie did not come back
+// (a cookie was rejected, or the site wrote over it in the meantime); it then tries once more.
 async function loadSession(cookies) {
-  await clearRiotCookies();
-  await restoreCookies(cookies);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await clearRiotCookies();
+    await restoreCookies(cookies);
+    const now = await getRiotCookies();
+    if (ssidOf(now) === ssidOf(cookies) && subOf(now) === subOf(cookies)) return true;
+  }
+  return false;
+}
+
+const ssidOf = (cookies) => cookies.find((c) => c.name === "ssid")?.value || null;
+
+// Stores a newer cookie set for an account. The set it replaces is kept as a fallback: if the newer
+// one turns out not to work (it was captured at a bad moment), probe() tries the previous one.
+function setCookies(acc, cookies) {
+  if (acc.cookies && ssidOf(acc.cookies) !== ssidOf(cookies)) acc.prev = acc.cookies;
+  acc.cookies = cookies;
+  acc.updated = Date.now();
 }
 
 // ---------- Account details ----------
@@ -107,7 +124,7 @@ async function refreshCurrent(accounts) {
   const sub = subOf(cookies);
   if (!sub || !isLoggedIn(cookies)) return;
   const acc = accounts.find((a) => a.sub === sub);
-  if (acc) { acc.cookies = pack(cookies); acc.updated = Date.now(); }
+  if (acc) setCookies(acc, pack(cookies));
 }
 
 async function reloadRiotTabs() {
@@ -122,15 +139,19 @@ async function reloadRiotTabs() {
 
 // Loads one account session, checks its details and stores the refreshed cookies.
 async function probe(acc) {
-  await loadSession(acc.cookies);
-  try {
-    const info = await fetchInfo();
-    if (acc.sub && info.sub && acc.sub !== info.sub) throw new Error("account mismatch");
-    applyInfo(acc, info);
-    acc.cookies = pack(await getRiotCookies());
-    acc.updated = Date.now();
-  } catch (e) {
-    failInfo(acc, e);
+  // The latest cookie set first; if Riot rejects it, the one it replaced.
+  for (const set of [acc.cookies, acc.prev].filter(Boolean)) {
+    await loadSession(set);
+    try {
+      const info = await fetchInfo();
+      if (acc.sub && info.sub && acc.sub !== info.sub) throw new Error("account mismatch");
+      applyInfo(acc, info);
+      setCookies(acc, pack(await getRiotCookies()));
+      return;
+    } catch (e) {
+      failInfo(acc, e);
+      if (e.status !== 401 && e.status !== 403) return;   // not a rejected session: the older set would not help
+    }
   }
 }
 
@@ -164,8 +185,7 @@ const handlers = {
     const isNew = !acc;
     if (isNew) { acc = { id: crypto.randomUUID(), name: "", sub }; accounts.push(acc); }
     if (memo) acc.name = memo;
-    acc.cookies = pack(await getRiotCookies());
-    acc.updated = Date.now();
+    setCookies(acc, pack(await getRiotCookies()));
     if (info) applyInfo(acc, info);
     await saveAccounts(accounts);
     const label = info?.riotId || acc.name || { k: "accountFallback" };
@@ -195,7 +215,10 @@ const handlers = {
         await probe(accounts[i]);
       }
     } finally {
-      await loadSession(original); // back to the original sign-in
+      // Back to the account that was signed in. Its check above may have renewed its session, so use the
+      // saved copy when there is one: the cookies captured before the scan can be out of date by now.
+      const back = accounts.find((a) => a.sub && a.sub === subOf(original));
+      await loadSession(back ? back.cookies : original);
       progress("");
     }
     await saveAccounts(accounts);
@@ -259,8 +282,7 @@ async function autoSave() {
   const accounts = await getAccounts();
   let acc = accounts.find((a) => a.sub === sub);
   if (acc) {
-    acc.cookies = pack(cookies);
-    acc.updated = Date.now();
+    setCookies(acc, pack(cookies));
     await saveAccounts(accounts);
     return;
   }
@@ -272,8 +294,7 @@ async function autoSave() {
     acc = accounts.find((a) => a.sub === id);
     const isNew = !acc;
     if (isNew) { acc = { id: crypto.randomUUID(), name: "", sub: id }; accounts.push(acc); }
-    acc.cookies = pack(await getRiotCookies());
-    acc.updated = Date.now();
+    setCookies(acc, pack(await getRiotCookies()));
     if (info) applyInfo(acc, info);
     await saveAccounts(accounts);
     if (isNew) chrome.tabs.create({ url: chrome.runtime.getURL(`saved.html?id=${acc.id}`) });

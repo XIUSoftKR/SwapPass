@@ -181,5 +181,20 @@
   },
   "savedAutoHint": {
     "message": "You can turn automatic saving off with the switch at the bottom of the SwapPass popup."
+  },
+  "sessDays": {
+    "message": "Expires in $1 d"
+  },
+  "sessToday": {
+    "message": "Expires today"
+  },
+  "sessDaysHint": {
+    "message": "The saved sign-in expires soon. Switch to this account once, or run the check on all accounts, to renew it."
+  },
+  "sessTemp": {
+    "message": "Temporary sign-in"
+  },
+  "sessTempHint": {
+    "message": "This sign-in is a temporary session with no expiry date and may not last long. Sign in again with \"Stay signed in\" checked on the Riot sign-in page to keep it longer."
   }
 }

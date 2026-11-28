@@ -181,5 +181,20 @@
   },
   "savedAutoHint": {
     "message": "Das automatische Speichern lässt sich mit dem Schalter unten im SwapPass-Popup ausschalten."
+  },
+  "sessDays": {
+    "message": "Läuft in $1 T. ab"
+  },
+  "sessToday": {
+    "message": "Läuft heute ab"
+  },
+  "sessDaysHint": {
+    "message": "Die gespeicherte Anmeldung läuft bald ab. Wechsle einmal zu diesem Konto oder prüfe alle Konten, um sie zu erneuern."
+  },
+  "sessTemp": {
+    "message": "Temporäre Anmeldung"
+  },
+  "sessTempHint": {
+    "message": "Diese Anmeldung ist eine temporäre Sitzung ohne Ablaufdatum und hält möglicherweise nicht lange. Melde dich auf der Riot-Anmeldeseite mit „Angemeldet bleiben“ erneut an, damit sie länger hält."
   }
 }

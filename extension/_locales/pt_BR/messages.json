@@ -181,5 +181,20 @@
   },
   "savedAutoHint": {
     "message": "Você pode desativar o salvamento automático com o botão na parte inferior da janela do SwapPass."
+  },
+  "sessDays": {
+    "message": "Expira em $1 d"
+  },
+  "sessToday": {
+    "message": "Expira hoje"
+  },
+  "sessDaysHint": {
+    "message": "A sessão salva expira em breve. Alterne uma vez para esta conta, ou verifique todas as contas, para renová-la."
+  },
+  "sessTemp": {
+    "message": "Sessão temporária"
+  },
+  "sessTempHint": {
+    "message": "Este login é uma sessão temporária sem data de validade e pode não durar. Entre de novo marcando \"Manter conectado\" na página de login da Riot para mantê-la por mais tempo."
   }
 }

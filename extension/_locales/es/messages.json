@@ -181,5 +181,20 @@
   },
   "savedAutoHint": {
     "message": "Puedes desactivar el guardado automático con el interruptor de la parte inferior de la ventana de SwapPass."
+  },
+  "sessDays": {
+    "message": "Caduca en $1 d"
+  },
+  "sessToday": {
+    "message": "Caduca hoy"
+  },
+  "sessDaysHint": {
+    "message": "La sesión guardada caduca pronto. Cambia una vez a esta cuenta, o comprueba todas las cuentas, para renovarla."
+  },
+  "sessTemp": {
+    "message": "Sesión temporal"
+  },
+  "sessTempHint": {
+    "message": "Este inicio de sesión es una sesión temporal sin fecha de caducidad y puede no durar. Vuelve a iniciar sesión marcando «Mantener la sesión iniciada» en la página de Riot para conservarla más tiempo."
   }
 }

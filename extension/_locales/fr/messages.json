@@ -181,5 +181,20 @@
   },
   "savedAutoHint": {
     "message": "L’enregistrement automatique se désactive avec l’interrupteur en bas de la fenêtre SwapPass."
+  },
+  "sessDays": {
+    "message": "Expire dans $1 j"
+  },
+  "sessToday": {
+    "message": "Expire aujourd’hui"
+  },
+  "sessDaysHint": {
+    "message": "La session enregistrée expire bientôt. Passez une fois à ce compte, ou vérifiez tous les comptes, pour la renouveler."
+  },
+  "sessTemp": {
+    "message": "Session temporaire"
+  },
+  "sessTempHint": {
+    "message": "Cette connexion est une session temporaire sans date d’expiration et peut ne pas durer. Reconnectez-vous en cochant « Rester connecté » sur la page de connexion de Riot pour la garder plus longtemps."
   }
 }

@@ -202,6 +202,32 @@ M = {
         "L’enregistrement automatique se désactive avec l’interrupteur en bas de la fenêtre SwapPass.", "Puedes desactivar el guardado automático con el interruptor de la parte inferior de la ventana de SwapPass.",
         "Você pode desativar o salvamento automático com o botão na parte inferior da janela do SwapPass.",
     ],
+    # ---- session lifetime hints (popup rows) ----
+    "sessDays": ["$1일 뒤 만료", "Expires in $1 d", "あと$1日で期限切れ", "$1 天后过期", "$1 天後過期", "Läuft in $1 T. ab", "Expire dans $1 j", "Caduca en $1 d", "Expira em $1 d"],
+    "sessToday": ["오늘 만료", "Expires today", "本日期限切れ", "今天过期", "今天過期", "Läuft heute ab", "Expire aujourd’hui", "Caduca hoy", "Expira hoje"],
+    "sessDaysHint": [
+        "저장된 로그인이 곧 만료돼요. 이 계정으로 한 번 전환하거나 전체 계정 확인을 하면 갱신돼요.",
+        "The saved sign-in expires soon. Switch to this account once, or run the check on all accounts, to renew it.",
+        "保存したログインがまもなく期限切れになります。このアカウントに一度切り替えるか、すべてのアカウントを確認すると更新されます。",
+        "保存的登录即将过期。切换到此账号一次，或检查所有账号，即可续期。",
+        "儲存的登入即將過期。切換到此帳號一次，或檢查所有帳號，即可續期。",
+        "Die gespeicherte Anmeldung läuft bald ab. Wechsle einmal zu diesem Konto oder prüfe alle Konten, um sie zu erneuern.",
+        "La session enregistrée expire bientôt. Passez une fois à ce compte, ou vérifiez tous les comptes, pour la renouveler.",
+        "La sesión guardada caduca pronto. Cambia una vez a esta cuenta, o comprueba todas las cuentas, para renovarla.",
+        "A sessão salva expira em breve. Alterne uma vez para esta conta, ou verifique todas as contas, para renová-la.",
+    ],
+    "sessTemp": ["임시 로그인", "Temporary sign-in", "一時ログイン", "临时登录", "臨時登入", "Temporäre Anmeldung", "Session temporaire", "Sesión temporal", "Sessão temporária"],
+    "sessTempHint": [
+        "이 로그인은 만료일이 없는 임시 세션이라 오래 유지되지 않을 수 있어요. Riot 로그인 화면에서 로그인 상태 유지를 체크하고 다시 로그인하면 더 오래가요.",
+        "This sign-in is a temporary session with no expiry date and may not last long. Sign in again with \"Stay signed in\" checked on the Riot sign-in page to keep it longer.",
+        "このログインは有効期限のない一時セッションのため、長く保持されない場合があります。Riot のログイン画面で「ログイン状態を保持」にチェックして再ログインすると長持ちします。",
+        "此登录是没有到期日的临时会话，可能无法长期保持。在 Riot 登录页面勾选“保持登录状态”后重新登录，可保持更久。",
+        "此登入是沒有到期日的臨時工作階段，可能無法長期保持。在 Riot 登入頁面勾選「保持登入狀態」後重新登入，可保持更久。",
+        "Diese Anmeldung ist eine temporäre Sitzung ohne Ablaufdatum und hält möglicherweise nicht lange. Melde dich auf der Riot-Anmeldeseite mit „Angemeldet bleiben“ erneut an, damit sie länger hält.",
+        "Cette connexion est une session temporaire sans date d’expiration et peut ne pas durer. Reconnectez-vous en cochant « Rester connecté » sur la page de connexion de Riot pour la garder plus longtemps.",
+        "Este inicio de sesión es una sesión temporal sin fecha de caducidad y puede no durar. Vuelve a iniciar sesión marcando «Mantener la sesión iniciada» en la página de Riot para conservarla más tiempo.",
+        "Este login é uma sessão temporária sem data de validade e pode não durar. Entre de novo marcando \"Manter conectado\" na página de login da Riot para mantê-la por mais tempo.",
+    ],
 }
 
 

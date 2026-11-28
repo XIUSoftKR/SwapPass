@@ -181,5 +181,20 @@
   },
   "savedAutoHint": {
     "message": "可以用 SwapPass 彈出視窗底部的開關關閉自動儲存。"
+  },
+  "sessDays": {
+    "message": "$1 天後過期"
+  },
+  "sessToday": {
+    "message": "今天過期"
+  },
+  "sessDaysHint": {
+    "message": "儲存的登入即將過期。切換到此帳號一次，或檢查所有帳號，即可續期。"
+  },
+  "sessTemp": {
+    "message": "臨時登入"
+  },
+  "sessTempHint": {
+    "message": "此登入是沒有到期日的臨時工作階段，可能無法長期保持。在 Riot 登入頁面勾選「保持登入狀態」後重新登入，可保持更久。"
   }
 }

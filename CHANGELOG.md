@@ -13,6 +13,9 @@ First public release.
 - Save an account automatically on Riot sign-in, with a confirmation page. Can be turned off in the popup.
 - Riot ID, username, region flag and Game Pass status for every account; notes per account.
 - Mark accounts whose sign-in has expired.
+- Warn when a saved sign-in expires within three days or is a temporary session with no expiry date.
+- Keep the previous cookie set of each account as a fallback, verify every restore, and return to the renewed
+  session after "Check all accounts", so saved sessions are not lost to a stale copy.
 - Light and dark themes that follow the system.
 - Nine languages: Korean, English, Japanese, Simplified Chinese, Traditional Chinese, German, French, Spanish and Brazilian Portuguese.
 
