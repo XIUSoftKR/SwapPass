@@ -15,13 +15,19 @@
     "message": "Comptes"
   },
   "memoPlaceholder": {
-    "message": "Note (facultatif), ex. : principal"
+    "message": "Note (facultatif), ex. : principal, entraînement"
   },
   "saveCurrent": {
     "message": "Enregistrer"
   },
-  "newLogin": {
-    "message": "Se connecter à un autre compte"
+  "addAccount": {
+    "message": "Ajouter un compte"
+  },
+  "memoSave": {
+    "message": "Enregistrer"
+  },
+  "memoCancel": {
+    "message": "Annuler"
   },
   "disclaimer": {
     "message": "Outil non officiel · Sans lien avec Riot Games ni Microsoft · Les sessions restent sur cet appareil"
@@ -99,7 +105,7 @@
     "message": "Aucun compte enregistré"
   },
   "heroEmptyBody": {
-    "message": "Connectez-vous à Riot, puis cliquez sur [Enregistrer]"
+    "message": "Connectez-vous à Riot avec [Ajouter un compte], puis cliquez sur [Enregistrer]"
   },
   "switching": {
     "message": "Changement…"
@@ -144,7 +150,7 @@
     "message": "$1 en échec"
   },
   "msgNewLogin": {
-    "message": "Session vidée sans déconnexion. Connectez-vous à un autre compte, puis cliquez sur [Enregistrer]."
+    "message": "Session vidée sans déconnexion. Connectez-vous au compte à ajouter."
   },
   "msgError": {
     "message": "Erreur : $1"
@@ -153,7 +159,7 @@
     "message": "Enregistrer automatiquement à la connexion"
   },
   "heroEmptyBodyAuto": {
-    "message": "Connectez-vous à Riot et le compte est enregistré automatiquement"
+    "message": "Connectez-vous à Riot avec [Ajouter un compte] : le compte est enregistré automatiquement"
   },
   "savedTitle": {
     "message": "Compte enregistré"
@@ -196,5 +202,50 @@
   },
   "sessTempHint": {
     "message": "Cette connexion est une session temporaire sans date d’expiration et peut ne pas durer. Reconnectez-vous en cochant « Rester connecté » sur la page de connexion de Riot pour la garder plus longtemps."
+  },
+  "guideTitle": {
+    "message": "Cochez « Rester connecté »"
+  },
+  "guideLead": {
+    "message": "Cochez cette case sur la page de connexion de Riot : le compte enregistré restera utilisable longtemps. Sans elle, la session est temporaire et peut cesser de fonctionner rapidement."
+  },
+  "guideMockId": {
+    "message": "Nom d’utilisateur"
+  },
+  "guideMockPw": {
+    "message": "Mot de passe"
+  },
+  "guideStay": {
+    "message": "Rester connecté"
+  },
+  "guideOpen": {
+    "message": "Ouvrir la connexion Riot"
+  },
+  "guideAuto": {
+    "message": "Une fois connecté, SwapPass enregistre le compte automatiquement."
+  },
+  "guideSkip": {
+    "message": "Ne plus afficher ce guide"
+  },
+  "savedKeeps": {
+    "message": "Cette session dure environ $1 jours."
+  },
+  "savedTempTitle": {
+    "message": "Enregistré comme session temporaire"
+  },
+  "savedTempLead": {
+    "message": "« Rester connecté » n’était pas coché : cette session peut cesser de fonctionner rapidement. Reconnectez-vous en cochant la case pour la garder longtemps."
+  },
+  "savedRelogin": {
+    "message": "Se reconnecter"
+  },
+  "hintStay": {
+    "message": "Cochez cette case : votre compte enregistré restera utilisable longtemps."
+  },
+  "hintDone": {
+    "message": "Parfait. Connectez-vous, le compte restera actif longtemps."
+  },
+  "hintClose": {
+    "message": "Ne plus afficher"
   }
 }

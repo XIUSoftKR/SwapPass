@@ -1,0 +1,174 @@
+#!/usr/bin/env node
+// Runs extension/background.js against a small fake of the chrome APIs and of Riot's account endpoint.
+// It checks the logic that cannot be seen by reading the popup: saving on sign-in, and what "check all"
+// leaves in the browser. It does not talk to Riot, so it cannot prove how Riot's real sign-in behaves.
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const assert = require("assert");
+
+const SOURCE = fs.readFileSync(path.join(__dirname, "..", "extension", "background.js"), "utf8");
+
+// One fake browser: a cookie jar, extension storage, and a Riot that knows which session belongs to whom.
+function browser({ sessions, rotate = false }) {
+  const jar = new Map();                       // "domain|name" -> cookie
+  const local = {}, session = {};
+  const listeners = { cookies: [], tabs: [], message: [] };
+  const opened = [];
+  let serial = 0;
+  const key = (c) => `${c.domain}|${c.name}`;
+  const put = (c, notify = true) => {
+    jar.set(key(c), c);
+    if (notify) listeners.cookies.forEach((f) => f({ cookie: c, removed: false }));
+  };
+  const store = (bag) => ({
+    get: async (k) => (typeof k === "string" ? { [k]: bag[k] } : { ...bag }),
+    set: async (v) => Object.assign(bag, JSON.parse(JSON.stringify(v))),
+    remove: async (k) => { delete bag[k]; },
+  });
+  const chrome = {
+    cookies: {
+      getAll: async () => [...jar.values()].map((c) => ({ ...c })),
+      remove: async ({ url, name }) => { for (const [k, c] of jar) if (c.name === name && url.includes(c.domain.replace(/^\./, ""))) jar.delete(k); },
+      set: async (d) => put({ name: d.name, value: d.value, domain: d.domain || new URL(d.url).hostname, path: d.path || "/",
+                              secure: !!d.secure, httpOnly: !!d.httpOnly, sameSite: d.sameSite, hostOnly: !d.domain,
+                              session: !d.expirationDate, expirationDate: d.expirationDate }),
+      onChanged: { addListener: (f) => listeners.cookies.push(f) },
+    },
+    storage: { local: store(local), session: store(session) },
+    tabs: {
+      query: async () => [],
+      create: (t) => { opened.push(t.url); },
+      update: () => {},
+      onUpdated: { addListener: (f) => listeners.tabs.push(f) },
+    },
+    runtime: {
+      getURL: (p) => `chrome-extension://test/${p}`,
+      onMessage: { addListener: (f) => listeners.message.push(f) },
+      onInstalled: { addListener: () => {} },
+    },
+  };
+  // Riot: the ssid cookie decides who is signed in. With rotate, every answer issues a new ssid for that account.
+  const fetch = async (url) => {
+    const ssid = [...jar.values()].find((c) => c.name === "ssid");
+    const who = ssid && sessions[ssid.value];
+    if (!who) return { ok: false, status: 401, json: async () => ({}) };
+    if (rotate) {
+      delete sessions[ssid.value];
+      const value = `${who.sub}-s${++serial}`;
+      sessions[value] = who;
+      put({ ...ssid, value }, false);
+    }
+    if (url.includes("game-pass-status")) return { ok: true, status: 200, json: async () => ({ status: who.gamePass || null }) };
+    return { ok: true, status: 200, json: async () => ({ sub: who.sub, username: who.username, alias: { game_name: who.name, tag_line: "T1" },
+                                                           region: "KOR", federated_identities: who.xbox ? ["xbox"] : [] }) };
+  };
+  // Timers run at once: the delays in background.js only wait for cookies to settle.
+  const timers = [];
+  const context = vm.createContext({
+    chrome, fetch, console, URL, crypto: { randomUUID: () => `id-${++serial}` },
+    setTimeout: (f) => { const t = setImmediate(f); timers.push(t); return t; },
+    clearTimeout: (t) => clearImmediate(t),
+  });
+  vm.runInContext(SOURCE, context);
+  const send = (req) => new Promise((resolve) => listeners.message.forEach((f) => f(req, null, resolve)));
+  const settle = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setImmediate(r)); };
+  const signIn = (value, { sub = true } = {}) => {
+    const who = sessions[value];
+    if (sub) put({ name: "sub", value: who.sub, domain: "auth.riotgames.com", path: "/", secure: true, httpOnly: true, hostOnly: true, session: true });
+    put({ name: "ssid", value, domain: "auth.riotgames.com", path: "/", secure: true, httpOnly: true, hostOnly: true,
+          session: false, expirationDate: Date.now() / 1000 + 86400 * 30 });
+  };
+  const ssid = () => [...jar.values()].find((c) => c.name === "ssid")?.value;
+  return { local, opened, send, settle, signIn, ssid, sessions };
+}
+
+const A = { sub: "sub-a", username: "alpha", name: "Alpha", xbox: true, gamePass: "ACTIVE" };
+const B = { sub: "sub-b", username: "bravo", name: "Bravo" };
+
+const tests = {
+  async "a sign-in saves a new account and opens the confirmation page"() {
+    const b = browser({ sessions: { "a-1": A } });
+    b.signIn("a-1");
+    await b.settle();
+    assert.strictEqual(b.local.accounts.length, 1);
+    assert.strictEqual(b.local.accounts[0].info.riotId, "Alpha#T1");
+    assert.deepStrictEqual(b.opened, [`chrome-extension://test/saved.html?id=${b.local.accounts[0].id}`]);
+  },
+  async "a sign-in is saved even when there is no sub cookie"() {
+    const b = browser({ sessions: { "a-1": A } });
+    b.signIn("a-1", { sub: false });
+    await b.settle();
+    assert.strictEqual(b.local.accounts.length, 1);
+    assert.strictEqual(b.local.accounts[0].sub, "sub-a");
+    assert.strictEqual(b.opened.length, 1);
+  },
+  async "opening the popup saves an unsaved sign-in that was missed"() {
+    const b = browser({ sessions: { "a-1": A } });
+    b.local.autoSave = false;
+    b.signIn("a-1");
+    await b.settle();
+    assert.strictEqual(b.local.accounts, undefined);
+    await b.send({ type: "setAutoSave", on: true });
+    await b.send({ type: "status" });
+    await b.settle();
+    assert.strictEqual(b.local.accounts.length, 1);
+  },
+  async "an account that is already saved is refreshed without a page"() {
+    const b = browser({ sessions: { "a-1": A, "a-2": A } });
+    b.signIn("a-1");
+    await b.settle();
+    b.signIn("a-2");
+    await b.settle();
+    assert.strictEqual(b.local.accounts.length, 1);
+    assert.strictEqual(b.local.accounts[0].cookies.find((c) => c.name === "ssid").value, "a-2");
+    assert.strictEqual(b.opened.length, 1);
+  },
+  async "nothing is saved while the switch is off"() {
+    const b = browser({ sessions: { "a-1": A } });
+    b.local.autoSave = false;
+    b.signIn("a-1");
+    await b.settle();
+    assert.strictEqual(b.local.accounts, undefined);
+    assert.strictEqual(b.opened.length, 0);
+  },
+  async "check all leaves the browser on the renewed session, not the one captured before"() {
+    const b = browser({ sessions: { "a-1": A }, rotate: true });
+    b.signIn("a-1");
+    await b.settle();
+    b.sessions["b-1"] = B;
+    await b.send({ type: "newLogin" });
+    b.signIn("b-1");
+    await b.settle();
+    assert.strictEqual(b.local.accounts.length, 2);
+    await b.send({ type: "scanAll" });
+    await b.settle();
+    const saved = Object.fromEntries(b.local.accounts.map((a) => [a.sub, a.cookies.find((c) => c.name === "ssid").value]));
+    assert.strictEqual(b.ssid(), saved["sub-b"], "the browser holds the saved, renewed session of the signed-in account");
+    for (const value of Object.values(saved)) assert.ok(b.sessions[value], "every saved session is one Riot still accepts");
+    assert.ok(b.local.accounts.every((a) => a.info.ok));
+  },
+  async "switching puts the browser on the chosen account"() {
+    const b = browser({ sessions: { "a-1": A } });
+    b.signIn("a-1");
+    await b.settle();
+    b.sessions["b-1"] = B;
+    await b.send({ type: "newLogin" });
+    b.signIn("b-1");
+    await b.settle();
+    const a = b.local.accounts.find((x) => x.sub === "sub-a");
+    const r = await b.send({ type: "switch", id: a.id });
+    await b.settle();
+    assert.strictEqual(r.msg[0], "msgSwitched");
+    assert.strictEqual(b.ssid(), "a-1");
+  },
+};
+
+(async () => {
+  let failed = 0;
+  for (const [name, test] of Object.entries(tests)) {
+    try { await test(); console.log(`ok   ${name}`); }
+    catch (e) { failed++; console.log(`FAIL ${name}\n     ${String(e.message).split("\n")[0]}`); }
+  }
+  process.exit(failed ? 1 : 0);
+})();

@@ -7,7 +7,7 @@ files are up to date (used by CI) and exits with status 1 if they are not.
 
 Each row is one message; the order of its entries is LOCALES
 (ko, en, ja, zh_CN, zh_TW, de, fr, es, pt_BR). $1 and $2 are substitutions.
-A button name in square brackets must match the `saveCurrent` message of that language.
+A button name in square brackets must match the `saveCurrent` or `addAccount` message of that language.
 extDesc is the store summary and must stay within 132 characters.
 """
 import json
@@ -40,14 +40,13 @@ M = {
     "labelGamePass": ["Game Pass 연결", "Game Pass link", "Game Pass 連携", "Game Pass 关联", "Game Pass 連結", "Game-Pass-Verknüpfung", "Lien Game Pass", "Vínculo con Game Pass", "Vínculo com o Game Pass"],
     "labelAccounts": ["계정", "Accounts", "アカウント", "账号", "帳號", "Konten", "Comptes", "Cuentas", "Contas"],
     "memoPlaceholder": [
-        "메모 (선택) — 예: 본계, 연습용", "Note (optional), e.g. main, practice", "メモ（任意）例: メイン", "备注（可选），如：大号、练习号", "備註（選填），如：本帳、練習用",
-        "Notiz (optional)", "Note (facultatif), ex. : principal", "Nota (opcional)", "Nota (opcional), ex.: principal",
+        "메모 (선택) — 예: 본계, 연습용", "Note (optional), e.g. main, practice", "メモ（任意）例: メイン、練習用", "备注（可选），如：大号、练习号", "備註（選填），如：本帳、練習用",
+        "Notiz (optional), z. B. Haupt, Übung", "Note (facultatif), ex. : principal, entraînement", "Nota (opcional), p. ej.: principal, práctica", "Nota (opcional), ex.: principal, treino",
     ],
     "saveCurrent": ["현재 계정 저장", "Save current", "アカウントを保存", "保存当前账号", "儲存目前帳號", "Konto speichern", "Enregistrer", "Guardar cuenta", "Salvar conta"],
-    "newLogin": [
-        "새 계정으로 로그인", "Sign in to another account", "別のアカウントでログイン", "登录其他账号", "登入其他帳號", "Mit anderem Konto anmelden",
-        "Se connecter à un autre compte", "Iniciar sesión con otra cuenta", "Entrar com outra conta",
-    ],
+    "addAccount": ["계정 추가", "Add account", "アカウントを追加", "添加账号", "新增帳號", "Konto hinzufügen", "Ajouter un compte", "Añadir cuenta", "Adicionar conta"],
+    "memoSave": ["저장", "Save", "保存", "保存", "儲存", "Speichern", "Enregistrer", "Guardar", "Salvar"],
+    "memoCancel": ["취소", "Cancel", "キャンセル", "取消", "取消", "Abbrechen", "Annuler", "Cancelar", "Cancelar"],
     "disclaimer": [
         "비공식 도구 · Riot Games 및 Microsoft와 무관 · 세션은 이 기기에만 저장",
         "Unofficial tool · Not affiliated with Riot Games or Microsoft · Sessions stay on this device",
@@ -109,9 +108,9 @@ M = {
         "Aucun compte enregistré", "Aún no hay cuentas guardadas", "Ainda não há contas salvas",
     ],
     "heroEmptyBody": [
-        "Riot에 로그인한 뒤 [현재 계정 저장]을 누르세요", "Sign in to Riot, then press [Save current]", "Riot にログインしてから［アカウントを保存］を押してください",
-        "登录 Riot 后点击［保存当前账号］", "登入 Riot 後點擊［儲存目前帳號］", "Melde dich bei Riot an und klicke dann auf [Konto speichern]",
-        "Connectez-vous à Riot, puis cliquez sur [Enregistrer]", "Inicia sesión en Riot y pulsa [Guardar cuenta]", "Entre na Riot e clique em [Salvar conta]",
+        "[계정 추가]로 Riot에 로그인한 뒤 [현재 계정 저장]을 누르세요", "Use [Add account] to sign in to Riot, then press [Save current]", "［アカウントを追加］で Riot にログインし、［アカウントを保存］を押してください",
+        "通过［添加账号］登录 Riot，然后点击［保存当前账号］", "透過［新增帳號］登入 Riot，然後點擊［儲存目前帳號］", "Melde dich über [Konto hinzufügen] bei Riot an und klicke dann auf [Konto speichern]",
+        "Connectez-vous à Riot avec [Ajouter un compte], puis cliquez sur [Enregistrer]", "Inicia sesión en Riot con [Añadir cuenta] y pulsa [Guardar cuenta]", "Entre na Riot com [Adicionar conta] e clique em [Salvar conta]",
     ],
     # ---- progress text ----
     "switching": ["전환 중…", "Switching…", "切り替え中…", "正在切换…", "正在切換…", "Wechsle…", "Changement…", "Cambiando…", "Alternando…"],
@@ -151,23 +150,23 @@ M = {
     ],
     "msgFailedCount": ["확인 실패 $1개", "$1 failed to check", "確認失敗 $1件", "$1 个检查失败", "$1 個檢查失敗", "$1 nicht prüfbar", "$1 en échec", "$1 sin comprobar", "$1 com falha"],
     "msgNewLogin": [
-        "로그아웃 없이 세션을 비웠어요. 새 계정으로 로그인한 뒤 [현재 계정 저장]을 누르세요.",
-        "Cleared the session without signing out. Sign in to another account, then press [Save current].",
-        "ログアウトせずにセッションを消去しました。別のアカウントでログインしてから［アカウントを保存］を押してください。",
-        "已在不退出登录的情况下清空会话。登录其他账号后点击［保存当前账号］。",
-        "已在不登出的情況下清空工作階段。登入其他帳號後點擊［儲存目前帳號］。",
-        "Sitzung ohne Abmeldung geleert. Melde dich mit einem anderen Konto an und klicke auf [Konto speichern].",
-        "Session vidée sans déconnexion. Connectez-vous à un autre compte, puis cliquez sur [Enregistrer].",
-        "Sesión vaciada sin cerrar sesión. Inicia sesión con otra cuenta y pulsa [Guardar cuenta].",
-        "Sessão limpa sem sair da conta. Entre com outra conta e clique em [Salvar conta].",
+        "로그아웃 없이 세션을 비웠어요. 추가할 계정으로 로그인해 주세요.",
+        "Cleared the session without signing out. Sign in to the account you want to add.",
+        "ログアウトせずにセッションを消去しました。追加するアカウントでログインしてください。",
+        "已在不退出登录的情况下清空会话。请登录要添加的账号。",
+        "已在不登出的情況下清空工作階段。請登入要新增的帳號。",
+        "Sitzung ohne Abmeldung geleert. Melde dich mit dem Konto an, das du hinzufügen möchtest.",
+        "Session vidée sans déconnexion. Connectez-vous au compte à ajouter.",
+        "Sesión vaciada sin cerrar sesión. Inicia sesión con la cuenta que quieres añadir.",
+        "Sessão limpa sem sair da conta. Entre com a conta que deseja adicionar.",
     ],
     "msgError": ["오류: $1", "Error: $1", "エラー: $1", "错误：$1", "錯誤：$1", "Fehler: $1", "Erreur : $1", "Error: $1", "Erro: $1"],
     # ---- save on sign-in, confirmation page (saved.html) ----
     "autoSaveLabel": ["로그인하면 자동으로 저장", "Save automatically when I sign in", "ログインしたら自動で保存", "登录后自动保存", "登入後自動儲存", "Beim Anmelden automatisch speichern", "Enregistrer automatiquement à la connexion", "Guardar automáticamente al iniciar sesión", "Salvar automaticamente ao entrar"],
     "heroEmptyBodyAuto": [
-        "Riot에 로그인하면 자동으로 저장돼요", "Sign in to Riot and the account is saved automatically", "Riot にログインすると自動で保存されます", "登录 Riot 后会自动保存", "登入 Riot 後會自動儲存",
-        "Melde dich bei Riot an, dann wird das Konto automatisch gespeichert", "Connectez-vous à Riot et le compte est enregistré automatiquement",
-        "Inicia sesión en Riot y la cuenta se guarda automáticamente", "Entre na Riot e a conta é salva automaticamente",
+        "[계정 추가]로 Riot에 로그인하면 자동으로 저장돼요", "Use [Add account] to sign in to Riot and the account is saved automatically", "［アカウントを追加］で Riot にログインすると自動で保存されます",
+        "通过［添加账号］登录 Riot 后会自动保存", "透過［新增帳號］登入 Riot 後會自動儲存", "Melde dich über [Konto hinzufügen] bei Riot an, dann wird das Konto automatisch gespeichert",
+        "Connectez-vous à Riot avec [Ajouter un compte] : le compte est enregistré automatiquement", "Inicia sesión en Riot con [Añadir cuenta] y la cuenta se guarda automáticamente", "Entre na Riot com [Adicionar conta] e a conta é salva automaticamente",
     ],
     "savedTitle": ["계정을 저장했어요", "Account saved", "アカウントを保存しました", "账号已保存", "帳號已儲存", "Konto gespeichert", "Compte enregistré", "Cuenta guardada", "Conta salva"],
     "savedLead": [
@@ -228,6 +227,53 @@ M = {
         "Este inicio de sesión es una sesión temporal sin fecha de caducidad y puede no durar. Vuelve a iniciar sesión marcando «Mantener la sesión iniciada» en la página de Riot para conservarla más tiempo.",
         "Este login é uma sessão temporária sem data de validade e pode não durar. Entre de novo marcando \"Manter conectado\" na página de login da Riot para mantê-la por mais tempo.",
     ],
+    # ---- sign-in guide (guide.html), result on the confirmation page, hint on the Riot sign-in page (hint.js) ----
+    "guideTitle": ["로그인 상태 유지를 체크해 주세요", "Tick “Stay signed in”", "「ログイン状態を保持」にチェックしてください", "请勾选“保持登录状态”", "請勾選「保持登入狀態」", "Bitte „Angemeldet bleiben“ ankreuzen", "Cochez « Rester connecté »", "Marca «Mantener la sesión iniciada»", "Marque “Manter conectado”"],
+    "guideLead": [
+        "Riot 로그인 화면에서 이 항목을 체크하고 로그인하면 저장한 계정이 오래 유지돼요. 체크하지 않으면 임시 로그인이 되어 금방 풀릴 수 있어요.",
+        "Tick this box on the Riot sign-in page and the saved account keeps working for a long time. Without it the sign-in is temporary and may stop working soon.",
+        "Riot のログイン画面でこの項目にチェックしてログインすると、保存したアカウントが長く使えます。チェックしないと一時ログインになり、すぐに切れることがあります。",
+        "在 Riot 登录页面勾选此项后登录，保存的账号可以长期使用。不勾选则为临时登录，可能很快失效。",
+        "在 Riot 登入頁面勾選此項後登入，儲存的帳號可以長期使用。不勾選則為臨時登入，可能很快失效。",
+        "Kreuze dieses Feld auf der Riot-Anmeldeseite an, dann funktioniert das gespeicherte Konto lange. Ohne das Häkchen ist die Anmeldung nur temporär und kann bald ablaufen.",
+        "Cochez cette case sur la page de connexion de Riot : le compte enregistré restera utilisable longtemps. Sans elle, la session est temporaire et peut cesser de fonctionner rapidement.",
+        "Marca esta casilla en la página de inicio de sesión de Riot y la cuenta guardada seguirá funcionando mucho tiempo. Sin ella, la sesión es temporal y puede dejar de funcionar pronto.",
+        "Marque esta caixa na página de login da Riot e a conta salva continuará funcionando por muito tempo. Sem ela, a sessão é temporária e pode parar de funcionar logo.",
+    ],
+    "guideMockId": ["아이디", "Username", "ユーザー名", "用户名", "使用者名稱", "Benutzername", "Nom d’utilisateur", "Nombre de usuario", "Nome de usuário"],
+    "guideMockPw": ["비밀번호", "Password", "パスワード", "密码", "密碼", "Passwort", "Mot de passe", "Contraseña", "Senha"],
+    "guideStay": ["로그인 상태 유지", "Stay signed in", "ログイン状態を保持", "保持登录状态", "保持登入狀態", "Angemeldet bleiben", "Rester connecté", "Mantener la sesión iniciada", "Manter conectado"],
+    "guideOpen": ["Riot 로그인 열기", "Open Riot sign-in", "Riot のログイン画面を開く", "打开 Riot 登录页面", "開啟 Riot 登入頁面", "Riot-Anmeldung öffnen", "Ouvrir la connexion Riot", "Abrir el inicio de sesión de Riot", "Abrir o login da Riot"],
+    "guideAuto": [
+        "로그인하면 SwapPass가 계정을 자동으로 저장해요.", "When you sign in, SwapPass saves the account automatically.", "ログインすると SwapPass がアカウントを自動で保存します。",
+        "登录后，SwapPass 会自动保存账号。", "登入後，SwapPass 會自動儲存帳號。", "Nach der Anmeldung speichert SwapPass das Konto automatisch.",
+        "Une fois connecté, SwapPass enregistre le compte automatiquement.", "Al iniciar sesión, SwapPass guarda la cuenta automáticamente.", "Ao entrar, o SwapPass salva a conta automaticamente.",
+    ],
+    "guideSkip": ["다음부터 이 안내 건너뛰기", "Skip this guide next time", "次回からこの案内をスキップ", "下次跳过此说明", "下次略過此說明", "Diesen Hinweis künftig überspringen", "Ne plus afficher ce guide", "No mostrar esta guía la próxima vez", "Pular este guia da próxima vez"],
+    "savedKeeps": ["이 로그인은 약 $1일 동안 유지돼요.", "This sign-in lasts about $1 days.", "このログインは約$1日間保持されます。", "此登录可保持约 $1 天。", "此登入可保持約 $1 天。", "Diese Anmeldung hält etwa $1 Tage.", "Cette session dure environ $1 jours.", "Esta sesión dura unos $1 días.", "Esta sessão dura cerca de $1 dias."],
+    "savedTempTitle": ["임시 로그인으로 저장했어요", "Saved as a temporary sign-in", "一時ログインとして保存しました", "已保存为临时登录", "已儲存為臨時登入", "Als temporäre Anmeldung gespeichert", "Enregistré comme session temporaire", "Guardada como sesión temporal", "Salva como sessão temporária"],
+    "savedTempLead": [
+        "로그인 상태 유지를 체크하지 않은 로그인이라 금방 풀릴 수 있어요. 체크하고 다시 로그인하면 오래 유지돼요.",
+        "“Stay signed in” was not ticked, so this sign-in may stop working soon. Sign in again with the box ticked to keep it for a long time.",
+        "「ログイン状態を保持」にチェックしていないログインのため、すぐに切れることがあります。チェックしてログインし直すと長く使えます。",
+        "此次登录未勾选“保持登录状态”，可能很快失效。勾选后重新登录即可长期保持。",
+        "此次登入未勾選「保持登入狀態」，可能很快失效。勾選後重新登入即可長期保持。",
+        "„Angemeldet bleiben“ war nicht angekreuzt, daher kann diese Anmeldung bald ablaufen. Melde dich mit Häkchen erneut an, damit sie lange hält.",
+        "« Rester connecté » n’était pas coché : cette session peut cesser de fonctionner rapidement. Reconnectez-vous en cochant la case pour la garder longtemps.",
+        "No se marcó «Mantener la sesión iniciada», así que esta sesión puede dejar de funcionar pronto. Vuelve a iniciar sesión con la casilla marcada para conservarla mucho tiempo.",
+        "“Manter conectado” não foi marcado, então esta sessão pode parar de funcionar logo. Entre de novo com a caixa marcada para mantê-la por muito tempo.",
+    ],
+    "savedRelogin": ["다시 로그인하기", "Sign in again", "ログインし直す", "重新登录", "重新登入", "Erneut anmelden", "Se reconnecter", "Volver a iniciar sesión", "Entrar de novo"],
+    "hintStay": [
+        "이 항목을 체크하면 저장한 계정이 오래 유지돼요.", "Tick this box and your saved account keeps working for a long time.", "この項目にチェックすると、保存したアカウントが長く使えます。",
+        "勾选此项，保存的账号可以长期使用。", "勾選此項，儲存的帳號可以長期使用。", "Kreuze dieses Feld an, dann funktioniert dein gespeichertes Konto lange.",
+        "Cochez cette case : votre compte enregistré restera utilisable longtemps.", "Marca esta casilla y tu cuenta guardada seguirá funcionando mucho tiempo.", "Marque esta caixa e sua conta salva continuará funcionando por muito tempo.",
+    ],
+    "hintDone": [
+        "좋아요! 이제 로그인하면 계정이 오래 유지돼요.", "Good. Sign in now and the account will last.", "OK です。このままログインすると長く使えます。", "好了！现在登录，账号即可长期保持。", "好了！現在登入，帳號即可長期保持。",
+        "Gut. Melde dich jetzt an, dann hält das Konto lange.", "Parfait. Connectez-vous, le compte restera actif longtemps.", "Listo. Inicia sesión ahora y la cuenta durará.", "Pronto. Entre agora e a conta vai durar.",
+    ],
+    "hintClose": ["이 안내 다시 보지 않기", "Do not show this again", "今後表示しない", "不再显示", "不再顯示", "Nicht mehr anzeigen", "Ne plus afficher", "No volver a mostrar", "Não mostrar novamente"],
 }
 
 

@@ -23,4 +23,6 @@ Only the latest release published on the Chrome Web Store and in this repository
 - Saved sessions live in `chrome.storage.local` on the device. They are **not encrypted**: anyone with access to the
   browser profile can use them. Do not use SwapPass on a shared computer.
 - The extension has host access to `*.riotgames.com` only and makes no request to any other origin.
+- The content script on Riot's sign-in page (`extension/hint.js`) only locates the "Stay signed in" checkbox and draws a
+  bubble next to it. It does not read form fields, does not change the page's own elements and sends nothing.
 - There is no remote code, no analytics and no server component.

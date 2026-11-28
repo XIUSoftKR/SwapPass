@@ -15,13 +15,19 @@
     "message": "Konten"
   },
   "memoPlaceholder": {
-    "message": "Notiz (optional)"
+    "message": "Notiz (optional), z. B. Haupt, Übung"
   },
   "saveCurrent": {
     "message": "Konto speichern"
   },
-  "newLogin": {
-    "message": "Mit anderem Konto anmelden"
+  "addAccount": {
+    "message": "Konto hinzufügen"
+  },
+  "memoSave": {
+    "message": "Speichern"
+  },
+  "memoCancel": {
+    "message": "Abbrechen"
   },
   "disclaimer": {
     "message": "Inoffizielles Tool · Keine Verbindung zu Riot Games oder Microsoft · Sitzungen bleiben auf diesem Gerät"
@@ -99,7 +105,7 @@
     "message": "Noch keine gespeicherten Konten"
   },
   "heroEmptyBody": {
-    "message": "Melde dich bei Riot an und klicke dann auf [Konto speichern]"
+    "message": "Melde dich über [Konto hinzufügen] bei Riot an und klicke dann auf [Konto speichern]"
   },
   "switching": {
     "message": "Wechsle…"
@@ -144,7 +150,7 @@
     "message": "$1 nicht prüfbar"
   },
   "msgNewLogin": {
-    "message": "Sitzung ohne Abmeldung geleert. Melde dich mit einem anderen Konto an und klicke auf [Konto speichern]."
+    "message": "Sitzung ohne Abmeldung geleert. Melde dich mit dem Konto an, das du hinzufügen möchtest."
   },
   "msgError": {
     "message": "Fehler: $1"
@@ -153,7 +159,7 @@
     "message": "Beim Anmelden automatisch speichern"
   },
   "heroEmptyBodyAuto": {
-    "message": "Melde dich bei Riot an, dann wird das Konto automatisch gespeichert"
+    "message": "Melde dich über [Konto hinzufügen] bei Riot an, dann wird das Konto automatisch gespeichert"
   },
   "savedTitle": {
     "message": "Konto gespeichert"
@@ -196,5 +202,50 @@
   },
   "sessTempHint": {
     "message": "Diese Anmeldung ist eine temporäre Sitzung ohne Ablaufdatum und hält möglicherweise nicht lange. Melde dich auf der Riot-Anmeldeseite mit „Angemeldet bleiben“ erneut an, damit sie länger hält."
+  },
+  "guideTitle": {
+    "message": "Bitte „Angemeldet bleiben“ ankreuzen"
+  },
+  "guideLead": {
+    "message": "Kreuze dieses Feld auf der Riot-Anmeldeseite an, dann funktioniert das gespeicherte Konto lange. Ohne das Häkchen ist die Anmeldung nur temporär und kann bald ablaufen."
+  },
+  "guideMockId": {
+    "message": "Benutzername"
+  },
+  "guideMockPw": {
+    "message": "Passwort"
+  },
+  "guideStay": {
+    "message": "Angemeldet bleiben"
+  },
+  "guideOpen": {
+    "message": "Riot-Anmeldung öffnen"
+  },
+  "guideAuto": {
+    "message": "Nach der Anmeldung speichert SwapPass das Konto automatisch."
+  },
+  "guideSkip": {
+    "message": "Diesen Hinweis künftig überspringen"
+  },
+  "savedKeeps": {
+    "message": "Diese Anmeldung hält etwa $1 Tage."
+  },
+  "savedTempTitle": {
+    "message": "Als temporäre Anmeldung gespeichert"
+  },
+  "savedTempLead": {
+    "message": "„Angemeldet bleiben“ war nicht angekreuzt, daher kann diese Anmeldung bald ablaufen. Melde dich mit Häkchen erneut an, damit sie lange hält."
+  },
+  "savedRelogin": {
+    "message": "Erneut anmelden"
+  },
+  "hintStay": {
+    "message": "Kreuze dieses Feld an, dann funktioniert dein gespeichertes Konto lange."
+  },
+  "hintDone": {
+    "message": "Gut. Melde dich jetzt an, dann hält das Konto lange."
+  },
+  "hintClose": {
+    "message": "Nicht mehr anzeigen"
   }
 }

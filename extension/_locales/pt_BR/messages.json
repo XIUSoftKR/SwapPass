@@ -15,13 +15,19 @@
     "message": "Contas"
   },
   "memoPlaceholder": {
-    "message": "Nota (opcional), ex.: principal"
+    "message": "Nota (opcional), ex.: principal, treino"
   },
   "saveCurrent": {
     "message": "Salvar conta"
   },
-  "newLogin": {
-    "message": "Entrar com outra conta"
+  "addAccount": {
+    "message": "Adicionar conta"
+  },
+  "memoSave": {
+    "message": "Salvar"
+  },
+  "memoCancel": {
+    "message": "Cancelar"
   },
   "disclaimer": {
     "message": "Ferramenta não oficial · Sem vínculo com a Riot Games ou a Microsoft · As sessões ficam só neste dispositivo"
@@ -99,7 +105,7 @@
     "message": "Ainda não há contas salvas"
   },
   "heroEmptyBody": {
-    "message": "Entre na Riot e clique em [Salvar conta]"
+    "message": "Entre na Riot com [Adicionar conta] e clique em [Salvar conta]"
   },
   "switching": {
     "message": "Alternando…"
@@ -144,7 +150,7 @@
     "message": "$1 com falha"
   },
   "msgNewLogin": {
-    "message": "Sessão limpa sem sair da conta. Entre com outra conta e clique em [Salvar conta]."
+    "message": "Sessão limpa sem sair da conta. Entre com a conta que deseja adicionar."
   },
   "msgError": {
     "message": "Erro: $1"
@@ -153,7 +159,7 @@
     "message": "Salvar automaticamente ao entrar"
   },
   "heroEmptyBodyAuto": {
-    "message": "Entre na Riot e a conta é salva automaticamente"
+    "message": "Entre na Riot com [Adicionar conta] e a conta é salva automaticamente"
   },
   "savedTitle": {
     "message": "Conta salva"
@@ -196,5 +202,50 @@
   },
   "sessTempHint": {
     "message": "Este login é uma sessão temporária sem data de validade e pode não durar. Entre de novo marcando \"Manter conectado\" na página de login da Riot para mantê-la por mais tempo."
+  },
+  "guideTitle": {
+    "message": "Marque “Manter conectado”"
+  },
+  "guideLead": {
+    "message": "Marque esta caixa na página de login da Riot e a conta salva continuará funcionando por muito tempo. Sem ela, a sessão é temporária e pode parar de funcionar logo."
+  },
+  "guideMockId": {
+    "message": "Nome de usuário"
+  },
+  "guideMockPw": {
+    "message": "Senha"
+  },
+  "guideStay": {
+    "message": "Manter conectado"
+  },
+  "guideOpen": {
+    "message": "Abrir o login da Riot"
+  },
+  "guideAuto": {
+    "message": "Ao entrar, o SwapPass salva a conta automaticamente."
+  },
+  "guideSkip": {
+    "message": "Pular este guia da próxima vez"
+  },
+  "savedKeeps": {
+    "message": "Esta sessão dura cerca de $1 dias."
+  },
+  "savedTempTitle": {
+    "message": "Salva como sessão temporária"
+  },
+  "savedTempLead": {
+    "message": "“Manter conectado” não foi marcado, então esta sessão pode parar de funcionar logo. Entre de novo com a caixa marcada para mantê-la por muito tempo."
+  },
+  "savedRelogin": {
+    "message": "Entrar de novo"
+  },
+  "hintStay": {
+    "message": "Marque esta caixa e sua conta salva continuará funcionando por muito tempo."
+  },
+  "hintDone": {
+    "message": "Pronto. Entre agora e a conta vai durar."
+  },
+  "hintClose": {
+    "message": "Não mostrar novamente"
   }
 }

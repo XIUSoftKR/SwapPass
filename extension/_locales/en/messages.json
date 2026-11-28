@@ -20,8 +20,14 @@
   "saveCurrent": {
     "message": "Save current"
   },
-  "newLogin": {
-    "message": "Sign in to another account"
+  "addAccount": {
+    "message": "Add account"
+  },
+  "memoSave": {
+    "message": "Save"
+  },
+  "memoCancel": {
+    "message": "Cancel"
   },
   "disclaimer": {
     "message": "Unofficial tool · Not affiliated with Riot Games or Microsoft · Sessions stay on this device"
@@ -99,7 +105,7 @@
     "message": "No saved accounts yet"
   },
   "heroEmptyBody": {
-    "message": "Sign in to Riot, then press [Save current]"
+    "message": "Use [Add account] to sign in to Riot, then press [Save current]"
   },
   "switching": {
     "message": "Switching…"
@@ -144,7 +150,7 @@
     "message": "$1 failed to check"
   },
   "msgNewLogin": {
-    "message": "Cleared the session without signing out. Sign in to another account, then press [Save current]."
+    "message": "Cleared the session without signing out. Sign in to the account you want to add."
   },
   "msgError": {
     "message": "Error: $1"
@@ -153,7 +159,7 @@
     "message": "Save automatically when I sign in"
   },
   "heroEmptyBodyAuto": {
-    "message": "Sign in to Riot and the account is saved automatically"
+    "message": "Use [Add account] to sign in to Riot and the account is saved automatically"
   },
   "savedTitle": {
     "message": "Account saved"
@@ -196,5 +202,50 @@
   },
   "sessTempHint": {
     "message": "This sign-in is a temporary session with no expiry date and may not last long. Sign in again with \"Stay signed in\" checked on the Riot sign-in page to keep it longer."
+  },
+  "guideTitle": {
+    "message": "Tick “Stay signed in”"
+  },
+  "guideLead": {
+    "message": "Tick this box on the Riot sign-in page and the saved account keeps working for a long time. Without it the sign-in is temporary and may stop working soon."
+  },
+  "guideMockId": {
+    "message": "Username"
+  },
+  "guideMockPw": {
+    "message": "Password"
+  },
+  "guideStay": {
+    "message": "Stay signed in"
+  },
+  "guideOpen": {
+    "message": "Open Riot sign-in"
+  },
+  "guideAuto": {
+    "message": "When you sign in, SwapPass saves the account automatically."
+  },
+  "guideSkip": {
+    "message": "Skip this guide next time"
+  },
+  "savedKeeps": {
+    "message": "This sign-in lasts about $1 days."
+  },
+  "savedTempTitle": {
+    "message": "Saved as a temporary sign-in"
+  },
+  "savedTempLead": {
+    "message": "“Stay signed in” was not ticked, so this sign-in may stop working soon. Sign in again with the box ticked to keep it for a long time."
+  },
+  "savedRelogin": {
+    "message": "Sign in again"
+  },
+  "hintStay": {
+    "message": "Tick this box and your saved account keeps working for a long time."
+  },
+  "hintDone": {
+    "message": "Good. Sign in now and the account will last."
+  },
+  "hintClose": {
+    "message": "Do not show this again"
   }
 }

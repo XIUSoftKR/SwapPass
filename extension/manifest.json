@@ -4,13 +4,52 @@
   "version": "1.0.0",
   "default_locale": "en",
   "description": "__MSG_extDesc__",
-  "permissions": ["cookies", "storage", "tabs"],
-  "host_permissions": ["*://*.riotgames.com/*"],
-  "background": { "service_worker": "background.js" },
-  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "permissions": [
+    "cookies",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.riotgames.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "action": {
     "default_popup": "popup.html",
     "default_title": "SwapPass",
-    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
-  }
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://authenticate.riotgames.com/*",
+        "https://auth.riotgames.com/*"
+      ],
+      "js": [
+        "hint.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/icon48.png"
+      ],
+      "matches": [
+        "https://authenticate.riotgames.com/*",
+        "https://auth.riotgames.com/*"
+      ]
+    }
+  ]
 }

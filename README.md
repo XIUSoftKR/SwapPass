@@ -41,6 +41,7 @@ SwapPass never changes the link on its own.
 - **Finds the linked account.** Checks every saved account and shows the one with Game Pass at the top.
 - **One-click switching.** No sign-out, no sign-in. Open Riot tabs reload on the new account.
 - **Saves accounts when you sign in.** A new account is saved automatically and confirmed on its own page. This can be turned off.
+- **Helps you get a sign-in that lasts.** Riot keeps you signed in only if "Stay signed in" is ticked. SwapPass says so before you sign in, points at the checkbox on Riot's page, and tells you afterwards whether the saved sign-in is long-lived or temporary.
 - **Easy to tell apart.** Riot ID, username, region flag and Game Pass status for each account, plus your own note.
 - **Shows expired sessions**, so you know which account needs a fresh sign-in.
 - **Light and dark themes** that follow your system, and **nine languages**: Korean, English, Japanese, Simplified and Traditional Chinese, German, French, Spanish and Brazilian Portuguese.
@@ -74,6 +75,8 @@ SwapPass is a Manifest V3 extension with no server and no dependencies.
 | Service worker | [`extension/background.js`](extension/background.js) | Saves and restores `riotgames.com` cookies, reads account details, runs "check all", saves on sign-in |
 | Popup | [`extension/popup.html`](extension/popup.html), [`popup.js`](extension/popup.js) | The account list and its actions |
 | Confirmation page | [`extension/saved.html`](extension/saved.html), [`saved.js`](extension/saved.js) | Opens when a sign-in saved a new account |
+| Sign-in guide | [`extension/guide.html`](extension/guide.html), [`guide.js`](extension/guide.js) | Shown before the Riot sign-in page opens |
+| Sign-in hint | [`extension/hint.js`](extension/hint.js) | Content script on Riot's sign-in page: a bubble next to "Stay signed in" |
 | Text | [`scripts/build-locales.py`](scripts/build-locales.py) | One table for all nine languages, generates `extension/_locales/` |
 
 Switching works by saving every `riotgames.com` cookie of an account, and later clearing the site's cookies and
@@ -83,6 +86,7 @@ putting the saved set back. The extension never signs you out on Riot's side, wh
 
 - Sign-in cookies and account details are stored **only in your browser** (`chrome.storage.local`). Nothing is sent to XIUSoft or anyone else.
 - The extension can access **`*.riotgames.com` only** and talks to no other origin. No ads, no analytics, no remote code.
+- On Riot's sign-in page the extension only shows a hint next to the "Stay signed in" checkbox. It does **not read or change** what you type, and it does not tick the box for you.
 - Saved sessions are **not encrypted**. Anyone who can use your browser profile can use them, so do not use SwapPass on a shared computer.
 - Signing out on the Riot website invalidates the saved copy of that account. Change accounts with SwapPass instead.
 
@@ -90,7 +94,7 @@ The full policy is at [swappass.xiu.kr/privacy](https://swappass.xiu.kr/en/priva
 
 | Permission | Why |
 |---|---|
-| `cookies` + `*.riotgames.com` | Read and restore the Riot session cookies, and request your own account details |
+| `cookies` + `*.riotgames.com` | Read and restore the Riot session cookies, request your own account details, and show the hint on the sign-in page |
 | `storage` | Keep the saved accounts on this device |
 | `tabs` | Reload open Riot tabs after a switch |
 
@@ -99,7 +103,7 @@ The full policy is at [swappass.xiu.kr/privacy](https://swappass.xiu.kr/en/priva
 You need Node.js (for syntax checks) and Python 3. There is nothing to install.
 
 ```sh
-sh scripts/check.sh          # syntax, generated locales, manifest and file references
+sh scripts/check.sh          # syntax, generated locales, manifest and file references, background logic tests
 python3 scripts/build-locales.py   # regenerate extension/_locales after editing text
 sh scripts/package.sh        # dist/SwapPass-<version>.zip
 ```

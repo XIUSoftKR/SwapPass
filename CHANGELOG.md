@@ -11,6 +11,8 @@ First public release.
 - Find which saved Riot account has Xbox Game Pass linked and show it at the top.
 - Switch between saved Riot accounts in one click, without signing out.
 - Save an account automatically on Riot sign-in, with a confirmation page. Can be turned off in the popup.
+- Help with "Stay signed in": a short guide before the Riot sign-in page opens, a hint next to the checkbox on
+  that page, and a clear result afterwards (how long the sign-in lasts, or that it is temporary).
 - Riot ID, username, region flag and Game Pass status for every account; notes per account.
 - Mark accounts whose sign-in has expired.
 - Warn when a saved sign-in expires within three days or is a temporary session with no expiry date.

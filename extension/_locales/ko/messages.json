@@ -20,8 +20,14 @@
   "saveCurrent": {
     "message": "현재 계정 저장"
   },
-  "newLogin": {
-    "message": "새 계정으로 로그인"
+  "addAccount": {
+    "message": "계정 추가"
+  },
+  "memoSave": {
+    "message": "저장"
+  },
+  "memoCancel": {
+    "message": "취소"
   },
   "disclaimer": {
     "message": "비공식 도구 · Riot Games 및 Microsoft와 무관 · 세션은 이 기기에만 저장"
@@ -99,7 +105,7 @@
     "message": "아직 저장된 계정이 없어요"
   },
   "heroEmptyBody": {
-    "message": "Riot에 로그인한 뒤 [현재 계정 저장]을 누르세요"
+    "message": "[계정 추가]로 Riot에 로그인한 뒤 [현재 계정 저장]을 누르세요"
   },
   "switching": {
     "message": "전환 중…"
@@ -144,7 +150,7 @@
     "message": "확인 실패 $1개"
   },
   "msgNewLogin": {
-    "message": "로그아웃 없이 세션을 비웠어요. 새 계정으로 로그인한 뒤 [현재 계정 저장]을 누르세요."
+    "message": "로그아웃 없이 세션을 비웠어요. 추가할 계정으로 로그인해 주세요."
   },
   "msgError": {
     "message": "오류: $1"
@@ -153,7 +159,7 @@
     "message": "로그인하면 자동으로 저장"
   },
   "heroEmptyBodyAuto": {
-    "message": "Riot에 로그인하면 자동으로 저장돼요"
+    "message": "[계정 추가]로 Riot에 로그인하면 자동으로 저장돼요"
   },
   "savedTitle": {
     "message": "계정을 저장했어요"
@@ -196,5 +202,50 @@
   },
   "sessTempHint": {
     "message": "이 로그인은 만료일이 없는 임시 세션이라 오래 유지되지 않을 수 있어요. Riot 로그인 화면에서 로그인 상태 유지를 체크하고 다시 로그인하면 더 오래가요."
+  },
+  "guideTitle": {
+    "message": "로그인 상태 유지를 체크해 주세요"
+  },
+  "guideLead": {
+    "message": "Riot 로그인 화면에서 이 항목을 체크하고 로그인하면 저장한 계정이 오래 유지돼요. 체크하지 않으면 임시 로그인이 되어 금방 풀릴 수 있어요."
+  },
+  "guideMockId": {
+    "message": "아이디"
+  },
+  "guideMockPw": {
+    "message": "비밀번호"
+  },
+  "guideStay": {
+    "message": "로그인 상태 유지"
+  },
+  "guideOpen": {
+    "message": "Riot 로그인 열기"
+  },
+  "guideAuto": {
+    "message": "로그인하면 SwapPass가 계정을 자동으로 저장해요."
+  },
+  "guideSkip": {
+    "message": "다음부터 이 안내 건너뛰기"
+  },
+  "savedKeeps": {
+    "message": "이 로그인은 약 $1일 동안 유지돼요."
+  },
+  "savedTempTitle": {
+    "message": "임시 로그인으로 저장했어요"
+  },
+  "savedTempLead": {
+    "message": "로그인 상태 유지를 체크하지 않은 로그인이라 금방 풀릴 수 있어요. 체크하고 다시 로그인하면 오래 유지돼요."
+  },
+  "savedRelogin": {
+    "message": "다시 로그인하기"
+  },
+  "hintStay": {
+    "message": "이 항목을 체크하면 저장한 계정이 오래 유지돼요."
+  },
+  "hintDone": {
+    "message": "좋아요! 이제 로그인하면 계정이 오래 유지돼요."
+  },
+  "hintClose": {
+    "message": "이 안내 다시 보지 않기"
   }
 }

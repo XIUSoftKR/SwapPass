@@ -18,10 +18,20 @@ document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => (el.placeho
 document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t(el.dataset.i18nTitle); el.setAttribute("aria-label", el.title); });
 
 let busy = false;
-function toast(text) { if (text) $("#toast").textContent = text; }
+// Result messages float above the footer and fade after a few seconds (they stay while something is running).
+let toastTimer = null;
+function toast(text) {
+  if (!text) return;
+  const el = $("#toast");
+  el.textContent = text;
+  el.classList.remove("gone");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { if (!busy) el.classList.add("gone"); }, 4500);
+}
 function setBusy(b) {
   busy = b;
   document.querySelectorAll("header button, footer button, footer input").forEach((x) => (x.disabled = b));
+  if (!b && $("#toast").textContent) toast($("#toast").textContent);   // start the fade once the work is done
   $("#scanBtn").classList.toggle("spin", b);
   $("#progress").classList.toggle("on", b);
 }
@@ -89,6 +99,8 @@ function renderHero(accounts) {
     hero.className = "hero empty";
     hero.onclick = null;
     // The mascot (next to an empty safe) is shown only when no account is saved
+    hero.classList.toggle("slim", accounts.length > 0);
+    $("#gpLabel").hidden = accounts.length > 0;   // the slim notice says it already; the room goes to the list
     hero.innerHTML = accounts.length
       ? `<b>${esc(t("heroNoneTitle"))}</b>${esc(t("heroNoneBody"))}`
       : `<img class="siwoo" src="art/siwoo-empty.webp" width="96" height="96" alt=""><b>${esc(t("heroEmptyTitle"))}</b>${esc(t(autoOn ? "heroEmptyBodyAuto" : "heroEmptyBody"))}`;
@@ -97,6 +109,7 @@ function renderHero(accounts) {
   const inf = linked.info;
   const gp = inf.gamePass === "ACTIVE" ? t("gpActive") : inf.gamePass ? `Game Pass ${inf.gamePass}` : t("xboxLinked");
   hero.className = "hero";
+  $("#gpLabel").hidden = false;
   hero.innerHTML = `
     <div class="top"><span class="dot"></span>${esc(gp)}</div>
     <div class="rid">${ridHtml(linked)}</div>
@@ -104,17 +117,22 @@ function renderHero(accounts) {
   hero.onclick = () => !busy && run("switch", { id: linked.id }, "switching");
 }
 
+let skipGuide = false;   // the sign-in guide was turned off
 let autoOn = true;   // save automatically on sign-in (the switch in the footer)
 async function render() {
   const st = await send("status");
   const { accounts, currentSub } = st;
   autoOn = st.autoSave !== false;
+  skipGuide = !!st.skipGuide;
   $("#autoSave").checked = autoOn;
   if (st.busy) { setBusy(true); toast(tr(st.progress)); setTimeout(render, 700); }
 
   const current = accounts.find((a) => a.sub && a.sub === currentSub);
-  $("#current").textContent = current ? t("currentIs", labelOf(current)) : currentSub ? t("currentUnsaved") : t("notLoggedIn");
+  $("#current").textContent = current ? t("currentIs", labelOf(current)) : (currentSub || st.loggedIn) ? t("currentUnsaved") : t("notLoggedIn");
   $("#count").textContent = accounts.length ? t("count", accounts.length) : "";
+  // "Save current" is only needed when the browser is signed in to an account that is not saved yet
+  // (automatic saving is off, or it has not happened). Otherwise the footer has the one "add account" button.
+  $("#saveBtn").hidden = !(st.loggedIn && !current);
   renderHero(accounts);
 
   const sorted = [...accounts].sort((x, y) =>
@@ -141,16 +159,32 @@ async function render() {
 
     li.onclick = (e) => { if (!busy && !e.target.closest(".acts") && !li.classList.contains("editing")) run("switch", { id: a.id }, "switching"); };
 
-    // Edit the note in place
+    // Edit the note in place: the second line turns into a field with save and cancel buttons.
     li.querySelector(".ren").onclick = () => {
+      if (li.classList.contains("editing")) return;
       li.classList.add("editing");
+      li.title = "";
       const sub = li.querySelector(".sub");
-      sub.innerHTML = `<input class="memo-in" placeholder="${esc(t("memoEditPlaceholder"))}" value="${esc(a.name || "")}">`;
-      const inp = sub.querySelector("input");
+      sub.outerHTML = `<div class="memo-edit">
+        <input class="memo-in" maxlength="40" placeholder="${esc(t("memoEditPlaceholder"))}" value="${esc(a.name || "")}" aria-label="${esc(t("editMemo"))}">
+        <button class="mini ok" title="${esc(t("memoSave"))}" aria-label="${esc(t("memoSave"))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+        <button class="mini no" title="${esc(t("memoCancel"))}" aria-label="${esc(t("memoCancel"))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>`;
+      const edit = li.querySelector(".memo-edit");
+      const inp = edit.querySelector("input");
       inp.focus(); inp.select();
-      const done = async (save) => { if (save) await send("rename", { id: a.id, memo: inp.value.trim() }); render(); };
+      let closed = false;
+      const done = async (save) => {
+        if (closed) return;
+        closed = true;
+        if (save && inp.value.trim() !== (a.name || "")) await send("rename", { id: a.id, memo: inp.value.trim() });
+        render();
+      };
       inp.onkeydown = (e) => { if (e.key === "Enter") done(true); if (e.key === "Escape") done(false); };
-      inp.onblur = () => done(true);
+      edit.querySelector(".ok").onclick = () => done(true);
+      edit.querySelector(".no").onclick = () => done(false);
+      // Clicking elsewhere keeps what was typed
+      edit.addEventListener("focusout", (e) => { if (!edit.contains(e.relatedTarget)) done(true); });
     };
 
     // Deleting needs a second click to confirm
@@ -165,9 +199,13 @@ async function render() {
   if (!st.busy && busy) setBusy(false);
 }
 
-$("#saveBtn").onclick = () => { const memo = $("#memoInput").value.trim(); $("#memoInput").value = ""; run("save", { memo }, "saving"); };
-$("#memoInput").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#saveBtn").click(); });
-$("#newBtn").onclick = () => run("newLogin");
+$("#saveBtn").onclick = () => run("save", { memo: "" }, "saving");
+// Add an account: sign in to another one, through the guide (guide.html) unless it was turned off there.
+$("#newBtn").onclick = () => {
+  if (skipGuide) return run("newLogin");
+  chrome.tabs.create({ url: chrome.runtime.getURL("guide.html") });
+  window.close();
+};
 $("#autoSave").onchange = async (e) => { await send("setAutoSave", { on: e.target.checked }); render(); };
 $("#scanBtn").onclick = () => run("scanAll", {}, "scanning");
 render();

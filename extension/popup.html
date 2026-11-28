@@ -30,16 +30,19 @@
     }
   }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { width:380px; background:var(--xs-bg); color:var(--xs-text);
+  /* Chrome caps a popup at 600px tall. The header and footer always stay in view; when the accounts do not fit,
+     only the list scrolls (never the whole popup). */
+  body { width:380px; max-height:600px; display:flex; flex-direction:column; overflow:hidden; background:var(--xs-bg); color:var(--xs-text);
          font:14px/1.45 var(--xs-font); letter-spacing:-.01em; overflow-wrap:break-word;
          -webkit-font-smoothing:antialiased; }
+  header, #progress, footer { flex:none; }
   :lang(ko) { word-break:keep-all; }  /* Korean breaks between words; Japanese and Chinese keep breaking between characters */
   button { font:inherit; letter-spacing:inherit; color:inherit; background:none; border:none; cursor:pointer; }
   button:disabled { opacity:.5; cursor:default; }
   :focus-visible { outline:3px solid var(--xs-focus); outline-offset:2px; }
 
   /* header */
-  header { display:flex; align-items:center; gap:10px; padding:14px 16px 12px; border-bottom:1px solid var(--xs-line); }
+  header { display:flex; align-items:center; gap:10px; padding:11px 16px 10px; border-bottom:1px solid var(--xs-line); }
   .logo { width:38px; height:38px; border-radius:12px; flex:none; display:grid; place-items:center; background:var(--xs-cobalt); }
   .brand { flex:1; min-width:0; }
   .brand b { display:block; font-size:18px; font-weight:800; line-height:1.25; letter-spacing:-.02em; color:var(--xs-head); }
@@ -57,13 +60,15 @@
                         animation:slide 1s ease-in-out infinite; }
   @keyframes slide { from { transform:translateX(-100%); } to { transform:translateX(250%); } }
 
-  main { padding:11px 16px 14px; }
-  .label { display:flex; justify-content:space-between; align-items:baseline; margin:0 2px 8px;
+  main { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; padding:9px 16px 12px; }
+  main > * { flex:none; }
+  .label { display:flex; justify-content:space-between; align-items:baseline; margin:0 2px 6px;
            font-size:12px; font-weight:800; letter-spacing:.04em; color:var(--xs-link); }
+  .label[hidden] { display:none; }
   .label span + span { color:var(--xs-muted); font-weight:700; letter-spacing:0; }
 
   /* Game Pass card: cobalt fill with white text in both themes */
-  .hero { border-radius:16px; padding:14px 16px 15px; margin-bottom:16px; background:var(--xs-cobalt); color:#fff; cursor:pointer;
+  .hero { border-radius:16px; padding:12px 16px 13px; margin-bottom:12px; background:var(--xs-cobalt); color:#fff; cursor:pointer;
           box-shadow:0 6px 16px rgba(31,70,161,.28); transition:background-color .15s, transform .15s, box-shadow .15s; }
   .hero:hover { background:var(--xs-cobalt2); transform:translateY(-1px); box-shadow:0 10px 22px rgba(31,70,161,.35); }
   .hero .top { display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px;
@@ -74,14 +79,16 @@
   .hero .meta { font-size:12.5px; color:#c6d3f2; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .hero.empty { background:none; border:1.5px dashed var(--xs-line-strong); box-shadow:none; cursor:default; transform:none;
                 text-align:center; color:var(--xs-muted); font-size:13px; padding:16px; }
+  /* Accounts exist but none is linked: a slim notice instead of the tall box */
+  .hero.empty.slim { margin-bottom:10px; padding:9px 14px; text-align:start; font-size:12.5px; line-height:1.45; }
+  .hero.empty.slim b { display:inline; margin:0 6px 0 0; font-size:13px; }
   .hero.empty .siwoo { display:block; width:96px; height:96px; margin:-4px auto 6px; }
   .hero.empty b { display:block; color:var(--xs-text); font-size:14px; font-weight:800; margin-bottom:2px; }
 
   /* Account list: rows in one panel, separated by lines */
-  #list { list-style:none; max-height:300px; overflow-y:auto; background:var(--xs-panel);
-          border:1px solid var(--xs-line); border-radius:16px; }
-  #list::-webkit-scrollbar { width:6px; } #list::-webkit-scrollbar-thumb { background:var(--xs-line-strong); border-radius:3px; }
-  .acc { display:flex; align-items:center; gap:10px; min-height:56px; padding:9px 12px 9px 16px;
+  #list { flex:1 1 auto; min-height:104px; list-style:none; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--xs-line-strong) transparent;
+          background:var(--xs-panel); border:1px solid var(--xs-line); border-radius:16px; }
+  .acc { display:flex; align-items:center; gap:10px; min-height:48px; padding:5px 12px 5px 14px;
          background:var(--xs-panel); cursor:pointer; transition:background-color .15s; }
   .acc + .acc { border-top:1px solid var(--xs-line); }
   .acc:hover, .acc.now, .acc.editing { background:var(--xs-soft); }
@@ -114,28 +121,33 @@
   .act:hover { background:var(--xs-line-strong); color:var(--xs-text); }
   .act.del:hover { color:var(--bad); }
   .act.danger, .act.danger:hover { width:auto; padding:0 12px; background:var(--bad-solid); color:#fff; font-size:12px; font-weight:800; }
-  .memo-in { width:100%; background:var(--xs-bg); border:1.5px solid var(--xs-line-strong); border-radius:8px; color:var(--xs-text);
+  .memo-in { flex:1; min-width:0; height:28px; background:var(--xs-bg); border:1.5px solid var(--xs-line-strong); border-radius:8px; color:var(--xs-text);
              padding:2px 8px; font:inherit; font-size:12.5px; outline:none; }
   .memo-in:focus { border-color:var(--xs-hl); }
   .none { text-align:center; color:var(--xs-muted); font-size:13px; padding:22px 12px; }
+  /* Editing a note: the row gives its whole width to the field and its two buttons */
+  .acc.editing { cursor:default; }
+  .acc.editing .pill, .acc.editing .acts { display:none; }
+  .memo-edit { display:flex; align-items:center; gap:6px; margin-top:3px; }
+  .mini { flex:none; width:28px; height:28px; border-radius:999px; display:grid; place-items:center; color:var(--xs-muted);
+          border:1.5px solid var(--xs-line-strong); transition:background-color .15s, color .15s, border-color .15s; }
+  .mini:hover { color:var(--xs-text); border-color:var(--xs-hl); }
+  .mini.ok { background:var(--xs-sun); border-color:var(--xs-sun); color:var(--xs-ink); }
+  .mini.ok:hover { background:var(--xs-sun2); border-color:var(--xs-sun2); color:var(--xs-ink); }
 
   /* footer */
-  footer { padding:12px 16px 14px; border-top:1px solid var(--xs-line); background:var(--xs-bg-deep); }
+  footer { position:relative; padding:10px 16px 9px; border-top:1px solid var(--xs-line); background:var(--xs-bg-deep); }
   .row { display:flex; gap:8px; }
-  input.field { flex:1; min-width:0; min-height:42px; background:var(--xs-bg); border:1.5px solid var(--xs-line-strong); border-radius:12px;
-                color:var(--xs-text); padding:0 12px; font:inherit; letter-spacing:inherit; outline:none; transition:border-color .15s; }
-  input.field::placeholder { color:var(--xs-muted); }
-  input.field:focus { border-color:var(--xs-hl); }
-  input.field:disabled { opacity:.65; }
-  .btn { min-height:42px; padding:0 18px; border-radius:999px; border:1.5px solid transparent; font-weight:800; white-space:nowrap;
+  .btn { flex:1 1 0; min-width:0; min-height:40px; padding:0 14px; border-radius:999px; border:1.5px solid transparent; font-weight:800; white-space:nowrap;
          transition:background-color .15s, border-color .15s, transform .15s; }
   .btn:hover:not(:disabled) { transform:translateY(-1px); }
   .btn.primary { background:var(--xs-sun); color:var(--xs-ink); }
   .btn.primary:hover:not(:disabled) { background:var(--xs-sun2); }
-  .btn.ghost { width:100%; margin-top:8px; white-space:normal; padding-block:8px; border-color:var(--xs-line-strong); color:var(--xs-text); font-weight:700; }
+  .btn.ghost { border-color:var(--xs-line-strong); color:var(--xs-text); font-weight:700; }
+  .btn[hidden] { display:none; }
   .btn.ghost:hover:not(:disabled) { border-color:var(--xs-hl); }
   /* "Save automatically when I sign in" switch */
-  .auto { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; padding:0 4px;
+  .auto { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:9px; padding:0 4px;
           font-size:12.5px; color:var(--xs-body); cursor:pointer; }
   .auto input { appearance:none; flex:none; width:36px; height:22px; border-radius:999px; background:var(--xs-line-strong);
                 position:relative; cursor:pointer; transition:background-color .15s; }
@@ -143,10 +155,15 @@
                        transition:transform .15s; }
   .auto input:checked { background:var(--xs-cobalt2); }
   .auto input:checked::after { transform:translateX(14px); }
-  #toast { min-height:18px; margin-top:10px; font-size:12.5px; color:var(--xs-body); text-align:center; }
-  .disclaimer { font-size:11px; color:var(--xs-muted); text-align:center; margin-top:4px; }
+  /* Result messages float just above the footer instead of taking a line of their own */
+  #toast { position:absolute; left:16px; right:16px; bottom:calc(100% + 8px); padding:9px 14px; border-radius:14px; background:var(--xs-navbg);
+           color:var(--xs-navfg); font-size:12.5px; font-weight:600; line-height:1.45; text-align:center; box-shadow:0 10px 26px var(--xs-shadow);
+           transition:opacity .2s, transform .2s; }
+  #toast:empty, #toast.gone { opacity:0; transform:translateY(4px); pointer-events:none; }
+  .foot { display:flex; align-items:center; gap:10px; margin-top:8px; }
+  .disclaimer { flex:1; min-width:0; font-size:10.5px; line-height:1.35; color:var(--xs-muted); }
   /* Maker credit: a small version of the XIUSoft site logo and name */
-  .maker { display:flex; width:fit-content; margin:10px auto 0; align-items:center; gap:6px; padding:3px 8px 3px 4px; border-radius:999px;
+  .maker { flex:none; display:flex; align-items:center; gap:6px; padding:3px 8px 3px 4px; border-radius:999px;
            color:var(--xs-muted); font-size:11.5px; text-decoration:none; transition:background-color .15s, color .15s; }
   .maker img { width:18px; height:18px; border-radius:6px; display:block; }
   .maker b { font-weight:800; letter-spacing:-.02em; }
@@ -177,24 +194,25 @@
   <div id="progress"></div>
 
   <main>
-    <div class="label" data-i18n="labelGamePass"></div>
+    <div class="label" id="gpLabel" data-i18n="labelGamePass"></div>
     <div id="hero"></div>
     <div class="label"><span data-i18n="labelAccounts"></span><span id="count"></span></div>
     <ul id="list"></ul>
   </main>
 
   <footer>
+    <div id="toast" role="status"></div>
     <div class="row">
-      <input id="memoInput" class="field" data-i18n-placeholder="memoPlaceholder">
-      <button id="saveBtn" class="btn primary" data-i18n="saveCurrent"></button>
+      <button id="newBtn" class="btn primary">＋ <span data-i18n="addAccount"></span></button>
+      <button id="saveBtn" class="btn ghost" data-i18n="saveCurrent" hidden></button>
     </div>
-    <button id="newBtn" class="btn ghost">＋ <span data-i18n="newLogin"></span></button>
     <label class="auto"><span data-i18n="autoSaveLabel"></span><input id="autoSave" type="checkbox" checked></label>
-    <div id="toast"></div>
-    <div class="disclaimer" data-i18n="disclaimer"></div>
-    <a class="maker" href="https://xiu.kr" target="_blank" rel="noopener" title="xiu.kr">
-      <img src="icons/xiusoft.png" alt=""><b>XIUSoft</b>
-    </a>
+    <div class="foot">
+      <span class="disclaimer" data-i18n="disclaimer"></span>
+      <a class="maker" href="https://xiu.kr" target="_blank" rel="noopener" title="xiu.kr">
+        <img src="icons/xiusoft.png" alt=""><b>XIUSoft</b>
+      </a>
+    </div>
   </footer>
   <script src="countries.js"></script>
   <script src="popup.js"></script>

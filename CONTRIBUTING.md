@@ -39,7 +39,9 @@ There is nothing to install besides Node.js and Python 3.
 - **Style**: plain JavaScript, no build step, no dependencies. Follow the code around your change. Colors come from the
   `--xs-*` tokens in the stylesheets; do not add one-off colors.
 - **Permissions**: a pull request that adds a permission or a host must explain why nothing narrower works.
-- **Checks**: run `sh scripts/check.sh` before you push. CI runs the same script.
+- **Checks**: run `sh scripts/check.sh` before you push. CI runs the same script. It includes
+  `scripts/test-background.js`, which runs the service worker against a fake browser; add a case there when you change
+  saving, switching or "check all".
 - **Testing**: there is no automated browser test. Describe in the pull request what you tried in a real browser
   (saving, switching, "check all", both themes).
 

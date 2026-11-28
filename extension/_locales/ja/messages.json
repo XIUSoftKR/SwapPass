@@ -15,13 +15,19 @@
     "message": "アカウント"
   },
   "memoPlaceholder": {
-    "message": "メモ（任意）例: メイン"
+    "message": "メモ（任意）例: メイン、練習用"
   },
   "saveCurrent": {
     "message": "アカウントを保存"
   },
-  "newLogin": {
-    "message": "別のアカウントでログイン"
+  "addAccount": {
+    "message": "アカウントを追加"
+  },
+  "memoSave": {
+    "message": "保存"
+  },
+  "memoCancel": {
+    "message": "キャンセル"
   },
   "disclaimer": {
     "message": "非公式ツール · Riot Games、Microsoft とは無関係 · セッションはこの端末にのみ保存"
@@ -99,7 +105,7 @@
     "message": "保存したアカウントはまだありません"
   },
   "heroEmptyBody": {
-    "message": "Riot にログインしてから［アカウントを保存］を押してください"
+    "message": "［アカウントを追加］で Riot にログインし、［アカウントを保存］を押してください"
   },
   "switching": {
     "message": "切り替え中…"
@@ -144,7 +150,7 @@
     "message": "確認失敗 $1件"
   },
   "msgNewLogin": {
-    "message": "ログアウトせずにセッションを消去しました。別のアカウントでログインしてから［アカウントを保存］を押してください。"
+    "message": "ログアウトせずにセッションを消去しました。追加するアカウントでログインしてください。"
   },
   "msgError": {
     "message": "エラー: $1"
@@ -153,7 +159,7 @@
     "message": "ログインしたら自動で保存"
   },
   "heroEmptyBodyAuto": {
-    "message": "Riot にログインすると自動で保存されます"
+    "message": "［アカウントを追加］で Riot にログインすると自動で保存されます"
   },
   "savedTitle": {
     "message": "アカウントを保存しました"
@@ -196,5 +202,50 @@
   },
   "sessTempHint": {
     "message": "このログインは有効期限のない一時セッションのため、長く保持されない場合があります。Riot のログイン画面で「ログイン状態を保持」にチェックして再ログインすると長持ちします。"
+  },
+  "guideTitle": {
+    "message": "「ログイン状態を保持」にチェックしてください"
+  },
+  "guideLead": {
+    "message": "Riot のログイン画面でこの項目にチェックしてログインすると、保存したアカウントが長く使えます。チェックしないと一時ログインになり、すぐに切れることがあります。"
+  },
+  "guideMockId": {
+    "message": "ユーザー名"
+  },
+  "guideMockPw": {
+    "message": "パスワード"
+  },
+  "guideStay": {
+    "message": "ログイン状態を保持"
+  },
+  "guideOpen": {
+    "message": "Riot のログイン画面を開く"
+  },
+  "guideAuto": {
+    "message": "ログインすると SwapPass がアカウントを自動で保存します。"
+  },
+  "guideSkip": {
+    "message": "次回からこの案内をスキップ"
+  },
+  "savedKeeps": {
+    "message": "このログインは約$1日間保持されます。"
+  },
+  "savedTempTitle": {
+    "message": "一時ログインとして保存しました"
+  },
+  "savedTempLead": {
+    "message": "「ログイン状態を保持」にチェックしていないログインのため、すぐに切れることがあります。チェックしてログインし直すと長く使えます。"
+  },
+  "savedRelogin": {
+    "message": "ログインし直す"
+  },
+  "hintStay": {
+    "message": "この項目にチェックすると、保存したアカウントが長く使えます。"
+  },
+  "hintDone": {
+    "message": "OK です。このままログインすると長く使えます。"
+  },
+  "hintClose": {
+    "message": "今後表示しない"
   }
 }

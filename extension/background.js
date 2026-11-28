@@ -165,12 +165,22 @@ const handlers = {
   async status() {
     const cookies = await getRiotCookies();
     const { progress: p = "" } = (await chrome.storage.session?.get("progress")) || {};
-    return { accounts: await getAccounts(), currentSub: isLoggedIn(cookies) ? subOf(cookies) : null, busy: !!p, progress: p,
-             autoSave: await autoSaveOn() };
+    const accounts = await getAccounts();
+    const currentSub = isLoggedIn(cookies) ? subOf(cookies) : null;
+    const { skipGuide = false } = await chrome.storage.local.get("skipGuide");
+    // Opening the popup while signed in to an unsaved account is one more chance to save it (see checkLogin).
+    if (isLoggedIn(cookies) && !p && !accounts.some((a) => a.sub && a.sub === currentSub)) scheduleCheck(0);
+    return { accounts, currentSub, loggedIn: isLoggedIn(cookies), busy: !!p, progress: p, autoSave: await autoSaveOn(), skipGuide };
   },
 
   async setAutoSave({ on }) {
     await chrome.storage.local.set({ autoSave: !!on });
+    if (on) scheduleCheck(0);
+    return {};
+  },
+
+  async setSkipGuide({ on }) {
+    await chrome.storage.local.set({ skipGuide: !!on });
     return {};
   },
 
@@ -270,31 +280,46 @@ chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
 });
 
 // ---------- Save automatically on sign-in ----------
-// A successful Riot sign-in sets a new session cookie (ssid). If that account is not saved yet, save it and open the confirmation page (saved.html).
-// If it is already saved, only its cookies are refreshed (no page). The popup switch turns this off (storage.local autoSave, on by default).
+// When the browser becomes signed in to an account that is not saved yet, save it and open the confirmation
+// page (saved.html). An account that is already saved only gets its cookies refreshed, with no page.
+// The popup switch turns this off (storage.local autoSave, on by default).
+//
+// A sign-in is noticed in three ways, because none of them is reliable alone: a session cookie being set,
+// a Riot page finishing loading, and the popup being opened. Each one only schedules checkLogin().
 const autoSaveOn = async () => (await chrome.storage.local.get("autoSave")).autoSave !== false;
 
-async function autoSave() {
+let lastSeen = null;   // session cookie value that was already handled, so the same sign-in is not checked twice
+
+async function checkLogin(attempt = 0) {
   if (working || !(await autoSaveOn())) return;
   const cookies = await getRiotCookies();
-  const sub = subOf(cookies);
-  if (!sub || !isLoggedIn(cookies)) return;
+  if (!isLoggedIn(cookies)) return;
   const accounts = await getAccounts();
-  let acc = accounts.find((a) => a.sub === sub);
+  const cookieSub = subOf(cookies);
+  let acc = cookieSub && accounts.find((a) => a.sub === cookieSub);
   if (acc) {
     setCookies(acc, pack(cookies));
     await saveAccounts(accounts);
     return;
   }
+  if (ssidOf(cookies) === lastSeen) return;
   working++;
   try {
+    // Ask Riot who this is. The cookie alone does not always say, and the details are shown on the saved account.
     let info = null;
     try { info = await fetchInfo(); } catch {}
-    const id = info?.sub || sub;
+    const id = info?.sub || cookieSub;
+    if (!id) {
+      // Not identifiable yet (the sign-in may still be finishing): look again a few times, then give up.
+      if (attempt < 3) scheduleCheck(4000, attempt + 1);
+      return;
+    }
+    const fresh = pack(await getRiotCookies());
+    lastSeen = ssidOf(fresh);
     acc = accounts.find((a) => a.sub === id);
     const isNew = !acc;
     if (isNew) { acc = { id: crypto.randomUUID(), name: "", sub: id }; accounts.push(acc); }
-    setCookies(acc, pack(await getRiotCookies()));
+    setCookies(acc, fresh);
     if (info) applyInfo(acc, info);
     await saveAccounts(accounts);
     if (isNew) chrome.tabs.create({ url: chrome.runtime.getURL(`saved.html?id=${acc.id}`) });
@@ -303,9 +328,20 @@ async function autoSave() {
   }
 }
 
-let autoTimer = null;
+let checkTimer = null;
+function scheduleCheck(delay = 2000, attempt = 0) {
+  clearTimeout(checkTimer);   // cookies change several times during sign-in, so look once after they settle
+  checkTimer = setTimeout(() => { queue = queue.then(() => checkLogin(attempt), () => checkLogin(attempt)); }, delay);
+}
+
 chrome.cookies.onChanged.addListener(({ cookie, removed }) => {
-  if (removed || working || cookie.name !== "ssid" || !cookie.domain.endsWith(DOMAIN)) return;
-  clearTimeout(autoTimer);   // cookies change several times during sign-in, so look once after they settle
-  autoTimer = setTimeout(() => { queue = queue.then(autoSave, autoSave); }, 2000);
+  if (removed || working || !cookie.domain.endsWith(DOMAIN)) return;
+  if (cookie.name === "ssid" || cookie.name === "sub") scheduleCheck();
+});
+
+chrome.tabs.onUpdated.addListener((_id, change, tab) => {
+  if (working || change.status !== "complete" || !tab.url) return;
+  let host = "";
+  try { host = new URL(tab.url).hostname; } catch {}
+  if (host === DOMAIN || host.endsWith("." + DOMAIN)) scheduleCheck(1000);
 });

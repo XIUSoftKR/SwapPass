@@ -6,6 +6,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 
 document.documentElement.lang = chrome.i18n.getUILanguage();
 document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => (el.placeholder = t(el.dataset.i18nPlaceholder)));
 document.title = `${t("savedTitle")} - SwapPass`;
 
 // Flag icon (countries.js flagOf). Text code when no flag matches, empty string when there is no data.
@@ -43,14 +44,39 @@ async function render() {
     $("#gp").hidden = false;
   }
   $("#card").hidden = false;
+  // A note for the account, saved as soon as the field is left.
+  const memo = $("#memo");
+  memo.value = acc.name || "";
+  memo.hidden = false;
+  memo.onchange = () => send("rename", { id, memo: memo.value.trim() });
+  memo.onkeydown = (e) => { if (e.key === "Enter") memo.blur(); };
   if (!inf?.ok) { $("#note").textContent = t("savedNoInfo"); $("#note").hidden = false; }
+
+  // How long this sign-in will last. A session cookie without an expiry date means "Stay signed in" was not ticked.
+  const ssid = acc.cookies?.find((c) => c.name === "ssid");
+  if (ssid && (ssid.session || !ssid.expirationDate)) {
+    $("#siwoo").src = "art/siwoo-worry.webp";
+    $("#title").textContent = t("savedTempTitle");
+    $("#lead").hidden = true;
+    $("#temp").hidden = false;
+    $("#relogin").hidden = false;
+    $("#another").classList.add("line");
+  } else if (ssid) {
+    const days = Math.floor((ssid.expirationDate * 1000 - Date.now()) / 864e5);
+    if (days >= 1) { $("#keeps").textContent = t("savedKeeps", days); $("#keeps").hidden = false; }
+  }
 }
 
-// Save another account: same as "Sign in to another account" in the popup (clears the session and opens a Riot tab). This tab closes.
-$("#another").onclick = async () => {
-  $("#another").disabled = true;
-  await send("newLogin");
+// Opens the Riot sign-in page for another sign-in, through the guide unless it was turned off. This tab closes.
+async function signInAgain(button) {
+  button.disabled = true;
+  const { skipGuide } = await send("status");
+  if (skipGuide) await send("newLogin");
+  else await chrome.tabs.create({ url: chrome.runtime.getURL("guide.html") });
   window.close();
-};
+}
+
+$("#another").onclick = () => signInAgain($("#another"));
+$("#relogin").onclick = () => signInAgain($("#relogin"));
 $("#close").onclick = () => window.close();
 render();
