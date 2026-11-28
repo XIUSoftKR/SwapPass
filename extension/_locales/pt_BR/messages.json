@@ -1,0 +1,185 @@
+{
+  "extDesc": {
+    "message": "Gerencie o vínculo do Xbox Game Pass das suas contas Riot: encontra a conta vinculada e alterna sem sair da conta. (Não oficial)"
+  },
+  "loading": {
+    "message": "Carregando…"
+  },
+  "scanTitle": {
+    "message": "Verificar todas as contas (encontrar o vínculo com o Game Pass)"
+  },
+  "labelGamePass": {
+    "message": "Vínculo com o Game Pass"
+  },
+  "labelAccounts": {
+    "message": "Contas"
+  },
+  "memoPlaceholder": {
+    "message": "Nota (opcional), ex.: principal"
+  },
+  "saveCurrent": {
+    "message": "Salvar conta"
+  },
+  "newLogin": {
+    "message": "Entrar com outra conta"
+  },
+  "disclaimer": {
+    "message": "Ferramenta não oficial · Sem vínculo com a Riot Games ou a Microsoft · As sessões ficam só neste dispositivo"
+  },
+  "noInfo": {
+    "message": "Sem dados"
+  },
+  "tapToLoad": {
+    "message": "Clique para carregar os dados"
+  },
+  "regionTitle": {
+    "message": "Região: $1"
+  },
+  "pillNow": {
+    "message": "Em uso"
+  },
+  "pillUnknown": {
+    "message": "Não verificada"
+  },
+  "pillOff": {
+    "message": "Sem vínculo"
+  },
+  "errExpired": {
+    "message": "Sessão expirada"
+  },
+  "errFailed": {
+    "message": "Falha na verificação"
+  },
+  "rowTitle": {
+    "message": "Clique para alternar"
+  },
+  "editMemo": {
+    "message": "Editar nota"
+  },
+  "delete": {
+    "message": "Excluir"
+  },
+  "deleteConfirm": {
+    "message": "Excluir?"
+  },
+  "deleted": {
+    "message": "$1 excluída"
+  },
+  "memoEditPlaceholder": {
+    "message": "Nota (deixe em branco para remover)"
+  },
+  "listEmpty": {
+    "message": "As contas salvas aparecem aqui"
+  },
+  "count": {
+    "message": "$1"
+  },
+  "currentIs": {
+    "message": "Agora · $1"
+  },
+  "currentUnsaved": {
+    "message": "Agora · conta não salva"
+  },
+  "notLoggedIn": {
+    "message": "Sem sessão iniciada"
+  },
+  "gpActive": {
+    "message": "Game Pass ativo"
+  },
+  "xboxLinked": {
+    "message": "Xbox vinculado"
+  },
+  "heroNoneTitle": {
+    "message": "Nenhuma conta vinculada encontrada"
+  },
+  "heroNoneBody": {
+    "message": "Use o botão de atualizar no canto superior direito para verificar todas as contas"
+  },
+  "heroEmptyTitle": {
+    "message": "Ainda não há contas salvas"
+  },
+  "heroEmptyBody": {
+    "message": "Entre na Riot e clique em [Salvar conta]"
+  },
+  "switching": {
+    "message": "Alternando…"
+  },
+  "saving": {
+    "message": "Salvando…"
+  },
+  "scanning": {
+    "message": "Verificando todas as contas… continua mesmo se você fechar a janela"
+  },
+  "progressScan": {
+    "message": "Verificando… $1/$2"
+  },
+  "accountFallback": {
+    "message": "Conta"
+  },
+  "msgNotLoggedIn": {
+    "message": "Você não está conectado. Entre primeiro em uma conta Riot."
+  },
+  "msgSaved": {
+    "message": "$1 salva."
+  },
+  "msgRefreshed": {
+    "message": "Sessão de $1 atualizada."
+  },
+  "msgNotFound": {
+    "message": "Conta não encontrada."
+  },
+  "msgSwitched": {
+    "message": "Você alternou para $1."
+  },
+  "msgSwitchFailed": {
+    "message": "$1: $2. Entre de novo e salve."
+  },
+  "msgXboxLinked": {
+    "message": "Vinculada ao Xbox: $1"
+  },
+  "msgNoXbox": {
+    "message": "Nenhuma conta está vinculada ao Xbox."
+  },
+  "msgFailedCount": {
+    "message": "$1 com falha"
+  },
+  "msgNewLogin": {
+    "message": "Sessão limpa sem sair da conta. Entre com outra conta e clique em [Salvar conta]."
+  },
+  "msgError": {
+    "message": "Erro: $1"
+  },
+  "autoSaveLabel": {
+    "message": "Salvar automaticamente ao entrar"
+  },
+  "heroEmptyBodyAuto": {
+    "message": "Entre na Riot e a conta é salva automaticamente"
+  },
+  "savedTitle": {
+    "message": "Conta salva"
+  },
+  "savedLead": {
+    "message": "Agora você pode alternar para esta conta com um clique no SwapPass."
+  },
+  "savedCount": {
+    "message": "$1 contas salvas"
+  },
+  "savedNoInfo": {
+    "message": "Os dados da conta ainda não puderam ser carregados. O botão de atualizar da janela do SwapPass os preenche."
+  },
+  "savedGone": {
+    "message": "Esta conta não está na lista salva."
+  },
+  "savedAnother": {
+    "message": "Salvar outra conta"
+  },
+  "savedAnotherHint": {
+    "message": "Isso limpa a sessão atual e abre a página de login da Riot. Você não é desconectado, então a conta que acabou de salvar continua válida."
+  },
+  "savedClose": {
+    "message": "Fechar"
+  },
+  "savedAutoHint": {
+    "message": "Você pode desativar o salvamento automático com o botão na parte inferior da janela do SwapPass."
+  }
+}

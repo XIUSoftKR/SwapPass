@@ -1,0 +1,185 @@
+{
+  "extDesc": {
+    "message": "Gérez le lien Xbox Game Pass de vos comptes Riot : repère le compte lié et change de compte sans déconnexion. (Non officiel)"
+  },
+  "loading": {
+    "message": "Chargement…"
+  },
+  "scanTitle": {
+    "message": "Vérifier tous les comptes (trouver le lien Game Pass)"
+  },
+  "labelGamePass": {
+    "message": "Lien Game Pass"
+  },
+  "labelAccounts": {
+    "message": "Comptes"
+  },
+  "memoPlaceholder": {
+    "message": "Note (facultatif), ex. : principal"
+  },
+  "saveCurrent": {
+    "message": "Enregistrer"
+  },
+  "newLogin": {
+    "message": "Se connecter à un autre compte"
+  },
+  "disclaimer": {
+    "message": "Outil non officiel · Sans lien avec Riot Games ni Microsoft · Les sessions restent sur cet appareil"
+  },
+  "noInfo": {
+    "message": "Aucune info"
+  },
+  "tapToLoad": {
+    "message": "Cliquez pour charger les infos"
+  },
+  "regionTitle": {
+    "message": "Région : $1"
+  },
+  "pillNow": {
+    "message": "Actif"
+  },
+  "pillUnknown": {
+    "message": "Non vérifié"
+  },
+  "pillOff": {
+    "message": "Non lié"
+  },
+  "errExpired": {
+    "message": "Session expirée"
+  },
+  "errFailed": {
+    "message": "Échec de la vérification"
+  },
+  "rowTitle": {
+    "message": "Cliquez pour changer"
+  },
+  "editMemo": {
+    "message": "Modifier la note"
+  },
+  "delete": {
+    "message": "Supprimer"
+  },
+  "deleteConfirm": {
+    "message": "Supprimer ?"
+  },
+  "deleted": {
+    "message": "$1 supprimé"
+  },
+  "memoEditPlaceholder": {
+    "message": "Note (laisser vide pour retirer)"
+  },
+  "listEmpty": {
+    "message": "Les comptes enregistrés apparaissent ici"
+  },
+  "count": {
+    "message": "$1"
+  },
+  "currentIs": {
+    "message": "Actuel · $1"
+  },
+  "currentUnsaved": {
+    "message": "Actuel · compte non enregistré"
+  },
+  "notLoggedIn": {
+    "message": "Non connecté"
+  },
+  "gpActive": {
+    "message": "Game Pass actif"
+  },
+  "xboxLinked": {
+    "message": "Xbox lié"
+  },
+  "heroNoneTitle": {
+    "message": "Aucun compte lié trouvé"
+  },
+  "heroNoneBody": {
+    "message": "Utilisez le bouton d’actualisation en haut à droite pour vérifier tous les comptes"
+  },
+  "heroEmptyTitle": {
+    "message": "Aucun compte enregistré"
+  },
+  "heroEmptyBody": {
+    "message": "Connectez-vous à Riot, puis cliquez sur [Enregistrer]"
+  },
+  "switching": {
+    "message": "Changement…"
+  },
+  "saving": {
+    "message": "Enregistrement…"
+  },
+  "scanning": {
+    "message": "Vérification de tous les comptes… elle continue même si vous fermez la fenêtre"
+  },
+  "progressScan": {
+    "message": "Vérification… $1/$2"
+  },
+  "accountFallback": {
+    "message": "Compte"
+  },
+  "msgNotLoggedIn": {
+    "message": "Vous n’êtes pas connecté. Connectez-vous d’abord à un compte Riot."
+  },
+  "msgSaved": {
+    "message": "$1 enregistré."
+  },
+  "msgRefreshed": {
+    "message": "Session de $1 actualisée."
+  },
+  "msgNotFound": {
+    "message": "Compte introuvable."
+  },
+  "msgSwitched": {
+    "message": "Passage à $1 effectué."
+  },
+  "msgSwitchFailed": {
+    "message": "$1 : $2. Reconnectez-vous puis enregistrez."
+  },
+  "msgXboxLinked": {
+    "message": "Lié à Xbox : $1"
+  },
+  "msgNoXbox": {
+    "message": "Aucun compte n’est lié à Xbox."
+  },
+  "msgFailedCount": {
+    "message": "$1 en échec"
+  },
+  "msgNewLogin": {
+    "message": "Session vidée sans déconnexion. Connectez-vous à un autre compte, puis cliquez sur [Enregistrer]."
+  },
+  "msgError": {
+    "message": "Erreur : $1"
+  },
+  "autoSaveLabel": {
+    "message": "Enregistrer automatiquement à la connexion"
+  },
+  "heroEmptyBodyAuto": {
+    "message": "Connectez-vous à Riot et le compte est enregistré automatiquement"
+  },
+  "savedTitle": {
+    "message": "Compte enregistré"
+  },
+  "savedLead": {
+    "message": "Vous pouvez maintenant passer à ce compte en un clic depuis SwapPass."
+  },
+  "savedCount": {
+    "message": "$1 comptes enregistrés"
+  },
+  "savedNoInfo": {
+    "message": "Les informations du compte n’ont pas encore pu être chargées. Le bouton d’actualisation de la fenêtre SwapPass les récupère."
+  },
+  "savedGone": {
+    "message": "Ce compte ne figure pas dans la liste enregistrée."
+  },
+  "savedAnother": {
+    "message": "Enregistrer un autre compte"
+  },
+  "savedAnotherHint": {
+    "message": "Cela vide la session actuelle et ouvre la page de connexion de Riot. Vous n’êtes pas déconnecté, le compte que vous venez d’enregistrer reste valide."
+  },
+  "savedClose": {
+    "message": "Fermer"
+  },
+  "savedAutoHint": {
+    "message": "L’enregistrement automatique se désactive avec l’interrupteur en bas de la fenêtre SwapPass."
+  }
+}

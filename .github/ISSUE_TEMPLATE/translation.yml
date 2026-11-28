@@ -1,0 +1,40 @@
+name: Translation fix
+description: A translation is wrong, awkward or missing
+title: "[Translation] "
+labels: ["translation"]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - Korean (ko)
+        - English (en)
+        - Japanese (ja)
+        - Chinese, Simplified (zh_CN)
+        - Chinese, Traditional (zh_TW)
+        - German (de)
+        - French (fr)
+        - Spanish (es)
+        - Portuguese, Brazil (pt_BR)
+        - A language that is not supported yet
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+      description: The text as it appears, and where (popup, confirmation page, store listing).
+    validations:
+      required: true
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Suggested text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is better
+      description: Optional. Useful when the current text is not wrong but unnatural.

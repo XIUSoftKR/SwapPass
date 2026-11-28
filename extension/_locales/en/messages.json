@@ -1,0 +1,185 @@
+{
+  "extDesc": {
+    "message": "Manage the Xbox Game Pass link on your Riot accounts. Finds the linked account and switches without signing out. (Unofficial)"
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "scanTitle": {
+    "message": "Check all accounts (find the Game Pass link)"
+  },
+  "labelGamePass": {
+    "message": "Game Pass link"
+  },
+  "labelAccounts": {
+    "message": "Accounts"
+  },
+  "memoPlaceholder": {
+    "message": "Note (optional), e.g. main, practice"
+  },
+  "saveCurrent": {
+    "message": "Save current"
+  },
+  "newLogin": {
+    "message": "Sign in to another account"
+  },
+  "disclaimer": {
+    "message": "Unofficial tool · Not affiliated with Riot Games or Microsoft · Sessions stay on this device"
+  },
+  "noInfo": {
+    "message": "No info"
+  },
+  "tapToLoad": {
+    "message": "Click to load details"
+  },
+  "regionTitle": {
+    "message": "Region: $1"
+  },
+  "pillNow": {
+    "message": "In use"
+  },
+  "pillUnknown": {
+    "message": "Unchecked"
+  },
+  "pillOff": {
+    "message": "Not linked"
+  },
+  "errExpired": {
+    "message": "Session expired"
+  },
+  "errFailed": {
+    "message": "Check failed"
+  },
+  "rowTitle": {
+    "message": "Click to switch"
+  },
+  "editMemo": {
+    "message": "Edit note"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "deleteConfirm": {
+    "message": "Delete?"
+  },
+  "deleted": {
+    "message": "Deleted $1"
+  },
+  "memoEditPlaceholder": {
+    "message": "Note (leave empty to remove)"
+  },
+  "listEmpty": {
+    "message": "Saved accounts appear here"
+  },
+  "count": {
+    "message": "$1"
+  },
+  "currentIs": {
+    "message": "Now · $1"
+  },
+  "currentUnsaved": {
+    "message": "Now · unsaved account"
+  },
+  "notLoggedIn": {
+    "message": "Not signed in"
+  },
+  "gpActive": {
+    "message": "Game Pass active"
+  },
+  "xboxLinked": {
+    "message": "Xbox linked"
+  },
+  "heroNoneTitle": {
+    "message": "No linked account found"
+  },
+  "heroNoneBody": {
+    "message": "Use the refresh button at the top right to check all accounts"
+  },
+  "heroEmptyTitle": {
+    "message": "No saved accounts yet"
+  },
+  "heroEmptyBody": {
+    "message": "Sign in to Riot, then press [Save current]"
+  },
+  "switching": {
+    "message": "Switching…"
+  },
+  "saving": {
+    "message": "Saving…"
+  },
+  "scanning": {
+    "message": "Checking all accounts… this continues even if you close the popup"
+  },
+  "progressScan": {
+    "message": "Checking… $1/$2"
+  },
+  "accountFallback": {
+    "message": "Account"
+  },
+  "msgNotLoggedIn": {
+    "message": "You are not signed in. Sign in to a Riot account first."
+  },
+  "msgSaved": {
+    "message": "Saved $1."
+  },
+  "msgRefreshed": {
+    "message": "Refreshed the session for $1."
+  },
+  "msgNotFound": {
+    "message": "Account not found."
+  },
+  "msgSwitched": {
+    "message": "Switched to $1."
+  },
+  "msgSwitchFailed": {
+    "message": "$1: $2. Sign in again and save."
+  },
+  "msgXboxLinked": {
+    "message": "Linked to Xbox: $1"
+  },
+  "msgNoXbox": {
+    "message": "No account is linked to Xbox."
+  },
+  "msgFailedCount": {
+    "message": "$1 failed to check"
+  },
+  "msgNewLogin": {
+    "message": "Cleared the session without signing out. Sign in to another account, then press [Save current]."
+  },
+  "msgError": {
+    "message": "Error: $1"
+  },
+  "autoSaveLabel": {
+    "message": "Save automatically when I sign in"
+  },
+  "heroEmptyBodyAuto": {
+    "message": "Sign in to Riot and the account is saved automatically"
+  },
+  "savedTitle": {
+    "message": "Account saved"
+  },
+  "savedLead": {
+    "message": "You can now switch to this account in one click from SwapPass."
+  },
+  "savedCount": {
+    "message": "$1 saved accounts"
+  },
+  "savedNoInfo": {
+    "message": "The account details could not be loaded yet. Use the refresh button in the SwapPass popup to fill them in."
+  },
+  "savedGone": {
+    "message": "This account is not in the saved list."
+  },
+  "savedAnother": {
+    "message": "Save another account"
+  },
+  "savedAnotherHint": {
+    "message": "This clears the current sign-in and opens the Riot sign-in page. It does not sign you out, so the account you just saved stays valid."
+  },
+  "savedClose": {
+    "message": "Close"
+  },
+  "savedAutoHint": {
+    "message": "You can turn automatic saving off with the switch at the bottom of the SwapPass popup."
+  }
+}

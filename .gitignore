@@ -1,0 +1,22 @@
+# Build output
+dist/
+*.zip
+*.crx
+*.pem
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+
+# Node (no dependencies today; ignored in case tooling is added)
+node_modules/
+
+# Local agent and tool settings
+.claude/

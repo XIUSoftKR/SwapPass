@@ -1,0 +1,185 @@
+{
+  "extDesc": {
+    "message": "管理 Riot 帳號的 Xbox Game Pass 連結。找出已連結的帳號，不必登出即可切換帳號、轉移連結。（非官方工具）"
+  },
+  "loading": {
+    "message": "載入中…"
+  },
+  "scanTitle": {
+    "message": "檢查所有帳號（尋找 Game Pass 連結）"
+  },
+  "labelGamePass": {
+    "message": "Game Pass 連結"
+  },
+  "labelAccounts": {
+    "message": "帳號"
+  },
+  "memoPlaceholder": {
+    "message": "備註（選填），如：本帳、練習用"
+  },
+  "saveCurrent": {
+    "message": "儲存目前帳號"
+  },
+  "newLogin": {
+    "message": "登入其他帳號"
+  },
+  "disclaimer": {
+    "message": "非官方工具 · 與 Riot Games 和 Microsoft 無關 · 工作階段僅儲存在本裝置"
+  },
+  "noInfo": {
+    "message": "無資訊"
+  },
+  "tapToLoad": {
+    "message": "點擊載入資訊"
+  },
+  "regionTitle": {
+    "message": "地區：$1"
+  },
+  "pillNow": {
+    "message": "使用中"
+  },
+  "pillUnknown": {
+    "message": "未檢查"
+  },
+  "pillOff": {
+    "message": "未連結"
+  },
+  "errExpired": {
+    "message": "工作階段已過期"
+  },
+  "errFailed": {
+    "message": "檢查失敗"
+  },
+  "rowTitle": {
+    "message": "點擊切換"
+  },
+  "editMemo": {
+    "message": "編輯備註"
+  },
+  "delete": {
+    "message": "刪除"
+  },
+  "deleteConfirm": {
+    "message": "刪除？"
+  },
+  "deleted": {
+    "message": "已刪除 $1"
+  },
+  "memoEditPlaceholder": {
+    "message": "備註（留空則刪除）"
+  },
+  "listEmpty": {
+    "message": "儲存的帳號會顯示在這裡"
+  },
+  "count": {
+    "message": "$1 個"
+  },
+  "currentIs": {
+    "message": "目前 · $1"
+  },
+  "currentUnsaved": {
+    "message": "目前 · 未儲存的帳號"
+  },
+  "notLoggedIn": {
+    "message": "未登入"
+  },
+  "gpActive": {
+    "message": "Game Pass 已生效"
+  },
+  "xboxLinked": {
+    "message": "已連結 Xbox"
+  },
+  "heroNoneTitle": {
+    "message": "找不到已連結的帳號"
+  },
+  "heroNoneBody": {
+    "message": "點擊右上角的重新整理按鈕檢查所有帳號"
+  },
+  "heroEmptyTitle": {
+    "message": "還沒有儲存的帳號"
+  },
+  "heroEmptyBody": {
+    "message": "登入 Riot 後點擊［儲存目前帳號］"
+  },
+  "switching": {
+    "message": "正在切換…"
+  },
+  "saving": {
+    "message": "正在儲存…"
+  },
+  "scanning": {
+    "message": "正在檢查所有帳號… 關閉彈出視窗也會繼續"
+  },
+  "progressScan": {
+    "message": "正在檢查… $1/$2"
+  },
+  "accountFallback": {
+    "message": "帳號"
+  },
+  "msgNotLoggedIn": {
+    "message": "尚未登入。請先登入 Riot 帳號。"
+  },
+  "msgSaved": {
+    "message": "已儲存 $1。"
+  },
+  "msgRefreshed": {
+    "message": "已更新 $1 的工作階段。"
+  },
+  "msgNotFound": {
+    "message": "找不到該帳號。"
+  },
+  "msgSwitched": {
+    "message": "已切換到 $1。"
+  },
+  "msgSwitchFailed": {
+    "message": "$1：$2。請重新登入後儲存。"
+  },
+  "msgXboxLinked": {
+    "message": "已連結 Xbox：$1"
+  },
+  "msgNoXbox": {
+    "message": "沒有已連結 Xbox 的帳號。"
+  },
+  "msgFailedCount": {
+    "message": "$1 個檢查失敗"
+  },
+  "msgNewLogin": {
+    "message": "已在不登出的情況下清空工作階段。登入其他帳號後點擊［儲存目前帳號］。"
+  },
+  "msgError": {
+    "message": "錯誤：$1"
+  },
+  "autoSaveLabel": {
+    "message": "登入後自動儲存"
+  },
+  "heroEmptyBodyAuto": {
+    "message": "登入 Riot 後會自動儲存"
+  },
+  "savedTitle": {
+    "message": "帳號已儲存"
+  },
+  "savedLead": {
+    "message": "現在可以在 SwapPass 中一鍵切換到此帳號。"
+  },
+  "savedCount": {
+    "message": "已儲存 $1 個帳號"
+  },
+  "savedNoInfo": {
+    "message": "帳號資訊尚未載入。點擊 SwapPass 彈出視窗中的重新整理按鈕即可補齊。"
+  },
+  "savedGone": {
+    "message": "此帳號不在已儲存清單中。"
+  },
+  "savedAnother": {
+    "message": "再儲存一個帳號"
+  },
+  "savedAnotherHint": {
+    "message": "這會清空目前的登入狀態並開啟 Riot 登入頁面。不會登出，剛儲存的帳號仍然有效。"
+  },
+  "savedClose": {
+    "message": "關閉"
+  },
+  "savedAutoHint": {
+    "message": "可以用 SwapPass 彈出視窗底部的開關關閉自動儲存。"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "extDesc": {
+    "message": "Riot 계정의 Xbox Game Pass 연동을 관리합니다. 연결된 계정을 찾아 주고, 로그아웃 없이 계정을 바꿔 연결을 옮길 수 있습니다. (비공식 도구)"
+  },
+  "loading": {
+    "message": "불러오는 중…"
+  },
+  "scanTitle": {
+    "message": "전체 계정 확인 (Game Pass 연결 찾기)"
+  },
+  "labelGamePass": {
+    "message": "Game Pass 연결"
+  },
+  "labelAccounts": {
+    "message": "계정"
+  },
+  "memoPlaceholder": {
+    "message": "메모 (선택) — 예: 본계, 연습용"
+  },
+  "saveCurrent": {
+    "message": "현재 계정 저장"
+  },
+  "newLogin": {
+    "message": "새 계정으로 로그인"
+  },
+  "disclaimer": {
+    "message": "비공식 도구 · Riot Games 및 Microsoft와 무관 · 세션은 이 기기에만 저장"
+  },
+  "noInfo": {
+    "message": "정보 없음"
+  },
+  "tapToLoad": {
+    "message": "눌러서 정보 불러오기"
+  },
+  "regionTitle": {
+    "message": "지역: $1"
+  },
+  "pillNow": {
+    "message": "사용 중"
+  },
+  "pillUnknown": {
+    "message": "미확인"
+  },
+  "pillOff": {
+    "message": "미연결"
+  },
+  "errExpired": {
+    "message": "세션 만료"
+  },
+  "errFailed": {
+    "message": "확인 실패"
+  },
+  "rowTitle": {
+    "message": "클릭해서 전환"
+  },
+  "editMemo": {
+    "message": "메모 수정"
+  },
+  "delete": {
+    "message": "삭제"
+  },
+  "deleteConfirm": {
+    "message": "삭제?"
+  },
+  "deleted": {
+    "message": "$1 삭제됨"
+  },
+  "memoEditPlaceholder": {
+    "message": "메모 (비우면 삭제)"
+  },
+  "listEmpty": {
+    "message": "계정을 저장하면 여기에 표시돼요"
+  },
+  "count": {
+    "message": "$1개"
+  },
+  "currentIs": {
+    "message": "현재 · $1"
+  },
+  "currentUnsaved": {
+    "message": "현재 · 저장 안 된 계정"
+  },
+  "notLoggedIn": {
+    "message": "로그인 안 됨"
+  },
+  "gpActive": {
+    "message": "Game Pass 활성"
+  },
+  "xboxLinked": {
+    "message": "Xbox 연결됨"
+  },
+  "heroNoneTitle": {
+    "message": "연결된 계정을 찾지 못했어요"
+  },
+  "heroNoneBody": {
+    "message": "오른쪽 위 새로고침 버튼을 눌러 전체 계정을 확인하세요"
+  },
+  "heroEmptyTitle": {
+    "message": "아직 저장된 계정이 없어요"
+  },
+  "heroEmptyBody": {
+    "message": "Riot에 로그인한 뒤 [현재 계정 저장]을 누르세요"
+  },
+  "switching": {
+    "message": "전환 중…"
+  },
+  "saving": {
+    "message": "저장 중…"
+  },
+  "scanning": {
+    "message": "전체 계정 확인 중… 팝업을 닫아도 계속 진행돼요"
+  },
+  "progressScan": {
+    "message": "확인 중… $1/$2"
+  },
+  "accountFallback": {
+    "message": "계정"
+  },
+  "msgNotLoggedIn": {
+    "message": "로그인 상태가 아니에요. 먼저 Riot 계정에 로그인해 주세요."
+  },
+  "msgSaved": {
+    "message": "$1 저장 완료."
+  },
+  "msgRefreshed": {
+    "message": "$1 세션을 갱신했어요."
+  },
+  "msgNotFound": {
+    "message": "계정을 찾을 수 없어요."
+  },
+  "msgSwitched": {
+    "message": "$1(으)로 전환했어요."
+  },
+  "msgSwitchFailed": {
+    "message": "$1: $2. 다시 로그인 후 저장해 주세요."
+  },
+  "msgXboxLinked": {
+    "message": "Xbox 연결: $1"
+  },
+  "msgNoXbox": {
+    "message": "Xbox에 연결된 계정이 없어요."
+  },
+  "msgFailedCount": {
+    "message": "확인 실패 $1개"
+  },
+  "msgNewLogin": {
+    "message": "로그아웃 없이 세션을 비웠어요. 새 계정으로 로그인한 뒤 [현재 계정 저장]을 누르세요."
+  },
+  "msgError": {
+    "message": "오류: $1"
+  },
+  "autoSaveLabel": {
+    "message": "로그인하면 자동으로 저장"
+  },
+  "heroEmptyBodyAuto": {
+    "message": "Riot에 로그인하면 자동으로 저장돼요"
+  },
+  "savedTitle": {
+    "message": "계정을 저장했어요"
+  },
+  "savedLead": {
+    "message": "이제 SwapPass에서 클릭 한 번으로 이 계정으로 바꿀 수 있어요."
+  },
+  "savedCount": {
+    "message": "저장된 계정 $1개"
+  },
+  "savedNoInfo": {
+    "message": "계정 정보는 아직 불러오지 못했어요. SwapPass 팝업의 새로고침 버튼을 누르면 채워져요."
+  },
+  "savedGone": {
+    "message": "이 계정은 저장 목록에 없어요."
+  },
+  "savedAnother": {
+    "message": "다른 계정도 저장하기"
+  },
+  "savedAnotherHint": {
+    "message": "지금 로그인 상태를 비우고 Riot 로그인 화면을 열어요. 로그아웃은 하지 않으니 방금 저장한 계정은 그대로 남아요."
+  },
+  "savedClose": {
+    "message": "닫기"
+  },
+  "savedAutoHint": {
+    "message": "자동 저장은 SwapPass 팝업 아래의 스위치로 끌 수 있어요."
+  }
+}

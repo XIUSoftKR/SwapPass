@@ -1,0 +1,185 @@
+{
+  "extDesc": {
+    "message": "Riot アカウントの Xbox Game Pass 連携を管理します。連携中のアカウントを見つけ、ログアウトせずに切り替えて連携を移せます。（非公式ツール）"
+  },
+  "loading": {
+    "message": "読み込み中…"
+  },
+  "scanTitle": {
+    "message": "すべてのアカウントを確認（Game Pass 連携を探す）"
+  },
+  "labelGamePass": {
+    "message": "Game Pass 連携"
+  },
+  "labelAccounts": {
+    "message": "アカウント"
+  },
+  "memoPlaceholder": {
+    "message": "メモ（任意）例: メイン"
+  },
+  "saveCurrent": {
+    "message": "アカウントを保存"
+  },
+  "newLogin": {
+    "message": "別のアカウントでログイン"
+  },
+  "disclaimer": {
+    "message": "非公式ツール · Riot Games、Microsoft とは無関係 · セッションはこの端末にのみ保存"
+  },
+  "noInfo": {
+    "message": "情報なし"
+  },
+  "tapToLoad": {
+    "message": "クリックして情報を読み込む"
+  },
+  "regionTitle": {
+    "message": "地域: $1"
+  },
+  "pillNow": {
+    "message": "使用中"
+  },
+  "pillUnknown": {
+    "message": "未確認"
+  },
+  "pillOff": {
+    "message": "未連携"
+  },
+  "errExpired": {
+    "message": "セッション切れ"
+  },
+  "errFailed": {
+    "message": "確認失敗"
+  },
+  "rowTitle": {
+    "message": "クリックして切り替え"
+  },
+  "editMemo": {
+    "message": "メモを編集"
+  },
+  "delete": {
+    "message": "削除"
+  },
+  "deleteConfirm": {
+    "message": "削除？"
+  },
+  "deleted": {
+    "message": "$1 を削除しました"
+  },
+  "memoEditPlaceholder": {
+    "message": "メモ（空にすると削除）"
+  },
+  "listEmpty": {
+    "message": "保存したアカウントがここに表示されます"
+  },
+  "count": {
+    "message": "$1件"
+  },
+  "currentIs": {
+    "message": "現在 · $1"
+  },
+  "currentUnsaved": {
+    "message": "現在 · 未保存のアカウント"
+  },
+  "notLoggedIn": {
+    "message": "未ログイン"
+  },
+  "gpActive": {
+    "message": "Game Pass 有効"
+  },
+  "xboxLinked": {
+    "message": "Xbox 連携済み"
+  },
+  "heroNoneTitle": {
+    "message": "連携中のアカウントが見つかりません"
+  },
+  "heroNoneBody": {
+    "message": "右上の更新ボタンですべてのアカウントを確認してください"
+  },
+  "heroEmptyTitle": {
+    "message": "保存したアカウントはまだありません"
+  },
+  "heroEmptyBody": {
+    "message": "Riot にログインしてから［アカウントを保存］を押してください"
+  },
+  "switching": {
+    "message": "切り替え中…"
+  },
+  "saving": {
+    "message": "保存中…"
+  },
+  "scanning": {
+    "message": "すべてのアカウントを確認中… ポップアップを閉じても続行します"
+  },
+  "progressScan": {
+    "message": "確認中… $1/$2"
+  },
+  "accountFallback": {
+    "message": "アカウント"
+  },
+  "msgNotLoggedIn": {
+    "message": "ログインしていません。先に Riot アカウントにログインしてください。"
+  },
+  "msgSaved": {
+    "message": "$1 を保存しました。"
+  },
+  "msgRefreshed": {
+    "message": "$1 のセッションを更新しました。"
+  },
+  "msgNotFound": {
+    "message": "アカウントが見つかりません。"
+  },
+  "msgSwitched": {
+    "message": "$1 に切り替えました。"
+  },
+  "msgSwitchFailed": {
+    "message": "$1: $2。ログインし直して保存してください。"
+  },
+  "msgXboxLinked": {
+    "message": "Xbox 連携: $1"
+  },
+  "msgNoXbox": {
+    "message": "Xbox に連携中のアカウントはありません。"
+  },
+  "msgFailedCount": {
+    "message": "確認失敗 $1件"
+  },
+  "msgNewLogin": {
+    "message": "ログアウトせずにセッションを消去しました。別のアカウントでログインしてから［アカウントを保存］を押してください。"
+  },
+  "msgError": {
+    "message": "エラー: $1"
+  },
+  "autoSaveLabel": {
+    "message": "ログインしたら自動で保存"
+  },
+  "heroEmptyBodyAuto": {
+    "message": "Riot にログインすると自動で保存されます"
+  },
+  "savedTitle": {
+    "message": "アカウントを保存しました"
+  },
+  "savedLead": {
+    "message": "これで SwapPass からワンクリックでこのアカウントに切り替えられます。"
+  },
+  "savedCount": {
+    "message": "保存済みアカウント $1件"
+  },
+  "savedNoInfo": {
+    "message": "アカウント情報はまだ読み込めていません。SwapPass ポップアップの更新ボタンで読み込めます。"
+  },
+  "savedGone": {
+    "message": "このアカウントは保存リストにありません。"
+  },
+  "savedAnother": {
+    "message": "別のアカウントも保存する"
+  },
+  "savedAnotherHint": {
+    "message": "現在のログイン状態を消去して Riot のログイン画面を開きます。ログアウトはしないので、保存したアカウントはそのまま残ります。"
+  },
+  "savedClose": {
+    "message": "閉じる"
+  },
+  "savedAutoHint": {
+    "message": "自動保存は SwapPass ポップアップ下部のスイッチでオフにできます。"
+  }
+}

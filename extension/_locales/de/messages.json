@@ -1,0 +1,185 @@
+{
+  "extDesc": {
+    "message": "Verwaltet die Xbox-Game-Pass-Verknüpfung deiner Riot-Konten: findet das verknüpfte Konto, Kontowechsel ohne Abmeldung. (Inoffiziell)"
+  },
+  "loading": {
+    "message": "Wird geladen…"
+  },
+  "scanTitle": {
+    "message": "Alle Konten prüfen (Game-Pass-Verknüpfung finden)"
+  },
+  "labelGamePass": {
+    "message": "Game-Pass-Verknüpfung"
+  },
+  "labelAccounts": {
+    "message": "Konten"
+  },
+  "memoPlaceholder": {
+    "message": "Notiz (optional)"
+  },
+  "saveCurrent": {
+    "message": "Konto speichern"
+  },
+  "newLogin": {
+    "message": "Mit anderem Konto anmelden"
+  },
+  "disclaimer": {
+    "message": "Inoffizielles Tool · Keine Verbindung zu Riot Games oder Microsoft · Sitzungen bleiben auf diesem Gerät"
+  },
+  "noInfo": {
+    "message": "Keine Angaben"
+  },
+  "tapToLoad": {
+    "message": "Klicken, um Details zu laden"
+  },
+  "regionTitle": {
+    "message": "Region: $1"
+  },
+  "pillNow": {
+    "message": "Aktiv"
+  },
+  "pillUnknown": {
+    "message": "Ungeprüft"
+  },
+  "pillOff": {
+    "message": "Nicht verknüpft"
+  },
+  "errExpired": {
+    "message": "Sitzung abgelaufen"
+  },
+  "errFailed": {
+    "message": "Prüfung fehlgeschlagen"
+  },
+  "rowTitle": {
+    "message": "Klicken zum Wechseln"
+  },
+  "editMemo": {
+    "message": "Notiz bearbeiten"
+  },
+  "delete": {
+    "message": "Löschen"
+  },
+  "deleteConfirm": {
+    "message": "Löschen?"
+  },
+  "deleted": {
+    "message": "$1 gelöscht"
+  },
+  "memoEditPlaceholder": {
+    "message": "Notiz (leer lassen zum Entfernen)"
+  },
+  "listEmpty": {
+    "message": "Gespeicherte Konten erscheinen hier"
+  },
+  "count": {
+    "message": "$1"
+  },
+  "currentIs": {
+    "message": "Jetzt · $1"
+  },
+  "currentUnsaved": {
+    "message": "Jetzt · nicht gespeichertes Konto"
+  },
+  "notLoggedIn": {
+    "message": "Nicht angemeldet"
+  },
+  "gpActive": {
+    "message": "Game Pass aktiv"
+  },
+  "xboxLinked": {
+    "message": "Xbox verknüpft"
+  },
+  "heroNoneTitle": {
+    "message": "Kein verknüpftes Konto gefunden"
+  },
+  "heroNoneBody": {
+    "message": "Prüfe alle Konten mit der Aktualisieren-Schaltfläche oben rechts"
+  },
+  "heroEmptyTitle": {
+    "message": "Noch keine gespeicherten Konten"
+  },
+  "heroEmptyBody": {
+    "message": "Melde dich bei Riot an und klicke dann auf [Konto speichern]"
+  },
+  "switching": {
+    "message": "Wechsle…"
+  },
+  "saving": {
+    "message": "Speichere…"
+  },
+  "scanning": {
+    "message": "Prüfe alle Konten… läuft weiter, auch wenn du das Popup schließt"
+  },
+  "progressScan": {
+    "message": "Prüfe… $1/$2"
+  },
+  "accountFallback": {
+    "message": "Konto"
+  },
+  "msgNotLoggedIn": {
+    "message": "Du bist nicht angemeldet. Melde dich zuerst bei einem Riot-Konto an."
+  },
+  "msgSaved": {
+    "message": "$1 gespeichert."
+  },
+  "msgRefreshed": {
+    "message": "Sitzung für $1 aktualisiert."
+  },
+  "msgNotFound": {
+    "message": "Konto nicht gefunden."
+  },
+  "msgSwitched": {
+    "message": "Zu $1 gewechselt."
+  },
+  "msgSwitchFailed": {
+    "message": "$1: $2. Melde dich erneut an und speichere."
+  },
+  "msgXboxLinked": {
+    "message": "Mit Xbox verknüpft: $1"
+  },
+  "msgNoXbox": {
+    "message": "Kein Konto ist mit Xbox verknüpft."
+  },
+  "msgFailedCount": {
+    "message": "$1 nicht prüfbar"
+  },
+  "msgNewLogin": {
+    "message": "Sitzung ohne Abmeldung geleert. Melde dich mit einem anderen Konto an und klicke auf [Konto speichern]."
+  },
+  "msgError": {
+    "message": "Fehler: $1"
+  },
+  "autoSaveLabel": {
+    "message": "Beim Anmelden automatisch speichern"
+  },
+  "heroEmptyBodyAuto": {
+    "message": "Melde dich bei Riot an, dann wird das Konto automatisch gespeichert"
+  },
+  "savedTitle": {
+    "message": "Konto gespeichert"
+  },
+  "savedLead": {
+    "message": "Du kannst jetzt in SwapPass mit einem Klick zu diesem Konto wechseln."
+  },
+  "savedCount": {
+    "message": "$1 gespeicherte Konten"
+  },
+  "savedNoInfo": {
+    "message": "Die Kontodaten konnten noch nicht geladen werden. Die Aktualisieren-Schaltfläche im SwapPass-Popup holt sie nach."
+  },
+  "savedGone": {
+    "message": "Dieses Konto ist nicht in der gespeicherten Liste."
+  },
+  "savedAnother": {
+    "message": "Weiteres Konto speichern"
+  },
+  "savedAnotherHint": {
+    "message": "Das leert die aktuelle Anmeldung und öffnet die Riot-Anmeldeseite. Du wirst nicht abgemeldet, das eben gespeicherte Konto bleibt gültig."
+  },
+  "savedClose": {
+    "message": "Schließen"
+  },
+  "savedAutoHint": {
+    "message": "Das automatische Speichern lässt sich mit dem Schalter unten im SwapPass-Popup ausschalten."
+  }
+}

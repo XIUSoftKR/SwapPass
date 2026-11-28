@@ -1,0 +1,185 @@
+{
+  "extDesc": {
+    "message": "管理 Riot 账号的 Xbox Game Pass 关联。找出已关联的账号，无需退出登录即可切换账号、转移关联。（非官方工具）"
+  },
+  "loading": {
+    "message": "加载中…"
+  },
+  "scanTitle": {
+    "message": "检查所有账号（查找 Game Pass 关联）"
+  },
+  "labelGamePass": {
+    "message": "Game Pass 关联"
+  },
+  "labelAccounts": {
+    "message": "账号"
+  },
+  "memoPlaceholder": {
+    "message": "备注（可选），如：大号、练习号"
+  },
+  "saveCurrent": {
+    "message": "保存当前账号"
+  },
+  "newLogin": {
+    "message": "登录其他账号"
+  },
+  "disclaimer": {
+    "message": "非官方工具 · 与 Riot Games 和 Microsoft 无关 · 会话仅保存在本设备"
+  },
+  "noInfo": {
+    "message": "无信息"
+  },
+  "tapToLoad": {
+    "message": "点击加载信息"
+  },
+  "regionTitle": {
+    "message": "地区：$1"
+  },
+  "pillNow": {
+    "message": "使用中"
+  },
+  "pillUnknown": {
+    "message": "未检查"
+  },
+  "pillOff": {
+    "message": "未关联"
+  },
+  "errExpired": {
+    "message": "会话已过期"
+  },
+  "errFailed": {
+    "message": "检查失败"
+  },
+  "rowTitle": {
+    "message": "点击切换"
+  },
+  "editMemo": {
+    "message": "编辑备注"
+  },
+  "delete": {
+    "message": "删除"
+  },
+  "deleteConfirm": {
+    "message": "删除？"
+  },
+  "deleted": {
+    "message": "已删除 $1"
+  },
+  "memoEditPlaceholder": {
+    "message": "备注（留空则删除）"
+  },
+  "listEmpty": {
+    "message": "保存的账号会显示在这里"
+  },
+  "count": {
+    "message": "$1 个"
+  },
+  "currentIs": {
+    "message": "当前 · $1"
+  },
+  "currentUnsaved": {
+    "message": "当前 · 未保存的账号"
+  },
+  "notLoggedIn": {
+    "message": "未登录"
+  },
+  "gpActive": {
+    "message": "Game Pass 已生效"
+  },
+  "xboxLinked": {
+    "message": "已关联 Xbox"
+  },
+  "heroNoneTitle": {
+    "message": "未找到已关联的账号"
+  },
+  "heroNoneBody": {
+    "message": "点击右上角的刷新按钮检查所有账号"
+  },
+  "heroEmptyTitle": {
+    "message": "还没有保存的账号"
+  },
+  "heroEmptyBody": {
+    "message": "登录 Riot 后点击［保存当前账号］"
+  },
+  "switching": {
+    "message": "正在切换…"
+  },
+  "saving": {
+    "message": "正在保存…"
+  },
+  "scanning": {
+    "message": "正在检查所有账号… 关闭弹窗也会继续"
+  },
+  "progressScan": {
+    "message": "正在检查… $1/$2"
+  },
+  "accountFallback": {
+    "message": "账号"
+  },
+  "msgNotLoggedIn": {
+    "message": "尚未登录。请先登录 Riot 账号。"
+  },
+  "msgSaved": {
+    "message": "已保存 $1。"
+  },
+  "msgRefreshed": {
+    "message": "已更新 $1 的会话。"
+  },
+  "msgNotFound": {
+    "message": "找不到该账号。"
+  },
+  "msgSwitched": {
+    "message": "已切换到 $1。"
+  },
+  "msgSwitchFailed": {
+    "message": "$1：$2。请重新登录后保存。"
+  },
+  "msgXboxLinked": {
+    "message": "已关联 Xbox：$1"
+  },
+  "msgNoXbox": {
+    "message": "没有已关联 Xbox 的账号。"
+  },
+  "msgFailedCount": {
+    "message": "$1 个检查失败"
+  },
+  "msgNewLogin": {
+    "message": "已在不退出登录的情况下清空会话。登录其他账号后点击［保存当前账号］。"
+  },
+  "msgError": {
+    "message": "错误：$1"
+  },
+  "autoSaveLabel": {
+    "message": "登录后自动保存"
+  },
+  "heroEmptyBodyAuto": {
+    "message": "登录 Riot 后会自动保存"
+  },
+  "savedTitle": {
+    "message": "账号已保存"
+  },
+  "savedLead": {
+    "message": "现在可以在 SwapPass 中一键切换到此账号。"
+  },
+  "savedCount": {
+    "message": "已保存 $1 个账号"
+  },
+  "savedNoInfo": {
+    "message": "账号信息尚未加载。点击 SwapPass 弹窗中的刷新按钮即可补全。"
+  },
+  "savedGone": {
+    "message": "此账号不在已保存列表中。"
+  },
+  "savedAnother": {
+    "message": "再保存一个账号"
+  },
+  "savedAnotherHint": {
+    "message": "这会清空当前登录状态并打开 Riot 登录页面。不会退出登录，刚保存的账号仍然有效。"
+  },
+  "savedClose": {
+    "message": "关闭"
+  },
+  "savedAutoHint": {
+    "message": "可以用 SwapPass 弹窗底部的开关关闭自动保存。"
+  }
+}

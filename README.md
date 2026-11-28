@@ -1,0 +1,131 @@
+<div align="center">
+
+<img src="extension/icons/icon128.png" width="96" height="96" alt="SwapPass icon">
+
+# SwapPass
+
+**Manage the Xbox Game Pass link on your Riot accounts.**
+
+Find the account your Game Pass is linked to, and switch between Riot accounts without signing out so you can move the link.
+
+[![CI](https://github.com/XIUSoftKR/SwapPass/actions/workflows/ci.yml/badge.svg)](https://github.com/XIUSoftKR/SwapPass/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-1f46a1.svg)](LICENSE)
+![Manifest V3](https://img.shields.io/badge/manifest-v3-1f46a1.svg)
+![Languages: 9](https://img.shields.io/badge/languages-9-ffd36b.svg)
+![Chrome Web Store: in review](https://img.shields.io/badge/chrome%20web%20store-in%20review-lightgrey.svg)
+
+[Website](https://swappass.xiu.kr/en/) · [Privacy Policy](https://swappass.xiu.kr/en/privacy/) · [Report a bug](https://github.com/XIUSoftKR/SwapPass/issues/new/choose)
+
+<img src="docs/images/hero.png" width="820" alt="The SwapPass popup: the account linked to Game Pass on top, then the list of saved Riot accounts">
+
+</div>
+
+> [!NOTE]
+> SwapPass is an unofficial tool. It is not affiliated with, endorsed by or sponsored by Riot Games or Microsoft.
+
+## Why
+
+Xbox Game Pass benefits can be linked to only one Riot account. If you play on several accounts, moving the link
+means signing out, signing in to the account that holds the link, unlinking, signing out again, signing in to the
+other account and linking. SwapPass removes the sign-out and sign-in steps:
+
+1. It shows which of your saved accounts currently has Game Pass linked.
+2. One click puts you on that account, where you unlink on Riot's own account page.
+3. One more click puts you on the account that should get it, where you link.
+
+The linking and unlinking themselves are done by you on [account.riotgames.com](https://account.riotgames.com/).
+SwapPass never changes the link on its own.
+
+## Features
+
+- **Finds the linked account.** Checks every saved account and shows the one with Game Pass at the top.
+- **One-click switching.** No sign-out, no sign-in. Open Riot tabs reload on the new account.
+- **Saves accounts when you sign in.** A new account is saved automatically and confirmed on its own page. This can be turned off.
+- **Easy to tell apart.** Riot ID, username, region flag and Game Pass status for each account, plus your own note.
+- **Shows expired sessions**, so you know which account needs a fresh sign-in.
+- **Light and dark themes** that follow your system, and **nine languages**: Korean, English, Japanese, Simplified and Traditional Chinese, German, French, Spanish and Brazilian Portuguese.
+
+<div align="center">
+<img src="docs/images/popup-light.png" width="270" alt="Popup in the light theme">
+<img src="docs/images/popup-empty.png" width="270" alt="Popup before any account is saved">
+<img src="docs/images/saved.png" width="270" alt="Confirmation page after an account is saved">
+</div>
+
+## Install
+
+### Chrome Web Store
+
+The listing is in review. This section will link to it once it is published.
+
+### From source
+
+1. Download `SwapPass-<version>.zip` from the [latest release](https://github.com/XIUSoftKR/SwapPass/releases/latest) and unzip it, or clone this repository.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the unzipped folder (or the `extension/` folder of the clone).
+
+An unpacked install and a Chrome Web Store install are separate extensions and do not share saved accounts.
+
+## How it works
+
+SwapPass is a Manifest V3 extension with no server and no dependencies.
+
+| Part | File | Role |
+|---|---|---|
+| Service worker | [`extension/background.js`](extension/background.js) | Saves and restores `riotgames.com` cookies, reads account details, runs "check all", saves on sign-in |
+| Popup | [`extension/popup.html`](extension/popup.html), [`popup.js`](extension/popup.js) | The account list and its actions |
+| Confirmation page | [`extension/saved.html`](extension/saved.html), [`saved.js`](extension/saved.js) | Opens when a sign-in saved a new account |
+| Text | [`scripts/build-locales.py`](scripts/build-locales.py) | One table for all nine languages, generates `extension/_locales/` |
+
+Switching works by saving every `riotgames.com` cookie of an account, and later clearing the site's cookies and
+putting the saved set back. The extension never signs you out on Riot's side, which is why saved sessions stay valid.
+
+## Privacy and security
+
+- Sign-in cookies and account details are stored **only in your browser** (`chrome.storage.local`). Nothing is sent to XIUSoft or anyone else.
+- The extension can access **`*.riotgames.com` only** and talks to no other origin. No ads, no analytics, no remote code.
+- Saved sessions are **not encrypted**. Anyone who can use your browser profile can use them, so do not use SwapPass on a shared computer.
+- Signing out on the Riot website invalidates the saved copy of that account. Change accounts with SwapPass instead.
+
+The full policy is at [swappass.xiu.kr/privacy](https://swappass.xiu.kr/en/privacy/). To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
+| Permission | Why |
+|---|---|
+| `cookies` + `*.riotgames.com` | Read and restore the Riot session cookies, and request your own account details |
+| `storage` | Keep the saved accounts on this device |
+| `tabs` | Reload open Riot tabs after a switch |
+
+## Development
+
+You need Node.js (for syntax checks) and Python 3. There is nothing to install.
+
+```sh
+sh scripts/check.sh          # syntax, generated locales, manifest and file references
+python3 scripts/build-locales.py   # regenerate extension/_locales after editing text
+sh scripts/package.sh        # dist/SwapPass-<version>.zip
+```
+
+After changing code, press the reload button on the SwapPass card in `chrome://extensions`.
+
+```
+extension/        the extension itself (this folder is what gets packaged)
+  _locales/       generated, do not edit by hand
+  art/ icons/     brand assets (see LICENSE)
+  flags/ fonts/   third-party assets (see THIRD_PARTY_NOTICES.md)
+scripts/          text source, checks, packaging
+docs/             store listing text and images
+```
+
+## Contributing
+
+Bug reports, translations fixes and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+Please never paste real cookies or session values into an issue.
+
+## License
+
+Code is released under the [MIT License](LICENSE). The SwapPass and XIUSoft names and logos and the mascot artwork
+are not covered by it; see the note in [LICENSE](LICENSE). Third-party assets are listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+<div align="center">
+<sub>Made by <a href="https://xiu.kr/en/">XIUSoft</a></sub>
+</div>

@@ -1,0 +1,290 @@
+// SwapPass background service worker.
+// All work happens here so that switching and "check all" keep running after the popup closes.
+// Cookies are kept in chrome.storage.local (this device only) and are never sent anywhere else.
+// User-facing text is not built here. Handlers return [messageKey, ...args] and the popup localizes it (popup.js tr()).
+// An argument of the form { k: messageKey } is replaced by the message for that key.
+
+const DOMAIN = "riotgames.com";
+const ACCOUNT_PAGE = "https://account.riotgames.com/";
+const API = "https://account.riotgames.com/api";
+
+// ---------- Storage ----------
+async function getAccounts() {
+  const { accounts = [] } = await chrome.storage.local.get("accounts");
+  return accounts;
+}
+const saveAccounts = (accounts) => chrome.storage.local.set({ accounts });
+
+// ---------- Cookies ----------
+const getRiotCookies = () => chrome.cookies.getAll({ domain: DOMAIN });
+
+function cookieUrl(c) {
+  return `http${c.secure ? "s" : ""}://${c.domain.replace(/^\./, "")}${c.path}`;
+}
+function subOf(cookies) {
+  const c = cookies.find((x) => x.name === "sub" && x.domain.includes("auth.riotgames.com"));
+  return c ? c.value : null;
+}
+const isLoggedIn = (cookies) => cookies.some((x) => x.name === "ssid");
+
+function pack(cookies) {
+  return cookies.map(({ name, value, domain, path, secure, httpOnly, sameSite, hostOnly, session, expirationDate }) =>
+    ({ name, value, domain, path, secure, httpOnly, sameSite, hostOnly, session, expirationDate }));
+}
+
+async function clearRiotCookies() {
+  const cs = await getRiotCookies();
+  await Promise.all(cs.map((c) =>
+    chrome.cookies.remove({ url: cookieUrl(c), name: c.name, storeId: c.storeId }).catch(() => {})));
+}
+
+async function restoreCookies(list) {
+  const now = Date.now() / 1000;
+  for (const c of list) {
+    const d = { url: cookieUrl(c), name: c.name, value: c.value, path: c.path,
+                secure: c.secure, httpOnly: c.httpOnly, sameSite: c.sameSite };
+    if (!c.hostOnly) d.domain = c.domain;
+    if (!c.session && c.expirationDate) {
+      if (c.expirationDate < now) continue;
+      d.expirationDate = c.expirationDate;
+    }
+    try { await chrome.cookies.set(d); } catch (e) { console.warn("Failed to restore cookie:", c.name, e); }
+  }
+}
+
+async function loadSession(cookies) {
+  await clearRiotCookies();
+  await restoreCookies(cookies);
+}
+
+// ---------- Account details ----------
+async function getJson(path) {
+  const r = await fetch(API + path, { credentials: "include", cache: "no-store" });
+  if (!r.ok) { const e = new Error(`HTTP ${r.status}`); e.status = r.status; throw e; }
+  return r.json();
+}
+
+// Fetches the details of the account that the current cookies are signed in to.
+async function fetchInfo() {
+  let user;
+  try {
+    user = await getJson("/account/v1/user");
+  } catch (e) {
+    // Only the account site session has expired: load its main page once to get a new session, then retry.
+    if (e.status !== 401 && e.status !== 403) throw e;
+    await fetch(ACCOUNT_PAGE, { credentials: "include", cache: "no-store" }).catch(() => {});
+    user = await getJson("/account/v1/user");
+  }
+  let gamePass = null;
+  try { gamePass = (await getJson("/subscriptions/v1/game-pass-status")).status; } catch {}
+  // Region arrives as a three-letter country code (KOR, SGP, ...). An { id, tag } object is accepted too; country is the fallback.
+  const region = typeof user.region === "string" ? user.region : user.region?.id || user.region?.tag;
+  return {
+    ok: true,
+    region: region ? String(region).toUpperCase() : null,
+    country: typeof user.country === "string" ? user.country.toUpperCase() : null,
+    sub: user.sub || null,
+    username: user.username || null,
+    riotId: user.alias ? `${user.alias.game_name}#${user.alias.tag_line}` : null,
+    xbox: Array.isArray(user.federated_identities) && user.federated_identities.includes("xbox"),
+    gamertag: user.namesets?.xbox?.name || null,
+    gamePass,
+    checked: Date.now(),
+  };
+}
+
+function applyInfo(acc, info) {
+  acc.info = info;
+  if (info.sub) acc.sub = info.sub;
+}
+function failInfo(acc, e) {
+  acc.info = { ...(acc.info || {}), ok: false, error: e.status === 401 || e.status === 403 ? "expired" : "failed", checked: Date.now() };
+}
+
+// If the current browser session belongs to a saved account, refresh its saved cookies.
+async function refreshCurrent(accounts) {
+  const cookies = await getRiotCookies();
+  const sub = subOf(cookies);
+  if (!sub || !isLoggedIn(cookies)) return;
+  const acc = accounts.find((a) => a.sub === sub);
+  if (acc) { acc.cookies = pack(cookies); acc.updated = Date.now(); }
+}
+
+async function reloadRiotTabs() {
+  const tabs = await chrome.tabs.query({ url: "*://*.riotgames.com/*" });
+  if (tabs.length) {
+    for (const t of tabs) chrome.tabs.update(t.id, { url: ACCOUNT_PAGE });
+    chrome.tabs.update(tabs[0].id, { active: true });
+  } else {
+    chrome.tabs.create({ url: ACCOUNT_PAGE });
+  }
+}
+
+// Loads one account session, checks its details and stores the refreshed cookies.
+async function probe(acc) {
+  await loadSession(acc.cookies);
+  try {
+    const info = await fetchInfo();
+    if (acc.sub && info.sub && acc.sub !== info.sub) throw new Error("account mismatch");
+    applyInfo(acc, info);
+    acc.cookies = pack(await getRiotCookies());
+    acc.updated = Date.now();
+  } catch (e) {
+    failInfo(acc, e);
+  }
+}
+
+// Progress text is also [messageKey, ...args]. It is cleared with "" when done.
+function progress(msg) {
+  chrome.storage.session?.set({ progress: msg }).catch(() => {});
+}
+
+// ---------- Commands ----------
+const handlers = {
+  async status() {
+    const cookies = await getRiotCookies();
+    const { progress: p = "" } = (await chrome.storage.session?.get("progress")) || {};
+    return { accounts: await getAccounts(), currentSub: isLoggedIn(cookies) ? subOf(cookies) : null, busy: !!p, progress: p,
+             autoSave: await autoSaveOn() };
+  },
+
+  async setAutoSave({ on }) {
+    await chrome.storage.local.set({ autoSave: !!on });
+    return {};
+  },
+
+  async save({ memo }) {
+    const cookies = await getRiotCookies();
+    if (!isLoggedIn(cookies)) return { msg: ["msgNotLoggedIn"] };
+    const accounts = await getAccounts();
+    let info = null;
+    try { info = await fetchInfo(); } catch {}
+    const sub = info?.sub || subOf(cookies);
+    let acc = sub && accounts.find((a) => a.sub === sub);
+    const isNew = !acc;
+    if (isNew) { acc = { id: crypto.randomUUID(), name: "", sub }; accounts.push(acc); }
+    if (memo) acc.name = memo;
+    acc.cookies = pack(await getRiotCookies());
+    acc.updated = Date.now();
+    if (info) applyInfo(acc, info);
+    await saveAccounts(accounts);
+    const label = info?.riotId || acc.name || { k: "accountFallback" };
+    return { msg: [isNew ? "msgSaved" : "msgRefreshed", label] };
+  },
+
+  async switch({ id }) {
+    const accounts = await getAccounts();
+    await refreshCurrent(accounts);
+    const target = accounts.find((a) => a.id === id);
+    if (!target) return { msg: ["msgNotFound"] };
+    await probe(target); // switch + refresh details
+    await saveAccounts(accounts);
+    await reloadRiotTabs();
+    const label = target.info?.riotId || target.name || { k: "accountFallback" };
+    return { msg: target.info?.ok ? ["msgSwitched", label]
+      : ["msgSwitchFailed", label, { k: target.info.error === "expired" ? "errExpired" : "errFailed" }] };
+  },
+
+  async scanAll() {
+    const accounts = await getAccounts();
+    await refreshCurrent(accounts);
+    const original = pack(await getRiotCookies());
+    try {
+      for (let i = 0; i < accounts.length; i++) {
+        progress(["progressScan", i + 1, accounts.length]);
+        await probe(accounts[i]);
+      }
+    } finally {
+      await loadSession(original); // back to the original sign-in
+      progress("");
+    }
+    await saveAccounts(accounts);
+    const linked = accounts.filter((a) => a.info?.ok && a.info.xbox);
+    const failed = accounts.filter((a) => a.info && !a.info.ok).length;
+    const msg = [linked.length ? ["msgXboxLinked", linked.map((a) => a.info.riotId).join(", ")] : ["msgNoXbox"]];
+    if (failed) msg.push(["msgFailedCount", failed]);
+    return { msg }; // the popup joins several messages with " · "
+  },
+
+  async newLogin() {
+    const accounts = await getAccounts();
+    await refreshCurrent(accounts);
+    await saveAccounts(accounts);
+    await clearRiotCookies();
+    await reloadRiotTabs();
+    return { msg: ["msgNewLogin"] };
+  },
+
+  async rename({ id, memo }) {
+    const accounts = await getAccounts();
+    const acc = accounts.find((a) => a.id === id);
+    if (acc) { acc.name = memo; await saveAccounts(accounts); }
+    return {};
+  },
+
+  async remove({ id }) {
+    const accounts = (await getAccounts()).filter((a) => a.id !== id);
+    await saveAccounts(accounts);
+    return {};
+  },
+};
+
+// Commands run one at a time so they never overlap.
+let queue = Promise.resolve();
+// Greater than zero while the extension itself is changing cookies (switch, check all, save). Cookie changes in that time are not treated as a sign-in.
+let working = 0;
+chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
+  const reads = req.type === "status";   // reading status never changes cookies
+  const run = async () => {
+    if (!reads) working++;
+    try { return await handlers[req.type](req); }
+    catch (e) { return { msg: ["msgError", e.message] }; }
+    finally { if (!reads) working--; }
+  };
+  const p = reads ? run() : (queue = queue.then(run, run));
+  p.then(sendResponse);
+  return true;
+});
+
+// ---------- Save automatically on sign-in ----------
+// A successful Riot sign-in sets a new session cookie (ssid). If that account is not saved yet, save it and open the confirmation page (saved.html).
+// If it is already saved, only its cookies are refreshed (no page). The popup switch turns this off (storage.local autoSave, on by default).
+const autoSaveOn = async () => (await chrome.storage.local.get("autoSave")).autoSave !== false;
+
+async function autoSave() {
+  if (working || !(await autoSaveOn())) return;
+  const cookies = await getRiotCookies();
+  const sub = subOf(cookies);
+  if (!sub || !isLoggedIn(cookies)) return;
+  const accounts = await getAccounts();
+  let acc = accounts.find((a) => a.sub === sub);
+  if (acc) {
+    acc.cookies = pack(cookies);
+    acc.updated = Date.now();
+    await saveAccounts(accounts);
+    return;
+  }
+  working++;
+  try {
+    let info = null;
+    try { info = await fetchInfo(); } catch {}
+    const id = info?.sub || sub;
+    acc = accounts.find((a) => a.sub === id);
+    const isNew = !acc;
+    if (isNew) { acc = { id: crypto.randomUUID(), name: "", sub: id }; accounts.push(acc); }
+    acc.cookies = pack(await getRiotCookies());
+    acc.updated = Date.now();
+    if (info) applyInfo(acc, info);
+    await saveAccounts(accounts);
+    if (isNew) chrome.tabs.create({ url: chrome.runtime.getURL(`saved.html?id=${acc.id}`) });
+  } finally {
+    working--;
+  }
+}
+
+let autoTimer = null;
+chrome.cookies.onChanged.addListener(({ cookie, removed }) => {
+  if (removed || working || cookie.name !== "ssid" || !cookie.domain.endsWith(DOMAIN)) return;
+  clearTimeout(autoTimer);   // cookies change several times during sign-in, so look once after they settle
+  autoTimer = setTimeout(() => { queue = queue.then(autoSave, autoSave); }, 2000);
+});

@@ -1,0 +1,185 @@
+{
+  "extDesc": {
+    "message": "Gestiona el vínculo de Xbox Game Pass de tus cuentas de Riot: encuentra la cuenta vinculada y cambia sin cerrar sesión. (No oficial)"
+  },
+  "loading": {
+    "message": "Cargando…"
+  },
+  "scanTitle": {
+    "message": "Comprobar todas las cuentas (buscar el vínculo con Game Pass)"
+  },
+  "labelGamePass": {
+    "message": "Vínculo con Game Pass"
+  },
+  "labelAccounts": {
+    "message": "Cuentas"
+  },
+  "memoPlaceholder": {
+    "message": "Nota (opcional)"
+  },
+  "saveCurrent": {
+    "message": "Guardar cuenta"
+  },
+  "newLogin": {
+    "message": "Iniciar sesión con otra cuenta"
+  },
+  "disclaimer": {
+    "message": "Herramienta no oficial · Sin relación con Riot Games ni Microsoft · Las sesiones se guardan solo en este dispositivo"
+  },
+  "noInfo": {
+    "message": "Sin datos"
+  },
+  "tapToLoad": {
+    "message": "Haz clic para cargar los datos"
+  },
+  "regionTitle": {
+    "message": "Región: $1"
+  },
+  "pillNow": {
+    "message": "En uso"
+  },
+  "pillUnknown": {
+    "message": "Sin comprobar"
+  },
+  "pillOff": {
+    "message": "Sin vincular"
+  },
+  "errExpired": {
+    "message": "Sesión caducada"
+  },
+  "errFailed": {
+    "message": "Error al comprobar"
+  },
+  "rowTitle": {
+    "message": "Haz clic para cambiar"
+  },
+  "editMemo": {
+    "message": "Editar nota"
+  },
+  "delete": {
+    "message": "Eliminar"
+  },
+  "deleteConfirm": {
+    "message": "¿Eliminar?"
+  },
+  "deleted": {
+    "message": "$1 eliminada"
+  },
+  "memoEditPlaceholder": {
+    "message": "Nota (déjala vacía para quitarla)"
+  },
+  "listEmpty": {
+    "message": "Las cuentas guardadas aparecen aquí"
+  },
+  "count": {
+    "message": "$1"
+  },
+  "currentIs": {
+    "message": "Ahora · $1"
+  },
+  "currentUnsaved": {
+    "message": "Ahora · cuenta sin guardar"
+  },
+  "notLoggedIn": {
+    "message": "Sin sesión iniciada"
+  },
+  "gpActive": {
+    "message": "Game Pass activo"
+  },
+  "xboxLinked": {
+    "message": "Xbox vinculado"
+  },
+  "heroNoneTitle": {
+    "message": "No se encontró ninguna cuenta vinculada"
+  },
+  "heroNoneBody": {
+    "message": "Usa el botón de actualizar de arriba a la derecha para comprobar todas las cuentas"
+  },
+  "heroEmptyTitle": {
+    "message": "Aún no hay cuentas guardadas"
+  },
+  "heroEmptyBody": {
+    "message": "Inicia sesión en Riot y pulsa [Guardar cuenta]"
+  },
+  "switching": {
+    "message": "Cambiando…"
+  },
+  "saving": {
+    "message": "Guardando…"
+  },
+  "scanning": {
+    "message": "Comprobando todas las cuentas… sigue aunque cierres la ventana"
+  },
+  "progressScan": {
+    "message": "Comprobando… $1/$2"
+  },
+  "accountFallback": {
+    "message": "Cuenta"
+  },
+  "msgNotLoggedIn": {
+    "message": "No has iniciado sesión. Inicia sesión primero en una cuenta de Riot."
+  },
+  "msgSaved": {
+    "message": "$1 guardada."
+  },
+  "msgRefreshed": {
+    "message": "Sesión de $1 actualizada."
+  },
+  "msgNotFound": {
+    "message": "No se encontró la cuenta."
+  },
+  "msgSwitched": {
+    "message": "Has cambiado a $1."
+  },
+  "msgSwitchFailed": {
+    "message": "$1: $2. Vuelve a iniciar sesión y guarda."
+  },
+  "msgXboxLinked": {
+    "message": "Vinculada a Xbox: $1"
+  },
+  "msgNoXbox": {
+    "message": "Ninguna cuenta está vinculada a Xbox."
+  },
+  "msgFailedCount": {
+    "message": "$1 sin comprobar"
+  },
+  "msgNewLogin": {
+    "message": "Sesión vaciada sin cerrar sesión. Inicia sesión con otra cuenta y pulsa [Guardar cuenta]."
+  },
+  "msgError": {
+    "message": "Error: $1"
+  },
+  "autoSaveLabel": {
+    "message": "Guardar automáticamente al iniciar sesión"
+  },
+  "heroEmptyBodyAuto": {
+    "message": "Inicia sesión en Riot y la cuenta se guarda automáticamente"
+  },
+  "savedTitle": {
+    "message": "Cuenta guardada"
+  },
+  "savedLead": {
+    "message": "Ahora puedes cambiar a esta cuenta con un clic desde SwapPass."
+  },
+  "savedCount": {
+    "message": "$1 cuentas guardadas"
+  },
+  "savedNoInfo": {
+    "message": "Aún no se han podido cargar los datos de la cuenta. El botón de actualizar de la ventana de SwapPass los completa."
+  },
+  "savedGone": {
+    "message": "Esta cuenta no está en la lista guardada."
+  },
+  "savedAnother": {
+    "message": "Guardar otra cuenta"
+  },
+  "savedAnotherHint": {
+    "message": "Esto vacía la sesión actual y abre la página de inicio de sesión de Riot. No cierra tu sesión, así que la cuenta que acabas de guardar sigue siendo válida."
+  },
+  "savedClose": {
+    "message": "Cerrar"
+  },
+  "savedAutoHint": {
+    "message": "Puedes desactivar el guardado automático con el interruptor de la parte inferior de la ventana de SwapPass."
+  }
+}

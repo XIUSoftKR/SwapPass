@@ -1,0 +1,89 @@
+name: Bug report
+description: Something does not work the way it should
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Never paste cookies, session values or passwords here.**
+        Blur or shorten Riot IDs you do not want public.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw instead.
+      placeholder: I clicked a saved account. I expected to be switched to it, but the popup said "Session expired".
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Save two accounts
+        2. Click the second one
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options:
+        - Saving an account
+        - Saving automatically on sign-in
+        - Switching accounts
+        - Check all accounts / Game Pass status
+        - Account details (Riot ID, region flag)
+        - Popup layout or text
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SwapPass version
+      description: Shown on the SwapPass card in chrome://extensions
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Installed from
+      options:
+        - Chrome Web Store
+        - Loaded unpacked from a release zip
+        - Loaded unpacked from a clone
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      placeholder: Chrome 131 on Windows 11
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Browser language
+      placeholder: English
+  - type: textarea
+    id: errors
+    attributes:
+      label: Errors
+      description: >
+        If there are errors on the SwapPass card in chrome://extensions ("Errors" button) or in the service worker
+        console, paste them here. Remove anything that looks like a token or cookie value first.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this is not a duplicate
+          required: true
+        - label: This report contains no cookies, session values or passwords
+          required: true
