@@ -18,7 +18,8 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 - Many accounts no longer mean a long scroll: when the list does not fit, the Game Pass card becomes a slim band,
   and if that is not enough each account takes one line and the footer gets shorter (about 11 accounts in view).
   From 10 accounts there is a search field (Riot ID, username, note, region).
-- The Game Pass card, the main button and the notices use the brand gradient instead of a flat fill.
+- The Game Pass card, the main button and the notices use the XIUSoft accent gradient instead of a flat fill.
+  White text keeps a contrast of at least 4.5:1 on every part of it.
 - The popup footer shows only the XIUSoft credit, centered. The "unofficial tool" line stays in the README and the store listing.
 - The README is available in nine languages (`docs/i18n/`).
 - Ticking "Stay signed in" turns the hint into a short "done" confirmation with a check animation, then it goes away.

@@ -48,7 +48,7 @@
     root.innerHTML = `
       <style>
         /* The brand gradient, the same as the sign-in hint, large enough to be seen at a glance */
-        .bubble { display:flex; align-items:center; gap:14px; padding:16px 12px 16px 18px; border-radius:20px; background:linear-gradient(135deg, #16213d 0%, #1b3f9c 60%, #2f6fe0 100%); color:#fff;
+        .bubble { display:flex; align-items:center; gap:14px; padding:16px 12px 16px 18px; border-radius:20px; background:linear-gradient(135deg, #17399a 0%, #2659c8 55%, #3572e0 100%); color:#fff;
                   font:600 15.5px/1.45 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
                   box-shadow:0 16px 56px rgba(20,24,40,.36), 0 0 0 1px rgba(255,255,255,.08); word-break:keep-all; overflow-wrap:break-word;
                   animation:in .34s cubic-bezier(.2,.9,.25,1.15); transition:opacity .24s, transform .24s; }
@@ -63,7 +63,7 @@
         @keyframes pop { from { transform:scale(0); } }
         @keyframes draw { to { stroke-dashoffset:0; } }
         .body { flex:1; min-width:0; }
-        .name { display:block; font-size:12px; font-weight:700; color:#b3ceff; letter-spacing:.2px; }
+        .name { display:block; font-size:12px; font-weight:700; color:#fff; letter-spacing:.2px; }
         button { pointer-events:auto; flex:none; align-self:flex-start; width:30px; height:30px; margin:-6px 0 0; padding:0; border:0; border-radius:8px; background:transparent;
                  color:inherit; display:grid; place-items:center; cursor:pointer; opacity:.7; }
         button:hover { opacity:1; background:rgba(255,255,255,.14); }
