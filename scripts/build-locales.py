@@ -219,8 +219,7 @@ M = {
         "Cochez cette case : votre compte enregistré restera utilisable longtemps.", "Marca esta casilla y tu cuenta guardada seguirá funcionando mucho tiempo.", "Marque esta caixa e sua conta salva continuará funcionando por muito tempo.",
     ],
     "hintDone": [
-        "체크 완료 · 이제 로그인하면 계정이 오래 유지됨", "Good. Sign in now and the account will last.", "OK です。このままログインすると長く使えます。", "好了！现在登录，账号即可长期保持。", "好了！現在登入，帳號即可長期保持。",
-        "Gut. Melde dich jetzt an, dann hält das Konto lange.", "Parfait. Connectez-vous, le compte restera actif longtemps.", "Listo. Inicia sesión ahora y la cuenta durará.", "Pronto. Entre agora e a conta vai durar.",
+        "체크 완료", "Done", "完了", "完成", "完成", "Erledigt", "C'est fait", "Listo", "Pronto",
     ],
     "hintClose": ["이 안내 다시 보지 않기", "Do not show this again", "今後表示しない", "不再显示", "不再顯示", "Nicht mehr anzeigen", "Ne plus afficher", "No volver a mostrar", "Não mostrar novamente"],
 }

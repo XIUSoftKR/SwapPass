@@ -201,7 +201,7 @@
     "message": "勾選此項，儲存的帳號可以長期使用。"
   },
   "hintDone": {
-    "message": "好了！現在登入，帳號即可長期保持。"
+    "message": "完成"
   },
   "hintClose": {
     "message": "不再顯示"

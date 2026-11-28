@@ -1,12 +1,15 @@
 // SwapPass hint on the Riot sign-in page. It points at the "Stay signed in" checkbox, because without it Riot
 // gives a temporary session and the saved account stops working soon.
 // This script only looks for that checkbox and shows a bubble next to it. It never reads or changes what is typed
-// into the form, never ticks the box itself, and sends nothing anywhere.
+// into the form, never ticks the box itself, and sends nothing anywhere. Once the user ticks the box, the bubble
+// confirms it with a check mark and goes away.
 (() => {
   const t = (key) => chrome.i18n.getMessage(key) || key;
   let host = null;     // the bubble's own element
   let root = null;     // its shadow root, which keeps Riot's styles and ours apart
   let box = null;      // the checkbox being pointed at
+  let doneTimer = null;
+  const DONE_STAY = 2200;   // how long the confirmation stays after the box is ticked
 
   // Riot marks the checkbox with data-testid="input-remember" (id "rememberme"). If that changes, fall back to
   // the only checkbox in a form that has a password field.
@@ -54,18 +57,32 @@
   }
 
   function remove() {
+    clearTimeout(doneTimer);
+    box?.removeEventListener("change", onChange);
     host?.remove();
     host = null;
     window.removeEventListener("resize", place);
     window.removeEventListener("scroll", place, true);
   }
 
-  function render() {
+  // Unticked: the hint. Ticked by the user: a check mark that draws itself, "done", then the bubble fades away.
+  // A box that is already ticked when the page appears needs no bubble at all.
+  function render(first) {
     if (!host) return;
     const done = box.checked;
+    const bubble = root.querySelector(".bubble");
+    clearTimeout(doneTimer);
+    bubble.classList.remove("out");
+    if (done && first) { host.style.visibility = "hidden"; return; }
+    host.style.visibility = "";
     root.querySelector(".text").textContent = t(done ? "hintDone" : "hintStay");
-    root.querySelector(".bubble").classList.toggle("done", done);
+    bubble.classList.toggle("done", done);
+    if (done) doneTimer = setTimeout(() => {
+      bubble.classList.add("out");
+      doneTimer = setTimeout(() => { if (host) host.style.visibility = "hidden"; }, 300);
+    }, DONE_STAY);
   }
+  const onChange = () => render(false);
 
   function show() {
     host = document.createElement("div");
@@ -76,7 +93,23 @@
         /* XIUSoft v4: an inverse popover. Done turns to the ok fill with its dark text. */
         .bubble { position:relative; display:flex; align-items:flex-start; gap:10px; padding:12px 10px 12px 14px; border-radius:16px;
                   background:#191f28; color:#fff; font:500 13.5px/1.5 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
-                  box-shadow:0 12px 48px rgba(20,24,40,.18); word-break:keep-all; overflow-wrap:break-word; }
+                  box-shadow:0 12px 48px rgba(20,24,40,.18); word-break:keep-all; overflow-wrap:break-word;
+                  transition:opacity .26s, transform .26s, background-color .2s; }
+        .bubble.out { opacity:0; transform:scale(.94); }
+        .bubble.done { align-items:center; animation:bump .36s cubic-bezier(.2,.9,.25,1.4); }
+        @keyframes bump { 40% { transform:scale(1.05); } }
+        .mark { display:none; flex:none; width:24px; height:24px; }
+        .done .mark { display:block; }
+        .done img, .done button { display:none; }
+        .mark circle { fill:#04210f; transform-origin:center; animation:pop .32s cubic-bezier(.2,.9,.25,1.4) backwards; }
+        .mark path { fill:none; stroke:#22c77a; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round;
+                     stroke-dasharray:22; stroke-dashoffset:22; animation:draw .3s ease-out .2s forwards; }
+        @keyframes pop { from { transform:scale(0); } }
+        @keyframes draw { to { stroke-dashoffset:0; } }
+        @media (prefers-reduced-motion: reduce) {
+          .bubble { transition:none; } .bubble.done, .mark circle { animation:none; }
+          .mark path { animation:none; stroke-dashoffset:0; }
+        }
         .bubble::before { content:""; position:absolute; top:-6px; left:22px; width:12px; height:12px; background:inherit; border-radius:2px; transform:rotate(45deg); }
         .bubble.beside::before { top:16px; left:-6px; }
         .bubble.done { background:#22c77a; color:#04210f; }
@@ -92,6 +125,7 @@
       </style>
       <div class="bubble" role="note">
         <img src="${chrome.runtime.getURL("icons/icon48.png")}" alt="">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7 12.4l3.4 3.4L17 8.8"/></svg>
         <div><span class="name">SwapPass</span><span class="text"></span></div>
         <button type="button"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
       </div>`;
@@ -100,10 +134,10 @@
     close.setAttribute("aria-label", t("hintClose"));
     close.onclick = () => { chrome.storage.local.set({ hideLoginHint: true }); observer.disconnect(); remove(); };
     document.documentElement.appendChild(host);
-    box.addEventListener("change", render);
+    box.addEventListener("change", onChange);
     window.addEventListener("resize", place);
     window.addEventListener("scroll", place, true);
-    render();
+    render(true);
     place();
   }
 

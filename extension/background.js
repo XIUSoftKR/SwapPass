@@ -256,10 +256,10 @@ const handlers = {
     return {};
   },
 
-  async remove({ id }) {
+  async remove({ id, label }) {
     const accounts = (await getAccounts()).filter((a) => a.id !== id);
     await saveAccounts(accounts);
-    return {};
+    return { msg: ["deleted", label || { k: "accountFallback" }] };
   },
 };
 
@@ -275,7 +275,8 @@ chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
     try { r = await handlers[req.type](req); }
     catch (e) { r = { msg: ["msgError", e.message] }; }
     finally { if (!reads) working--; }
-    if (r?.msg) { r.kind = kindOf(r.msg); await notify(r.msg, r.kind); }
+    // A result goes to the page the user is on. onPage tells the popup whether that worked; if not, it shows the text itself.
+    if (r?.msg) { r.kind = kindOf(r.msg); r.onPage = await notify(r.msg, r.kind, true); }
     return r;
   };
   const p = reads ? run() : (queue = queue.then(run, run));
@@ -332,7 +333,7 @@ async function checkLogin(attempt = 0) {
   }
 }
 
-// Tells the user that an account was just saved: a notice on the Riot page they are on, a badge on the toolbar
+// Tells the user that an account was just saved: a notice on the page they are on, a badge on the toolbar
 // icon, and a mark on the new row the next time the popup opens (the badge stays until then).
 async function announce(acc) {
   await chrome.storage.session?.set({ lastSaved: { id: acc.id, at: Date.now() } }).catch(() => {});
@@ -346,12 +347,20 @@ async function announce(acc) {
 }
 
 // ---------- Notices ----------
-// A result worth telling the user is stored as storage.local "notice". The content script on Riot pages
-// (notice.js) shows it as a bubble on the page, and the popup shows it as a banner. Text is [key, ...args] as above.
+// A result worth telling the user is stored as storage.local "notice", and notice.js shows it as a bubble on the
+// page. Riot pages have that script already. On any other site it is put into the active tab, which the browser
+// allows after the user has opened the popup there (activeTab). Browser pages such as the new tab page take no
+// script: then notify() answers false and the popup shows the text itself. Text is [key, ...args] as above.
 const WARN = new Set(["msgError", "msgNotLoggedIn", "msgNotFound", "msgSwitchFailed"]);
 const kindOf = (msg) => (WARN.has(Array.isArray(msg[0]) ? msg[0][0] : msg[0]) ? "warn" : "ok");
-async function notify(msg, kind = "ok") {
-  await chrome.storage.local.set({ notice: { msg, kind, at: Date.now(), n: crypto.randomUUID() } }).catch(() => {});
+async function notify(msg, kind = "ok", popup = false) {
+  await chrome.storage.local.set({ notice: { msg, kind, popup, at: Date.now(), n: crypto.randomUUID() } }).catch(() => {});
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+    if (!tab?.id) return false;
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["notice.js"] });   // does nothing if it is already there
+    return true;
+  } catch { return false; }
 }
 
 let checkTimer = null;

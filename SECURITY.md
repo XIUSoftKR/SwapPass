@@ -25,6 +25,7 @@ Only the latest release published on the Chrome Web Store and in this repository
 - The extension has host access to `*.riotgames.com` only and makes no request to any other origin.
 - The content script on Riot's sign-in page (`extension/hint.js`) only locates the "Stay signed in" checkbox and draws a
   bubble next to it. It does not read form fields, does not change the page's own elements and sends nothing.
-- The content script on Riot pages (`extension/notice.js`) only draws SwapPass's own notice bubble from a value in
-  `chrome.storage.local`. It does not read the page.
+- `extension/notice.js` only draws SwapPass's own notice bubble from a value in `chrome.storage.local`. It does not
+  read the page. It runs on Riot pages, and through `activeTab` on the tab where the user opened the popup; the
+  extension has no standing access to other sites.
 - There is no remote code, no analytics and no server component.

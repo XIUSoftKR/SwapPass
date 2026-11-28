@@ -201,7 +201,7 @@
     "message": "Cochez cette case : votre compte enregistré restera utilisable longtemps."
   },
   "hintDone": {
-    "message": "Parfait. Connectez-vous, le compte restera actif longtemps."
+    "message": "C'est fait"
   },
   "hintClose": {
     "message": "Ne plus afficher"

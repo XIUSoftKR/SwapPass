@@ -201,7 +201,7 @@
     "message": "勾选此项，保存的账号可以长期使用。"
   },
   "hintDone": {
-    "message": "好了！现在登录，账号即可长期保持。"
+    "message": "完成"
   },
   "hintClose": {
     "message": "不再显示"

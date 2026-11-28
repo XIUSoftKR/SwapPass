@@ -19,8 +19,8 @@ document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("a
 document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t(el.dataset.i18nTitle); el.setAttribute("aria-label", el.title); });
 
 let busy = false;
-// Result and progress messages go in the banner under the header. A result stays for a while, or until it is
-// closed; a progress message stays as long as the work runs.
+// Results are shown on the page behind the popup (notice.js), where they are easy to see. The banner here is only
+// the fallback for browser pages that take no script, such as the new tab page.
 let toastTimer = null;
 function toast(text, kind = "ok") {
   if (!text) return;
@@ -29,21 +29,23 @@ function toast(text, kind = "ok") {
   el.className = kind;
   el.hidden = false;
   clearTimeout(toastTimer);
-  if (kind !== "busy") toastTimer = setTimeout(() => { el.hidden = true; }, 8000);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 8000);
 }
 $("#noticeClose").onclick = () => { $("#notice").hidden = true; };
+const tell = (r) => { if (r?.msg && !r.onPage) toast(tr(r.msg), r.kind); };
+// Progress of running work is written in the header line; render() puts the usual text back.
+const progress = (text) => { if (text) $("#current").textContent = text; };
 function setBusy(b) {
   busy = b;
   document.querySelectorAll("header button, footer button, footer input, #heroSwitch").forEach((x) => (x.disabled = b));
-  if (!b && $("#notice").className === "busy") $("#notice").hidden = true;   // the work ended without a result to show
   $("#scanBtn").classList.toggle("spin", b);
   $("#progress").classList.toggle("on", b);
 }
 
 async function run(type, data, busyKey) {
   setBusy(true);
-  if (busyKey) toast(t(busyKey), "busy");
-  try { const r = await send(type, data); toast(tr(r?.msg), r?.kind); }
+  if (busyKey) progress(t(busyKey));
+  try { tell(await send(type, data)); }
   finally { setBusy(false); render(); }
 }
 
@@ -154,10 +156,10 @@ async function render() {
   const { accounts, currentSub } = st;
   autoOn = st.autoSave !== false;
   $("#autoSave").checked = autoOn;
-  if (st.busy) { setBusy(true); toast(tr(st.progress), "busy"); setTimeout(render, 700); }
+  if (st.busy) { setBusy(true); setTimeout(render, 700); }
 
   const current = accounts.find((a) => a.sub && a.sub === currentSub);
-  $("#current").textContent = current ? t("currentIs", labelOf(current)) : (currentSub || st.loggedIn) ? t("currentUnsaved") : t("notLoggedIn");
+  $("#current").textContent = st.busy && st.progress ? tr(st.progress) : current ? t("currentIs", labelOf(current)) : (currentSub || st.loggedIn) ? t("currentUnsaved") : t("notLoggedIn");
   $("#count").textContent = t("savedCount", accounts.length);
   // With nothing saved the Game Pass card shows the first-run message, so the list and its label step aside.
   $("#count").hidden = $("#list").hidden = !accounts.length;
@@ -165,10 +167,9 @@ async function render() {
   // account that is not saved yet. Otherwise the footer has the one "add account" button.
   $("#saveBtn").hidden = !(st.loggedIn && !current && !autoOn);
 
-  // An account was saved by a sign-in a moment ago (the popup may have opened by itself for this): say so once.
+  // An account was saved by a sign-in a moment ago: the page already said so, here its row is marked once.
   const fresh = st.lastSaved && Date.now() - st.lastSaved.at < 120000 ? accounts.find((a) => a.id === st.lastSaved.id) : null;
   if (st.lastSaved) send("seenSaved");
-  if (fresh) toast(t("msgSaved", labelOf(fresh)) + (isTemporary(fresh) ? ` · ${t("sessTemp")}` : ""), isTemporary(fresh) ? "warn" : "ok");
   renderHero(accounts);
 
   const sorted = [...accounts].sort((x, y) =>
@@ -227,7 +228,7 @@ async function render() {
     // Deleting needs a second click to confirm
     const del = li.querySelector(".del");
     del.onclick = async () => {
-      if (del.classList.contains("danger")) { await send("remove", { id: a.id }); toast(t("deleted", labelOf(a))); render(); return; }
+      if (del.classList.contains("danger")) { tell(await send("remove", { id: a.id, label: labelOf(a) })); render(); return; }
       del.classList.add("danger"); del.textContent = t("deleteConfirm");
       setTimeout(() => { if (del.isConnected) render(); }, 2500);
     };

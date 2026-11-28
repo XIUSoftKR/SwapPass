@@ -10,11 +10,12 @@ const assert = require("assert");
 const SOURCE = fs.readFileSync(path.join(__dirname, "..", "extension", "background.js"), "utf8");
 
 // One fake browser: a cookie jar, extension storage, and a Riot that knows which session belongs to whom.
-function browser({ sessions, rotate = false }) {
+function browser({ sessions, rotate = false, activeTab = null }) {
   const jar = new Map();                       // "domain|name" -> cookie
   const local = {}, session = {};
   const listeners = { cookies: [], tabs: [], message: [] };
   const opened = [];
+  const injected = [];                         // tabs that were given notice.js
   const badge = { text: "" };
   let serial = 0;
   const key = (c) => `${c.domain}|${c.name}`;
@@ -38,10 +39,16 @@ function browser({ sessions, rotate = false }) {
     },
     storage: { local: store(local), session: store(session) },
     tabs: {
-      query: async () => [],
+      query: async (q) => (q?.active && activeTab ? [activeTab] : []),
       create: (t) => { opened.push(t.url); },
       update: () => {},
       onUpdated: { addListener: (f) => listeners.tabs.push(f) },
+    },
+    scripting: {
+      executeScript: async ({ target, files }) => {
+        if (activeTab?.restricted) throw new Error("Cannot access a chrome:// URL");
+        injected.push([target.tabId, ...files]);
+      },
     },
     action: {
       openPopup: async () => { opened.push("popup"); },
@@ -86,7 +93,7 @@ function browser({ sessions, rotate = false }) {
           session: false, expirationDate: Date.now() / 1000 + 86400 * 30 });
   };
   const ssid = () => [...jar.values()].find((c) => c.name === "ssid")?.value;
-  return { local, session, badge, opened, send, settle, signIn, ssid, sessions };
+  return { local, session, badge, opened, injected, send, settle, signIn, ssid, sessions };
 }
 
 const A = { sub: "sub-a", username: "alpha", name: "Alpha", xbox: true, gamePass: "ACTIVE" };
@@ -179,6 +186,24 @@ const tests = {
     assert.strictEqual(r.kind, "ok");
     assert.strictEqual(JSON.stringify(b.local.notice.msg), JSON.stringify(r.msg));
     assert.strictEqual(b.ssid(), "a-1");
+    assert.strictEqual(r.onPage, false, "with no tab to draw on, the popup is told to show the text itself");
+  },
+  async "a result is drawn on the page the user is looking at"() {
+    const b = browser({ sessions: { "a-1": A }, activeTab: { id: 7, url: "https://example.com/" } });
+    b.signIn("a-1");
+    await b.settle();
+    assert.deepStrictEqual(b.injected.at(-1), [7, "notice.js"], "the automatic save is announced on the active tab");
+    const r = await b.send({ type: "remove", id: b.local.accounts[0].id, label: "Alpha#T1" });
+    assert.strictEqual(r.onPage, true);
+    assert.strictEqual(b.local.notice.popup, true);
+    assert.strictEqual(JSON.stringify(b.local.notice.msg), JSON.stringify(["deleted", "Alpha#T1"]));
+  },
+  async "on a browser page that takes no script the popup shows the result"() {
+    const b = browser({ sessions: { "a-1": A }, activeTab: { id: 7, url: "chrome://newtab/", restricted: true } });
+    b.signIn("a-1");
+    await b.settle();
+    const r = await b.send({ type: "remove", id: b.local.accounts[0].id, label: "Alpha#T1" });
+    assert.strictEqual(r.onPage, false);
   },
 };
 

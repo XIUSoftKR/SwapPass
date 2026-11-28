@@ -158,15 +158,13 @@
                        transition:transform .3s var(--ease); }
   .auto input:checked { background:var(--primary); }
   .auto input:checked::after { transform:translateX(14px); }
-  /* Result and progress messages: a solid banner under the header, the same inverse look as the bubbles SwapPass
-     shows on Riot pages. It takes its own room, so it is never drawn over the list. */
+  /* Results are shown on the page behind the popup. This banner is the fallback for browser pages that take no
+     script (the new tab page): the same inverse look, under the header, in its own room. */
   #notice { flex:none; display:flex; align-items:flex-start; gap:10px; margin:10px 16px 0; padding:10px 8px 10px 14px; border-radius:14px;
             background:var(--inverseBg); color:var(--inverseText); font-size:13px; font-weight:600; line-height:1.45; }
   #notice[hidden] { display:none; }
   #notice .d { flex:none; width:8px; height:8px; margin-top:6px; border-radius:50%; background:var(--dotOk); }
   #notice.warn .d { background:var(--dotWarn); }
-  #notice.busy .d { background:var(--primary); animation:pulse 1.2s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity:.3; } }
   #notice .text { flex:1; min-width:0; }
   #notice button { flex:none; width:26px; height:26px; margin:-3px 0; border-radius:8px; display:grid; place-items:center; color:inherit; opacity:.7; }
   #notice button:hover { opacity:1; background:color-mix(in srgb, currentColor 14%, transparent); }

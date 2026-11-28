@@ -12,8 +12,10 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 - An account's state (signed in now, session ended) is written on its second line; only Game Pass keeps a chip.
 - Korean text uses short noun-ending phrases (명사형) instead of full sentences.
 - The "Stay signed in" hint on Riot's sign-in page uses the same design.
-- Results are no longer shown as a small toast at the bottom of the popup. On Riot pages they appear as a bubble in
-  the corner of the page (like the sign-in hint), and the popup shows them in a solid banner under its header.
+- Results are no longer shown as a small toast at the bottom of the popup. They appear as a large bubble at the top
+  of the page you are on, with a check mark that draws itself. The popup shows the text itself only on browser pages
+  that take no script, such as the new tab page. This adds the `activeTab` and `scripting` permissions.
+- Ticking "Stay signed in" turns the hint into a short "done" confirmation with a check animation, then it goes away.
 - After an automatic save the popup no longer opens by itself: the page shows the notice and the toolbar icon a badge.
 
 ## [1.0.0] - 2026-11-28

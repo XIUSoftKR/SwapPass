@@ -267,6 +267,18 @@ Stores the saved accounts (session cookies, Riot ID, note) locally with chrome.s
 After switching accounts, finds open riotgames.com tabs and reloads them so they show the new account, or opens the Riot account page if none is open.
 ```
 
+**activeTab**
+
+```
+Shows the result of an action (for example "switched to account X") as a small notice on the tab where the user opened the SwapPass popup. Access is given only by that click and only to that tab.
+```
+
+**scripting**
+
+```
+Inserts the extension's own bundled notice.js into that tab to draw the notice. The script only draws SwapPass's bubble; it does not read or change page content. No remote code is used.
+```
+
 **Host permission (*.riotgames.com)**
 
 ```

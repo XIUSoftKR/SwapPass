@@ -201,7 +201,7 @@
     "message": "Marca esta casilla y tu cuenta guardada seguirá funcionando mucho tiempo."
   },
   "hintDone": {
-    "message": "Listo. Inicia sesión ahora y la cuenta durará."
+    "message": "Listo"
   },
   "hintClose": {
     "message": "No volver a mostrar"

@@ -201,7 +201,7 @@
     "message": "Tick this box and your saved account keeps working for a long time."
   },
   "hintDone": {
-    "message": "Good. Sign in now and the account will last."
+    "message": "Done"
   },
   "hintClose": {
     "message": "Do not show this again"

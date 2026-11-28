@@ -1,7 +1,12 @@
-// SwapPass notices on Riot pages. Results of what the extension did (account saved, switched, check finished)
-// appear as a bubble in the corner of the page, where they are seen, instead of only inside the popup.
-// This script draws that bubble and nothing else: it does not read the page or change its own elements.
+// SwapPass notices on the page. Results of what the extension did (account saved, switched, check finished)
+// appear as a bubble at the top of the page that is being looked at, instead of inside the popup.
+// It runs on Riot pages as a content script, and background.js puts it into the active tab of any other site when
+// the popup is used there. This script draws that bubble and nothing else: it does not read the page or change
+// the page's own elements.
 (() => {
+  if (window.__swapPassNotice) return;   // already running in this page
+  window.__swapPassNotice = true;
+
   const t = (key, ...args) => chrome.i18n.getMessage(key, args.map(String)) || key;
   // A message from background.js: [key, ...args], or several of them joined with " · ". { k } is the message for that key.
   function tr(m) {
@@ -13,7 +18,8 @@
   }
 
   const FRESH = 12000;   // a notice older than this is not shown (a page opened later should not replay it)
-  const STAY = 6500;     // how long the bubble stays
+  const STAY = 6000;     // how long the bubble stays
+  const POPUP = 400;     // room the open popup takes at the top right of the window
   let host = null, timer = null, shown = null, waiting = null;
 
   function hide() {
@@ -21,43 +27,66 @@
     host?.remove();
     host = null;
   }
+  // Fade out first, then remove.
+  function leave(bubble) {
+    bubble.classList.add("out");
+    timer = setTimeout(hide, 260);
+  }
 
   function show(notice) {
     hide();
     shown = notice.n;
+    const width = Math.min(420, window.innerWidth - 32);
+    // Centered at the top. When the popup is open it covers the top right corner, so stay clear of it if there is room.
+    let left = (window.innerWidth - width) / 2;
+    const free = window.innerWidth - POPUP;
+    if (notice.popup && left + width > free && free >= width + 32) left = (free - width) / 2;
     host = document.createElement("div");
-    host.style.cssText = "position:fixed;z-index:2147483647;top:16px;right:16px;width:min(340px,calc(100vw - 32px));pointer-events:none;";
+    host.style.cssText = `position:fixed;z-index:2147483647;top:20px;left:${Math.round(left)}px;width:${width}px;pointer-events:none;`;
     const root = host.attachShadow({ mode: "closed" });
+    const warn = notice.kind === "warn";
     root.innerHTML = `
       <style>
-        /* XIUSoft v4: an inverse popover, the same as the sign-in hint */
-        .bubble { display:flex; align-items:flex-start; gap:10px; padding:12px 10px 12px 14px; border-radius:16px; background:#191f28; color:#fff;
-                  font:500 13.5px/1.5 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
-                  box-shadow:0 12px 48px rgba(20,24,40,.28); word-break:keep-all; overflow-wrap:break-word; animation:in .25s cubic-bezier(.2,.8,.2,1); }
-        @keyframes in { from { opacity:0; transform:translateY(-8px); } }
-        @media (prefers-reduced-motion: reduce) { .bubble { animation:none; } }
-        img { flex:none; width:22px; height:22px; border-radius:6px; }
+        /* XIUSoft v4: an inverse popover, the same as the sign-in hint, large enough to be seen at a glance */
+        .bubble { display:flex; align-items:center; gap:14px; padding:16px 12px 16px 18px; border-radius:20px; background:#191f28; color:#fff;
+                  font:600 15.5px/1.45 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
+                  box-shadow:0 16px 56px rgba(20,24,40,.36), 0 0 0 1px rgba(255,255,255,.08); word-break:keep-all; overflow-wrap:break-word;
+                  animation:in .34s cubic-bezier(.2,.9,.25,1.15); transition:opacity .24s, transform .24s; }
+        .bubble.out { opacity:0; transform:translateY(-10px); }
+        @keyframes in { from { opacity:0; transform:translateY(-18px) scale(.96); } }
+        .mark { flex:none; width:36px; height:36px; }
+        .mark circle { fill:#22c77a; transform-origin:center; animation:pop .36s cubic-bezier(.2,.9,.25,1.4) .08s backwards; }
+        .warn .mark circle { fill:#f0ba59; }
+        .mark path { fill:none; stroke:#04210f; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round;
+                     stroke-dasharray:30; stroke-dashoffset:30; animation:draw .32s ease-out .3s forwards; }
+        .warn .mark path { stroke:#3a2700; }
+        @keyframes pop { from { transform:scale(0); } }
+        @keyframes draw { to { stroke-dashoffset:0; } }
         .body { flex:1; min-width:0; }
-        .name { display:block; font-size:12px; font-weight:700; color:#77a9f0; }
-        .warn .name { color:#f0ba59; }
-        button { pointer-events:auto; flex:none; width:28px; height:28px; margin:-4px -2px 0 0; padding:0; border:0; border-radius:8px; background:transparent;
-                 color:inherit; display:grid; place-items:center; cursor:pointer; opacity:.75; }
+        .name { display:block; font-size:12px; font-weight:700; color:#77a9f0; letter-spacing:.2px; }
+        button { pointer-events:auto; flex:none; align-self:flex-start; width:30px; height:30px; margin:-6px 0 0; padding:0; border:0; border-radius:8px; background:transparent;
+                 color:inherit; display:grid; place-items:center; cursor:pointer; opacity:.7; }
         button:hover { opacity:1; background:rgba(255,255,255,.14); }
         button:focus-visible { outline:2px solid #77a9f0; outline-offset:1px; }
+        @media (prefers-reduced-motion: reduce) {
+          .bubble, .mark circle { animation:none; } .bubble { transition:none; }
+          .mark path { animation:none; stroke-dashoffset:0; }
+        }
       </style>
-      <div class="bubble" role="status">
-        <img src="${chrome.runtime.getURL("icons/icon48.png")}" alt="">
+      <div class="bubble${warn ? " warn" : ""}" role="status">
+        <svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18"/>
+          <path d="${warn ? "M18 10v10M18 25.5v.5" : "M10.5 18.5l5 5 10-10.5"}"/></svg>
         <div class="body"><span class="name">SwapPass</span><span class="text"></span></div>
         <button type="button"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
       </div>`;
+    const bubble = root.querySelector(".bubble");
     root.querySelector(".text").textContent = tr(notice.msg);
-    root.querySelector(".bubble").classList.toggle("warn", notice.kind === "warn");
     const close = root.querySelector("button");
     close.title = t("memoCancel");
     close.setAttribute("aria-label", close.title);
     close.onclick = hide;
     document.documentElement.appendChild(host);
-    timer = setTimeout(hide, STAY);
+    timer = setTimeout(() => leave(bubble), STAY);
   }
 
   // Shown once per notice, only while it is fresh, and only on a tab that is being looked at.
