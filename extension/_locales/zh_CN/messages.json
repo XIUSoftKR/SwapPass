@@ -203,30 +203,6 @@
   "sessTempHint": {
     "message": "此登录是没有到期日的临时会话，可能无法长期保持。在 Riot 登录页面勾选“保持登录状态”后重新登录，可保持更久。"
   },
-  "guideTitle": {
-    "message": "请勾选“保持登录状态”"
-  },
-  "guideLead": {
-    "message": "在 Riot 登录页面勾选此项后登录，保存的账号可以长期使用。不勾选则为临时登录，可能很快失效。"
-  },
-  "guideMockId": {
-    "message": "用户名"
-  },
-  "guideMockPw": {
-    "message": "密码"
-  },
-  "guideStay": {
-    "message": "保持登录状态"
-  },
-  "guideOpen": {
-    "message": "打开 Riot 登录页面"
-  },
-  "guideAuto": {
-    "message": "登录后，SwapPass 会自动保存账号。"
-  },
-  "guideSkip": {
-    "message": "下次跳过此说明"
-  },
   "savedKeeps": {
     "message": "此登录可保持约 $1 天。"
   },

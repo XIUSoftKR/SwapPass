@@ -117,13 +117,11 @@ function renderHero(accounts) {
   hero.onclick = () => !busy && run("switch", { id: linked.id }, "switching");
 }
 
-let skipGuide = false;   // the sign-in guide was turned off
 let autoOn = true;   // save automatically on sign-in (the switch in the footer)
 async function render() {
   const st = await send("status");
   const { accounts, currentSub } = st;
   autoOn = st.autoSave !== false;
-  skipGuide = !!st.skipGuide;
   $("#autoSave").checked = autoOn;
   if (st.busy) { setBusy(true); toast(tr(st.progress)); setTimeout(render, 700); }
 
@@ -200,12 +198,8 @@ async function render() {
 }
 
 $("#saveBtn").onclick = () => run("save", { memo: "" }, "saving");
-// Add an account: sign in to another one, through the guide (guide.html) unless it was turned off there.
-$("#newBtn").onclick = () => {
-  if (skipGuide) return run("newLogin");
-  chrome.tabs.create({ url: chrome.runtime.getURL("guide.html") });
-  window.close();
-};
+// Add an account: clear the session (without signing out) and open the Riot sign-in page.
+$("#newBtn").onclick = () => run("newLogin");
 $("#autoSave").onchange = async (e) => { await send("setAutoSave", { on: e.target.checked }); render(); };
 $("#scanBtn").onclick = () => run("scanAll", {}, "scanning");
 render();

@@ -203,30 +203,6 @@
   "sessTempHint": {
     "message": "Diese Anmeldung ist eine temporäre Sitzung ohne Ablaufdatum und hält möglicherweise nicht lange. Melde dich auf der Riot-Anmeldeseite mit „Angemeldet bleiben“ erneut an, damit sie länger hält."
   },
-  "guideTitle": {
-    "message": "Bitte „Angemeldet bleiben“ ankreuzen"
-  },
-  "guideLead": {
-    "message": "Kreuze dieses Feld auf der Riot-Anmeldeseite an, dann funktioniert das gespeicherte Konto lange. Ohne das Häkchen ist die Anmeldung nur temporär und kann bald ablaufen."
-  },
-  "guideMockId": {
-    "message": "Benutzername"
-  },
-  "guideMockPw": {
-    "message": "Passwort"
-  },
-  "guideStay": {
-    "message": "Angemeldet bleiben"
-  },
-  "guideOpen": {
-    "message": "Riot-Anmeldung öffnen"
-  },
-  "guideAuto": {
-    "message": "Nach der Anmeldung speichert SwapPass das Konto automatisch."
-  },
-  "guideSkip": {
-    "message": "Diesen Hinweis künftig überspringen"
-  },
   "savedKeeps": {
     "message": "Diese Anmeldung hält etwa $1 Tage."
   },

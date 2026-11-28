@@ -67,12 +67,10 @@ async function render() {
   }
 }
 
-// Opens the Riot sign-in page for another sign-in, through the guide unless it was turned off. This tab closes.
+// Clears the session (without signing out) and opens the Riot sign-in page for another sign-in. This tab closes.
 async function signInAgain(button) {
   button.disabled = true;
-  const { skipGuide } = await send("status");
-  if (skipGuide) await send("newLogin");
-  else await chrome.tabs.create({ url: chrome.runtime.getURL("guide.html") });
+  await send("newLogin");
   window.close();
 }
 

@@ -203,30 +203,6 @@
   "sessTempHint": {
     "message": "このログインは有効期限のない一時セッションのため、長く保持されない場合があります。Riot のログイン画面で「ログイン状態を保持」にチェックして再ログインすると長持ちします。"
   },
-  "guideTitle": {
-    "message": "「ログイン状態を保持」にチェックしてください"
-  },
-  "guideLead": {
-    "message": "Riot のログイン画面でこの項目にチェックしてログインすると、保存したアカウントが長く使えます。チェックしないと一時ログインになり、すぐに切れることがあります。"
-  },
-  "guideMockId": {
-    "message": "ユーザー名"
-  },
-  "guideMockPw": {
-    "message": "パスワード"
-  },
-  "guideStay": {
-    "message": "ログイン状態を保持"
-  },
-  "guideOpen": {
-    "message": "Riot のログイン画面を開く"
-  },
-  "guideAuto": {
-    "message": "ログインすると SwapPass がアカウントを自動で保存します。"
-  },
-  "guideSkip": {
-    "message": "次回からこの案内をスキップ"
-  },
   "savedKeeps": {
     "message": "このログインは約$1日間保持されます。"
   },

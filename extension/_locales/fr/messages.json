@@ -203,30 +203,6 @@
   "sessTempHint": {
     "message": "Cette connexion est une session temporaire sans date d’expiration et peut ne pas durer. Reconnectez-vous en cochant « Rester connecté » sur la page de connexion de Riot pour la garder plus longtemps."
   },
-  "guideTitle": {
-    "message": "Cochez « Rester connecté »"
-  },
-  "guideLead": {
-    "message": "Cochez cette case sur la page de connexion de Riot : le compte enregistré restera utilisable longtemps. Sans elle, la session est temporaire et peut cesser de fonctionner rapidement."
-  },
-  "guideMockId": {
-    "message": "Nom d’utilisateur"
-  },
-  "guideMockPw": {
-    "message": "Mot de passe"
-  },
-  "guideStay": {
-    "message": "Rester connecté"
-  },
-  "guideOpen": {
-    "message": "Ouvrir la connexion Riot"
-  },
-  "guideAuto": {
-    "message": "Une fois connecté, SwapPass enregistre le compte automatiquement."
-  },
-  "guideSkip": {
-    "message": "Ne plus afficher ce guide"
-  },
   "savedKeeps": {
     "message": "Cette session dure environ $1 jours."
   },

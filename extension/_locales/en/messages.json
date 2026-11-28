@@ -203,30 +203,6 @@
   "sessTempHint": {
     "message": "This sign-in is a temporary session with no expiry date and may not last long. Sign in again with \"Stay signed in\" checked on the Riot sign-in page to keep it longer."
   },
-  "guideTitle": {
-    "message": "Tick “Stay signed in”"
-  },
-  "guideLead": {
-    "message": "Tick this box on the Riot sign-in page and the saved account keeps working for a long time. Without it the sign-in is temporary and may stop working soon."
-  },
-  "guideMockId": {
-    "message": "Username"
-  },
-  "guideMockPw": {
-    "message": "Password"
-  },
-  "guideStay": {
-    "message": "Stay signed in"
-  },
-  "guideOpen": {
-    "message": "Open Riot sign-in"
-  },
-  "guideAuto": {
-    "message": "When you sign in, SwapPass saves the account automatically."
-  },
-  "guideSkip": {
-    "message": "Skip this guide next time"
-  },
   "savedKeeps": {
     "message": "This sign-in lasts about $1 days."
   },

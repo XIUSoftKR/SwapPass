@@ -203,30 +203,6 @@
   "sessTempHint": {
     "message": "Este inicio de sesión es una sesión temporal sin fecha de caducidad y puede no durar. Vuelve a iniciar sesión marcando «Mantener la sesión iniciada» en la página de Riot para conservarla más tiempo."
   },
-  "guideTitle": {
-    "message": "Marca «Mantener la sesión iniciada»"
-  },
-  "guideLead": {
-    "message": "Marca esta casilla en la página de inicio de sesión de Riot y la cuenta guardada seguirá funcionando mucho tiempo. Sin ella, la sesión es temporal y puede dejar de funcionar pronto."
-  },
-  "guideMockId": {
-    "message": "Nombre de usuario"
-  },
-  "guideMockPw": {
-    "message": "Contraseña"
-  },
-  "guideStay": {
-    "message": "Mantener la sesión iniciada"
-  },
-  "guideOpen": {
-    "message": "Abrir el inicio de sesión de Riot"
-  },
-  "guideAuto": {
-    "message": "Al iniciar sesión, SwapPass guarda la cuenta automáticamente."
-  },
-  "guideSkip": {
-    "message": "No mostrar esta guía la próxima vez"
-  },
   "savedKeeps": {
     "message": "Esta sesión dura unos $1 días."
   },

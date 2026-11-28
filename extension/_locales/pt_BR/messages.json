@@ -203,30 +203,6 @@
   "sessTempHint": {
     "message": "Este login é uma sessão temporária sem data de validade e pode não durar. Entre de novo marcando \"Manter conectado\" na página de login da Riot para mantê-la por mais tempo."
   },
-  "guideTitle": {
-    "message": "Marque “Manter conectado”"
-  },
-  "guideLead": {
-    "message": "Marque esta caixa na página de login da Riot e a conta salva continuará funcionando por muito tempo. Sem ela, a sessão é temporária e pode parar de funcionar logo."
-  },
-  "guideMockId": {
-    "message": "Nome de usuário"
-  },
-  "guideMockPw": {
-    "message": "Senha"
-  },
-  "guideStay": {
-    "message": "Manter conectado"
-  },
-  "guideOpen": {
-    "message": "Abrir o login da Riot"
-  },
-  "guideAuto": {
-    "message": "Ao entrar, o SwapPass salva a conta automaticamente."
-  },
-  "guideSkip": {
-    "message": "Pular este guia da próxima vez"
-  },
   "savedKeeps": {
     "message": "Esta sessão dura cerca de $1 dias."
   },

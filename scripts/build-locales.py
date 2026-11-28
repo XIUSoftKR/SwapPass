@@ -227,29 +227,7 @@ M = {
         "Este inicio de sesión es una sesión temporal sin fecha de caducidad y puede no durar. Vuelve a iniciar sesión marcando «Mantener la sesión iniciada» en la página de Riot para conservarla más tiempo.",
         "Este login é uma sessão temporária sem data de validade e pode não durar. Entre de novo marcando \"Manter conectado\" na página de login da Riot para mantê-la por mais tempo.",
     ],
-    # ---- sign-in guide (guide.html), result on the confirmation page, hint on the Riot sign-in page (hint.js) ----
-    "guideTitle": ["로그인 상태 유지를 체크해 주세요", "Tick “Stay signed in”", "「ログイン状態を保持」にチェックしてください", "请勾选“保持登录状态”", "請勾選「保持登入狀態」", "Bitte „Angemeldet bleiben“ ankreuzen", "Cochez « Rester connecté »", "Marca «Mantener la sesión iniciada»", "Marque “Manter conectado”"],
-    "guideLead": [
-        "Riot 로그인 화면에서 이 항목을 체크하고 로그인하면 저장한 계정이 오래 유지돼요. 체크하지 않으면 임시 로그인이 되어 금방 풀릴 수 있어요.",
-        "Tick this box on the Riot sign-in page and the saved account keeps working for a long time. Without it the sign-in is temporary and may stop working soon.",
-        "Riot のログイン画面でこの項目にチェックしてログインすると、保存したアカウントが長く使えます。チェックしないと一時ログインになり、すぐに切れることがあります。",
-        "在 Riot 登录页面勾选此项后登录，保存的账号可以长期使用。不勾选则为临时登录，可能很快失效。",
-        "在 Riot 登入頁面勾選此項後登入，儲存的帳號可以長期使用。不勾選則為臨時登入，可能很快失效。",
-        "Kreuze dieses Feld auf der Riot-Anmeldeseite an, dann funktioniert das gespeicherte Konto lange. Ohne das Häkchen ist die Anmeldung nur temporär und kann bald ablaufen.",
-        "Cochez cette case sur la page de connexion de Riot : le compte enregistré restera utilisable longtemps. Sans elle, la session est temporaire et peut cesser de fonctionner rapidement.",
-        "Marca esta casilla en la página de inicio de sesión de Riot y la cuenta guardada seguirá funcionando mucho tiempo. Sin ella, la sesión es temporal y puede dejar de funcionar pronto.",
-        "Marque esta caixa na página de login da Riot e a conta salva continuará funcionando por muito tempo. Sem ela, a sessão é temporária e pode parar de funcionar logo.",
-    ],
-    "guideMockId": ["아이디", "Username", "ユーザー名", "用户名", "使用者名稱", "Benutzername", "Nom d’utilisateur", "Nombre de usuario", "Nome de usuário"],
-    "guideMockPw": ["비밀번호", "Password", "パスワード", "密码", "密碼", "Passwort", "Mot de passe", "Contraseña", "Senha"],
-    "guideStay": ["로그인 상태 유지", "Stay signed in", "ログイン状態を保持", "保持登录状态", "保持登入狀態", "Angemeldet bleiben", "Rester connecté", "Mantener la sesión iniciada", "Manter conectado"],
-    "guideOpen": ["Riot 로그인 열기", "Open Riot sign-in", "Riot のログイン画面を開く", "打开 Riot 登录页面", "開啟 Riot 登入頁面", "Riot-Anmeldung öffnen", "Ouvrir la connexion Riot", "Abrir el inicio de sesión de Riot", "Abrir o login da Riot"],
-    "guideAuto": [
-        "로그인하면 SwapPass가 계정을 자동으로 저장해요.", "When you sign in, SwapPass saves the account automatically.", "ログインすると SwapPass がアカウントを自動で保存します。",
-        "登录后，SwapPass 会自动保存账号。", "登入後，SwapPass 會自動儲存帳號。", "Nach der Anmeldung speichert SwapPass das Konto automatisch.",
-        "Une fois connecté, SwapPass enregistre le compte automatiquement.", "Al iniciar sesión, SwapPass guarda la cuenta automáticamente.", "Ao entrar, o SwapPass salva a conta automaticamente.",
-    ],
-    "guideSkip": ["다음부터 이 안내 건너뛰기", "Skip this guide next time", "次回からこの案内をスキップ", "下次跳过此说明", "下次略過此說明", "Diesen Hinweis künftig überspringen", "Ne plus afficher ce guide", "No mostrar esta guía la próxima vez", "Pular este guia da próxima vez"],
+    # ---- result on the confirmation page, hint on the Riot sign-in page (hint.js) ----
     "savedKeeps": ["이 로그인은 약 $1일 동안 유지돼요.", "This sign-in lasts about $1 days.", "このログインは約$1日間保持されます。", "此登录可保持约 $1 天。", "此登入可保持約 $1 天。", "Diese Anmeldung hält etwa $1 Tage.", "Cette session dure environ $1 jours.", "Esta sesión dura unos $1 días.", "Esta sessão dura cerca de $1 dias."],
     "savedTempTitle": ["임시 로그인으로 저장했어요", "Saved as a temporary sign-in", "一時ログインとして保存しました", "已保存为临时登录", "已儲存為臨時登入", "Als temporäre Anmeldung gespeichert", "Enregistré comme session temporaire", "Guardada como sesión temporal", "Salva como sessão temporária"],
     "savedTempLead": [

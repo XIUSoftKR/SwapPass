@@ -167,20 +167,14 @@ const handlers = {
     const { progress: p = "" } = (await chrome.storage.session?.get("progress")) || {};
     const accounts = await getAccounts();
     const currentSub = isLoggedIn(cookies) ? subOf(cookies) : null;
-    const { skipGuide = false } = await chrome.storage.local.get("skipGuide");
     // Opening the popup while signed in to an unsaved account is one more chance to save it (see checkLogin).
     if (isLoggedIn(cookies) && !p && !accounts.some((a) => a.sub && a.sub === currentSub)) scheduleCheck(0);
-    return { accounts, currentSub, loggedIn: isLoggedIn(cookies), busy: !!p, progress: p, autoSave: await autoSaveOn(), skipGuide };
+    return { accounts, currentSub, loggedIn: isLoggedIn(cookies), busy: !!p, progress: p, autoSave: await autoSaveOn() };
   },
 
   async setAutoSave({ on }) {
     await chrome.storage.local.set({ autoSave: !!on });
     if (on) scheduleCheck(0);
-    return {};
-  },
-
-  async setSkipGuide({ on }) {
-    await chrome.storage.local.set({ skipGuide: !!on });
     return {};
   },
 

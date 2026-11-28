@@ -1,4 +1,4 @@
-/* Full-page screens: the confirmation page (saved.html) and the sign-in guide (guide.html).
+/* The confirmation page (saved.html).
    Colors are the same XIUSoft tokens (--xs-*) as the popup (popup.html). */
 :root {
   --xs-bg:#0f1f4a; --xs-bg-deep:#0b1839; --xs-panel:#162960; --xs-soft:#1f3573;
@@ -68,15 +68,3 @@ h1 { font-size:30px; line-height:1.2; font-weight:900; letter-spacing:-.03em; co
 .warnbox { margin:18px 0 0; padding:14px 16px; border:1.5px dashed var(--xs-line-strong); border-radius:16px; font-size:14px; line-height:1.6;
            color:var(--xs-body); text-align:start; }
 [hidden] { display:none !important; }
-
-/* Sign-in guide: a plain sketch of a sign-in form with the checkbox to tick. Not Riot's design. */
-.mock { margin:24px auto 0; max-width:320px; padding:18px; border:1px solid var(--xs-line); border-radius:20px; background:var(--xs-panel); text-align:start; }
-.mock i { display:block; height:38px; margin-bottom:10px; border-radius:10px; background:var(--xs-soft); font-style:normal; font-size:12.5px;
-          line-height:38px; padding:0 12px; color:var(--xs-muted); }
-.mock .stay { display:flex; align-items:center; gap:10px; margin-top:14px; padding:8px 10px; border-radius:12px; font-weight:800; color:var(--xs-head);
-              outline:2.5px solid var(--xs-sun); outline-offset:2px; }
-.mock .box { flex:none; width:22px; height:22px; border-radius:6px; background:var(--xs-cobalt2); display:grid; place-items:center; }
-.mock .box::after { content:""; width:11px; height:6px; border:solid #fff; border-width:0 0 2.5px 2.5px; transform:rotate(-45deg) translate(1px,-1px); }
-.check { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:16px; font-size:13px; color:var(--xs-muted); cursor:pointer; }
-.check input { width:16px; height:16px; accent-color:var(--xs-cobalt2); }
-
