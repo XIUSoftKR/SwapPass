@@ -165,10 +165,10 @@
     "message": "Parar o guia"
   },
   "heroMovePick": {
-    "message": "Mover o Game Pass para"
+    "message": "Escolha abaixo a conta que vai receber o Game Pass"
   },
   "heroLinkPick": {
-    "message": "Vincular o Xbox a"
+    "message": "Escolha abaixo a conta para vincular ao Xbox"
   },
   "heroMoveNote": {
     "message": "Desvincula e vincula para você. Se a Microsoft pedir login, entre uma vez."
@@ -189,10 +189,13 @@
     "message": "Vincular o Xbox a $1"
   },
   "rowMoveHere": {
-    "message": "Mover o Game Pass para esta conta"
+    "message": "Mover para cá"
   },
   "rowLinkHere": {
-    "message": "Vincular o Xbox a esta conta"
+    "message": "Vincular aqui"
+  },
+  "heroOther": {
+    "message": "Outra conta"
   },
   "heroSwitch": {
     "message": "Alternar"

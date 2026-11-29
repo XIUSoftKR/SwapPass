@@ -165,10 +165,10 @@
     "message": "Stop the guide"
   },
   "heroMovePick": {
-    "message": "Move Game Pass to"
+    "message": "Pick the account below to move Game Pass to"
   },
   "heroLinkPick": {
-    "message": "Link Xbox to"
+    "message": "Pick the account below to link Xbox to"
   },
   "heroMoveNote": {
     "message": "Unlinks and links for you. If Microsoft asks you to sign in, do it once."
@@ -189,10 +189,13 @@
     "message": "Link Xbox to $1"
   },
   "rowMoveHere": {
-    "message": "Move Game Pass to this account"
+    "message": "Move here"
   },
   "rowLinkHere": {
-    "message": "Link Xbox to this account"
+    "message": "Link here"
+  },
+  "heroOther": {
+    "message": "Other account"
   },
   "heroSwitch": {
     "message": "Switch to it"

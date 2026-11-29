@@ -265,6 +265,9 @@ const tests = {
     await br.send({ type: "moveCheck" });
     assert.strictEqual(br.local.move.step, "done");
     assert.strictEqual(br.local.accounts.find((x) => x.sub === "sub-b").info.xbox, true);
+    const accA = br.local.accounts.find((x) => x.sub === "sub-a");
+    assert.strictEqual(br.local.moveLast.from, accA.id, "next time the popup offers the way back");
+    assert.strictEqual((await br.send({ type: "status" })).moveLast.from, accA.id);
   },
   async "when Riot refuses the unlink the guide takes over and then goes on by itself"() {
     const a = { ...A }, b = { ...B };
@@ -299,6 +302,25 @@ const tests = {
     assert.strictEqual(ssidOfSaved("sub-a"), "a-1", "A keeps its own session");
     assert.strictEqual(ssidOfSaved("sub-b"), "b-1");
     assert.strictEqual(br.ssid(), "a-1", "and the browser ends on A");
+  },
+  async "without a sub cookie, switching away keeps the renewed session of the account that was signed in"() {
+    const br = browser({ sessions: { "a-1": A } });
+    br.signIn("a-1", { sub: false });
+    await br.settle();
+    br.sessions["b-1"] = B;
+    await br.send({ type: "newLogin" });
+    br.signIn("b-1", { sub: false });
+    await br.settle();
+    // Riot renews B's session while it is signed in (as the Xbox link sign-in does); the old one stops working
+    delete br.sessions["b-1"]; br.sessions["b-2"] = B;
+    br.signIn("b-2", { sub: false });
+    const accA = br.local.accounts.find((x) => x.sub === "sub-a");
+    await br.send({ type: "switch", id: accA.id });
+    const ssidOfSaved = (sub) => br.local.accounts.find((x) => x.sub === sub).cookies.find((c) => c.name === "ssid").value;
+    assert.strictEqual(ssidOfSaved("sub-b"), "b-2", "B's newest session is what gets saved");
+    const accB = br.local.accounts.find((x) => x.sub === "sub-b");
+    const r = await br.send({ type: "switch", id: accB.id });
+    assert.strictEqual(r.msg[0], "msgSwitched", "so switching back to B works");
   },
   async "with no account linked, moving starts at picking the account"() {
     const br = browser({ sessions: { "b-1": B } });

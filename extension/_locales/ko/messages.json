@@ -165,10 +165,10 @@
     "message": "안내 그만두기"
   },
   "heroMovePick": {
-    "message": "Game Pass를 옮길 계정"
+    "message": "아래 목록에서 Game Pass를 옮길 계정 선택"
   },
   "heroLinkPick": {
-    "message": "Xbox를 연결할 계정"
+    "message": "아래 목록에서 Xbox를 연결할 계정 선택"
   },
   "heroMoveNote": {
     "message": "해제 후 연결까지 자동 진행 · Microsoft 로그인이 필요하면 한 번만"
@@ -189,10 +189,13 @@
     "message": "$1 계정에 Xbox 연결"
   },
   "rowMoveHere": {
-    "message": "이 계정으로 Game Pass 옮기기"
+    "message": "여기로 옮기기"
   },
   "rowLinkHere": {
-    "message": "이 계정에 Xbox 연결"
+    "message": "여기에 연결"
+  },
+  "heroOther": {
+    "message": "다른 계정"
   },
   "heroSwitch": {
     "message": "이 계정으로 전환"

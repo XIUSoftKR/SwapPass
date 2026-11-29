@@ -118,13 +118,16 @@ function failInfo(acc, e) {
   acc.info = { ...(acc.info || {}), ok: false, error: e.status === 401 || e.status === 403 ? "expired" : "failed", checked: Date.now() };
 }
 
-// If the current browser session belongs to a saved account, refresh its saved cookies.
+// If the current browser session belongs to a saved account, refresh its saved cookies. Riot renews the session
+// cookie now and then (a sign-in to link Xbox does), and only the newest one keeps working, so this runs before
+// every switch. When Riot set no sub cookie, Riot is asked whose session it is.
 async function refreshCurrent(accounts) {
   const cookies = await getRiotCookies();
-  const sub = subOf(cookies);
-  if (!sub || !isLoggedIn(cookies)) return;
-  const acc = accounts.find((a) => a.sub === sub);
-  if (acc) setCookies(acc, pack(cookies));
+  if (!isLoggedIn(cookies)) return;
+  let sub = subOf(cookies);
+  if (!sub) sub = (await fetchInfo().catch(() => null))?.sub;
+  const acc = sub && accounts.find((a) => a.sub === sub);
+  if (acc) setCookies(acc, pack(await getRiotCookies()));   // read again: asking may have renewed them
 }
 
 // Puts every open Riot tab on the account page (the first one on `page`, and brings it forward), or opens one.
@@ -198,7 +201,7 @@ const handlers = {
     // Opening the popup while signed in to an unsaved account is one more chance to save it (see checkLogin).
     if (isLoggedIn(cookies) && !p && !accounts.some((a) => a.sub && a.sub === currentSub)) scheduleCheck(0);
     return { accounts, currentSub, loggedIn: isLoggedIn(cookies), busy: !!p, progress: p, autoSave: await autoSaveOn(), lastSaved,
-             move: await getMove() };
+             move: await getMove(), moveLast: (await chrome.storage.local.get("moveLast")).moveLast || null };
   },
 
   // The popup has shown the account that was just saved.
@@ -234,10 +237,10 @@ const handlers = {
 
   async switch({ id, page }) {
     const accounts = await getAccounts();
+    await parkRiotTabs();   // nothing of this session still on its way while it is saved and replaced
     await refreshCurrent(accounts);
     const target = accounts.find((a) => a.id === id);
     if (!target) return { msg: ["msgNotFound"] };
-    await parkRiotTabs();
     await probe(target); // switch + refresh details
     await saveAccounts(accounts);
     await reloadRiotTabs(page);
@@ -248,9 +251,9 @@ const handlers = {
 
   async scanAll() {
     const accounts = await getAccounts();
+    await parkRiotTabs();
     await refreshCurrent(accounts);
     const original = pack(await getRiotCookies());
-    await parkRiotTabs();
     try {
       for (let i = 0; i < accounts.length; i++) {
         progress(["progressScan", i + 1, accounts.length]);
@@ -276,6 +279,7 @@ const handlers = {
 
   async newLogin() {
     const accounts = await getAccounts();
+    await parkRiotTabs();
     await refreshCurrent(accounts);
     await saveAccounts(accounts);
     await clearRiotCookies();
@@ -376,7 +380,11 @@ const handlers = {
       if (move.to) { await startLink(move, move.to); return { move: await getMove() }; }
       await setMove({ ...move, step: "pick" });
     }
-    if (move.step === "link" && info.xbox) await setMove({ ...move, step: "done", label: info.riotId || move.label });
+    if (move.step === "link" && info.xbox) {
+      await setMove({ ...move, step: "done", label: info.riotId || move.label });
+      // The popup offers the way back next time (moving between the same two accounts is the usual case).
+      if (move.from) await chrome.storage.local.set({ moveLast: { from: move.from, to: move.to, at: Date.now() } });
+    }
     return { move: await getMove() };
   },
 

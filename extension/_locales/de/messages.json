@@ -165,10 +165,10 @@
     "message": "Anleitung beenden"
   },
   "heroMovePick": {
-    "message": "Game Pass verschieben zu"
+    "message": "Konto unten wählen, zu dem Game Pass soll"
   },
   "heroLinkPick": {
-    "message": "Xbox verknüpfen mit"
+    "message": "Konto unten wählen, das Xbox bekommt"
   },
   "heroMoveNote": {
     "message": "Löst und verknüpft automatisch. Fragt Microsoft nach einer Anmeldung, melde dich einmal an."
@@ -189,10 +189,13 @@
     "message": "Xbox mit $1 verknüpfen"
   },
   "rowMoveHere": {
-    "message": "Game Pass zu diesem Konto verschieben"
+    "message": "Hierher"
   },
   "rowLinkHere": {
-    "message": "Xbox mit diesem Konto verknüpfen"
+    "message": "Hier verknüpfen"
+  },
+  "heroOther": {
+    "message": "Anderes Konto"
   },
   "heroSwitch": {
     "message": "Wechseln"

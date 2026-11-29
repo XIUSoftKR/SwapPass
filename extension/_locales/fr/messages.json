@@ -165,10 +165,10 @@
     "message": "Arrêter le guide"
   },
   "heroMovePick": {
-    "message": "Déplacer le Game Pass vers"
+    "message": "Choisissez ci-dessous le compte qui reçoit le Game Pass"
   },
   "heroLinkPick": {
-    "message": "Lier Xbox à"
+    "message": "Choisissez ci-dessous le compte à lier à Xbox"
   },
   "heroMoveNote": {
     "message": "Délie et lie pour vous. Si Microsoft demande de vous connecter, faites-le une fois."
@@ -189,10 +189,13 @@
     "message": "Lier Xbox à $1"
   },
   "rowMoveHere": {
-    "message": "Déplacer le Game Pass vers ce compte"
+    "message": "Ici"
   },
   "rowLinkHere": {
-    "message": "Lier Xbox à ce compte"
+    "message": "Lier ici"
+  },
+  "heroOther": {
+    "message": "Autre compte"
   },
   "heroSwitch": {
     "message": "Y passer"

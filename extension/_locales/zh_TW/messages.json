@@ -165,10 +165,10 @@
     "message": "停止引導"
   },
   "heroMovePick": {
-    "message": "將 Game Pass 轉移到"
+    "message": "在下方清單中選擇要轉移 Game Pass 的帳號"
   },
   "heroLinkPick": {
-    "message": "將 Xbox 連結到"
+    "message": "在下方清單中選擇要連結 Xbox 的帳號"
   },
   "heroMoveNote": {
     "message": "自動完成解除與連結。如果 Microsoft 要求登入，只需登入一次。"
@@ -189,10 +189,13 @@
     "message": "將 Xbox 連結到 $1"
   },
   "rowMoveHere": {
-    "message": "將 Game Pass 轉移到此帳號"
+    "message": "轉到這裡"
   },
   "rowLinkHere": {
-    "message": "將 Xbox 連結到此帳號"
+    "message": "連結到這裡"
+  },
+  "heroOther": {
+    "message": "其他帳號"
   },
   "heroSwitch": {
     "message": "切換到此帳號"

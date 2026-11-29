@@ -126,85 +126,85 @@ function sublineHtml(a, isNow, note) {
 const SEARCH_AT = 10;
 
 let moving = null;    // a move of the Game Pass link under way (status.move)
-let picking = false;  // the Game Pass card shows the accounts to move the link to
+let picking = false;  // choose mode: the account list picks where the link goes
+let lastMove = null;  // the last finished move (status.moveLast): its "from" is the usual way back
 
-// The choice of where the link goes, shown in the Game Pass card. One click on an account starts the whole move.
-function pickerHtml(accounts, linked) {
-  const others = accounts.filter((a) => a !== linked && a.info?.ok !== false);
-  const buttons = others.map((a) =>
-    `<button class="btn2 pick" data-id="${esc(a.id)}">${serverBadge(a)}<span>${ridHtml(a)}</span>${icon("arrow", 15)}</button>`).join("");
-  return `
-    <div class="hero-k">${esc(t(linked ? "heroMovePick" : "heroLinkPick"))}</div>
-    <div class="picks">${buttons || `<p class="pick-none">${esc(t("guidePickNone"))}</p>`}</div>
-    <div class="pick-foot"><span>${esc(t("heroMoveNote"))}</span><button class="btn2 line" id="pickCancel">${esc(t("memoCancel"))}</button></div>`;
-}
-function wirePicker(hero, accounts) {
-  hero.querySelectorAll(".pick").forEach((b) => { b.disabled = busy; b.onclick = () => moveTo(b.dataset.id); });
-  hero.querySelector("#pickCancel").onclick = () => { picking = false; renderHero(accounts, document.body.classList.contains("dense")); };
-}
-
-// The accounts the link can go to. With one of them, the card's button names it and starts the move at once.
+// Where the link can go: every account but the one that has it, if its saved sign-in still works.
 const targetsOf = (accounts, linked) => accounts.filter((a) => a !== linked && a.info?.ok !== false);
-function moveLabel(accounts, linked) {
-  if (moving) return t("heroMoveGoing");
+
+// The account the card offers for one click: the only possible target, or the one the link last came from
+// (people mostly move Game Pass back and forth between the same accounts). With neither, the card opens choose mode.
+function suggestion(accounts, linked) {
   const targets = targetsOf(accounts, linked);
-  if (targets.length === 1) return t(linked ? "heroMoveToOne" : "heroLinkToOne", labelOf(targets[0]));
-  return t(linked ? "heroMove" : "heroLinkXbox");
+  if (targets.length === 1) return { acc: targets[0], only: true };
+  const back = lastMove && targets.find((a) => a.id === lastMove.from);
+  return back ? { acc: back, only: false } : null;
+}
+
+// The card's buttons: [move to the suggested account] [other account], or [move the link / link Xbox].
+function moveButtons(accounts, linked, size) {
+  if (moving) return `<button class="btn2 fill main" id="heroMove"><span>${esc(t("heroMoveGoing"))}</span>${icon("arrow", size)}</button>`;
+  const sug = suggestion(accounts, linked);
+  if (!sug) return `<button class="btn2 fill main" id="heroMove"><span>${esc(t(linked ? "heroMove" : "heroLinkXbox"))}</span>${icon("arrow", size)}</button>`;
+  const name = t(linked ? "heroMoveToOne" : "heroLinkToOne", labelOf(sug.acc));
+  const other = sug.only ? "" : `<button class="btn2 line other" id="heroOther" title="${esc(t("heroOther"))}">${esc(t("heroOther"))}</button>`;
+  return `<button class="btn2 fill main" id="heroMove" data-id="${esc(sug.acc.id)}"><span>${esc(name)}</span>${icon("arrow", size)}</button>${other}`;
+}
+function wireMove(hero, accounts) {
+  const mv = hero.querySelector("#heroMove");
+  if (mv) { mv.disabled = busy; mv.onclick = () => (moving ? go("moveStart") : mv.dataset.id ? moveTo(mv.dataset.id) : choose(accounts, true)); }
+  const other = hero.querySelector("#heroOther");
+  if (other) { other.disabled = busy; other.onclick = () => choose(accounts, true); }
+}
+function choose(accounts, on) {
+  if (busy) return;
+  picking = on;
+  render();
 }
 
 function renderHero(accounts, dense) {
   const hero = $("#hero");
   const linked = accounts.find((a) => a.info?.ok !== false && a.info?.xbox);
-  if (picking && accounts.length > 1) {
+  if (picking) {
+    // Choose mode: the card only says what to do; the rows below carry the buttons.
     hero.className = linked ? "hero picking" : "hero empty picking";
-    hero.innerHTML = pickerHtml(accounts, linked);
-    wirePicker(hero, accounts);
+    hero.innerHTML = `
+      <div class="pick-top"><div class="pick-k">${esc(t(linked ? "heroMovePick" : "heroLinkPick"))}</div><button class="btn2 line" id="pickCancel">${esc(t("memoCancel"))}</button></div>
+      <p class="pick-note">${esc(t("heroMoveNote"))}</p>`;
+    hero.querySelector("#pickCancel").onclick = () => choose(accounts, false);
     return;
   }
   if (!linked) {
     // No saved account: the mascot (next to an empty safe). Accounts but no link: a quiet notice.
     hero.className = accounts.length ? "hero empty" : "hero empty first";
     hero.innerHTML = accounts.length
-      ? `<b>${esc(t("heroNoneTitle"))}</b>${esc(t("heroNoneBody"))}<button class="btn2 go" id="heroMove"><span>${esc(moveLabel(accounts, null))}</span>${icon("arrow", 15)}</button>`
+      ? `<b>${esc(t("heroNoneTitle"))}</b>${esc(t("heroNoneBody"))}${targetsOf(accounts, null).length ? `<div class="go-row">${moveButtons(accounts, null, 15)}</div>` : ""}`
       : `<img class="siwoo" src="art/siwoo-empty.webp" width="104" height="104" alt=""><b>${esc(t("heroEmptyTitle"))}</b>${esc(t(autoOn ? "heroEmptyBodyAuto" : "heroEmptyBody"))}`;
-    const go = hero.querySelector("#heroMove");
-    if (go) { go.disabled = busy; go.onclick = () => startMove(accounts); }
+    wireMove(hero, accounts);
     return;
   }
   const inf = linked.info;
   const gp = inf.gamePass === "ACTIVE" ? "Game Pass Ultimate" : inf.gamePass ? `Game Pass ${inf.gamePass}` : t("xboxLinked");
   const meta = [linked.name, gp, inf.gamertag && `Xbox ${inf.gamertag}`].filter(Boolean).join(" · ");
-  hero.className = dense ? "hero slim" : "hero";
+  const manage = `<a class="btn2 line icon" href="https://account.riotgames.com/" target="_blank" rel="noopener" title="${esc(t("heroManage"))}" aria-label="${esc(t("heroManage"))}">${icon("out", 16)}</a>`;
+  // The slim band keeps one line for a plain "move the link"; a named suggestion gets a second line of its own.
+  const named = !moving && !!suggestion(accounts, linked);
+  hero.className = dense ? "hero slim" + (named ? " two" : "") : "hero";
   hero.innerHTML = dense ? `
     <div class="who">
       <div class="hero-k"><span class="dot" aria-hidden="true"></span>${esc(t("heroLinked"))}</div>
       <div class="hero-id" title="${esc(meta)}">${serverBadge(linked)}<div class="rid">${ridHtml(linked)}</div></div>
     </div>
-    <button class="btn2 fill" id="heroMove" title="${esc(t("heroMoveNote"))}"><span>${esc(moveLabel(accounts, linked))}</span>${icon("arrow", 14)}</button>
-    <a class="btn2 line" href="https://account.riotgames.com/" target="_blank" rel="noopener" title="${esc(t("heroManage"))}" aria-label="${esc(t("heroManage"))}">${icon("out", 15)}</a>` : `
+    ${named ? `<div class="slim-acts">${moveButtons(accounts, linked, 14)}</div>` : moveButtons(accounts, linked, 14)}` : `
     <div>
       <div class="hero-k"><span class="dot" aria-hidden="true"></span>${esc(t("heroLinked"))}</div>
       <div class="hero-id">${serverBadge(linked)}<div class="rid">${ridHtml(linked)}</div></div>
       <div class="hero-meta">${esc(meta)}<span class="hint">${esc(t("heroMoveNote"))}</span></div>
     </div>
-    <div class="hero-acts">
-      <button class="btn2 fill" id="heroMove"><span>${esc(moveLabel(accounts, linked))}</span>${icon("arrow", 15)}</button>
-      <a class="btn2 line icon" href="https://account.riotgames.com/" target="_blank" rel="noopener" title="${esc(t("heroManage"))}" aria-label="${esc(t("heroManage"))}">${icon("out", 16)}</a>
-    </div>`;
-  const mv = hero.querySelector("#heroMove");
-  mv.disabled = busy;
-  mv.onclick = () => startMove(accounts);
+    <div class="hero-acts">${moveButtons(accounts, linked, 15)}${manage}</div>`;
+  wireMove(hero, accounts);
 }
 
-// "Move the link" first asks where to (the picker in the card); a move already under way is brought back instead.
-function startMove(accounts) {
-  if (busy) return;
-  if (moving) return go("moveStart");
-  const targets = targetsOf(accounts, accounts.find((a) => a.info?.ok !== false && a.info?.xbox));
-  if (targets.length === 1) return moveTo(targets[0].id);
-  picking = true;
-  renderHero(accounts, false);
-}
 // Unlinking and linking then run in the background and on Riot's page, where the guide shows each step, so the
 // popup closes. If something goes wrong at once (a saved sign-in expired), the popup stays and says why.
 const moveTo = (id) => go("moveTo", { to: id });
@@ -223,6 +223,9 @@ async function render() {
   const st = await send("status");
   const { accounts, currentSub } = st;
   moving = st.move;
+  lastMove = st.moveLast || null;
+  if (moving || accounts.length < 2) picking = false;
+  document.body.classList.toggle("picking", picking);
   autoOn = st.autoSave !== false;
   $("#autoSave").checked = autoOn;
   if (st.busy) { setBusy(true); setTimeout(render, 700); }
@@ -253,15 +256,15 @@ async function render() {
   if (document.activeElement !== $("#search")) ul.style.minHeight = "";
   if (!sorted.length) { ul.innerHTML = `<div class="none">${esc(t("listEmpty"))}</div>`; }
 
-  // With several accounts the link could go to, each of them gets its own "move here" button (one click).
+  // Choose mode: rows that can take the link get a visible button and pick on click; the others are dimmed.
   const linkedNow = accounts.find((x) => x.info?.ok !== false && x.info?.xbox);
   const targets = targetsOf(accounts, linkedNow);
-  const rowTarget = (a) => !moving && targets.length > 1 && targets.includes(a);
 
   for (const a of sorted) {
     const isNow = current && current.id === a.id;
     const li = document.createElement("li");
-    li.className = "acc" + (isNow ? " now" : "") + (fresh && fresh.id === a.id ? " fresh" : "");
+    const pickable = picking && targets.includes(a);
+    li.className = "acc" + (isNow ? " now" : "") + (fresh && fresh.id === a.id ? " fresh" : "") + (picking ? (pickable ? " pickable" : " nopick") : "");
     const note = sessionNote(a);
     li.title = note ? note.hint : t("rowTitle");
     const inf = a.info || {};
@@ -270,14 +273,17 @@ async function render() {
       <span class="ft">${serverBadge(a)}</span>
       <div class="info"><div class="rid">${ridHtml(a)}</div>${sublineHtml(a, isNow, note)}</div>
       ${gpChip(a)}
+      ${pickable ? `<button class="pickbtn">${esc(t(linkedNow ? "rowMoveHere" : "rowLinkHere"))}${icon("arrow", 13)}</button>` : ""}
       <div class="acts">
-        ${rowTarget(a) ? `<button class="act mv" title="${esc(t(linkedNow ? "rowMoveHere" : "rowLinkHere"))}" aria-label="${esc(t(linkedNow ? "rowMoveHere" : "rowLinkHere"))}">${icon("arrow")}</button>` : ""}
         <button class="act ren" title="${esc(t("editMemo"))}" aria-label="${esc(t("editMemo"))}">${icon("pencil")}</button>
         <button class="act del" title="${esc(t("delete"))}" aria-label="${esc(t("delete"))}">${icon("trash")}</button>
       </div>`;
 
-    const mv = li.querySelector(".mv");
-    if (mv) mv.onclick = (e) => { e.stopPropagation(); if (!busy) moveTo(a.id); };
+    if (picking) {
+      li.onclick = () => { if (pickable && !busy) moveTo(a.id); };
+      ul.appendChild(li);
+      continue;
+    }
 
     li.onclick = (e) => { if (!busy && !e.target.closest(".acts") && !li.classList.contains("editing")) run("switch", { id: a.id }, "switching"); };
 

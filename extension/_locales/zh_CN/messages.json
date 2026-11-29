@@ -165,10 +165,10 @@
     "message": "停止引导"
   },
   "heroMovePick": {
-    "message": "将 Game Pass 转移到"
+    "message": "在下方列表中选择要转移 Game Pass 的账号"
   },
   "heroLinkPick": {
-    "message": "将 Xbox 关联到"
+    "message": "在下方列表中选择要关联 Xbox 的账号"
   },
   "heroMoveNote": {
     "message": "自动完成解除和关联。如果 Microsoft 要求登录，只需登录一次。"
@@ -189,10 +189,13 @@
     "message": "将 Xbox 关联到 $1"
   },
   "rowMoveHere": {
-    "message": "将 Game Pass 转移到此账号"
+    "message": "转到这里"
   },
   "rowLinkHere": {
-    "message": "将 Xbox 关联到此账号"
+    "message": "关联到这里"
+  },
+  "heroOther": {
+    "message": "其他账号"
   },
   "heroSwitch": {
     "message": "切换到此账号"

@@ -165,10 +165,10 @@
     "message": "案内をやめる"
   },
   "heroMovePick": {
-    "message": "Game Pass の移動先"
+    "message": "下の一覧から Game Pass の移動先を選択"
   },
   "heroLinkPick": {
-    "message": "Xbox をリンクするアカウント"
+    "message": "下の一覧から Xbox をリンクするアカウントを選択"
   },
   "heroMoveNote": {
     "message": "解除からリンクまで自動で進みます。Microsoft のサインインを求められたら一度だけ行ってください。"
@@ -189,10 +189,13 @@
     "message": "$1 に Xbox をリンク"
   },
   "rowMoveHere": {
-    "message": "このアカウントに Game Pass を移す"
+    "message": "ここに移す"
   },
   "rowLinkHere": {
-    "message": "このアカウントに Xbox をリンク"
+    "message": "ここにリンク"
+  },
+  "heroOther": {
+    "message": "別のアカウント"
   },
   "heroSwitch": {
     "message": "切り替える"
