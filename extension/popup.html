@@ -111,7 +111,8 @@
   .hero.first b { font-size:17px; line-height:1.35; }
 
   /* Account list: rows in one card, separated by dividers */
-  #list { flex:1 1 auto; min-height:110px; list-style:none; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--raised2) transparent;
+  /* The card is as tall as its rows; when they do not fit it shrinks (one row at least) and scrolls. */
+  #list { flex:0 1 auto; min-height:56px; list-style:none; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--raised2) transparent;
           background:var(--card); border:1px solid var(--border); border-radius:16px; }
   .acc { display:flex; align-items:center; gap:12px; min-height:54px; padding:8px 12px 8px 10px; cursor:pointer; transition:background-color .2s var(--ease); }
   .acc + .acc { border-top:1px solid var(--divider); }

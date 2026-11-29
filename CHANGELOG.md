@@ -10,6 +10,10 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
   the same way a new account does. Before, the saved cookies were updated without a word. Cookies that Riot renews
   while you stay signed in, and the account changes SwapPass makes itself, still stay silent.
 
+### Fixed
+
+- With one saved account the list card no longer leaves an empty space under the row: it is as tall as its rows.
+
 ## [1.0.0] - 2026-11-28
 
 First public release.
