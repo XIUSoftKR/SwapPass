@@ -149,6 +149,9 @@
   "msgSaved": {
     "message": "$1 enregistré."
   },
+  "msgSignInSaved": {
+    "message": "Connexion de $1 enregistrée."
+  },
   "msgRefreshed": {
     "message": "Session de $1 actualisée."
   },

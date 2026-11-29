@@ -139,6 +139,10 @@ M = {
         "No has iniciado sesión. Inicia sesión primero en una cuenta de Riot.", "Você não está conectado. Entre primeiro em uma conta Riot.",
     ],
     "msgSaved": ["$1 저장 완료", "Saved $1.", "$1 を保存しました。", "已保存 $1。", "已儲存 $1。", "$1 gespeichert.", "$1 enregistré.", "$1 guardada.", "$1 salva."],
+    "msgSignInSaved": [
+        "$1 로그인 정보 저장 완료", "Saved the sign-in for $1.", "$1 のログイン情報を保存しました。", "已保存 $1 的登录信息。", "已儲存 $1 的登入資訊。",
+        "Anmeldung für $1 gespeichert.", "Connexion de $1 enregistrée.", "Inicio de sesión de $1 guardado.", "Login de $1 salvo.",
+    ],
     "msgRefreshed": [
         "$1 세션 갱신 완료", "Refreshed the session for $1.", "$1 のセッションを更新しました。", "已更新 $1 的会话。", "已更新 $1 的工作階段。",
         "Sitzung für $1 aktualisiert.", "Session de $1 actualisée.", "Sesión de $1 actualizada.", "Sessão de $1 atualizada.",

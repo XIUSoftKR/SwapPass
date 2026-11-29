@@ -149,6 +149,9 @@
   "msgSaved": {
     "message": "Saved $1."
   },
+  "msgSignInSaved": {
+    "message": "Saved the sign-in for $1."
+  },
   "msgRefreshed": {
     "message": "Refreshed the session for $1."
   },

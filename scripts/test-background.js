@@ -93,7 +93,10 @@ function browser({ sessions, rotate = false, activeTab = null }) {
           session: false, expirationDate: Date.now() / 1000 + 86400 * 30 });
   };
   const ssid = () => [...jar.values()].find((c) => c.name === "ssid")?.value;
-  return { local, session, badge, opened, injected, send, settle, signIn, ssid, sessions };
+  // Signing out on Riot's site: the cookies go (background.js ignores removals), then the sign-in page loads.
+  const signOut = () => { for (const [k, c] of jar) if (c.name === "ssid" || c.name === "sub") jar.delete(k); };
+  const pageLoad = (url = "https://authenticate.riotgames.com/") => listeners.tabs.forEach((f) => f(1, { status: "complete" }, { url }));
+  return { local, session, badge, opened, injected, send, signOut, pageLoad, settle, signIn, ssid, sessions };
 }
 
 const A = { sub: "sub-a", username: "alpha", name: "Alpha", xbox: true, gamePass: "ACTIVE" };
@@ -147,6 +150,42 @@ const tests = {
     assert.deepStrictEqual(b.local.notice.msg, ["msgSaved", "Alpha#T1"], "the second sign-in adds no new notice");
     assert.strictEqual(first, b.local.notice.n);
   },
+  async "signing in again to a saved account says the sign-in was saved"() {
+    const b = browser({ sessions: { "a-1": A, "a-2": A } });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "seenSaved" });
+    b.signOut();
+    b.pageLoad();
+    await b.settle();
+    b.signIn("a-2");
+    await b.settle();
+    assert.strictEqual(b.local.accounts.length, 1);
+    assert.strictEqual(b.local.accounts[0].cookies.find((c) => c.name === "ssid").value, "a-2");
+    assert.strictEqual(JSON.stringify(b.local.notice.msg), JSON.stringify(["msgSignInSaved", "Alpha#T1"]));
+    assert.strictEqual(b.badge.text, "", "only a new account gets the badge");
+    assert.strictEqual(b.session.lastSaved.id, b.local.accounts[0].id, "the row is marked in the popup");
+  },
+  async "after Add account a sign-in to a saved account is announced"() {
+    const b = browser({ sessions: { "a-1": A, "a-2": A } });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "newLogin" });
+    b.signIn("a-2");
+    await b.settle();
+    assert.strictEqual(JSON.stringify(b.local.notice.msg), JSON.stringify(["msgSignInSaved", "Alpha#T1"]));
+  },
+  async "a browser that starts signed in does not announce anything"() {
+    const b = browser({ sessions: { "a-1": A, "a-2": A } });
+    b.signIn("a-1");
+    await b.settle();
+    const first = b.local.notice.n;
+    delete b.session.lastSub;   // the browser restarted: storage.session is empty again
+    b.signIn("a-2");
+    b.pageLoad("https://account.riotgames.com/");
+    await b.settle();
+    assert.strictEqual(b.local.notice.n, first);
+  },
   async "nothing is saved while the switch is off"() {
     const b = browser({ sessions: { "a-1": A } });
     b.local.autoSave = false;
@@ -186,6 +225,9 @@ const tests = {
     assert.strictEqual(r.kind, "ok");
     assert.strictEqual(JSON.stringify(b.local.notice.msg), JSON.stringify(r.msg));
     assert.strictEqual(b.ssid(), "a-1");
+    b.pageLoad("https://account.riotgames.com/");
+    await b.settle();
+    assert.strictEqual(JSON.stringify(b.local.notice.msg), JSON.stringify(r.msg), "a switch is not taken for a sign-in");
     assert.strictEqual(r.onPage, false, "with no tab to draw on, the popup is told to show the text itself");
   },
   async "a result is drawn on the page the user is looking at"() {

@@ -149,6 +149,9 @@
   "msgSaved": {
     "message": "$1 저장 완료"
   },
+  "msgSignInSaved": {
+    "message": "$1 로그인 정보 저장 완료"
+  },
   "msgRefreshed": {
     "message": "$1 세션 갱신 완료"
   },

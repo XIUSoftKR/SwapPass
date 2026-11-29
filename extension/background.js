@@ -267,6 +267,7 @@ const handlers = {
 let queue = Promise.resolve();
 // Greater than zero while the extension itself is changing cookies (switch, check all, save). Cookie changes in that time are not treated as a sign-in.
 let working = 0;
+const SESSION_CHANGES = new Set(["switch", "scanAll", "save"]);   // commands that put other cookies in the browser
 chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
   const reads = req.type === "status" || req.type === "seenSaved";   // these never change cookies
   const run = async () => {
@@ -275,6 +276,10 @@ chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
     try { r = await handlers[req.type](req); }
     catch (e) { r = { msg: ["msgError", e.message] }; }
     finally { if (!reads) working--; }
+    // SwapPass changed the session itself: the next look must not take that for a sign-in. "Add account" leaves the
+    // browser signed out, so the sign-in that follows is a fresh one.
+    if (req.type === "newLogin") await setLastSub("");
+    else if (SESSION_CHANGES.has(req.type)) await forgetLastSub();
     // A result goes to the page the user is on. onPage tells the popup whether that worked; if not, it shows the text itself.
     if (r?.msg) { r.kind = kindOf(r.msg); r.onPage = await notify(r.msg, r.kind, true); }
     return r;
@@ -286,7 +291,8 @@ chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
 
 // ---------- Save automatically on sign-in ----------
 // When the browser becomes signed in to an account that is not saved yet, save it and say so with a notice on the
-// page (see announce). An account that is already saved only gets its cookies refreshed, silently.
+// page (see announce). When the user signs in again to an account that is already saved, its cookies are updated and
+// the page says so too. Cookies that Riot renews while the user stays signed in are updated silently.
 // The popup switch turns this off (storage.local autoSave, on by default).
 //
 // A sign-in is noticed in three ways, because none of them is reliable alone: a session cookie being set,
@@ -295,16 +301,27 @@ const autoSaveOn = async () => (await chrome.storage.local.get("autoSave")).auto
 
 let lastSeen = null;   // session cookie value that was already handled, so the same sign-in is not checked twice
 
+// The account the browser was on at the last look, kept for the browser session (storage.session lastSub):
+// "" after the browser was seen signed out, missing when it is not known (the browser just started, or SwapPass
+// itself changed the session). A saved account that shows up after "" or after another account is a fresh sign-in.
+const getLastSub = async () => (await chrome.storage.session?.get("lastSub").catch(() => null))?.lastSub;
+const setLastSub = (sub) => chrome.storage.session?.set({ lastSub: sub }).catch(() => {});
+const forgetLastSub = () => chrome.storage.session?.remove("lastSub").catch(() => {});
+const isFreshSignIn = (prev, sub) => prev !== undefined && prev !== sub;
+
 async function checkLogin(attempt = 0) {
   if (working || !(await autoSaveOn())) return;
   const cookies = await getRiotCookies();
-  if (!isLoggedIn(cookies)) return;
+  if (!isLoggedIn(cookies)) { await setLastSub(""); return; }
   const accounts = await getAccounts();
   const cookieSub = subOf(cookies);
   let acc = cookieSub && accounts.find((a) => a.sub === cookieSub);
   if (acc) {
     setCookies(acc, pack(cookies));
     await saveAccounts(accounts);
+    const prev = await getLastSub();
+    await setLastSub(acc.sub);
+    if (isFreshSignIn(prev, acc.sub)) await announce(acc, false);
     return;
   }
   if (ssidOf(cookies) === lastSeen) return;
@@ -327,23 +344,28 @@ async function checkLogin(attempt = 0) {
     setCookies(acc, fresh);
     if (info) applyInfo(acc, info);
     await saveAccounts(accounts);
-    if (isNew) await announce(acc);
+    const prev = await getLastSub();
+    await setLastSub(id);
+    if (isNew || isFreshSignIn(prev, id)) await announce(acc, isNew);
   } finally {
     working--;
   }
 }
 
-// Tells the user that an account was just saved: a notice on the page they are on, a badge on the toolbar
-// icon, and a mark on the new row the next time the popup opens (the badge stays until then).
-async function announce(acc) {
+// Tells the user that a sign-in was saved: a notice on the page they are on and a mark on the row the next time
+// the popup opens. A new account also gets a badge on the toolbar icon, which stays until the popup is opened.
+async function announce(acc, isNew = true) {
   await chrome.storage.session?.set({ lastSaved: { id: acc.id, at: Date.now() } }).catch(() => {});
-  try {
-    await chrome.action.setBadgeBackgroundColor({ color: "#2b5bc4" });
-    await chrome.action.setBadgeText({ text: "+1" });
-  } catch {}
+  if (isNew) {
+    try {
+      await chrome.action.setBadgeBackgroundColor({ color: "#2b5bc4" });
+      await chrome.action.setBadgeText({ text: "+1" });
+    } catch {}
+  }
   const label = acc.info?.riotId || acc.name || { k: "accountFallback" };
+  const saved = [isNew ? "msgSaved" : "msgSignInSaved", label];
   const temporary = acc.cookies.some((c) => c.name === "ssid" && (c.session || !c.expirationDate));
-  await notify(temporary ? [["msgSaved", label], ["sessTemp"]] : ["msgSaved", label], temporary ? "warn" : "ok");
+  await notify(temporary ? [saved, ["sessTemp"]] : saved, temporary ? "warn" : "ok");
 }
 
 // ---------- Notices ----------

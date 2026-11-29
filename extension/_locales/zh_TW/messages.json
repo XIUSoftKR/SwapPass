@@ -149,6 +149,9 @@
   "msgSaved": {
     "message": "已儲存 $1。"
   },
+  "msgSignInSaved": {
+    "message": "已儲存 $1 的登入資訊。"
+  },
   "msgRefreshed": {
     "message": "已更新 $1 的工作階段。"
   },
