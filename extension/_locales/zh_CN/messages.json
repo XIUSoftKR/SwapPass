@@ -182,6 +182,18 @@
   "guideRetry": {
     "message": "重新关联"
   },
+  "heroMoveToOne": {
+    "message": "转移到 $1"
+  },
+  "heroLinkToOne": {
+    "message": "将 Xbox 关联到 $1"
+  },
+  "rowMoveHere": {
+    "message": "将 Game Pass 转移到此账号"
+  },
+  "rowLinkHere": {
+    "message": "将 Xbox 关联到此账号"
+  },
   "heroSwitch": {
     "message": "切换到此账号"
   },

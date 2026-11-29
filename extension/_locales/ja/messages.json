@@ -182,6 +182,18 @@
   "guideRetry": {
     "message": "もう一度リンク"
   },
+  "heroMoveToOne": {
+    "message": "$1 に移す"
+  },
+  "heroLinkToOne": {
+    "message": "$1 に Xbox をリンク"
+  },
+  "rowMoveHere": {
+    "message": "このアカウントに Game Pass を移す"
+  },
+  "rowLinkHere": {
+    "message": "このアカウントに Xbox をリンク"
+  },
   "heroSwitch": {
     "message": "切り替える"
   },

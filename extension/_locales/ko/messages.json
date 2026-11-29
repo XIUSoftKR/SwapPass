@@ -182,6 +182,18 @@
   "guideRetry": {
     "message": "다시 연결하기"
   },
+  "heroMoveToOne": {
+    "message": "$1 계정으로 옮기기"
+  },
+  "heroLinkToOne": {
+    "message": "$1 계정에 Xbox 연결"
+  },
+  "rowMoveHere": {
+    "message": "이 계정으로 Game Pass 옮기기"
+  },
+  "rowLinkHere": {
+    "message": "이 계정에 Xbox 연결"
+  },
   "heroSwitch": {
     "message": "이 계정으로 전환"
   },

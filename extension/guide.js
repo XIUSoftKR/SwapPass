@@ -15,6 +15,10 @@
   const send = (type, data = {}) => chrome.runtime.sendMessage({ type, ...data }).catch(() => null);
   const ICON = chrome.runtime.getURL("icons/icon48.png");
   const CHECK_EVERY = 3000;
+  // The page SwapPass opened for a step (background.js UNLINK_START, LINK_START). Read once, before Riot's app may
+  // change the address. Only that page sends the unlink or opens the link address.
+  const START = new URLSearchParams(location.search).get("swappass");
+  const MARKED = (step) => location.hostname === "account.riotgames.com" && START === step;
 
   let host = null, root = null, ring = null, move = null, target = null, scrolled = null, poll = null, busy = false;
 
@@ -132,7 +136,8 @@
   // The same request the (-) button sends, with the token Riot put in this page. Then background.js checks Riot's
   // account details and goes on to the link step; if Riot refused, the user presses the button instead.
   async function unlink() {
-    if (location.hostname !== "account.riotgames.com" || !(await send("moveClaim"))?.go) return;
+    if (!MARKED("unlink") || !(await send("moveClaim"))?.go) return;
+    history.replaceState(null, "", location.pathname);   // the mark is not needed any more
     const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute("content");
     let ok = false;
     if (token) {
@@ -168,7 +173,7 @@
       const failed = q.get("method") === "xbox" && q.get("result") && q.get("result") !== "success";
       const c = card({ step: 2, title: failed ? t("guideLinkFailed") : t("guideLinkTitle"), body: t("guideLinkBody", name) });
       // Riot's own "connect" button opens the link address from this page; so does the guide, once.
-      if (!failed && location.pathname === "/") {
+      if (!failed && MARKED("link")) {
         send("moveOpenLink").then((r) => { if (r?.go) location.assign(r.url); });
       }
       if (failed) {

@@ -86,7 +86,8 @@
   .hero-id .flag { width:22px; height:16.5px; margin:0; }
   .hero-meta { margin-top:2px; font-size:13px; line-height:1.45; color:var(--onGrad); }
   .hero-meta .hint { display:block; font-size:12.5px; }
-  .hero-acts { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+  .hero-acts { display:grid; grid-template-columns:minmax(0, 1fr) 40px; gap:8px; }   /* the move button names its target */
+  .btn2.icon { padding:0; }
   .btn2 { height:40px; padding:0 10px; border-radius:12px; display:flex; align-items:center; justify-content:center; gap:6px; min-width:0;
           font-size:13px; font-weight:600; white-space:nowrap; text-decoration:none; transition:background-color .2s var(--ease), border-color .2s var(--ease); }
   .btn2 span { overflow:hidden; text-overflow:ellipsis; }

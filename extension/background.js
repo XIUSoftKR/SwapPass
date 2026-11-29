@@ -139,21 +139,45 @@ async function reloadRiotTabs(page = ACCOUNT_PAGE) {
 }
 
 // Loads one account session, checks its details and stores the refreshed cookies.
+// A request that a Riot page sent with the previous session can come back after the restore and write that
+// session's cookies over it. So the cookies are stored only once they are shown to belong to this account; if they
+// changed meanwhile, Riot is asked again, and if they now belong to someone else the set is restored once more.
 async function probe(acc) {
   // The latest cookie set first; if Riot rejects it, the one it replaced.
   for (const set of [acc.cookies, acc.prev].filter(Boolean)) {
-    await loadSession(set);
-    try {
-      const info = await fetchInfo();
-      if (acc.sub && info.sub && acc.sub !== info.sub) throw new Error("account mismatch");
-      applyInfo(acc, info);
-      setCookies(acc, pack(await getRiotCookies()));
-      return;
-    } catch (e) {
-      failInfo(acc, e);
-      if (e.status !== 401 && e.status !== 403) return;   // not a rejected session: the older set would not help
+    for (let attempt = 0; attempt < 3; attempt++) {
+      await loadSession(set);
+      try {
+        const info = await fetchInfo();
+        if (acc.sub && info.sub && acc.sub !== info.sub) throw Object.assign(new Error("account mismatch"), { mismatch: true });
+        let now = pack(await getRiotCookies());
+        if (ssidOf(now) !== ssidOf(set)) {
+          // Renewed by Riot, or written over by an old request: ask whose they are (Riot may renew them again
+          // while answering, so the cookies are read after the answer).
+          const again = await fetchInfo().catch(() => null);
+          if (!again || (acc.sub && again.sub !== acc.sub)) throw Object.assign(new Error("overwritten"), { mismatch: true });
+          now = pack(await getRiotCookies());
+        }
+        applyInfo(acc, info);
+        setCookies(acc, now);
+        return;
+      } catch (e) {
+        if (e.mismatch && attempt < 2) continue;   // another session got in the way: restore and look again
+        failInfo(acc, e);
+        if (e.status !== 401 && e.status !== 403) return;   // not a rejected session: the older set would not help
+        break;
+      }
     }
   }
+}
+
+// Puts open Riot tabs on a blank page before the browser changes account, so no request of the old session is
+// still on its way when the new one is restored. reloadRiotTabs() brings them back on the new account.
+async function parkRiotTabs() {
+  const tabs = await chrome.tabs.query({ url: "*://*.riotgames.com/*" });
+  if (!tabs.length) return;
+  await Promise.all(tabs.map((t) => chrome.tabs.update(t.id, { url: "about:blank" }).catch(() => {})));
+  await new Promise((r) => setTimeout(r, 400));
 }
 
 // Progress text is also [messageKey, ...args]. It is cleared with "" when done.
@@ -213,6 +237,7 @@ const handlers = {
     await refreshCurrent(accounts);
     const target = accounts.find((a) => a.id === id);
     if (!target) return { msg: ["msgNotFound"] };
+    await parkRiotTabs();
     await probe(target); // switch + refresh details
     await saveAccounts(accounts);
     await reloadRiotTabs(page);
@@ -225,6 +250,7 @@ const handlers = {
     const accounts = await getAccounts();
     await refreshCurrent(accounts);
     const original = pack(await getRiotCookies());
+    await parkRiotTabs();
     try {
       for (let i = 0; i < accounts.length; i++) {
         progress(["progressScan", i + 1, accounts.length]);
@@ -233,7 +259,10 @@ const handlers = {
     } finally {
       // Back to the account that was signed in. Its check above may have renewed its session, so use the
       // saved copy when there is one: the cookies captured before the scan can be out of date by now.
-      const back = accounts.find((a) => a.sub && a.sub === subOf(original));
+      // Found by the sub cookie, or (when Riot set none) by the session cookie it had before the scan.
+      const ssid = ssidOf(original);
+      const back = accounts.find((a) => a.sub && a.sub === subOf(original))
+        || accounts.find((a) => [a.cookies, a.prev].some((set) => set && ssidOf(set) === ssid));
       await loadSession(back ? back.cookies : original);
       progress("");
     }
@@ -264,7 +293,7 @@ const handlers = {
     if (!linked) return startLink(base, to);
     // Signed in as the account that has the link, the Riot tab opens the account page, where guide.js unlinks.
     await setMove({ ...base, step: "unlinking", label: labelOf(linked) });
-    const r = await handlers.switch({ id: linked.id });
+    const r = await handlers.switch({ id: linked.id, page: UNLINK_START });
     if (r.msg[0] !== "msgSwitched") { await setMove(null); return r; }
     return {};
   },
@@ -302,7 +331,7 @@ const handlers = {
     const going = await getMove();
     if (going) {   // already under way: bring the guide back (in the link step it opens the link address again)
       if (going.step === "link") await setMove({ ...going, opened: false });
-      await reloadRiotTabs();
+      await reloadRiotTabs(going.step === "link" ? LINK_START : ACCOUNT_PAGE);
       return {};
     }
     const accounts = await getAccounts();
@@ -493,6 +522,11 @@ async function announce(acc, isNew = true) {
 //   { step: "unlinking" | "unlink" | "pick" | "link" | "done", from, to, label, fromLabel, claimed, opened, at }.
 // It lapses after MOVE_TTL.
 const LINK_PAGE = "https://account.riotgames.com/api/links/v1/redirects/xbox";
+// The account page SwapPass opens for a step carries a mark, so only that page acts on it: a Riot page that was open
+// from before the switch (and is about to be reloaded) must not send the unlink or open the link address.
+// A query, not a hash: a tab already on the account page would take a new hash without reloading.
+const UNLINK_START = ACCOUNT_PAGE + "?swappass=unlink";
+const LINK_START = ACCOUNT_PAGE + "?swappass=link";
 
 // Signs in to `to` and opens Riot's account page, where guide.js goes on to the Xbox link address.
 async function startLink(move, to) {
@@ -500,7 +534,7 @@ async function startLink(move, to) {
   const target = accounts.find((a) => a.id === to);
   if (!target) { await setMove(null); return { msg: ["msgNotFound"] }; }
   await setMove({ ...move, step: "link", to, label: labelOf(target), opened: false });
-  const r = await handlers.switch({ id: to });
+  const r = await handlers.switch({ id: to, page: LINK_START });
   if (r.msg[0] !== "msgSwitched") { await setMove({ ...move, step: "pick" }); return r; }
   return {};
 }

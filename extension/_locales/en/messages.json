@@ -182,6 +182,18 @@
   "guideRetry": {
     "message": "Try linking again"
   },
+  "heroMoveToOne": {
+    "message": "Move to $1"
+  },
+  "heroLinkToOne": {
+    "message": "Link Xbox to $1"
+  },
+  "rowMoveHere": {
+    "message": "Move Game Pass to this account"
+  },
+  "rowLinkHere": {
+    "message": "Link Xbox to this account"
+  },
   "heroSwitch": {
     "message": "Switch to it"
   },

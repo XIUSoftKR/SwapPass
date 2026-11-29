@@ -182,6 +182,18 @@
   "guideRetry": {
     "message": "Tentar vincular de novo"
   },
+  "heroMoveToOne": {
+    "message": "Mover para $1"
+  },
+  "heroLinkToOne": {
+    "message": "Vincular o Xbox a $1"
+  },
+  "rowMoveHere": {
+    "message": "Mover o Game Pass para esta conta"
+  },
+  "rowLinkHere": {
+    "message": "Vincular o Xbox a esta conta"
+  },
   "heroSwitch": {
     "message": "Alternar"
   },

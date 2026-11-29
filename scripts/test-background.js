@@ -11,6 +11,7 @@ const SOURCE = fs.readFileSync(path.join(__dirname, "..", "extension", "backgrou
 
 // One fake browser: a cookie jar, extension storage, and a Riot that knows which session belongs to whom.
 function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = true }) {
+  let lateWrite = null;   // a cookie that an old request writes back on the next account call (see setLateWrite)
   const jar = new Map();                       // "domain|name" -> cookie
   const local = {}, session = {};
   const listeners = { cookies: [], tabs: [], message: [] };
@@ -66,6 +67,7 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
   const fetch = async (url, opts = {}) => {
     const ssid = [...jar.values()].find((c) => c.name === "ssid");
     const who = ssid && sessions[ssid.value];
+    if (lateWrite) { const c = lateWrite; lateWrite = null; put(c, false); }   // the old request lands after the restore
     if (!who) return { ok: false, status: 401, json: async () => ({}), text: async () => "" };
     // The account page carries a csrf token; the unlink request must send it back.
     if (url === "https://account.riotgames.com/") return { ok: true, status: 200, text: async () => "<meta name='csrf-token' content='tok-1' />" };
@@ -105,7 +107,8 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
   // Signing out on Riot's site: the cookies go (background.js ignores removals), then the sign-in page loads.
   const signOut = () => { for (const [k, c] of jar) if (c.name === "ssid" || c.name === "sub") jar.delete(k); };
   const pageLoad = (url = "https://authenticate.riotgames.com/") => listeners.tabs.forEach((f) => f(1, { status: "complete" }, { url }));
-  return { local, session, badge, opened, injected, unlinks, send, signOut, pageLoad, settle, signIn, ssid, sessions };
+  const setLateWrite = (value) => { lateWrite = { ...[...jar.values()].find((c) => c.name === "ssid"), value }; };
+  return { local, session, badge, opened, injected, unlinks, send, signOut, pageLoad, setLateWrite, settle, signIn, ssid, sessions };
 }
 
 const A = { sub: "sub-a", username: "alpha", name: "Alpha", xbox: true, gamePass: "ACTIVE" };
@@ -243,6 +246,7 @@ const tests = {
     await br.send({ type: "moveTo", to: accB.id });
     assert.strictEqual(br.ssid(), "a-1", "signed in as the account that has the link");
     assert.strictEqual(br.local.move.step, "unlinking");
+    assert.ok(br.opened.includes("https://account.riotgames.com/?swappass=unlink"), "the page that unlinks is marked");
     // guide.js on Riot's page: claims the unlink once, sends Riot's request, then asks for a check
     assert.strictEqual((await br.send({ type: "moveClaim" })).go, true);
     assert.strictEqual((await br.send({ type: "moveClaim" })).go, false, "a second Riot tab does not send it again");
@@ -251,6 +255,7 @@ const tests = {
     assert.strictEqual(br.local.accounts.find((x) => x.sub === "sub-a").info.xbox, false, "the popup sees the unlink at once");
     assert.strictEqual(br.ssid(), "b-1", "then signed in as the account that gets the link");
     assert.strictEqual(br.local.move.step, "link");
+    assert.ok(br.opened.includes("https://account.riotgames.com/?swappass=link"), "the page that opens the link address is marked");
     // guide.js on the account page opens Riot's Xbox link address, once
     const open1 = await br.send({ type: "moveOpenLink" });
     assert.deepStrictEqual([open1.go, open1.url], [true, "https://account.riotgames.com/api/links/v1/redirects/xbox"]);
@@ -278,6 +283,22 @@ const tests = {
     await br.send({ type: "moveCheck" });
     assert.strictEqual(br.local.move.step, "link", "no second choice: it goes on to the account picked in the popup");
     assert.strictEqual(br.ssid(), "b-1");
+  },
+  async "a cookie written back by the old session during a switch is not saved under the new account"() {
+    const br = browser({ sessions: { "a-1": A } });
+    br.signIn("a-1");
+    await br.settle();
+    br.sessions["b-1"] = B;
+    await br.send({ type: "newLogin" });
+    br.signIn("b-1");
+    await br.settle();
+    const accA = br.local.accounts.find((x) => x.sub === "sub-a");
+    br.setLateWrite("b-1");   // a request the B page sent lands right after A's cookies are restored
+    await br.send({ type: "switch", id: accA.id });
+    const ssidOfSaved = (sub) => br.local.accounts.find((x) => x.sub === sub).cookies.find((c) => c.name === "ssid").value;
+    assert.strictEqual(ssidOfSaved("sub-a"), "a-1", "A keeps its own session");
+    assert.strictEqual(ssidOfSaved("sub-b"), "b-1");
+    assert.strictEqual(br.ssid(), "a-1", "and the browser ends on A");
   },
   async "with no account linked, moving starts at picking the account"() {
     const br = browser({ sessions: { "b-1": B } });

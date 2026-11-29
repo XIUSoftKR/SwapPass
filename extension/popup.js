@@ -143,6 +143,15 @@ function wirePicker(hero, accounts) {
   hero.querySelector("#pickCancel").onclick = () => { picking = false; renderHero(accounts, document.body.classList.contains("dense")); };
 }
 
+// The accounts the link can go to. With one of them, the card's button names it and starts the move at once.
+const targetsOf = (accounts, linked) => accounts.filter((a) => a !== linked && a.info?.ok !== false);
+function moveLabel(accounts, linked) {
+  if (moving) return t("heroMoveGoing");
+  const targets = targetsOf(accounts, linked);
+  if (targets.length === 1) return t(linked ? "heroMoveToOne" : "heroLinkToOne", labelOf(targets[0]));
+  return t(linked ? "heroMove" : "heroLinkXbox");
+}
+
 function renderHero(accounts, dense) {
   const hero = $("#hero");
   const linked = accounts.find((a) => a.info?.ok !== false && a.info?.xbox);
@@ -156,7 +165,7 @@ function renderHero(accounts, dense) {
     // No saved account: the mascot (next to an empty safe). Accounts but no link: a quiet notice.
     hero.className = accounts.length ? "hero empty" : "hero empty first";
     hero.innerHTML = accounts.length
-      ? `<b>${esc(t("heroNoneTitle"))}</b>${esc(t("heroNoneBody"))}<button class="btn2 go" id="heroMove"><span>${esc(t(moving ? "heroMoveGoing" : "heroLinkXbox"))}</span>${icon("arrow", 15)}</button>`
+      ? `<b>${esc(t("heroNoneTitle"))}</b>${esc(t("heroNoneBody"))}<button class="btn2 go" id="heroMove"><span>${esc(moveLabel(accounts, null))}</span>${icon("arrow", 15)}</button>`
       : `<img class="siwoo" src="art/siwoo-empty.webp" width="104" height="104" alt=""><b>${esc(t("heroEmptyTitle"))}</b>${esc(t(autoOn ? "heroEmptyBodyAuto" : "heroEmptyBody"))}`;
     const go = hero.querySelector("#heroMove");
     if (go) { go.disabled = busy; go.onclick = () => startMove(accounts); }
@@ -171,16 +180,16 @@ function renderHero(accounts, dense) {
       <div class="hero-k"><span class="dot" aria-hidden="true"></span>${esc(t("heroLinked"))}</div>
       <div class="hero-id" title="${esc(meta)}">${serverBadge(linked)}<div class="rid">${ridHtml(linked)}</div></div>
     </div>
-    <button class="btn2 fill" id="heroMove" title="${esc(t("heroHint"))}"><span>${esc(t(moving ? "heroMoveGoing" : "heroMove"))}</span>${icon("arrow", 14)}</button>
+    <button class="btn2 fill" id="heroMove" title="${esc(t("heroMoveNote"))}"><span>${esc(moveLabel(accounts, linked))}</span>${icon("arrow", 14)}</button>
     <a class="btn2 line" href="https://account.riotgames.com/" target="_blank" rel="noopener" title="${esc(t("heroManage"))}" aria-label="${esc(t("heroManage"))}">${icon("out", 15)}</a>` : `
     <div>
       <div class="hero-k"><span class="dot" aria-hidden="true"></span>${esc(t("heroLinked"))}</div>
       <div class="hero-id">${serverBadge(linked)}<div class="rid">${ridHtml(linked)}</div></div>
-      <div class="hero-meta">${esc(meta)}<span class="hint">${esc(t("heroHint"))}</span></div>
+      <div class="hero-meta">${esc(meta)}<span class="hint">${esc(t("heroMoveNote"))}</span></div>
     </div>
     <div class="hero-acts">
-      <button class="btn2 fill" id="heroMove"><span>${esc(t(moving ? "heroMoveGoing" : "heroMove"))}</span>${icon("arrow", 15)}</button>
-      <a class="btn2 line" href="https://account.riotgames.com/" target="_blank" rel="noopener"><span>${esc(t("heroManage"))}</span>${icon("out", 15)}</a>
+      <button class="btn2 fill" id="heroMove"><span>${esc(moveLabel(accounts, linked))}</span>${icon("arrow", 15)}</button>
+      <a class="btn2 line icon" href="https://account.riotgames.com/" target="_blank" rel="noopener" title="${esc(t("heroManage"))}" aria-label="${esc(t("heroManage"))}">${icon("out", 16)}</a>
     </div>`;
   const mv = hero.querySelector("#heroMove");
   mv.disabled = busy;
@@ -191,6 +200,8 @@ function renderHero(accounts, dense) {
 function startMove(accounts) {
   if (busy) return;
   if (moving) return go("moveStart");
+  const targets = targetsOf(accounts, accounts.find((a) => a.info?.ok !== false && a.info?.xbox));
+  if (targets.length === 1) return moveTo(targets[0].id);
   picking = true;
   renderHero(accounts, false);
 }
@@ -242,6 +253,11 @@ async function render() {
   if (document.activeElement !== $("#search")) ul.style.minHeight = "";
   if (!sorted.length) { ul.innerHTML = `<div class="none">${esc(t("listEmpty"))}</div>`; }
 
+  // With several accounts the link could go to, each of them gets its own "move here" button (one click).
+  const linkedNow = accounts.find((x) => x.info?.ok !== false && x.info?.xbox);
+  const targets = targetsOf(accounts, linkedNow);
+  const rowTarget = (a) => !moving && targets.length > 1 && targets.includes(a);
+
   for (const a of sorted) {
     const isNow = current && current.id === a.id;
     const li = document.createElement("li");
@@ -255,9 +271,13 @@ async function render() {
       <div class="info"><div class="rid">${ridHtml(a)}</div>${sublineHtml(a, isNow, note)}</div>
       ${gpChip(a)}
       <div class="acts">
+        ${rowTarget(a) ? `<button class="act mv" title="${esc(t(linkedNow ? "rowMoveHere" : "rowLinkHere"))}" aria-label="${esc(t(linkedNow ? "rowMoveHere" : "rowLinkHere"))}">${icon("arrow")}</button>` : ""}
         <button class="act ren" title="${esc(t("editMemo"))}" aria-label="${esc(t("editMemo"))}">${icon("pencil")}</button>
         <button class="act del" title="${esc(t("delete"))}" aria-label="${esc(t("delete"))}">${icon("trash")}</button>
       </div>`;
+
+    const mv = li.querySelector(".mv");
+    if (mv) mv.onclick = (e) => { e.stopPropagation(); if (!busy) moveTo(a.id); };
 
     li.onclick = (e) => { if (!busy && !e.target.closest(".acts") && !li.classList.contains("editing")) run("switch", { id: a.id }, "switching"); };
 
