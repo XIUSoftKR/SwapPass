@@ -21,16 +21,17 @@
 
 ## 為什麼需要它
 
-Xbox Game Pass 權益只能連結一個 Riot 帳號。如果您有多個帳號，每次轉移連結都要登出、登入已連結的帳號並解除連結、再次登出、登入另一個帳號再連結。SwapPass 省去了其中的登出和登入步驟。
+Xbox Game Pass 權益只能連結一個 Riot 帳號。如果您有多個帳號，每次轉移連結都要登出、登入已連結的帳號並解除連結、再次登出、登入另一個帳號再連結。SwapPass 會替您完成這些步驟。
 
 1. 顯示已儲存的帳號中目前連結了 Game Pass 的那一個。
-2. 點一下即可切換到該帳號，然後由您在 Riot 帳號頁面解除連結。
-3. 再點一下切換到要連結的帳號，在那裡進行連結。
+2. 選擇要接收 Game Pass 的帳號（點一下；上次轉出的帳號會直接顯示在卡片上）。
+3. SwapPass 解除舊帳號的連結，並以新帳號開啟 Riot 的 Xbox 連結頁面。如果 Microsoft 詢問，只需選擇一次 Microsoft 帳號。
 
-連結與解除連結由您本人在 [account.riotgames.com](https://account.riotgames.com/) 完成。SwapPass 不會自行變更連結。
+只有在您點擊「轉移連結」時，SwapPass 才會變更連結，它從 [account.riotgames.com](https://account.riotgames.com/) 頁面傳送與 Riot 按鈕相同的請求。
 
 ## 功能
 
+- **一鍵轉移 Game Pass 連結**：解除舊帳號的連結並連結到新帳號；只有 Microsoft 詢問時才需選擇 Microsoft 帳號。
 - **尋找已連結的帳號**：檢查所有已儲存的帳號，把連結了 Game Pass 的帳號顯示在最上方。
 - **一鍵切換**：不必登出，也不必重新登入。已開啟的 Riot 分頁會以新帳號重新載入。
 - **登入時自動儲存**：登入 Riot 後帳號會被儲存，並在您正在檢視的頁面上顯示通知。可以關閉。

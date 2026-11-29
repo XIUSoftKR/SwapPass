@@ -21,16 +21,17 @@ Trouve le compte auquel votre Game Pass est associé et passe d’un compte Riot
 
 ## Pourquoi
 
-Les avantages du Xbox Game Pass ne peuvent être associés qu’à un seul compte Riot. Si vous jouez sur plusieurs comptes, déplacer l’association oblige à se déconnecter, se connecter au compte associé, le dissocier, se déconnecter de nouveau, se connecter à l’autre compte et l’associer. SwapPass supprime les déconnexions et reconnexions.
+Les avantages du Xbox Game Pass ne peuvent être associés qu’à un seul compte Riot. Si vous jouez sur plusieurs comptes, déplacer l’association oblige à se déconnecter, se connecter au compte associé, le dissocier, se déconnecter de nouveau, se connecter à l’autre compte et l’associer. SwapPass le fait pour vous.
 
 1. Il indique lequel de vos comptes enregistrés est actuellement associé au Game Pass.
-2. Un clic vous place sur ce compte, où vous le dissociez vous-même sur la page de compte de Riot.
-3. Un autre clic vous place sur le compte qui doit le recevoir, où vous l’associez.
+2. Vous choisissez le compte qui doit le recevoir (un clic ; le compte d’où vous l’avez déplacé la dernière fois est proposé dans la carte).
+3. SwapPass délie l’ancien compte et ouvre la page de liaison Xbox de Riot avec le nouveau. Si Microsoft le demande, vous choisissez une fois votre compte Microsoft.
 
-L’association et la dissociation sont faites par vous sur [account.riotgames.com](https://account.riotgames.com/). SwapPass ne modifie jamais l’association de lui-même.
+SwapPass ne modifie l’association que lorsque vous choisissez « Déplacer le lien », en envoyant depuis [account.riotgames.com](https://account.riotgames.com/) les mêmes requêtes que les boutons de Riot.
 
 ## Fonctionnalités
 
+- **Déplace l’association Game Pass en un clic.** Délie l’ancien compte et lie le nouveau ; vous ne choisissez votre compte Microsoft que si Microsoft le demande.
 - **Trouve le compte associé.** Vérifie tous les comptes enregistrés et affiche en haut celui qui a le Game Pass.
 - **Changement en un clic.** Ni déconnexion ni reconnexion. Les onglets Riot ouverts se rechargent avec le nouveau compte.
 - **Enregistre les comptes à la connexion.** Un nouveau compte est enregistré automatiquement et une notification sur la page vous le dit. Désactivable.

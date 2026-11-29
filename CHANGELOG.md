@@ -2,6 +2,26 @@
 
 All notable changes to SwapPass are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.2] - 2026-11-30
+
+### Added
+
+- Move the Game Pass link in one click. SwapPass unlinks the old account and opens Riot's Xbox link page as the new
+  one, from Riot's account page; Microsoft may ask you to pick your account once. The card offers the account the
+  link last came from; "Other account" (or "Move the link") turns the account list into a picker with a "Move here"
+  button on each account.
+- The popup updates at once when the saved accounts change (a link moved, an account saved).
+
+### Fixed
+
+- A switch could save the previous account's cookies under the new account when a Riot page still had a request on
+  its way, which broke that account's saved sign-in. Riot tabs are now parked during a switch, and cookies are saved
+  only once Riot confirms whose they are.
+- Without Riot's sub cookie, switching away did not save the current account's renewed session, so it ended later.
+- The signed-in account is recognized without the sub cookie (the header said "signed in to an unsaved account").
+- "Delete?" no longer disappears before the second click.
+- With one saved account the list card no longer leaves an empty space.
+
 ## [1.0.1] - 2026-11-29
 
 ### Added
@@ -12,7 +32,6 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ### Fixed
 
-- With one saved account the list card no longer leaves an empty space under the row: it is as tall as its rows.
 
 ## [1.0.0] - 2026-11-28
 
@@ -54,5 +73,6 @@ First public release.
 - Ticking "Stay signed in" turns the hint into a short "done" confirmation with a check animation, then it goes away.
 - After an automatic save the popup no longer opens by itself: the page shows the notice and the toolbar icon a badge.
 
+[1.0.2]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.2
 [1.0.1]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.1
 [1.0.0]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.0

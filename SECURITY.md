@@ -25,6 +25,10 @@ Only the latest release published on the Chrome Web Store and in this repository
 - The extension has host access to `*.riotgames.com` only and makes no request to any other origin.
 - The content script on Riot's sign-in page (`extension/hint.js`) only locates the "Stay signed in" checkbox and draws a
   bubble next to it. It does not read form fields, does not change the page's own elements and sends nothing.
+- `extension/guide.js` runs on `account.riotgames.com` only while the user moves the Game Pass link. It sends the request
+  Riot's own (-) button sends (`DELETE /api/links/v1/federated-identities/xbox`, with the csrf token the page carries)
+  and opens Riot's Xbox link page, as Riot's "connect" button does. It does not read form fields and sends nothing
+  anywhere else.
 - `extension/notice.js` only draws SwapPass's own notice bubble from a value in `chrome.storage.local`. It does not
   read the page. It runs on Riot pages, and through `activeTab` on the tab where the user opened the popup; the
   extension has no standing access to other sites.

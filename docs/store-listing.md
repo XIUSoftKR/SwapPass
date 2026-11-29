@@ -282,7 +282,7 @@ Inserts the extension's own bundled notice.js into that tab to draw the notice. 
 **Host permission (*.riotgames.com)**
 
 ```
-Needed to read and restore cookies for riotgames.com, to request the signed-in user's own account details (Riot ID, linked Xbox status) from account.riotgames.com, and to show a hint next to the "Stay signed in" checkbox on the Riot sign-in page and SwapPass's own result notices (for example "account saved") on Riot pages (the content scripts only draw these bubbles and do not read form input or page content). The host permission covers no other site.
+Needed to read and restore cookies for riotgames.com, to request the signed-in user's own account details (Riot ID, linked Xbox status) from account.riotgames.com, and to show a hint next to the "Stay signed in" checkbox on the Riot sign-in page and SwapPass's own result notices (for example "account saved") on Riot pages (the content scripts only draw these bubbles and do not read form input or page content). When the user chooses "Move the link", a content script on account.riotgames.com sends the same unlink request as Riot's own button on that page and opens Riot's Xbox link page. The host permission covers no other site.
 ```
 
 **Remote code**: No, the extension does not use remote code.

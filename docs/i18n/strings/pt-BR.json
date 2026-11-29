@@ -9,15 +9,19 @@
  "hero_alt": "A janela do SwapPass: no topo a conta vinculada ao Game Pass e, abaixo, a lista de contas Riot salvas",
  "note": "O SwapPass é uma ferramenta não oficial. Não é afiliado à Riot Games nem à Microsoft, nem é endossado ou patrocinado por elas.",
  "why_h": "Por quê",
- "why_p": "Os benefícios do Xbox Game Pass só podem ser vinculados a uma conta Riot. Se você joga em várias contas, mover o vínculo significa sair, entrar na conta vinculada, desvincular, sair de novo, entrar na outra conta e vincular. O SwapPass elimina as etapas de sair e entrar.",
+ "why_p": "Os benefícios do Xbox Game Pass só podem ser vinculados a uma conta Riot. Se você joga em várias contas, mover o vínculo significa sair, entrar na conta vinculada, desvincular, sair de novo, entrar na outra conta e vincular. O SwapPass faz isso por você.",
  "steps": [
   "Mostra qual das suas contas salvas está com o Game Pass vinculado agora.",
-  "Um clique coloca você nessa conta, onde você mesmo desvincula na página de conta da Riot.",
-  "Outro clique coloca você na conta que deve recebê-lo, onde você vincula."
+  "Você escolhe a conta que deve recebê-lo (um clique; a conta de onde você o moveu por último aparece no cartão).",
+  "O SwapPass desvincula a conta antiga e abre a página de vinculação do Xbox da Riot com a nova. Se a Microsoft pedir, você escolhe sua conta Microsoft uma vez."
  ],
- "why_end": "Vincular e desvincular é feito por você em [account.riotgames.com](https://account.riotgames.com/). O SwapPass nunca altera o vínculo por conta própria.",
+ "why_end": "O SwapPass só altera o vínculo quando você escolhe “Mover o vínculo”, enviando a partir de [account.riotgames.com](https://account.riotgames.com/) as mesmas solicitações que os botões da Riot.",
  "feat_h": "Recursos",
  "feats": [
+  [
+   "Move o vínculo do Game Pass com um clique",
+   "Desvincula a conta antiga e vincula a nova; você só escolhe a conta Microsoft se a Microsoft pedir."
+  ],
   [
    "Encontra a conta vinculada",
    "Verifica todas as contas salvas e mostra no topo a que tem o Game Pass."

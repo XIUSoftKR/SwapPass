@@ -29,18 +29,20 @@ Find the account your Game Pass is linked to, and switch between Riot accounts w
 
 Xbox Game Pass benefits can be linked to only one Riot account. If you play on several accounts, moving the link
 means signing out, signing in to the account that holds the link, unlinking, signing out again, signing in to the
-other account and linking. SwapPass removes the sign-out and sign-in steps:
+other account and linking. SwapPass does all of that for you:
 
 1. It shows which of your saved accounts currently has Game Pass linked.
-2. One click puts you on that account, where you unlink on Riot's own account page.
-3. One more click puts you on the account that should get it, where you link.
+2. You pick the account that should get it (one click; the card offers the account you last moved it from).
+3. SwapPass unlinks Xbox from the old account and opens Riot's Xbox link page as the new one. If Microsoft asks,
+   you pick your Microsoft account once.
 
-The linking and unlinking themselves are done by you on [account.riotgames.com](https://account.riotgames.com/).
-SwapPass never changes the link on its own.
+SwapPass changes the link only when you choose "Move the link". It sends the same requests as Riot's own buttons on
+[account.riotgames.com](https://account.riotgames.com/), from that page.
 
 ## Features
 
 - **Finds the linked account.** Checks every saved account and shows the one with Game Pass at the top.
+- **Moves the Game Pass link in one click.** Unlinks the old account and links the new one; you only confirm your Microsoft account if Microsoft asks.
 - **One-click switching.** No sign-out, no sign-in. Open Riot tabs reload on the new account.
 - **Saves accounts when you sign in.** A new account is saved automatically and a notice on the page tells you. This can be turned off.
 - **Helps you get a sign-in that lasts.** Riot keeps you signed in only if "Stay signed in" is ticked. SwapPass points at the checkbox on Riot's page and marks accounts that were saved from a temporary sign-in.
@@ -78,6 +80,7 @@ SwapPass is a Manifest V3 extension with no server and no dependencies.
 | Service worker | [`extension/background.js`](extension/background.js) | Saves and restores `riotgames.com` cookies, reads account details, runs "check all", saves on sign-in |
 | Popup | [`extension/popup.html`](extension/popup.html), [`popup.js`](extension/popup.js) | The account list and its actions |
 | Sign-in hint | [`extension/hint.js`](extension/hint.js) | Content script on Riot's sign-in page: a bubble next to "Stay signed in" |
+| Move guide | [`extension/guide.js`](extension/guide.js) | Content script on Riot's account page: sends Riot's unlink request and opens Riot's Xbox link page when you move the link, and shows each step |
 | Notices | [`extension/notice.js`](extension/notice.js) | Shows what SwapPass just did (saved, switched, checked) as a bubble at the top of the page you are on |
 | Text | [`scripts/build-locales.py`](scripts/build-locales.py) | One table for all nine languages, generates `extension/_locales/` |
 

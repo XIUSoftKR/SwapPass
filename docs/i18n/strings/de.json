@@ -9,15 +9,19 @@
  "hero_alt": "Das SwapPass-Popup: oben das mit Game Pass verknüpfte Konto, darunter die Liste der gespeicherten Riot-Konten",
  "note": "SwapPass ist ein inoffizielles Tool. Es steht in keiner Verbindung zu Riot Games oder Microsoft und wird von ihnen weder unterstützt noch gesponsert.",
  "why_h": "Warum",
- "why_p": "Die Vorteile von Xbox Game Pass lassen sich nur mit einem Riot-Konto verknüpfen. Wer mehrere Konten nutzt, muss für jeden Umzug abmelden, sich beim verknüpften Konto anmelden, die Verknüpfung lösen, wieder abmelden, sich beim anderen Konto anmelden und verknüpfen. SwapPass nimmt dir das Ab- und Anmelden ab.",
+ "why_p": "Die Vorteile von Xbox Game Pass lassen sich nur mit einem Riot-Konto verknüpfen. Wer mehrere Konten nutzt, muss für jeden Umzug abmelden, sich beim verknüpften Konto anmelden, die Verknüpfung lösen, wieder abmelden, sich beim anderen Konto anmelden und verknüpfen. SwapPass erledigt das für dich.",
  "steps": [
   "Es zeigt, welches deiner gespeicherten Konten gerade mit Game Pass verknüpft ist.",
-  "Ein Klick bringt dich auf dieses Konto, wo du die Verknüpfung auf der Kontoseite von Riot selbst löst.",
-  "Ein weiterer Klick bringt dich auf das Konto, das sie bekommen soll, und dort verknüpfst du."
+  "Du wählst das Konto, das Game Pass bekommen soll (ein Klick; das Konto, von dem du zuletzt umgezogen bist, steht direkt in der Karte).",
+  "SwapPass löst die Verknüpfung beim alten Konto und öffnet Riots Xbox-Verknüpfungsseite als neues Konto. Fragt Microsoft, wählst du einmal dein Microsoft-Konto."
  ],
- "why_end": "Das Verknüpfen und Lösen erledigst du selbst auf [account.riotgames.com](https://account.riotgames.com/). SwapPass ändert die Verknüpfung nie von sich aus.",
+ "why_end": "SwapPass ändert die Verknüpfung nur, wenn du „Verknüpfung verschieben“ wählst, und sendet dabei von [account.riotgames.com](https://account.riotgames.com/) aus dieselben Anfragen wie Riots eigene Schaltflächen.",
  "feat_h": "Funktionen",
  "feats": [
+  [
+   "Verschiebt die Game-Pass-Verknüpfung mit einem Klick",
+   "Löst das alte Konto und verknüpft das neue; nur wenn Microsoft fragt, wählst du dein Microsoft-Konto."
+  ],
   [
    "Findet das verknüpfte Konto",
    "Prüft alle gespeicherten Konten und zeigt das Konto mit Game Pass ganz oben."

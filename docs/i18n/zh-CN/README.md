@@ -21,16 +21,17 @@
 
 ## 为什么需要它
 
-Xbox Game Pass 权益只能关联一个 Riot 账号。如果您有多个账号，每次转移关联都要退出登录、登录已关联的账号并解除关联、再次退出、登录另一个账号再关联。SwapPass 省去了其中的退出和登录步骤。
+Xbox Game Pass 权益只能关联一个 Riot 账号。如果您有多个账号，每次转移关联都要退出登录、登录已关联的账号并解除关联、再次退出、登录另一个账号再关联。SwapPass 会替您完成这些步骤。
 
 1. 显示已保存的账号中当前关联了 Game Pass 的那一个。
-2. 点击一次即可切换到该账号，然后由您在 Riot 账号页面解除关联。
-3. 再点击一次切换到要关联的账号，在那里进行关联。
+2. 选择要接收 Game Pass 的账号（点击一次；上次转出的账号会直接显示在卡片上）。
+3. SwapPass 解除旧账号的关联，并以新账号打开 Riot 的 Xbox 关联页面。如果 Microsoft 询问，只需选择一次 Microsoft 账号。
 
-关联和解除关联由您本人在 [account.riotgames.com](https://account.riotgames.com/) 完成。SwapPass 不会自行更改关联。
+只有在您点击“转移关联”时，SwapPass 才会更改关联，它从 [account.riotgames.com](https://account.riotgames.com/) 页面发送与 Riot 按钮相同的请求。
 
 ## 功能
 
+- **一键转移 Game Pass 关联**：解除旧账号的关联并关联到新账号；只有 Microsoft 询问时才需选择 Microsoft 账号。
 - **查找已关联的账号**：检查所有已保存的账号，把关联了 Game Pass 的账号显示在最上方。
 - **一键切换**：无需退出，也无需重新登录。已打开的 Riot 标签页会以新账号重新加载。
 - **登录时自动保存**：登录 Riot 后账号会被保存，并在您正在查看的页面上显示通知。可以关闭。

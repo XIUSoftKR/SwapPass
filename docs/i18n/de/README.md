@@ -21,16 +21,17 @@ Findet das Konto, mit dem dein Game Pass verknüpft ist, und wechselt ohne Abmel
 
 ## Warum
 
-Die Vorteile von Xbox Game Pass lassen sich nur mit einem Riot-Konto verknüpfen. Wer mehrere Konten nutzt, muss für jeden Umzug abmelden, sich beim verknüpften Konto anmelden, die Verknüpfung lösen, wieder abmelden, sich beim anderen Konto anmelden und verknüpfen. SwapPass nimmt dir das Ab- und Anmelden ab.
+Die Vorteile von Xbox Game Pass lassen sich nur mit einem Riot-Konto verknüpfen. Wer mehrere Konten nutzt, muss für jeden Umzug abmelden, sich beim verknüpften Konto anmelden, die Verknüpfung lösen, wieder abmelden, sich beim anderen Konto anmelden und verknüpfen. SwapPass erledigt das für dich.
 
 1. Es zeigt, welches deiner gespeicherten Konten gerade mit Game Pass verknüpft ist.
-2. Ein Klick bringt dich auf dieses Konto, wo du die Verknüpfung auf der Kontoseite von Riot selbst löst.
-3. Ein weiterer Klick bringt dich auf das Konto, das sie bekommen soll, und dort verknüpfst du.
+2. Du wählst das Konto, das Game Pass bekommen soll (ein Klick; das Konto, von dem du zuletzt umgezogen bist, steht direkt in der Karte).
+3. SwapPass löst die Verknüpfung beim alten Konto und öffnet Riots Xbox-Verknüpfungsseite als neues Konto. Fragt Microsoft, wählst du einmal dein Microsoft-Konto.
 
-Das Verknüpfen und Lösen erledigst du selbst auf [account.riotgames.com](https://account.riotgames.com/). SwapPass ändert die Verknüpfung nie von sich aus.
+SwapPass ändert die Verknüpfung nur, wenn du „Verknüpfung verschieben“ wählst, und sendet dabei von [account.riotgames.com](https://account.riotgames.com/) aus dieselben Anfragen wie Riots eigene Schaltflächen.
 
 ## Funktionen
 
+- **Verschiebt die Game-Pass-Verknüpfung mit einem Klick.** Löst das alte Konto und verknüpft das neue; nur wenn Microsoft fragt, wählst du dein Microsoft-Konto.
 - **Findet das verknüpfte Konto.** Prüft alle gespeicherten Konten und zeigt das Konto mit Game Pass ganz oben.
 - **Wechsel mit einem Klick.** Kein Abmelden, kein Anmelden. Offene Riot-Tabs werden mit dem neuen Konto neu geladen.
 - **Speichert Konten bei der Anmeldung.** Ein neues Konto wird automatisch gespeichert, und ein Hinweis auf der Seite sagt es dir. Lässt sich abschalten.

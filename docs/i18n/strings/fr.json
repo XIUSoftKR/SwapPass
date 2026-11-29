@@ -9,15 +9,19 @@
  "hero_alt": "La fenêtre de SwapPass : en haut le compte associé au Game Pass, puis la liste des comptes Riot enregistrés",
  "note": "SwapPass est un outil non officiel. Il n’est ni affilié à Riot Games ou Microsoft, ni approuvé ou sponsorisé par eux.",
  "why_h": "Pourquoi",
- "why_p": "Les avantages du Xbox Game Pass ne peuvent être associés qu’à un seul compte Riot. Si vous jouez sur plusieurs comptes, déplacer l’association oblige à se déconnecter, se connecter au compte associé, le dissocier, se déconnecter de nouveau, se connecter à l’autre compte et l’associer. SwapPass supprime les déconnexions et reconnexions.",
+ "why_p": "Les avantages du Xbox Game Pass ne peuvent être associés qu’à un seul compte Riot. Si vous jouez sur plusieurs comptes, déplacer l’association oblige à se déconnecter, se connecter au compte associé, le dissocier, se déconnecter de nouveau, se connecter à l’autre compte et l’associer. SwapPass le fait pour vous.",
  "steps": [
   "Il indique lequel de vos comptes enregistrés est actuellement associé au Game Pass.",
-  "Un clic vous place sur ce compte, où vous le dissociez vous-même sur la page de compte de Riot.",
-  "Un autre clic vous place sur le compte qui doit le recevoir, où vous l’associez."
+  "Vous choisissez le compte qui doit le recevoir (un clic ; le compte d’où vous l’avez déplacé la dernière fois est proposé dans la carte).",
+  "SwapPass délie l’ancien compte et ouvre la page de liaison Xbox de Riot avec le nouveau. Si Microsoft le demande, vous choisissez une fois votre compte Microsoft."
  ],
- "why_end": "L’association et la dissociation sont faites par vous sur [account.riotgames.com](https://account.riotgames.com/). SwapPass ne modifie jamais l’association de lui-même.",
+ "why_end": "SwapPass ne modifie l’association que lorsque vous choisissez « Déplacer le lien », en envoyant depuis [account.riotgames.com](https://account.riotgames.com/) les mêmes requêtes que les boutons de Riot.",
  "feat_h": "Fonctionnalités",
  "feats": [
+  [
+   "Déplace l’association Game Pass en un clic",
+   "Délie l’ancien compte et lie le nouveau ; vous ne choisissez votre compte Microsoft que si Microsoft le demande."
+  ],
   [
    "Trouve le compte associé",
    "Vérifie tous les comptes enregistrés et affiche en haut celui qui a le Game Pass."

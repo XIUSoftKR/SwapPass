@@ -21,16 +21,17 @@ Encuentra la cuenta a la que está vinculado tu Game Pass y cambia entre cuentas
 
 ## Por qué
 
-Las ventajas de Xbox Game Pass solo se pueden vincular a una cuenta de Riot. Si juegas con varias cuentas, mover la vinculación implica cerrar sesión, entrar en la cuenta vinculada, desvincularla, cerrar sesión otra vez, entrar en la otra cuenta y vincularla. SwapPass elimina los cierres e inicios de sesión.
+Las ventajas de Xbox Game Pass solo se pueden vincular a una cuenta de Riot. Si juegas con varias cuentas, mover la vinculación implica cerrar sesión, entrar en la cuenta vinculada, desvincularla, cerrar sesión otra vez, entrar en la otra cuenta y vincularla. SwapPass lo hace por ti.
 
 1. Muestra cuál de tus cuentas guardadas tiene Game Pass vinculado ahora.
-2. Un clic te pone en esa cuenta, donde tú mismo la desvinculas en la página de cuenta de Riot.
-3. Otro clic te pone en la cuenta que debe recibirlo, donde la vinculas.
+2. Eliges la cuenta que debe recibirlo (un clic; la cuenta desde la que lo moviste la última vez aparece en la tarjeta).
+3. SwapPass desvincula la cuenta anterior y abre la página de vinculación de Xbox de Riot con la nueva. Si Microsoft lo pide, eliges tu cuenta de Microsoft una vez.
 
-La vinculación y la desvinculación las haces tú en [account.riotgames.com](https://account.riotgames.com/). SwapPass nunca cambia la vinculación por su cuenta.
+SwapPass solo cambia la vinculación cuando eliges «Mover el vínculo», y envía desde [account.riotgames.com](https://account.riotgames.com/) las mismas solicitudes que los botones de Riot.
 
 ## Funciones
 
+- **Mueve la vinculación de Game Pass con un clic.** Desvincula la cuenta anterior y vincula la nueva; solo eliges tu cuenta de Microsoft si Microsoft lo pide.
 - **Encuentra la cuenta vinculada.** Comprueba todas las cuentas guardadas y muestra arriba la que tiene Game Pass.
 - **Cambio con un clic.** Sin cerrar ni iniciar sesión. Las pestañas de Riot abiertas se recargan con la nueva cuenta.
 - **Guarda las cuentas al iniciar sesión.** Una cuenta nueva se guarda automáticamente y un aviso en la página te lo dice. Se puede desactivar.

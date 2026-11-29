@@ -21,16 +21,17 @@ Encontra a conta à qual o seu Game Pass está vinculado e alterna entre contas 
 
 ## Por quê
 
-Os benefícios do Xbox Game Pass só podem ser vinculados a uma conta Riot. Se você joga em várias contas, mover o vínculo significa sair, entrar na conta vinculada, desvincular, sair de novo, entrar na outra conta e vincular. O SwapPass elimina as etapas de sair e entrar.
+Os benefícios do Xbox Game Pass só podem ser vinculados a uma conta Riot. Se você joga em várias contas, mover o vínculo significa sair, entrar na conta vinculada, desvincular, sair de novo, entrar na outra conta e vincular. O SwapPass faz isso por você.
 
 1. Mostra qual das suas contas salvas está com o Game Pass vinculado agora.
-2. Um clique coloca você nessa conta, onde você mesmo desvincula na página de conta da Riot.
-3. Outro clique coloca você na conta que deve recebê-lo, onde você vincula.
+2. Você escolhe a conta que deve recebê-lo (um clique; a conta de onde você o moveu por último aparece no cartão).
+3. O SwapPass desvincula a conta antiga e abre a página de vinculação do Xbox da Riot com a nova. Se a Microsoft pedir, você escolhe sua conta Microsoft uma vez.
 
-Vincular e desvincular é feito por você em [account.riotgames.com](https://account.riotgames.com/). O SwapPass nunca altera o vínculo por conta própria.
+O SwapPass só altera o vínculo quando você escolhe “Mover o vínculo”, enviando a partir de [account.riotgames.com](https://account.riotgames.com/) as mesmas solicitações que os botões da Riot.
 
 ## Recursos
 
+- **Move o vínculo do Game Pass com um clique.** Desvincula a conta antiga e vincula a nova; você só escolhe a conta Microsoft se a Microsoft pedir.
 - **Encontra a conta vinculada.** Verifica todas as contas salvas e mostra no topo a que tem o Game Pass.
 - **Troca com um clique.** Sem sair e sem entrar de novo. As abas da Riot abertas recarregam com a nova conta.
 - **Salva contas ao entrar.** Uma conta nova é salva automaticamente e um aviso na página informa você. Pode ser desativado.
