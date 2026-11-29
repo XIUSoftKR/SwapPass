@@ -49,7 +49,7 @@
  ],
  "inst_h": "安裝",
  "store_h": "Chrome 線上應用程式商店",
- "store_p": "商店資訊正在審查中。發布後會在這裡加上連結。",
+ "store_p": "從 [Chrome 線上應用程式商店安裝](https://chromewebstore.google.com/detail/swappass/nibdfclfibiolnjfdidmpceeconhhoof)。更新會自動推送。",
  "src_h": "從原始碼安裝",
  "src": [
   "從[最新發行版本](https://github.com/XIUSoftKR/SwapPass/releases/latest)下載 `SwapPass-<版本>.zip` 並解壓縮，或複製本存放區。",

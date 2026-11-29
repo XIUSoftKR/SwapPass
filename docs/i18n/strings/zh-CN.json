@@ -49,7 +49,7 @@
  ],
  "inst_h": "安装",
  "store_h": "Chrome 应用商店",
- "store_p": "商品详情正在审核中。发布后会在这里添加链接。",
+ "store_p": "从 [Chrome 应用商店安装](https://chromewebstore.google.com/detail/swappass/nibdfclfibiolnjfdidmpceeconhhoof)。更新会自动推送。",
  "src_h": "从源代码安装",
  "src": [
   "从[最新发布版本](https://github.com/XIUSoftKR/SwapPass/releases/latest)下载 `SwapPass-<版本>.zip` 并解压，或克隆本仓库。",

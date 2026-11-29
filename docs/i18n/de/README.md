@@ -43,7 +43,7 @@ Das Verknüpfen und Lösen erledigst du selbst auf [account.riotgames.com](https
 
 ### Chrome Web Store
 
-Der Eintrag wird gerade geprüft. Sobald er veröffentlicht ist, steht hier der Link.
+[Im Chrome Web Store installieren](https://chromewebstore.google.com/detail/swappass/nibdfclfibiolnjfdidmpceeconhhoof). Updates kommen automatisch.
 
 ### Aus dem Quellcode
 

@@ -43,7 +43,7 @@ L’association et la dissociation sont faites par vous sur [account.riotgames.c
 
 ### Chrome Web Store
 
-La fiche est en cours d’examen. Le lien sera ajouté ici après publication.
+[Installer depuis le Chrome Web Store](https://chromewebstore.google.com/detail/swappass/nibdfclfibiolnjfdidmpceeconhhoof). Les mises à jour arrivent automatiquement.
 
 ### Depuis les sources
 

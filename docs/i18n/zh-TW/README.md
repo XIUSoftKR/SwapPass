@@ -43,7 +43,7 @@ Xbox Game Pass 權益只能連結一個 Riot 帳號。如果您有多個帳號�
 
 ### Chrome 線上應用程式商店
 
-商店資訊正在審查中。發布後會在這裡加上連結。
+從 [Chrome 線上應用程式商店安裝](https://chromewebstore.google.com/detail/swappass/nibdfclfibiolnjfdidmpceeconhhoof)。更新會自動推送。
 
 ### 從原始碼安裝
 

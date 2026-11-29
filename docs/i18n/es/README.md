@@ -43,7 +43,7 @@ La vinculación y la desvinculación las haces tú en [account.riotgames.com](ht
 
 ### Chrome Web Store
 
-La ficha está en revisión. El enlace se añadirá aquí cuando se publique.
+[Instálala desde Chrome Web Store](https://chromewebstore.google.com/detail/swappass/nibdfclfibiolnjfdidmpceeconhhoof). Las actualizaciones llegan solas.
 
 ### Desde el código fuente
 

@@ -49,7 +49,7 @@
  ],
  "inst_h": "Instalação",
  "store_h": "Chrome Web Store",
- "store_p": "A página está em análise. O link será adicionado aqui quando for publicada.",
+ "store_p": "[Instale pela Chrome Web Store](https://chromewebstore.google.com/detail/swappass/nibdfclfibiolnjfdidmpceeconhhoof). As atualizações chegam automaticamente.",
  "src_h": "A partir do código-fonte",
  "src": [
   "Baixe `SwapPass-<versão>.zip` da [versão mais recente](https://github.com/XIUSoftKR/SwapPass/releases/latest) e descompacte, ou clone este repositório.",

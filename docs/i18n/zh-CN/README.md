@@ -43,7 +43,7 @@ Xbox Game Pass 权益只能关联一个 Riot 账号。如果您有多个账号�
 
 ### Chrome 应用商店
 
-商品详情正在审核中。发布后会在这里添加链接。
+从 [Chrome 应用商店安装](https://chromewebstore.google.com/detail/swappass/nibdfclfibiolnjfdidmpceeconhhoof)。更新会自动推送。
 
 ### 从源代码安装
 

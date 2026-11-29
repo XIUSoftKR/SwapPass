@@ -12,7 +12,7 @@ Find the account your Game Pass is linked to, and switch between Riot accounts w
 [![License: MIT](https://img.shields.io/badge/license-MIT-1f46a1.svg)](LICENSE)
 ![Manifest V3](https://img.shields.io/badge/manifest-v3-1f46a1.svg)
 ![Languages: 9](https://img.shields.io/badge/languages-9-ffd36b.svg)
-![Chrome Web Store: in review](https://img.shields.io/badge/chrome%20web%20store-in%20review-lightgrey.svg)
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/nibdfclfibiolnjfdidmpceeconhhoof?label=chrome%20web%20store&color=1f46a1)](https://chromewebstore.google.com/detail/swappass/nibdfclfibiolnjfdidmpceeconhhoof)
 
 **English** · [한국어](docs/i18n/ko/README.md) · [日本語](docs/i18n/ja/README.md) · [简体中文](docs/i18n/zh-CN/README.md) · [繁體中文](docs/i18n/zh-TW/README.md) · [Deutsch](docs/i18n/de/README.md) · [Français](docs/i18n/fr/README.md) · [Español](docs/i18n/es/README.md) · [Português (Brasil)](docs/i18n/pt-BR/README.md)
 
@@ -59,7 +59,7 @@ SwapPass never changes the link on its own.
 
 ### Chrome Web Store
 
-The listing is in review. This section will link to it once it is published.
+[Install SwapPass from the Chrome Web Store](https://chromewebstore.google.com/detail/swappass/nibdfclfibiolnjfdidmpceeconhhoof). Updates arrive automatically.
 
 ### From source
 

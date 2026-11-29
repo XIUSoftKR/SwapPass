@@ -43,7 +43,7 @@ Xbox Game Pass の特典は Riot アカウント 1 つにしか連携できま�
 
 ### Chrome ウェブストア
 
-掲載情報は審査中です。公開されたらここにリンクを載せます。
+[Chrome ウェブストアからインストール](https://chromewebstore.google.com/detail/swappass/nibdfclfibiolnjfdidmpceeconhhoof)できます。更新は自動で届きます。
 
 ### ソースからインストール
 

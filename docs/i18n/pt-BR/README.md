@@ -43,7 +43,7 @@ Vincular e desvincular é feito por você em [account.riotgames.com](https://acc
 
 ### Chrome Web Store
 
-A página está em análise. O link será adicionado aqui quando for publicada.
+[Instale pela Chrome Web Store](https://chromewebstore.google.com/detail/swappass/nibdfclfibiolnjfdidmpceeconhhoof). As atualizações chegam automaticamente.
 
 ### A partir do código-fonte
 

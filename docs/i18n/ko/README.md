@@ -43,7 +43,7 @@ Xbox Game Pass 혜택은 Riot 계정 하나에만 연결할 수 있습니다. �
 
 ### Chrome 웹 스토어
 
-등록정보가 심사 중입니다. 게시되면 이 자리에 링크를 넣습니다.
+[Chrome 웹 스토어에서 설치](https://chromewebstore.google.com/detail/swappass/nibdfclfibiolnjfdidmpceeconhhoof)합니다. 업데이트는 자동으로 받습니다.
 
 ### 소스에서 설치
 
