@@ -114,7 +114,73 @@
     "message": "Game Pass est lié ici"
   },
   "heroHint": {
-    "message": "Pour le déplacer, passez sur ce compte puis déliez-le chez Riot"
+    "message": "Déplacer le lien : SwapPass montre tour à tour les boutons pour délier et lier"
+  },
+  "heroMove": {
+    "message": "Déplacer le lien"
+  },
+  "heroMoveGoing": {
+    "message": "En cours · continuer"
+  },
+  "heroLinkXbox": {
+    "message": "Lier Xbox"
+  },
+  "guideStep": {
+    "message": "Étape $1 sur 2"
+  },
+  "guideUnlinkTitle": {
+    "message": "Délier Xbox"
+  },
+  "guideUnlinkHere": {
+    "message": "Ce bouton retire le Game Pass de $1. Appuyez dessus vous-même."
+  },
+  "guideUnlinkFind": {
+    "message": "Dans Connected Accounts, appuyez sur le bouton (−) à côté de Xbox."
+  },
+  "guideUnlinked": {
+    "message": "Délié"
+  },
+  "guidePick": {
+    "message": "Choisissez le compte qui reçoit le Game Pass"
+  },
+  "guidePickNone": {
+    "message": "Aucun autre compte enregistré. Enregistrez-en d’abord un avec Ajouter un compte dans la fenêtre."
+  },
+  "guideSwitching": {
+    "message": "Passage à $1…"
+  },
+  "guideLinkTitle": {
+    "message": "Se connecter avec Xbox pour lier"
+  },
+  "guideLinkBody": {
+    "message": "Liaison à $1. Terminez la connexion Microsoft, « Oui » et la connexion Riot ; le guide reprend à votre retour ici."
+  },
+  "guideLinkHere": {
+    "message": "Commencez par ce bouton"
+  },
+  "guideDone": {
+    "message": "Lié. Le Game Pass est maintenant sur $1."
+  },
+  "guideStop": {
+    "message": "Arrêter le guide"
+  },
+  "heroMovePick": {
+    "message": "Déplacer le Game Pass vers"
+  },
+  "heroLinkPick": {
+    "message": "Lier Xbox à"
+  },
+  "heroMoveNote": {
+    "message": "Délie et lie pour vous. Si Microsoft demande de vous connecter, faites-le une fois."
+  },
+  "guideUnlinking": {
+    "message": "Déliaison de Xbox de $1…"
+  },
+  "guideLinkFailed": {
+    "message": "La liaison Xbox n’a pas abouti"
+  },
+  "guideRetry": {
+    "message": "Réessayer la liaison"
   },
   "heroSwitch": {
     "message": "Y passer"

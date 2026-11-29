@@ -10,7 +10,7 @@ const assert = require("assert");
 const SOURCE = fs.readFileSync(path.join(__dirname, "..", "extension", "background.js"), "utf8");
 
 // One fake browser: a cookie jar, extension storage, and a Riot that knows which session belongs to whom.
-function browser({ sessions, rotate = false, activeTab = null }) {
+function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = true }) {
   const jar = new Map();                       // "domain|name" -> cookie
   const local = {}, session = {};
   const listeners = { cookies: [], tabs: [], message: [] };
@@ -62,10 +62,19 @@ function browser({ sessions, rotate = false, activeTab = null }) {
     },
   };
   // Riot: the ssid cookie decides who is signed in. With rotate, every answer issues a new ssid for that account.
-  const fetch = async (url) => {
+  const unlinks = [];
+  const fetch = async (url, opts = {}) => {
     const ssid = [...jar.values()].find((c) => c.name === "ssid");
     const who = ssid && sessions[ssid.value];
-    if (!who) return { ok: false, status: 401, json: async () => ({}) };
+    if (!who) return { ok: false, status: 401, json: async () => ({}), text: async () => "" };
+    // The account page carries a csrf token; the unlink request must send it back.
+    if (url === "https://account.riotgames.com/") return { ok: true, status: 200, text: async () => "<meta name='csrf-token' content='tok-1' />" };
+    if (url.endsWith("/links/v1/federated-identities/xbox") && opts.method === "DELETE") {
+      unlinks.push({ sub: who.sub, csrf: opts.headers?.["csrf-token"] });
+      if (!unlinkWorks || opts.headers?.["csrf-token"] !== "tok-1") return { ok: false, status: 403, json: async () => ({}) };
+      who.xbox = false;
+      return { ok: true, status: 200, json: async () => ({}) };
+    }
     if (rotate) {
       delete sessions[ssid.value];
       const value = `${who.sub}-s${++serial}`;
@@ -96,7 +105,7 @@ function browser({ sessions, rotate = false, activeTab = null }) {
   // Signing out on Riot's site: the cookies go (background.js ignores removals), then the sign-in page loads.
   const signOut = () => { for (const [k, c] of jar) if (c.name === "ssid" || c.name === "sub") jar.delete(k); };
   const pageLoad = (url = "https://authenticate.riotgames.com/") => listeners.tabs.forEach((f) => f(1, { status: "complete" }, { url }));
-  return { local, session, badge, opened, injected, send, signOut, pageLoad, settle, signIn, ssid, sessions };
+  return { local, session, badge, opened, injected, unlinks, send, signOut, pageLoad, settle, signIn, ssid, sessions };
 }
 
 const A = { sub: "sub-a", username: "alpha", name: "Alpha", xbox: true, gamePass: "ACTIVE" };
@@ -185,6 +194,104 @@ const tests = {
     b.pageLoad("https://account.riotgames.com/");
     await b.settle();
     assert.strictEqual(b.local.notice.n, first);
+  },
+  async "moving the link walks through unlink, pick and link, checked against Riot"() {
+    const a = { ...A }, b = { ...B };
+    const br = browser({ sessions: { "a-1": a, "b-1": b } });
+    br.signIn("a-1");
+    await br.settle();
+    await br.send({ type: "newLogin" });
+    br.signIn("b-1");
+    await br.settle();
+    const [accA, accB] = ["sub-a", "sub-b"].map((s) => br.local.accounts.find((x) => x.sub === s));
+    assert.ok(accA.info.xbox && !accB.info.xbox);
+
+    await br.send({ type: "moveStart" });
+    assert.strictEqual(br.ssid(), "a-1", "the account that has the link is signed in for the unlink step");
+    assert.strictEqual(br.local.move.step, "unlink");
+    await br.send({ type: "moveCheck" });
+    assert.strictEqual(br.local.move.step, "unlink", "nothing changes until Riot says the link is gone");
+
+    a.xbox = false;   // the user pressed (-) on Riot's page
+    await br.send({ type: "moveCheck" });
+    assert.strictEqual(br.local.move.step, "pick");
+    assert.strictEqual(br.local.accounts.find((x) => x.sub === "sub-a").info.xbox, false, "the popup sees the unlink at once");
+    const { targets } = await br.send({ type: "moveTargets" });
+    assert.deepStrictEqual(targets.map((x) => x.id), [accB.id], "the account that just lost the link is not offered");
+
+    await br.send({ type: "movePick", id: accB.id });
+    assert.strictEqual(br.ssid(), "b-1");
+    assert.strictEqual(br.local.move.step, "link");
+    b.xbox = true;   // linked on Riot's Xbox page
+    await br.send({ type: "moveCheck" });
+    assert.strictEqual(br.local.move.step, "done");
+    assert.strictEqual(br.local.move.label, "Bravo#T1");
+    assert.strictEqual(br.local.accounts.find((x) => x.sub === "sub-b").info.xbox, true);
+    await br.send({ type: "moveStop" });
+    assert.strictEqual(br.local.move, undefined);
+  },
+  async "one choice moves the link: the page unlinks, then the Xbox link address opens as the target"() {
+    const a = { ...A }, b = { ...B };
+    const br = browser({ sessions: { "a-1": a, "b-1": b } });
+    br.signIn("a-1");
+    await br.settle();
+    await br.send({ type: "newLogin" });
+    br.signIn("b-1");
+    await br.settle();
+    const accB = br.local.accounts.find((x) => x.sub === "sub-b");
+
+    await br.send({ type: "moveTo", to: accB.id });
+    assert.strictEqual(br.ssid(), "a-1", "signed in as the account that has the link");
+    assert.strictEqual(br.local.move.step, "unlinking");
+    // guide.js on Riot's page: claims the unlink once, sends Riot's request, then asks for a check
+    assert.strictEqual((await br.send({ type: "moveClaim" })).go, true);
+    assert.strictEqual((await br.send({ type: "moveClaim" })).go, false, "a second Riot tab does not send it again");
+    a.xbox = false;
+    await br.send({ type: "moveCheck" });
+    assert.strictEqual(br.local.accounts.find((x) => x.sub === "sub-a").info.xbox, false, "the popup sees the unlink at once");
+    assert.strictEqual(br.ssid(), "b-1", "then signed in as the account that gets the link");
+    assert.strictEqual(br.local.move.step, "link");
+    // guide.js on the account page opens Riot's Xbox link address, once
+    const open1 = await br.send({ type: "moveOpenLink" });
+    assert.deepStrictEqual([open1.go, open1.url], [true, "https://account.riotgames.com/api/links/v1/redirects/xbox"]);
+    assert.strictEqual((await br.send({ type: "moveOpenLink" })).go, false, "not again when the page comes back from Microsoft");
+
+    b.xbox = true;   // Microsoft's sign-in went by and Riot linked it
+    await br.send({ type: "moveCheck" });
+    assert.strictEqual(br.local.move.step, "done");
+    assert.strictEqual(br.local.accounts.find((x) => x.sub === "sub-b").info.xbox, true);
+  },
+  async "when Riot refuses the unlink the guide takes over and then goes on by itself"() {
+    const a = { ...A }, b = { ...B };
+    const br = browser({ sessions: { "a-1": a, "b-1": b } });
+    br.signIn("a-1");
+    await br.settle();
+    await br.send({ type: "newLogin" });
+    br.signIn("b-1");
+    await br.settle();
+    const accB = br.local.accounts.find((x) => x.sub === "sub-b");
+    await br.send({ type: "moveTo", to: accB.id });
+    await br.send({ type: "moveClaim" });
+    await br.send({ type: "moveManual" });
+    assert.strictEqual(br.local.move.step, "unlink", "the guide points at the (-) button");
+    a.xbox = false;   // the user pressed it
+    await br.send({ type: "moveCheck" });
+    assert.strictEqual(br.local.move.step, "link", "no second choice: it goes on to the account picked in the popup");
+    assert.strictEqual(br.ssid(), "b-1");
+  },
+  async "with no account linked, moving starts at picking the account"() {
+    const br = browser({ sessions: { "b-1": B } });
+    br.signIn("b-1");
+    await br.settle();
+    await br.send({ type: "moveStart" });
+    assert.strictEqual(br.local.move.step, "pick");
+  },
+  async "the signed-in account is recognized without a sub cookie"() {
+    const br = browser({ sessions: { "a-1": A } });
+    br.signIn("a-1", { sub: false });
+    await br.settle();
+    const st = await br.send({ type: "status" });
+    assert.strictEqual(st.currentSub, "sub-a");
   },
   async "nothing is saved while the switch is off"() {
     const b = browser({ sessions: { "a-1": A } });

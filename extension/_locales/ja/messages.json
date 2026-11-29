@@ -114,7 +114,73 @@
     "message": "Game Pass はここに連携されています"
   },
   "heroHint": {
-    "message": "移すには、このアカウントに切り替えて Riot で解除します"
+    "message": "リンクを移す：解除とリンクのボタンを順に案内します"
+  },
+  "heroMove": {
+    "message": "リンクを移す"
+  },
+  "heroMoveGoing": {
+    "message": "移行中・続ける"
+  },
+  "heroLinkXbox": {
+    "message": "Xbox をリンク"
+  },
+  "guideStep": {
+    "message": "ステップ $1/2"
+  },
+  "guideUnlinkTitle": {
+    "message": "Xbox のリンクを解除"
+  },
+  "guideUnlinkHere": {
+    "message": "$1 から Game Pass を外すボタンです。ご自身で押してください。"
+  },
+  "guideUnlinkFind": {
+    "message": "Connected Accounts（連携アカウント）で Xbox の横の（−）ボタンを押してください。"
+  },
+  "guideUnlinked": {
+    "message": "解除しました"
+  },
+  "guidePick": {
+    "message": "Game Pass をリンクするアカウントを選択"
+  },
+  "guidePickNone": {
+    "message": "保存済みのほかのアカウントがありません。先にポップアップの「アカウントを追加」で保存してください。"
+  },
+  "guideSwitching": {
+    "message": "$1 に切り替えています…"
+  },
+  "guideLinkTitle": {
+    "message": "Xbox でサインインしてリンク"
+  },
+  "guideLinkBody": {
+    "message": "$1 にリンクします。Microsoft のサインイン、「はい」、Riot のサインインを済ませてこのページに戻ると案内が続きます。"
+  },
+  "guideLinkHere": {
+    "message": "このボタンから始めます"
+  },
+  "guideDone": {
+    "message": "リンク完了。Game Pass は $1 に移りました。"
+  },
+  "guideStop": {
+    "message": "案内をやめる"
+  },
+  "heroMovePick": {
+    "message": "Game Pass の移動先"
+  },
+  "heroLinkPick": {
+    "message": "Xbox をリンクするアカウント"
+  },
+  "heroMoveNote": {
+    "message": "解除からリンクまで自動で進みます。Microsoft のサインインを求められたら一度だけ行ってください。"
+  },
+  "guideUnlinking": {
+    "message": "$1 の Xbox リンクを解除しています…"
+  },
+  "guideLinkFailed": {
+    "message": "Xbox のリンクが完了しませんでした"
+  },
+  "guideRetry": {
+    "message": "もう一度リンク"
   },
   "heroSwitch": {
     "message": "切り替える"

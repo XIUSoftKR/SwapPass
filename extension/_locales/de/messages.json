@@ -114,7 +114,73 @@
     "message": "Game Pass ist hier verknüpft"
   },
   "heroHint": {
-    "message": "Zum Verschieben zu diesem Konto wechseln und die Verknüpfung bei Riot lösen"
+    "message": "Verknüpfung verschieben: SwapPass zeigt nacheinander auf „Lösen“ und „Verknüpfen“"
+  },
+  "heroMove": {
+    "message": "Verknüpfung verschieben"
+  },
+  "heroMoveGoing": {
+    "message": "Wird verschoben · weiter"
+  },
+  "heroLinkXbox": {
+    "message": "Xbox verknüpfen"
+  },
+  "guideStep": {
+    "message": "Schritt $1 von 2"
+  },
+  "guideUnlinkTitle": {
+    "message": "Xbox-Verknüpfung lösen"
+  },
+  "guideUnlinkHere": {
+    "message": "Diese Schaltfläche löst Game Pass von $1. Drücke sie selbst."
+  },
+  "guideUnlinkFind": {
+    "message": "Unter Connected Accounts die (−)-Schaltfläche neben Xbox drücken."
+  },
+  "guideUnlinked": {
+    "message": "Gelöst"
+  },
+  "guidePick": {
+    "message": "Konto für Game Pass wählen"
+  },
+  "guidePickNone": {
+    "message": "Kein anderes gespeichertes Konto. Speichere zuerst eins mit „Konto hinzufügen“ im Popup."
+  },
+  "guideSwitching": {
+    "message": "Wechsle zu $1 …"
+  },
+  "guideLinkTitle": {
+    "message": "Mit Xbox anmelden und verknüpfen"
+  },
+  "guideLinkBody": {
+    "message": "Verknüpfung mit $1. Microsoft-Anmeldung, „Ja“ und Riot-Anmeldung abschließen; zurück auf dieser Seite geht es weiter."
+  },
+  "guideLinkHere": {
+    "message": "Mit dieser Schaltfläche beginnen"
+  },
+  "guideDone": {
+    "message": "Verknüpft. Game Pass liegt jetzt bei $1."
+  },
+  "guideStop": {
+    "message": "Anleitung beenden"
+  },
+  "heroMovePick": {
+    "message": "Game Pass verschieben zu"
+  },
+  "heroLinkPick": {
+    "message": "Xbox verknüpfen mit"
+  },
+  "heroMoveNote": {
+    "message": "Löst und verknüpft automatisch. Fragt Microsoft nach einer Anmeldung, melde dich einmal an."
+  },
+  "guideUnlinking": {
+    "message": "Xbox-Verknüpfung von $1 wird gelöst …"
+  },
+  "guideLinkFailed": {
+    "message": "Die Xbox-Verknüpfung ist nicht zustande gekommen"
+  },
+  "guideRetry": {
+    "message": "Erneut verknüpfen"
   },
   "heroSwitch": {
     "message": "Wechseln"

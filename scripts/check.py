@@ -44,7 +44,7 @@ for name, messages in locales.items():
 source = "".join(p.read_text(encoding="utf-8") for p in pages + scripts)
 used = set(re.findall(r'\bt\((?:[\w.]+ \? )?"(\w+)"(?: : "(\w+)")?', source))
 used = {k for pair in used for k in pair if k} | set(re.findall(r'data-i18n(?:-\w+)?="(\w+)"', source))
-used |= set(re.findall(r'\["((?:msg|progress)\w+)"', source)) | set(re.findall(r'k: "(\w+)"', source))
+used |= set(re.findall(r'\["((?:msg|progress)\w+)"', source)) | set(re.findall(r'\bk: "(\w+)"', source))
 used |= set(re.findall(r'__MSG_(\w+)__', json.dumps(manifest)))
 for key in sorted(used - keys):
     errors.append(f"message key used but not defined: {key}")

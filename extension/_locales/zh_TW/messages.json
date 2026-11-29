@@ -114,7 +114,73 @@
     "message": "Game Pass 已連結到此帳號"
   },
   "heroHint": {
-    "message": "要轉移，請切換到此帳號後在 Riot 解除連結"
+    "message": "轉移連結：依序指出解除與連結按鈕"
+  },
+  "heroMove": {
+    "message": "轉移連結"
+  },
+  "heroMoveGoing": {
+    "message": "轉移中 · 繼續"
+  },
+  "heroLinkXbox": {
+    "message": "連結 Xbox"
+  },
+  "guideStep": {
+    "message": "第 $1 步，共 2 步"
+  },
+  "guideUnlinkTitle": {
+    "message": "解除 Xbox 連結"
+  },
+  "guideUnlinkHere": {
+    "message": "這個按鈕會從 $1 移除 Game Pass，請自行點擊。"
+  },
+  "guideUnlinkFind": {
+    "message": "在 Connected Accounts（已連結帳號）中，點擊 Xbox 旁的（−）按鈕。"
+  },
+  "guideUnlinked": {
+    "message": "已解除"
+  },
+  "guidePick": {
+    "message": "選擇要連結 Game Pass 的帳號"
+  },
+  "guidePickNone": {
+    "message": "沒有其他已儲存的帳號。請先在彈出視窗中用「新增帳號」儲存。"
+  },
+  "guideSwitching": {
+    "message": "正在切換到 $1…"
+  },
+  "guideLinkTitle": {
+    "message": "使用 Xbox 登入以連結"
+  },
+  "guideLinkBody": {
+    "message": "將連結到 $1。完成 Microsoft 登入、按「是」並登入 Riot 後，回到此頁面會繼續提示。"
+  },
+  "guideLinkHere": {
+    "message": "從這個按鈕開始"
+  },
+  "guideDone": {
+    "message": "連結完成。Game Pass 現在在 $1。"
+  },
+  "guideStop": {
+    "message": "停止引導"
+  },
+  "heroMovePick": {
+    "message": "將 Game Pass 轉移到"
+  },
+  "heroLinkPick": {
+    "message": "將 Xbox 連結到"
+  },
+  "heroMoveNote": {
+    "message": "自動完成解除與連結。如果 Microsoft 要求登入，只需登入一次。"
+  },
+  "guideUnlinking": {
+    "message": "正在解除 $1 的 Xbox 連結…"
+  },
+  "guideLinkFailed": {
+    "message": "Xbox 連結未完成"
+  },
+  "guideRetry": {
+    "message": "重新連結"
   },
   "heroSwitch": {
     "message": "切換到此帳號"

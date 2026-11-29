@@ -114,7 +114,73 @@
     "message": "Game Pass está vinculado aquí"
   },
   "heroHint": {
-    "message": "Para moverlo, cambia a esta cuenta y desvincúlalo en Riot"
+    "message": "Mover el vínculo: SwapPass señala por turnos los botones para desvincular y vincular"
+  },
+  "heroMove": {
+    "message": "Mover el vínculo"
+  },
+  "heroMoveGoing": {
+    "message": "Moviendo · continuar"
+  },
+  "heroLinkXbox": {
+    "message": "Vincular Xbox"
+  },
+  "guideStep": {
+    "message": "Paso $1 de 2"
+  },
+  "guideUnlinkTitle": {
+    "message": "Desvincular Xbox"
+  },
+  "guideUnlinkHere": {
+    "message": "Este botón quita Game Pass de $1. Púlsalo tú."
+  },
+  "guideUnlinkFind": {
+    "message": "En Connected Accounts, pulsa el botón (−) junto a Xbox."
+  },
+  "guideUnlinked": {
+    "message": "Desvinculado"
+  },
+  "guidePick": {
+    "message": "Elige la cuenta que recibirá Game Pass"
+  },
+  "guidePickNone": {
+    "message": "No hay otra cuenta guardada. Guarda una primero con Añadir cuenta en la ventana."
+  },
+  "guideSwitching": {
+    "message": "Cambiando a $1…"
+  },
+  "guideLinkTitle": {
+    "message": "Inicia sesión con Xbox para vincular"
+  },
+  "guideLinkBody": {
+    "message": "Se vinculará a $1. Completa el inicio de sesión de Microsoft, «Sí» y el de Riot; al volver aquí, la guía continúa."
+  },
+  "guideLinkHere": {
+    "message": "Empieza con este botón"
+  },
+  "guideDone": {
+    "message": "Vinculado. Game Pass ahora está en $1."
+  },
+  "guideStop": {
+    "message": "Detener la guía"
+  },
+  "heroMovePick": {
+    "message": "Mover Game Pass a"
+  },
+  "heroLinkPick": {
+    "message": "Vincular Xbox a"
+  },
+  "heroMoveNote": {
+    "message": "Desvincula y vincula por ti. Si Microsoft pide iniciar sesión, hazlo una vez."
+  },
+  "guideUnlinking": {
+    "message": "Desvinculando Xbox de $1…"
+  },
+  "guideLinkFailed": {
+    "message": "La vinculación de Xbox no se completó"
+  },
+  "guideRetry": {
+    "message": "Volver a vincular"
   },
   "heroSwitch": {
     "message": "Cambiar"

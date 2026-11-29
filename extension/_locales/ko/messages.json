@@ -114,7 +114,73 @@
     "message": "Game Pass 연결 계정"
   },
   "heroHint": {
-    "message": "옮기려면 이 계정으로 전환 후 Riot에서 연결 해제"
+    "message": "연결 옮기기: 해제와 연결 버튼을 차례로 안내"
+  },
+  "heroMove": {
+    "message": "연결 옮기기"
+  },
+  "heroMoveGoing": {
+    "message": "옮기는 중 · 이어서"
+  },
+  "heroLinkXbox": {
+    "message": "Xbox 연결하기"
+  },
+  "guideStep": {
+    "message": "$1/2 단계"
+  },
+  "guideUnlinkTitle": {
+    "message": "Xbox 연결 해제"
+  },
+  "guideUnlinkHere": {
+    "message": "$1의 Game Pass 연결을 끊는 버튼. 직접 누르기"
+  },
+  "guideUnlinkFind": {
+    "message": "Connected Accounts(연결된 계정)에서 Xbox 옆 (−) 버튼 누르기"
+  },
+  "guideUnlinked": {
+    "message": "해제 완료"
+  },
+  "guidePick": {
+    "message": "Game Pass를 연결할 계정 고르기"
+  },
+  "guidePickNone": {
+    "message": "저장한 다른 계정 없음 · 팝업의 계정 추가로 먼저 저장"
+  },
+  "guideSwitching": {
+    "message": "$1 계정으로 전환 중"
+  },
+  "guideLinkTitle": {
+    "message": "Xbox로 로그인해 연결"
+  },
+  "guideLinkBody": {
+    "message": "$1에 연결 · Microsoft 로그인과 \"예\" 후 Riot 로그인까지 마치면 이 페이지에서 이어서 안내"
+  },
+  "guideLinkHere": {
+    "message": "이 버튼으로 시작"
+  },
+  "guideDone": {
+    "message": "연결 완료 · Game Pass는 이제 $1"
+  },
+  "guideStop": {
+    "message": "안내 그만두기"
+  },
+  "heroMovePick": {
+    "message": "Game Pass를 옮길 계정"
+  },
+  "heroLinkPick": {
+    "message": "Xbox를 연결할 계정"
+  },
+  "heroMoveNote": {
+    "message": "해제 후 연결까지 자동 진행 · Microsoft 로그인이 필요하면 한 번만"
+  },
+  "guideUnlinking": {
+    "message": "$1의 Xbox 연결 해제 중"
+  },
+  "guideLinkFailed": {
+    "message": "Xbox 연결이 끝나지 않음"
+  },
+  "guideRetry": {
+    "message": "다시 연결하기"
   },
   "heroSwitch": {
     "message": "이 계정으로 전환"

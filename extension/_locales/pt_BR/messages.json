@@ -114,7 +114,73 @@
     "message": "O Game Pass está vinculado aqui"
   },
   "heroHint": {
-    "message": "Para movê-lo, alterne para esta conta e desvincule na Riot"
+    "message": "Mover o vínculo: o SwapPass aponta os botões de desvincular e vincular, um de cada vez"
+  },
+  "heroMove": {
+    "message": "Mover o vínculo"
+  },
+  "heroMoveGoing": {
+    "message": "Movendo · continuar"
+  },
+  "heroLinkXbox": {
+    "message": "Vincular Xbox"
+  },
+  "guideStep": {
+    "message": "Etapa $1 de 2"
+  },
+  "guideUnlinkTitle": {
+    "message": "Desvincular o Xbox"
+  },
+  "guideUnlinkHere": {
+    "message": "Este botão remove o Game Pass de $1. Pressione você mesmo."
+  },
+  "guideUnlinkFind": {
+    "message": "Em Connected Accounts, pressione o botão (−) ao lado do Xbox."
+  },
+  "guideUnlinked": {
+    "message": "Desvinculado"
+  },
+  "guidePick": {
+    "message": "Escolha a conta que vai receber o Game Pass"
+  },
+  "guidePickNone": {
+    "message": "Nenhuma outra conta salva. Salve uma antes com Adicionar conta na janela."
+  },
+  "guideSwitching": {
+    "message": "Alternando para $1…"
+  },
+  "guideLinkTitle": {
+    "message": "Entre com o Xbox para vincular"
+  },
+  "guideLinkBody": {
+    "message": "Vinculando a $1. Conclua o login da Microsoft, “Sim” e o login da Riot; ao voltar aqui, o guia continua."
+  },
+  "guideLinkHere": {
+    "message": "Comece por este botão"
+  },
+  "guideDone": {
+    "message": "Vinculado. O Game Pass agora está em $1."
+  },
+  "guideStop": {
+    "message": "Parar o guia"
+  },
+  "heroMovePick": {
+    "message": "Mover o Game Pass para"
+  },
+  "heroLinkPick": {
+    "message": "Vincular o Xbox a"
+  },
+  "heroMoveNote": {
+    "message": "Desvincula e vincula para você. Se a Microsoft pedir login, entre uma vez."
+  },
+  "guideUnlinking": {
+    "message": "Desvinculando o Xbox de $1…"
+  },
+  "guideLinkFailed": {
+    "message": "A vinculação do Xbox não foi concluída"
+  },
+  "guideRetry": {
+    "message": "Tentar vincular de novo"
   },
   "heroSwitch": {
     "message": "Alternar"

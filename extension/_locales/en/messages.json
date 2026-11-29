@@ -114,7 +114,73 @@
     "message": "Game Pass is linked here"
   },
   "heroHint": {
-    "message": "To move it, switch to this account and unlink it on Riot"
+    "message": "Move the link: SwapPass points at the unlink and link buttons in turn"
+  },
+  "heroMove": {
+    "message": "Move the link"
+  },
+  "heroMoveGoing": {
+    "message": "Moving · continue"
+  },
+  "heroLinkXbox": {
+    "message": "Link Xbox"
+  },
+  "guideStep": {
+    "message": "Step $1 of 2"
+  },
+  "guideUnlinkTitle": {
+    "message": "Unlink Xbox"
+  },
+  "guideUnlinkHere": {
+    "message": "This button removes Game Pass from $1. Press it yourself."
+  },
+  "guideUnlinkFind": {
+    "message": "Under Connected Accounts, press the (−) button next to Xbox."
+  },
+  "guideUnlinked": {
+    "message": "Unlinked"
+  },
+  "guidePick": {
+    "message": "Pick the account that gets Game Pass"
+  },
+  "guidePickNone": {
+    "message": "No other saved account. Save one first with Add account in the popup."
+  },
+  "guideSwitching": {
+    "message": "Switching to $1…"
+  },
+  "guideLinkTitle": {
+    "message": "Sign in with Xbox to link"
+  },
+  "guideLinkBody": {
+    "message": "Linking to $1. Finish the Microsoft sign-in, \"Yes\" and the Riot sign-in; the guide continues when you are back here."
+  },
+  "guideLinkHere": {
+    "message": "Start with this button"
+  },
+  "guideDone": {
+    "message": "Linked. Game Pass is now on $1."
+  },
+  "guideStop": {
+    "message": "Stop the guide"
+  },
+  "heroMovePick": {
+    "message": "Move Game Pass to"
+  },
+  "heroLinkPick": {
+    "message": "Link Xbox to"
+  },
+  "heroMoveNote": {
+    "message": "Unlinks and links for you. If Microsoft asks you to sign in, do it once."
+  },
+  "guideUnlinking": {
+    "message": "Unlinking Xbox from $1…"
+  },
+  "guideLinkFailed": {
+    "message": "The Xbox link did not go through"
+  },
+  "guideRetry": {
+    "message": "Try linking again"
   },
   "heroSwitch": {
     "message": "Switch to it"

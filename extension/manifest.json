@@ -44,6 +44,15 @@
     },
     {
       "matches": [
+        "https://account.riotgames.com/*"
+      ],
+      "js": [
+        "guide.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
         "*://*.riotgames.com/*"
       ],
       "js": [

@@ -37,7 +37,7 @@ const tell = (r) => { if (r?.msg && !r.onPage) toast(tr(r.msg), r.kind); };
 const progress = (text) => { if (text) $("#current").textContent = text; };
 function setBusy(b) {
   busy = b;
-  document.querySelectorAll("header button, footer button, footer input, #heroSwitch").forEach((x) => (x.disabled = b));
+  document.querySelectorAll("header button, footer button, footer input, #heroMove").forEach((x) => (x.disabled = b));
   $("#scanBtn").classList.toggle("spin", b);
   $("#progress").classList.toggle("on", b);
 }
@@ -125,15 +125,41 @@ function sublineHtml(a, isNow, note) {
 // footer. From SEARCH_AT accounts a search field appears as well.
 const SEARCH_AT = 10;
 
+let moving = null;    // a move of the Game Pass link under way (status.move)
+let picking = false;  // the Game Pass card shows the accounts to move the link to
+
+// The choice of where the link goes, shown in the Game Pass card. One click on an account starts the whole move.
+function pickerHtml(accounts, linked) {
+  const others = accounts.filter((a) => a !== linked && a.info?.ok !== false);
+  const buttons = others.map((a) =>
+    `<button class="btn2 pick" data-id="${esc(a.id)}">${serverBadge(a)}<span>${ridHtml(a)}</span>${icon("arrow", 15)}</button>`).join("");
+  return `
+    <div class="hero-k">${esc(t(linked ? "heroMovePick" : "heroLinkPick"))}</div>
+    <div class="picks">${buttons || `<p class="pick-none">${esc(t("guidePickNone"))}</p>`}</div>
+    <div class="pick-foot"><span>${esc(t("heroMoveNote"))}</span><button class="btn2 line" id="pickCancel">${esc(t("memoCancel"))}</button></div>`;
+}
+function wirePicker(hero, accounts) {
+  hero.querySelectorAll(".pick").forEach((b) => { b.disabled = busy; b.onclick = () => moveTo(b.dataset.id); });
+  hero.querySelector("#pickCancel").onclick = () => { picking = false; renderHero(accounts, document.body.classList.contains("dense")); };
+}
+
 function renderHero(accounts, dense) {
   const hero = $("#hero");
   const linked = accounts.find((a) => a.info?.ok !== false && a.info?.xbox);
+  if (picking && accounts.length > 1) {
+    hero.className = linked ? "hero picking" : "hero empty picking";
+    hero.innerHTML = pickerHtml(accounts, linked);
+    wirePicker(hero, accounts);
+    return;
+  }
   if (!linked) {
     // No saved account: the mascot (next to an empty safe). Accounts but no link: a quiet notice.
     hero.className = accounts.length ? "hero empty" : "hero empty first";
     hero.innerHTML = accounts.length
-      ? `<b>${esc(t("heroNoneTitle"))}</b>${esc(t("heroNoneBody"))}`
+      ? `<b>${esc(t("heroNoneTitle"))}</b>${esc(t("heroNoneBody"))}<button class="btn2 go" id="heroMove"><span>${esc(t(moving ? "heroMoveGoing" : "heroLinkXbox"))}</span>${icon("arrow", 15)}</button>`
       : `<img class="siwoo" src="art/siwoo-empty.webp" width="104" height="104" alt=""><b>${esc(t("heroEmptyTitle"))}</b>${esc(t(autoOn ? "heroEmptyBodyAuto" : "heroEmptyBody"))}`;
+    const go = hero.querySelector("#heroMove");
+    if (go) { go.disabled = busy; go.onclick = () => startMove(accounts); }
     return;
   }
   const inf = linked.info;
@@ -145,7 +171,7 @@ function renderHero(accounts, dense) {
       <div class="hero-k"><span class="dot" aria-hidden="true"></span>${esc(t("heroLinked"))}</div>
       <div class="hero-id" title="${esc(meta)}">${serverBadge(linked)}<div class="rid">${ridHtml(linked)}</div></div>
     </div>
-    <button class="btn2 fill" id="heroSwitch" title="${esc(t("heroHint"))}"><span>${esc(t("heroSwitch"))}</span>${icon("arrow", 14)}</button>
+    <button class="btn2 fill" id="heroMove" title="${esc(t("heroHint"))}"><span>${esc(t(moving ? "heroMoveGoing" : "heroMove"))}</span>${icon("arrow", 14)}</button>
     <a class="btn2 line" href="https://account.riotgames.com/" target="_blank" rel="noopener" title="${esc(t("heroManage"))}" aria-label="${esc(t("heroManage"))}">${icon("out", 15)}</a>` : `
     <div>
       <div class="hero-k"><span class="dot" aria-hidden="true"></span>${esc(t("heroLinked"))}</div>
@@ -153,18 +179,39 @@ function renderHero(accounts, dense) {
       <div class="hero-meta">${esc(meta)}<span class="hint">${esc(t("heroHint"))}</span></div>
     </div>
     <div class="hero-acts">
-      <button class="btn2 fill" id="heroSwitch"><span>${esc(t("heroSwitch"))}</span>${icon("arrow", 15)}</button>
+      <button class="btn2 fill" id="heroMove"><span>${esc(t(moving ? "heroMoveGoing" : "heroMove"))}</span>${icon("arrow", 15)}</button>
       <a class="btn2 line" href="https://account.riotgames.com/" target="_blank" rel="noopener"><span>${esc(t("heroManage"))}</span>${icon("out", 15)}</a>
     </div>`;
-  const sw = hero.querySelector("#heroSwitch");
-  sw.disabled = busy;
-  sw.onclick = () => !busy && run("switch", { id: linked.id }, "switching");
+  const mv = hero.querySelector("#heroMove");
+  mv.disabled = busy;
+  mv.onclick = () => startMove(accounts);
+}
+
+// "Move the link" first asks where to (the picker in the card); a move already under way is brought back instead.
+function startMove(accounts) {
+  if (busy) return;
+  if (moving) return go("moveStart");
+  picking = true;
+  renderHero(accounts, false);
+}
+// Unlinking and linking then run in the background and on Riot's page, where the guide shows each step, so the
+// popup closes. If something goes wrong at once (a saved sign-in expired), the popup stays and says why.
+const moveTo = (id) => go("moveTo", { to: id });
+async function go(type, data) {
+  if (busy) return;
+  setBusy(true);
+  progress(t("switching"));
+  const r = await send(type, data);
+  picking = false;
+  if (r?.msg) { tell(r); setBusy(false); render(); return; }
+  window.close();
 }
 
 let autoOn = true;   // save automatically on sign-in (the switch in the footer)
 async function render() {
   const st = await send("status");
   const { accounts, currentSub } = st;
+  moving = st.move;
   autoOn = st.autoSave !== false;
   $("#autoSave").checked = autoOn;
   if (st.busy) { setBusy(true); setTimeout(render, 700); }
@@ -215,7 +262,8 @@ async function render() {
     li.onclick = (e) => { if (!busy && !e.target.closest(".acts") && !li.classList.contains("editing")) run("switch", { id: a.id }, "switching"); };
 
     // Edit the note in place: the second line turns into a field with save and cancel buttons.
-    li.querySelector(".ren").onclick = () => {
+    li.querySelector(".ren").onclick = (e) => {
+      e.stopPropagation();
       if (li.classList.contains("editing")) return;
       li.classList.add("editing");
       li.title = "";
@@ -242,13 +290,37 @@ async function render() {
       edit.addEventListener("focusout", (e) => { if (!edit.contains(e.relatedTarget)) done(true); });
     };
 
-    // Deleting needs a second click to confirm
+    // Deleting needs a second click to confirm. The confirm state stays while the pointer is on the row and for
+    // CONFIRM_MS after, and only this button goes back to normal (the list is not redrawn under the pointer).
     const del = li.querySelector(".del");
-    del.onclick = async () => {
-      if (del.classList.contains("danger")) { tell(await send("remove", { id: a.id, label: labelOf(a) })); render(); return; }
-      del.classList.add("danger"); del.textContent = t("deleteConfirm");
-      setTimeout(() => { if (del.isConnected) render(); }, 2500);
+    let disarm = null;
+    const unconfirm = () => {
+      clearTimeout(disarm);
+      li.classList.remove("confirming");
+      del.classList.remove("danger");
+      del.innerHTML = icon("trash");
+      if (pendingRender) render();
     };
+    const armFor = (ms) => { clearTimeout(disarm); disarm = setTimeout(unconfirm, ms); };
+    // The click stops here: the button swaps its icon for text, so by the time the click reached the row its target
+    // would no longer be inside the buttons, and the row would take it for a click on itself (a switch).
+    del.onclick = async (e) => {
+      e.stopPropagation();
+      if (del.classList.contains("danger")) {
+        clearTimeout(disarm);
+        del.disabled = true;
+        tell(await send("remove", { id: a.id, label: labelOf(a) }));
+        li.classList.remove("confirming");
+        render();
+        return;
+      }
+      li.classList.add("confirming");
+      del.classList.add("danger");
+      del.textContent = t("deleteConfirm");
+      armFor(CONFIRM_MS);
+    };
+    li.addEventListener("mouseenter", () => { if (li.classList.contains("confirming")) armFor(CONFIRM_MS); });
+    li.addEventListener("mouseleave", () => { if (li.classList.contains("confirming")) armFor(1500); });
     ul.appendChild(li);
   }
   const none = document.createElement("div");
@@ -282,4 +354,18 @@ $("#saveBtn").onclick = () => run("save", { memo: "" }, "saving");
 $("#newBtn").onclick = () => run("newLogin");
 $("#autoSave").onchange = async (e) => { await send("setAutoSave", { on: e.target.checked }); render(); };
 $("#scanBtn").onclick = () => run("scanAll", {}, "scanning");
+
+// The popup follows changes made elsewhere at once: a link moved on Riot's page, an account saved on sign-in.
+// It does not redraw under a row that is being edited or asked to confirm a delete; that row redraws when done.
+const CONFIRM_MS = 6000;
+let pendingRender = false, renderTimer = null;
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== "local" || !(changes.accounts || changes.move)) return;
+  clearTimeout(renderTimer);
+  renderTimer = setTimeout(() => {
+    if (busy || document.querySelector(".acc.editing, .acc.confirming")) { pendingRender = true; return; }
+    pendingRender = false;
+    render();
+  }, 150);
+});
 render();

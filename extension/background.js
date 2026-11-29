@@ -127,13 +127,14 @@ async function refreshCurrent(accounts) {
   if (acc) setCookies(acc, pack(cookies));
 }
 
-async function reloadRiotTabs() {
+// Puts every open Riot tab on the account page (the first one on `page`, and brings it forward), or opens one.
+async function reloadRiotTabs(page = ACCOUNT_PAGE) {
   const tabs = await chrome.tabs.query({ url: "*://*.riotgames.com/*" });
   if (tabs.length) {
-    for (const t of tabs) chrome.tabs.update(t.id, { url: ACCOUNT_PAGE });
+    for (const t of tabs) chrome.tabs.update(t.id, { url: t === tabs[0] ? page : ACCOUNT_PAGE });
     chrome.tabs.update(tabs[0].id, { active: true });
   } else {
-    chrome.tabs.create({ url: ACCOUNT_PAGE });
+    chrome.tabs.create({ url: page });
   }
 }
 
@@ -166,10 +167,14 @@ const handlers = {
     const cookies = await getRiotCookies();
     const { progress: p = "", lastSaved = null } = (await chrome.storage.session?.get(["progress", "lastSaved"])) || {};
     const accounts = await getAccounts();
-    const currentSub = isLoggedIn(cookies) ? subOf(cookies) : null;
+    // Riot does not always set the sub cookie, so the signed-in account is also recognized by its session cookie.
+    const ssid = ssidOf(cookies);
+    const currentSub = !isLoggedIn(cookies) ? null
+      : subOf(cookies) || accounts.find((a) => a.cookies && ssidOf(a.cookies) === ssid)?.sub || null;
     // Opening the popup while signed in to an unsaved account is one more chance to save it (see checkLogin).
     if (isLoggedIn(cookies) && !p && !accounts.some((a) => a.sub && a.sub === currentSub)) scheduleCheck(0);
-    return { accounts, currentSub, loggedIn: isLoggedIn(cookies), busy: !!p, progress: p, autoSave: await autoSaveOn(), lastSaved };
+    return { accounts, currentSub, loggedIn: isLoggedIn(cookies), busy: !!p, progress: p, autoSave: await autoSaveOn(), lastSaved,
+             move: await getMove() };
   },
 
   // The popup has shown the account that was just saved.
@@ -203,14 +208,14 @@ const handlers = {
     return { msg: [isNew ? "msgSaved" : "msgRefreshed", label] };
   },
 
-  async switch({ id }) {
+  async switch({ id, page }) {
     const accounts = await getAccounts();
     await refreshCurrent(accounts);
     const target = accounts.find((a) => a.id === id);
     if (!target) return { msg: ["msgNotFound"] };
     await probe(target); // switch + refresh details
     await saveAccounts(accounts);
-    await reloadRiotTabs();
+    await reloadRiotTabs(page);
     const label = target.info?.riotId || target.name || { k: "accountFallback" };
     return { msg: target.info?.ok ? ["msgSwitched", label]
       : ["msgSwitchFailed", label, { k: target.info.error === "expired" ? "errExpired" : "errFailed" }] };
@@ -249,6 +254,108 @@ const handlers = {
     return { msg: ["msgNewLogin"] };
   },
 
+  // ---- Moving the Game Pass link (see "Moving the link" below) ----
+  // One choice in the popup moves the link: unlink from the account that has it, link to `to`.
+  async moveTo({ to }) {
+    const accounts = await getAccounts();
+    if (!accounts.some((a) => a.id === to)) return { msg: ["msgNotFound"] };
+    const linked = accounts.find((a) => a.info?.ok !== false && a.info?.xbox && a.id !== to);
+    const base = { from: linked?.id, fromLabel: linked && labelOf(linked), to };
+    if (!linked) return startLink(base, to);
+    // Signed in as the account that has the link, the Riot tab opens the account page, where guide.js unlinks.
+    await setMove({ ...base, step: "unlinking", label: labelOf(linked) });
+    const r = await handlers.switch({ id: linked.id });
+    if (r.msg[0] !== "msgSwitched") { await setMove(null); return r; }
+    return {};
+  },
+
+  // guide.js asks before it sends the unlink, so only one Riot tab sends it.
+  async moveClaim() {
+    const move = await getMove();
+    if (move?.step !== "unlinking" || move.claimed) return { go: false };
+    await setMove({ ...move, claimed: true });
+    return { go: true };
+  },
+
+  // guide.js asks before it opens the Xbox link address, so it is opened once (not again on the way back).
+  async moveOpenLink() {
+    const move = await getMove();
+    if (move?.step !== "link" || move.opened) return { go: false };
+    await setMove({ ...move, opened: true });
+    return { go: true, url: LINK_PAGE };
+  },
+
+  // The unlink request was refused: the guide points at the (-) button instead.
+  async moveManual() {
+    const move = await getMove();
+    if (move?.step === "unlinking") await setMove({ ...move, step: "unlink" });
+    return {};
+  },
+
+  // Opens the Xbox link address again (the user cancelled at Microsoft, or it failed).
+  async moveRetry() {
+    const move = await getMove();
+    return move?.to ? startLink(move, move.to) : {};
+  },
+
+  async moveStart() {
+    const going = await getMove();
+    if (going) {   // already under way: bring the guide back (in the link step it opens the link address again)
+      if (going.step === "link") await setMove({ ...going, opened: false });
+      await reloadRiotTabs();
+      return {};
+    }
+    const accounts = await getAccounts();
+    const linked = accounts.find((a) => a.info?.ok !== false && a.info?.xbox);
+    if (!linked) {
+      await setMove({ step: "pick" });
+      await reloadRiotTabs();
+      return {};
+    }
+    await setMove({ step: "unlink", from: linked.id, label: labelOf(linked) });
+    const r = await handlers.switch({ id: linked.id });
+    if (r.msg[0] !== "msgSwitched") { await setMove(null); return r; }
+    return {};
+  },
+
+  async moveTargets() {
+    const move = await getMove();
+    const accounts = await getAccounts();
+    return { targets: accounts.filter((a) => a.id !== move?.from && a.info?.ok !== false)
+      .map((a) => ({ id: a.id, label: labelOf(a), note: a.name || "" })) };
+  },
+
+  async movePick({ id }) {
+    const accounts = await getAccounts();
+    const target = accounts.find((a) => a.id === id);
+    if (!target) return { msg: ["msgNotFound"] };
+    const move = (await getMove()) || {};
+    return startLink(move, target.id);
+  },
+
+  // Called by guide.js while a step waits for the user: asks Riot whether the link is gone or there.
+  async moveCheck() {
+    const move = await getMove();
+    if (!move || !["unlinking", "unlink", "link"].includes(move.step)) return { move };
+    let info;
+    try { info = await fetchInfo(); } catch { return { move }; }
+    const accounts = await getAccounts();
+    const acc = info.sub && accounts.find((a) => a.sub === info.sub);
+    if (acc) { applyInfo(acc, info); await saveAccounts(accounts); }
+    if ((move.step === "unlink" || move.step === "unlinking") && !info.xbox) {
+      // Unlinked by hand: go on to the account chosen in the popup, or let the user pick one.
+      if (move.to) { await startLink(move, move.to); return { move: await getMove() }; }
+      await setMove({ ...move, step: "pick" });
+    }
+    if (move.step === "link" && info.xbox) await setMove({ ...move, step: "done", label: info.riotId || move.label });
+    return { move: await getMove() };
+  },
+
+  async moveStop() {
+    await setMove(null);
+    return {};
+  },
+
   async rename({ id, memo }) {
     const accounts = await getAccounts();
     const acc = accounts.find((a) => a.id === id);
@@ -267,7 +374,8 @@ const handlers = {
 let queue = Promise.resolve();
 // Greater than zero while the extension itself is changing cookies (switch, check all, save). Cookie changes in that time are not treated as a sign-in.
 let working = 0;
-const SESSION_CHANGES = new Set(["switch", "scanAll", "save"]);   // commands that put other cookies in the browser
+// Commands that put other cookies in the browser.
+const SESSION_CHANGES = new Set(["switch", "scanAll", "save", "moveStart", "movePick", "moveTo", "moveRetry"]);
 chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
   const reads = req.type === "status" || req.type === "seenSaved";   // these never change cookies
   const run = async () => {
@@ -367,6 +475,42 @@ async function announce(acc, isNew = true) {
   const temporary = acc.cookies.some((c) => c.name === "ssid" && (c.session || !c.expirationDate));
   await notify(temporary ? [saved, ["sessTemp"]] : saved, temporary ? "warn" : "ok");
 }
+
+// ---------- Moving the link ----------
+// Moving Game Pass to another account takes two steps on Riot's account site, and the popup starts both with one
+// choice ("move it to B"):
+//   1. unlink: sign in to the account that has the link; guide.js on Riot's account page then sends the request the
+//      (-) button under Connected Accounts sends (DELETE /api/links/v1/federated-identities/xbox with the page's csrf
+//      token). Riot accepts it only from its own page, not from the extension, which is why the page script sends it.
+//      If that request stops working (Riot changed it), guide.js points at the (-) button instead.
+//   2. link: sign in to the account that should get it and open Riot's account page; guide.js then opens Riot's Xbox
+//      link address from there, as Riot's own "connect" button does (opened straight from the extension it is
+//      refused, because the account site sets up its own session when its page loads). It passes through
+//      Microsoft's sign-in, which goes by on its own when the browser is still signed in to Microsoft and has agreed
+//      before; otherwise the user signs in there once.
+// Whether a step is done is always read back from Riot's account details. guide.js shows each step on the page.
+// The state is storage.local "move" (content scripts cannot read storage.session):
+//   { step: "unlinking" | "unlink" | "pick" | "link" | "done", from, to, label, fromLabel, claimed, opened, at }.
+// It lapses after MOVE_TTL.
+const LINK_PAGE = "https://account.riotgames.com/api/links/v1/redirects/xbox";
+
+// Signs in to `to` and opens Riot's account page, where guide.js goes on to the Xbox link address.
+async function startLink(move, to) {
+  const accounts = await getAccounts();
+  const target = accounts.find((a) => a.id === to);
+  if (!target) { await setMove(null); return { msg: ["msgNotFound"] }; }
+  await setMove({ ...move, step: "link", to, label: labelOf(target), opened: false });
+  const r = await handlers.switch({ id: to });
+  if (r.msg[0] !== "msgSwitched") { await setMove({ ...move, step: "pick" }); return r; }
+  return {};
+}
+const MOVE_TTL = 30 * 60 * 1000;
+const labelOf = (a) => a.info?.riotId || a.name || { k: "accountFallback" };
+async function getMove() {
+  const { move = null } = await chrome.storage.local.get("move");
+  return move && Date.now() - move.at < MOVE_TTL ? move : null;
+}
+const setMove = (move) => (move ? chrome.storage.local.set({ move: { ...move, at: Date.now() } }) : chrome.storage.local.remove("move"));
 
 // ---------- Notices ----------
 // A result worth telling the user is stored as storage.local "notice", and notice.js shows it as a bubble on the
