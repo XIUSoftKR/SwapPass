@@ -197,6 +197,24 @@
   "heroOther": {
     "message": "Outra conta"
   },
+  "updCheck": {
+    "message": "Verificar atualizações"
+  },
+  "updChecking": {
+    "message": "Verificando…"
+  },
+  "updLatest": {
+    "message": "Atualizado"
+  },
+  "updGet": {
+    "message": "Baixar a versão $1"
+  },
+  "updRestart": {
+    "message": "Aplicar a nova versão"
+  },
+  "updFailed": {
+    "message": "Não foi possível verificar"
+  },
   "heroSwitch": {
     "message": "Alternar"
   },

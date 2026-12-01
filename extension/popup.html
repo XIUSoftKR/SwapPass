@@ -247,6 +247,11 @@
            color:var(--text3); font-size:11.5px; font-weight:700; text-decoration:none; transition:color .2s var(--ease); }
   .maker img { width:16px; height:16px; border-radius:4px; display:block; }
   .maker:hover { color:var(--text); }
+  /* Version and update check, beside the credit */
+  .ver { font-size:11.5px; color:var(--text3); }
+  .upd { font-size:11.5px; font-weight:700; color:var(--primaryText); padding:4px 6px; margin:-4px -6px; border-radius:8px; }
+  .upd:hover:not(:disabled) { background:var(--raised); }
+  .upd.new { color:var(--onGrad); background:var(--grad); margin:0; padding:4px 10px; }
 
   @media (prefers-reduced-motion: reduce) {
     * { transition-property:opacity, background-color, color !important; }
@@ -288,6 +293,8 @@
       <a class="maker" href="https://xiu.kr" target="_blank" rel="noopener" title="xiu.kr">
         <img src="icons/xiusoft.png" alt=""><span>XIUSoft</span>
       </a>
+      <span class="ver" id="version"></span>
+      <button class="upd" id="updBtn" data-i18n="updCheck"></button>
     </div>
   </footer>
   <script src="countries.js"></script>

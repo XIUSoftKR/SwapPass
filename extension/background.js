@@ -32,8 +32,15 @@ function pack(cookies) {
     ({ name, value, domain, path, secure, httpOnly, sameSite, hostOnly, session, expirationDate }));
 }
 
+// Cookies that belong to the browser, not to an account, stay as they are when the account changes. tdid is the
+// device id behind "remember this browser": Riot renews it from time to time, and putting back an older one with
+// each account made Riot see a new device at every switch, ask for verification again and end saved sessions.
+// The others are a load balancer and the cookie consent banner.
+const DEVICE_COOKIES = new Set(["tdid", "__cflb", "osano_consentmanager", "osano_consentmanager_uuid"]);
+const isDeviceCookie = (c) => DEVICE_COOKIES.has(c.name);
+
 async function clearRiotCookies() {
-  const cs = await getRiotCookies();
+  const cs = (await getRiotCookies()).filter((c) => !isDeviceCookie(c));
   await Promise.all(cs.map((c) =>
     chrome.cookies.remove({ url: cookieUrl(c), name: c.name, storeId: c.storeId }).catch(() => {})));
 }
@@ -41,6 +48,7 @@ async function clearRiotCookies() {
 async function restoreCookies(list) {
   const now = Date.now() / 1000;
   for (const c of list) {
+    if (isDeviceCookie(c)) continue;   // the browser keeps its own (see DEVICE_COOKIES)
     const d = { url: cookieUrl(c), name: c.name, value: c.value, path: c.path,
                 secure: c.secure, httpOnly: c.httpOnly, sameSite: c.sameSite };
     if (!c.hostOnly) d.domain = c.domain;

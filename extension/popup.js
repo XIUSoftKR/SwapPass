@@ -130,7 +130,10 @@ let picking = false;  // choose mode: the account list picks where the link goes
 let lastMove = null;  // the last finished move (status.moveLast): its "from" is the usual way back
 
 // Where the link can go: every account but the one that has it, if its saved sign-in still works.
-const targetsOf = (accounts, linked) => accounts.filter((a) => a !== linked && a.info?.ok !== false);
+// The signed-in account is left out: moving the link "to here" made SwapPass sign out of it and back in, which
+// was confusing.
+let currentAcc = null;
+const targetsOf = (accounts, linked) => accounts.filter((a) => a !== linked && a !== currentAcc && a.info?.ok !== false);
 
 // The account the card offers for one click: the only possible target, or the one the link last came from
 // (people mostly move Game Pass back and forth between the same accounts). With neither, the card opens choose mode.
@@ -231,6 +234,7 @@ async function render() {
   if (st.busy) { setBusy(true); setTimeout(render, 700); }
 
   const current = accounts.find((a) => a.sub && a.sub === currentSub);
+  currentAcc = current || null;
   $("#current").textContent = st.busy && st.progress ? tr(st.progress) : current ? t("currentIs", labelOf(current)) : (currentSub || st.loggedIn) ? t("currentUnsaved") : t("notLoggedIn");
   $("#count").textContent = t("savedCount", accounts.length);
   // With nothing saved the Game Pass card shows the first-run message, so the list and its label step aside.
@@ -380,6 +384,40 @@ $("#saveBtn").onclick = () => run("save", { memo: "" }, "saving");
 $("#newBtn").onclick = () => run("newLogin");
 $("#autoSave").onchange = async (e) => { await send("setAutoSave", { on: e.target.checked }); render(); };
 $("#scanBtn").onclick = () => run("scanAll", {}, "scanning");
+
+// ---------- Version and updates ----------
+// Installed from the Chrome Web Store, Chrome updates SwapPass by itself; the button asks Chrome to look now and
+// applies a waiting update. Installed from a GitHub release, nothing updates it, so the button asks GitHub for the
+// latest release (only when pressed) and links to it.
+const VERSION = chrome.runtime.getManifest().version;
+$("#version").textContent = `v${VERSION}`;
+const newer = (a, b) => {   // is version a newer than b
+  const x = a.split(".").map(Number), y = b.split(".").map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+  return false;
+};
+$("#updBtn").onclick = async () => {
+  const b = $("#updBtn");
+  if (b.dataset.url) { chrome.tabs.create({ url: b.dataset.url }); return; }
+  if (b.dataset.restart) { chrome.runtime.reload(); return; }
+  b.disabled = true;
+  b.textContent = t("updChecking");
+  const show = (key, arg) => { b.textContent = t(key, arg); b.disabled = false; };
+  try {
+    const self = await chrome.management.getSelf();
+    if (self.installType === "normal") {
+      const r = await chrome.runtime.requestUpdateCheck();
+      const status = r?.status ?? r;
+      if (status === "update_available") { b.dataset.restart = "1"; b.classList.add("new"); return show("updRestart"); }
+      return show("updLatest");
+    }
+    const res = await fetch("https://api.github.com/repos/XIUSoftKR/SwapPass/releases/latest", { cache: "no-store" });
+    const rel = await res.json();
+    const latest = String(rel.tag_name || "").replace(/^v/, "");
+    if (latest && newer(latest, VERSION)) { b.dataset.url = rel.html_url; b.classList.add("new"); return show("updGet", latest); }
+    show("updLatest");
+  } catch { show("updFailed"); }
+};
 
 // The popup follows changes made elsewhere at once: a link moved on Riot's page, an account saved on sign-in.
 // It does not redraw under a row that is being edited or asked to confirm a delete; that row redraws when done.

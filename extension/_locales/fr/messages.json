@@ -197,6 +197,24 @@
   "heroOther": {
     "message": "Autre compte"
   },
+  "updCheck": {
+    "message": "Rechercher des mises à jour"
+  },
+  "updChecking": {
+    "message": "Vérification…"
+  },
+  "updLatest": {
+    "message": "À jour"
+  },
+  "updGet": {
+    "message": "Obtenir la version $1"
+  },
+  "updRestart": {
+    "message": "Appliquer la nouvelle version"
+  },
+  "updFailed": {
+    "message": "Vérification impossible"
+  },
   "heroSwitch": {
     "message": "Y passer"
   },

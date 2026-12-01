@@ -197,6 +197,24 @@
   "heroOther": {
     "message": "다른 계정"
   },
+  "updCheck": {
+    "message": "업데이트 확인"
+  },
+  "updChecking": {
+    "message": "확인 중"
+  },
+  "updLatest": {
+    "message": "최신 버전"
+  },
+  "updGet": {
+    "message": "새 버전 $1 받기"
+  },
+  "updRestart": {
+    "message": "새 버전 적용"
+  },
+  "updFailed": {
+    "message": "확인 실패"
+  },
   "heroSwitch": {
     "message": "이 계정으로 전환"
   },

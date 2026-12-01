@@ -32,4 +32,6 @@ Only the latest release published on the Chrome Web Store and in this repository
 - `extension/notice.js` only draws SwapPass's own notice bubble from a value in `chrome.storage.local`. It does not
   read the page. It runs on Riot pages, and through `activeTab` on the tab where the user opened the popup; the
   extension has no standing access to other sites.
+- In a copy installed from a GitHub release, "Check for updates" asks `api.github.com` for the latest release, only when
+  pressed and without sending anything about the user. A Chrome Web Store copy asks Chrome instead.
 - There is no remote code, no analytics and no server component.

@@ -2,6 +2,23 @@
 
 All notable changes to SwapPass are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+
+- Saved sign-ins ended much too often. Every switch put back the device cookie (`tdid`, behind "remember this
+  browser") saved with that account, so Riot saw a new device at each switch. The browser now keeps its own device
+  cookie and only the account's session cookies are swapped.
+
+### Added
+
+- The popup shows its version, with "Check for updates": a Chrome Web Store copy asks Chrome (and applies a waiting
+  update), a copy installed from GitHub asks GitHub for the latest release and links to it.
+
+### Changed
+
+- The signed-in account is no longer offered as the place to move the link to.
+
 ## [1.0.2] - 2026-11-30
 
 ### Added

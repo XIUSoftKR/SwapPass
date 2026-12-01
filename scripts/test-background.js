@@ -107,8 +107,10 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
   // Signing out on Riot's site: the cookies go (background.js ignores removals), then the sign-in page loads.
   const signOut = () => { for (const [k, c] of jar) if (c.name === "ssid" || c.name === "sub") jar.delete(k); };
   const pageLoad = (url = "https://authenticate.riotgames.com/") => listeners.tabs.forEach((f) => f(1, { status: "complete" }, { url }));
+  const setDevice = (value) => put({ name: "tdid", value, domain: ".riotgames.com", path: "/", secure: true, httpOnly: true, hostOnly: false, session: false, expirationDate: Date.now() / 1000 + 86400 * 365 }, false);
+  const device = () => [...jar.values()].find((c) => c.name === "tdid")?.value;
   const setLateWrite = (value) => { lateWrite = { ...[...jar.values()].find((c) => c.name === "ssid"), value }; };
-  return { local, session, badge, opened, injected, unlinks, send, signOut, pageLoad, setLateWrite, settle, signIn, ssid, sessions };
+  return { local, session, badge, opened, injected, unlinks, send, signOut, pageLoad, setLateWrite, setDevice, device, settle, signIn, ssid, sessions };
 }
 
 const A = { sub: "sub-a", username: "alpha", name: "Alpha", xbox: true, gamePass: "ACTIVE" };
@@ -321,6 +323,22 @@ const tests = {
     const accB = br.local.accounts.find((x) => x.sub === "sub-b");
     const r = await br.send({ type: "switch", id: accB.id });
     assert.strictEqual(r.msg[0], "msgSwitched", "so switching back to B works");
+  },
+  async "switching keeps the browser's device cookie instead of putting back an old one"() {
+    const br = browser({ sessions: { "a-1": A } });
+    br.setDevice("device-1");
+    br.signIn("a-1");
+    await br.settle();
+    br.sessions["b-1"] = B;
+    await br.send({ type: "newLogin" });
+    assert.strictEqual(br.device(), "device-1", "adding an account does not clear it");
+    br.setDevice("device-2");   // Riot renewed it during the next sign-in
+    br.signIn("b-1");
+    await br.settle();
+    const accA = br.local.accounts.find((x) => x.sub === "sub-a");
+    await br.send({ type: "switch", id: accA.id });
+    assert.strictEqual(br.ssid(), "a-1");
+    assert.strictEqual(br.device(), "device-2", "A's session is restored, the browser keeps its newest device id");
   },
   async "with no account linked, moving starts at picking the account"() {
     const br = browser({ sessions: { "b-1": B } });

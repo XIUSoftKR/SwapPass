@@ -197,6 +197,24 @@
   "heroOther": {
     "message": "其他帳號"
   },
+  "updCheck": {
+    "message": "檢查更新"
+  },
+  "updChecking": {
+    "message": "正在檢查…"
+  },
+  "updLatest": {
+    "message": "已是最新版本"
+  },
+  "updGet": {
+    "message": "取得版本 $1"
+  },
+  "updRestart": {
+    "message": "套用新版本"
+  },
+  "updFailed": {
+    "message": "無法檢查"
+  },
   "heroSwitch": {
     "message": "切換到此帳號"
   },

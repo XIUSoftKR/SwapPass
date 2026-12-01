@@ -90,7 +90,7 @@ putting the saved set back. The extension never signs you out on Riot's side, wh
 ## Privacy and security
 
 - Sign-in cookies and account details are stored **only in your browser** (`chrome.storage.local`). Nothing is sent to XIUSoft or anyone else.
-- The extension can access **`*.riotgames.com` only** and talks to no other origin. No ads, no analytics, no remote code.
+- The extension can access **`*.riotgames.com` only**. The one other request it makes is when you press "Check for updates" in a copy installed from GitHub: it asks GitHub's public API for the latest release. No ads, no analytics, no remote code.
 - On Riot's sign-in page the extension only shows a hint next to the "Stay signed in" checkbox. It does **not read or change** what you type, and it does not tick the box for you.
 - Results (for example "account saved") are shown as a bubble on the page you are looking at: on Riot pages, and on another site only after you open the popup there. The script draws that bubble and does **not read the page**.
 - Saved sessions are **not encrypted**. Anyone who can use your browser profile can use them, so do not use SwapPass on a shared computer.

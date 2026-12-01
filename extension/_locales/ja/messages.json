@@ -197,6 +197,24 @@
   "heroOther": {
     "message": "別のアカウント"
   },
+  "updCheck": {
+    "message": "アップデートを確認"
+  },
+  "updChecking": {
+    "message": "確認中…"
+  },
+  "updLatest": {
+    "message": "最新です"
+  },
+  "updGet": {
+    "message": "バージョン $1 を入手"
+  },
+  "updRestart": {
+    "message": "新しいバージョンを適用"
+  },
+  "updFailed": {
+    "message": "確認できませんでした"
+  },
   "heroSwitch": {
     "message": "切り替える"
   },

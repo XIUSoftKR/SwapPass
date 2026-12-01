@@ -197,6 +197,24 @@
   "heroOther": {
     "message": "其他账号"
   },
+  "updCheck": {
+    "message": "检查更新"
+  },
+  "updChecking": {
+    "message": "正在检查…"
+  },
+  "updLatest": {
+    "message": "已是最新版本"
+  },
+  "updGet": {
+    "message": "获取版本 $1"
+  },
+  "updRestart": {
+    "message": "应用新版本"
+  },
+  "updFailed": {
+    "message": "无法检查"
+  },
   "heroSwitch": {
     "message": "切换到此账号"
   },
