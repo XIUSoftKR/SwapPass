@@ -29,7 +29,8 @@ const stub = ({ m, list, current, lang, saved }) => {
   window.chrome = {
     i18n: { getUILanguage: () => lang, getMessage: (k, a = []) => (m[k]?.message || '').replace(/\$(\d)/g, (_, i) => a[i - 1] ?? '') },
     storage: { onChanged: { addListener() {} } },
-    runtime: { sendMessage: async (x) => x.type === 'status' ? { accounts: list, currentSub: current, loggedIn: !!current, autoSave: true, lastSaved: saved ? { id: saved, at: Date.now() } : null } : {} },
+    management: { getSelf: async () => ({ installType: 'normal' }) },
+    runtime: { getManifest: () => ({ version: '1.0.3' }), sendMessage: async (x) => x.type === 'status' ? { accounts: list, currentSub: current, loggedIn: !!current, autoSave: true, lastSaved: saved ? { id: saved, at: Date.now() } : null } : {} },
   };
 };
 const iconB64 = fs.readFileSync(path.join(ext, 'icons/icon128.png')).toString('base64');
