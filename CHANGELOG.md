@@ -2,6 +2,13 @@
 
 All notable changes to SwapPass are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- The Game Pass card has one button, "Move to another account", which turns the account list into the picker. It no
+  longer names a suggested account.
+
 ## [1.0.3] - 2026-12-01
 
 ### Fixed

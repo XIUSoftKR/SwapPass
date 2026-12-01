@@ -117,7 +117,7 @@
     "message": "Verknüpfung verschieben: SwapPass zeigt nacheinander auf „Lösen“ und „Verknüpfen“"
   },
   "heroMove": {
-    "message": "Verknüpfung verschieben"
+    "message": "Zu einem anderen Konto verschieben"
   },
   "heroMoveGoing": {
     "message": "Wird verschoben · weiter"
@@ -182,20 +182,11 @@
   "guideRetry": {
     "message": "Erneut verknüpfen"
   },
-  "heroMoveToOne": {
-    "message": "Zu $1 verschieben"
-  },
-  "heroLinkToOne": {
-    "message": "Xbox mit $1 verknüpfen"
-  },
   "rowMoveHere": {
     "message": "Hierher"
   },
   "rowLinkHere": {
     "message": "Hier verknüpfen"
-  },
-  "heroOther": {
-    "message": "Anderes Konto"
   },
   "updCheck": {
     "message": "Nach Updates suchen"

@@ -117,7 +117,7 @@
     "message": "转移关联：依次指出解除和关联按钮"
   },
   "heroMove": {
-    "message": "转移关联"
+    "message": "转移到其他账号"
   },
   "heroMoveGoing": {
     "message": "转移中 · 继续"
@@ -182,20 +182,11 @@
   "guideRetry": {
     "message": "重新关联"
   },
-  "heroMoveToOne": {
-    "message": "转移到 $1"
-  },
-  "heroLinkToOne": {
-    "message": "将 Xbox 关联到 $1"
-  },
   "rowMoveHere": {
     "message": "转到这里"
   },
   "rowLinkHere": {
     "message": "关联到这里"
-  },
-  "heroOther": {
-    "message": "其他账号"
   },
   "updCheck": {
     "message": "检查更新"

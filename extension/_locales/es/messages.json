@@ -117,7 +117,7 @@
     "message": "Mover el vínculo: SwapPass señala por turnos los botones para desvincular y vincular"
   },
   "heroMove": {
-    "message": "Mover el vínculo"
+    "message": "Mover a otra cuenta"
   },
   "heroMoveGoing": {
     "message": "Moviendo · continuar"
@@ -182,20 +182,11 @@
   "guideRetry": {
     "message": "Volver a vincular"
   },
-  "heroMoveToOne": {
-    "message": "Mover a $1"
-  },
-  "heroLinkToOne": {
-    "message": "Vincular Xbox a $1"
-  },
   "rowMoveHere": {
     "message": "Mover aquí"
   },
   "rowLinkHere": {
     "message": "Vincular aquí"
-  },
-  "heroOther": {
-    "message": "Otra cuenta"
   },
   "updCheck": {
     "message": "Buscar actualizaciones"

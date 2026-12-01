@@ -267,9 +267,6 @@ const tests = {
     await br.send({ type: "moveCheck" });
     assert.strictEqual(br.local.move.step, "done");
     assert.strictEqual(br.local.accounts.find((x) => x.sub === "sub-b").info.xbox, true);
-    const accA = br.local.accounts.find((x) => x.sub === "sub-a");
-    assert.strictEqual(br.local.moveLast.from, accA.id, "next time the popup offers the way back");
-    assert.strictEqual((await br.send({ type: "status" })).moveLast.from, accA.id);
   },
   async "when Riot refuses the unlink the guide takes over and then goes on by itself"() {
     const a = { ...A }, b = { ...B };

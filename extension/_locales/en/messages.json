@@ -117,7 +117,7 @@
     "message": "Move the link: SwapPass points at the unlink and link buttons in turn"
   },
   "heroMove": {
-    "message": "Move the link"
+    "message": "Move to another account"
   },
   "heroMoveGoing": {
     "message": "Moving · continue"
@@ -182,20 +182,11 @@
   "guideRetry": {
     "message": "Try linking again"
   },
-  "heroMoveToOne": {
-    "message": "Move to $1"
-  },
-  "heroLinkToOne": {
-    "message": "Link Xbox to $1"
-  },
   "rowMoveHere": {
     "message": "Move here"
   },
   "rowLinkHere": {
     "message": "Link here"
-  },
-  "heroOther": {
-    "message": "Other account"
   },
   "updCheck": {
     "message": "Check for updates"

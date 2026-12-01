@@ -117,7 +117,7 @@
     "message": "연결 옮기기: 해제와 연결 버튼을 차례로 안내"
   },
   "heroMove": {
-    "message": "연결 옮기기"
+    "message": "다른 계정으로 옮기기"
   },
   "heroMoveGoing": {
     "message": "옮기는 중 · 이어서"
@@ -182,20 +182,11 @@
   "guideRetry": {
     "message": "다시 연결하기"
   },
-  "heroMoveToOne": {
-    "message": "$1 계정으로 옮기기"
-  },
-  "heroLinkToOne": {
-    "message": "$1 계정에 Xbox 연결"
-  },
   "rowMoveHere": {
     "message": "여기로 옮기기"
   },
   "rowLinkHere": {
     "message": "여기에 연결"
-  },
-  "heroOther": {
-    "message": "다른 계정"
   },
   "updCheck": {
     "message": "업데이트 확인"

@@ -209,7 +209,7 @@ const handlers = {
     // Opening the popup while signed in to an unsaved account is one more chance to save it (see checkLogin).
     if (isLoggedIn(cookies) && !p && !accounts.some((a) => a.sub && a.sub === currentSub)) scheduleCheck(0);
     return { accounts, currentSub, loggedIn: isLoggedIn(cookies), busy: !!p, progress: p, autoSave: await autoSaveOn(), lastSaved,
-             move: await getMove(), moveLast: (await chrome.storage.local.get("moveLast")).moveLast || null };
+             move: await getMove() };
   },
 
   // The popup has shown the account that was just saved.
@@ -388,11 +388,7 @@ const handlers = {
       if (move.to) { await startLink(move, move.to); return { move: await getMove() }; }
       await setMove({ ...move, step: "pick" });
     }
-    if (move.step === "link" && info.xbox) {
-      await setMove({ ...move, step: "done", label: info.riotId || move.label });
-      // The popup offers the way back next time (moving between the same two accounts is the usual case).
-      if (move.from) await chrome.storage.local.set({ moveLast: { from: move.from, to: move.to, at: Date.now() } });
-    }
+    if (move.step === "link" && info.xbox) await setMove({ ...move, step: "done", label: info.riotId || move.label });
     return { move: await getMove() };
   },
 

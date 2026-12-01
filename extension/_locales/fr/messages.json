@@ -117,7 +117,7 @@
     "message": "Déplacer le lien : SwapPass montre tour à tour les boutons pour délier et lier"
   },
   "heroMove": {
-    "message": "Déplacer le lien"
+    "message": "Déplacer vers un autre compte"
   },
   "heroMoveGoing": {
     "message": "En cours · continuer"
@@ -182,20 +182,11 @@
   "guideRetry": {
     "message": "Réessayer la liaison"
   },
-  "heroMoveToOne": {
-    "message": "Déplacer vers $1"
-  },
-  "heroLinkToOne": {
-    "message": "Lier Xbox à $1"
-  },
   "rowMoveHere": {
     "message": "Ici"
   },
   "rowLinkHere": {
     "message": "Lier ici"
-  },
-  "heroOther": {
-    "message": "Autre compte"
   },
   "updCheck": {
     "message": "Rechercher des mises à jour"

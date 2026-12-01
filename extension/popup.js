@@ -127,37 +127,21 @@ const SEARCH_AT = 10;
 
 let moving = null;    // a move of the Game Pass link under way (status.move)
 let picking = false;  // choose mode: the account list picks where the link goes
-let lastMove = null;  // the last finished move (status.moveLast): its "from" is the usual way back
-
 // Where the link can go: every account but the one that has it, if its saved sign-in still works.
 // The signed-in account is left out: moving the link "to here" made SwapPass sign out of it and back in, which
 // was confusing.
 let currentAcc = null;
 const targetsOf = (accounts, linked) => accounts.filter((a) => a !== linked && a !== currentAcc && a.info?.ok !== false);
 
-// The account the card offers for one click: the only possible target, or the one the link last came from
-// (people mostly move Game Pass back and forth between the same accounts). With neither, the card opens choose mode.
-function suggestion(accounts, linked) {
-  const targets = targetsOf(accounts, linked);
-  if (targets.length === 1) return { acc: targets[0], only: true };
-  const back = lastMove && targets.find((a) => a.id === lastMove.from);
-  return back ? { acc: back, only: false } : null;
-}
-
-// The card's buttons: [move to the suggested account] [other account], or [move the link / link Xbox].
+// The card has one button: it turns the account list into the picker ("Move to another account", or "Link Xbox"
+// when no account has it). A move already under way is brought back instead.
 function moveButtons(accounts, linked, size) {
-  if (moving) return `<button class="btn2 fill main" id="heroMove"><span>${esc(t("heroMoveGoing"))}</span>${icon("arrow", size)}</button>`;
-  const sug = suggestion(accounts, linked);
-  if (!sug) return `<button class="btn2 fill main" id="heroMove"><span>${esc(t(linked ? "heroMove" : "heroLinkXbox"))}</span>${icon("arrow", size)}</button>`;
-  const name = t(linked ? "heroMoveToOne" : "heroLinkToOne", labelOf(sug.acc));
-  const other = sug.only ? "" : `<button class="btn2 line other" id="heroOther" title="${esc(t("heroOther"))}">${esc(t("heroOther"))}</button>`;
-  return `<button class="btn2 fill main" id="heroMove" data-id="${esc(sug.acc.id)}"><span>${esc(name)}</span>${icon("arrow", size)}</button>${other}`;
+  const label = moving ? t("heroMoveGoing") : t(linked ? "heroMove" : "heroLinkXbox");
+  return `<button class="btn2 fill main" id="heroMove"><span>${esc(label)}</span>${icon("arrow", size)}</button>`;
 }
 function wireMove(hero, accounts) {
   const mv = hero.querySelector("#heroMove");
-  if (mv) { mv.disabled = busy; mv.onclick = () => (moving ? go("moveStart") : mv.dataset.id ? moveTo(mv.dataset.id) : choose(accounts, true)); }
-  const other = hero.querySelector("#heroOther");
-  if (other) { other.disabled = busy; other.onclick = () => choose(accounts, true); }
+  if (mv) { mv.disabled = busy; mv.onclick = () => (moving ? go("moveStart") : choose(accounts, true)); }
 }
 function choose(accounts, on) {
   if (busy) return;
@@ -190,15 +174,13 @@ function renderHero(accounts, dense) {
   const gp = inf.gamePass === "ACTIVE" ? "Game Pass Ultimate" : inf.gamePass ? `Game Pass ${inf.gamePass}` : t("xboxLinked");
   const meta = [linked.name, gp, inf.gamertag && `Xbox ${inf.gamertag}`].filter(Boolean).join(" · ");
   const manage = `<a class="btn2 line icon" href="https://account.riotgames.com/" target="_blank" rel="noopener" title="${esc(t("heroManage"))}" aria-label="${esc(t("heroManage"))}">${icon("out", 16)}</a>`;
-  // The slim band keeps one line for a plain "move the link"; a named suggestion gets a second line of its own.
-  const named = !moving && !!suggestion(accounts, linked);
-  hero.className = dense ? "hero slim" + (named ? " two" : "") : "hero";
+  hero.className = dense ? "hero slim" : "hero";
   hero.innerHTML = dense ? `
     <div class="who">
       <div class="hero-k"><span class="dot" aria-hidden="true"></span>${esc(t("heroLinked"))}</div>
       <div class="hero-id" title="${esc(meta)}">${serverBadge(linked)}<div class="rid">${ridHtml(linked)}</div></div>
     </div>
-    ${named ? `<div class="slim-acts">${moveButtons(accounts, linked, 14)}</div>` : moveButtons(accounts, linked, 14)}` : `
+    ${moveButtons(accounts, linked, 14)}` : `
     <div>
       <div class="hero-k"><span class="dot" aria-hidden="true"></span>${esc(t("heroLinked"))}</div>
       <div class="hero-id">${serverBadge(linked)}<div class="rid">${ridHtml(linked)}</div></div>
@@ -226,7 +208,6 @@ async function render() {
   const st = await send("status");
   const { accounts, currentSub } = st;
   moving = st.move;
-  lastMove = st.moveLast || null;
   if (moving || accounts.length < 2) picking = false;
   document.body.classList.toggle("picking", picking);
   autoOn = st.autoSave !== false;

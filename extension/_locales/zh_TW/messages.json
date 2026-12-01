@@ -117,7 +117,7 @@
     "message": "轉移連結：依序指出解除與連結按鈕"
   },
   "heroMove": {
-    "message": "轉移連結"
+    "message": "轉移到其他帳號"
   },
   "heroMoveGoing": {
     "message": "轉移中 · 繼續"
@@ -182,20 +182,11 @@
   "guideRetry": {
     "message": "重新連結"
   },
-  "heroMoveToOne": {
-    "message": "轉移到 $1"
-  },
-  "heroLinkToOne": {
-    "message": "將 Xbox 連結到 $1"
-  },
   "rowMoveHere": {
     "message": "轉到這裡"
   },
   "rowLinkHere": {
     "message": "連結到這裡"
-  },
-  "heroOther": {
-    "message": "其他帳號"
   },
   "updCheck": {
     "message": "檢查更新"

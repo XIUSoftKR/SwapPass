@@ -117,7 +117,7 @@
     "message": "リンクを移す：解除とリンクのボタンを順に案内します"
   },
   "heroMove": {
-    "message": "リンクを移す"
+    "message": "別のアカウントに移す"
   },
   "heroMoveGoing": {
     "message": "移行中・続ける"
@@ -182,20 +182,11 @@
   "guideRetry": {
     "message": "もう一度リンク"
   },
-  "heroMoveToOne": {
-    "message": "$1 に移す"
-  },
-  "heroLinkToOne": {
-    "message": "$1 に Xbox をリンク"
-  },
   "rowMoveHere": {
     "message": "ここに移す"
   },
   "rowLinkHere": {
     "message": "ここにリンク"
-  },
-  "heroOther": {
-    "message": "別のアカウント"
   },
   "updCheck": {
     "message": "アップデートを確認"
