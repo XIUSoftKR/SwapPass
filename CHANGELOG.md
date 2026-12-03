@@ -2,6 +2,13 @@
 
 All notable changes to SwapPass are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+
+- The account you are signed in to can be picked again when moving the link (it was dimmed and could not be clicked).
+- The Game Pass card no longer says "Xbox" twice ("Xbox linked · Xbox <gamertag>").
+
 ## [1.0.4] - 2026-12-02
 
 ### Changed

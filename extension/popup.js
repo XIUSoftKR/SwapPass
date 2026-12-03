@@ -128,10 +128,7 @@ const SEARCH_AT = 10;
 let moving = null;    // a move of the Game Pass link under way (status.move)
 let picking = false;  // choose mode: the account list picks where the link goes
 // Where the link can go: every account but the one that has it, if its saved sign-in still works.
-// The signed-in account is left out: moving the link "to here" made SwapPass sign out of it and back in, which
-// was confusing.
-let currentAcc = null;
-const targetsOf = (accounts, linked) => accounts.filter((a) => a !== linked && a !== currentAcc && a.info?.ok !== false);
+const targetsOf = (accounts, linked) => accounts.filter((a) => a !== linked && a.info?.ok !== false);
 
 // The card has one button: it turns the account list into the picker ("Move to another account", or "Link Xbox"
 // when no account has it). A move already under way is brought back instead.
@@ -171,7 +168,8 @@ function renderHero(accounts, dense) {
     return;
   }
   const inf = linked.info;
-  const gp = inf.gamePass === "ACTIVE" ? "Game Pass Ultimate" : inf.gamePass ? `Game Pass ${inf.gamePass}` : t("xboxLinked");
+  // "Xbox" once: the gamertag line already says it, so "Xbox linked" only stands in when there is no gamertag.
+  const gp = inf.gamePass === "ACTIVE" ? "Game Pass Ultimate" : inf.gamePass ? `Game Pass ${inf.gamePass}` : inf.gamertag ? "" : t("xboxLinked");
   const meta = [linked.name, gp, inf.gamertag && `Xbox ${inf.gamertag}`].filter(Boolean).join(" · ");
   const manage = `<a class="btn2 line icon" href="https://account.riotgames.com/" target="_blank" rel="noopener" title="${esc(t("heroManage"))}" aria-label="${esc(t("heroManage"))}">${icon("out", 16)}</a>`;
   hero.className = dense ? "hero slim" : "hero";
@@ -215,7 +213,6 @@ async function render() {
   if (st.busy) { setBusy(true); setTimeout(render, 700); }
 
   const current = accounts.find((a) => a.sub && a.sub === currentSub);
-  currentAcc = current || null;
   $("#current").textContent = st.busy && st.progress ? tr(st.progress) : current ? t("currentIs", labelOf(current)) : (currentSub || st.loggedIn) ? t("currentUnsaved") : t("notLoggedIn");
   $("#count").textContent = t("savedCount", accounts.length);
   // With nothing saved the Game Pass card shows the first-run message, so the list and its label step aside.
