@@ -4,6 +4,8 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-03
+
 ### Fixed
 
 - The account you are signed in to can be picked again when moving the link (it was dimmed and could not be clicked).
@@ -104,6 +106,7 @@ First public release.
 - Ticking "Stay signed in" turns the hint into a short "done" confirmation with a check animation, then it goes away.
 - After an automatic save the popup no longer opens by itself: the page shows the notice and the toolbar icon a badge.
 
+[1.0.5]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.5
 [1.0.4]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.4
 [1.0.3]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.3
 [1.0.2]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.2
