@@ -413,6 +413,22 @@ const tests = {
     assert.strictEqual(tabs[1].visited, undefined, "other sites are left alone");
     assert.strictEqual(b.session.progress, "", "the switching text is cleared");
   },
+  async "a session cookie of another account next to this account's sub cookie is not saved under this account"() {
+    const b = browser({ sessions: { "a-1": A, "b-1": B } });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "newLogin" });
+    b.signIn("b-1");
+    await b.settle();
+    const a = b.local.accounts.find((x) => x.sub === "sub-a");
+    await b.send({ type: "switch", id: a.id });
+    await b.settle();
+    b.signIn("b-1", { sub: false });   // a late request of B writes B's session cookie; the sub cookie still says A
+    await b.settle();
+    const ssidOf = (acc) => acc.cookies.find((c) => c.name === "ssid").value;
+    assert.strictEqual(ssidOf(b.local.accounts.find((x) => x.sub === "sub-a")), "a-1");
+    assert.strictEqual(ssidOf(b.local.accounts.find((x) => x.sub === "sub-b")), "b-1");
+  },
   async "the account page opens in the window the user is looking at"() {
     const tabs = [{ id: 3, windowId: 2, url: "https://authenticate.riotgames.com/" }];
     const b = browser({ sessions: { "a-1": A }, tabs, activeTab: { id: 7, windowId: 1, url: "https://example.com/" } });

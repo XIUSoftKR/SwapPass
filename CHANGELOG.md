@@ -10,6 +10,12 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
   were left blank; they now show a SwapPass page that says what is happening (which step of moving the link, too)
   and then go on to Riot's account page, or back to the page they were on after a check.
 
+- Switching quickly could save one account's sign-in under another account, after which switching to that account
+  kept failing (it looked like the sign-in had ended). A sign-in SwapPass has not seen is now saved only under the
+  account Riot names for it, a saved sign-in that turns out to be another account's falls back to the one before it,
+  and a few seconds after a switch Riot is asked again and the switch is redone if the browser ended up elsewhere.
+- "Add account" and switching open Riot's page in the window you are looking at, not in a Riot tab of another window.
+
 ### Changed
 
 - Saved sign-ins are kept fresh: every few hours, while no Riot page is open, SwapPass renews each saved account

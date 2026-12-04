@@ -129,13 +129,16 @@ function failInfo(acc, e) {
 
 // If the current browser session belongs to a saved account, refresh its saved cookies. Riot renews the session
 // cookie now and then (a sign-in to link Xbox does), and only the newest one keeps working, so this runs before
-// every switch. When Riot set no sub cookie, Riot is asked whose session it is.
+// every switch. The account is the one whose saved session cookie this is; for a session cookie SwapPass has not
+// seen, Riot is asked (the sub cookie is not proof: see checkLogin).
 async function refreshCurrent(accounts) {
   const cookies = await getRiotCookies();
   if (!isLoggedIn(cookies)) return;
-  let sub = subOf(cookies);
-  if (!sub) sub = (await fetchInfo().catch(() => null))?.sub;
-  const acc = sub && accounts.find((a) => a.sub === sub);
+  let acc = accounts.find((a) => a.cookies && ssidOf(a.cookies) === ssidOf(cookies));
+  if (!acc) {
+    const sub = (await fetchInfo().catch(() => null))?.sub;
+    acc = sub && accounts.find((a) => a.sub === sub);
+  }
   if (acc) setCookies(acc, pack(await getRiotCookies()));   // read again: asking may have renewed them
 }
 
@@ -212,7 +215,8 @@ async function probe(acc, { renew = false } = {}) {
       } catch (e) {
         if (e.mismatch && attempt < 2) continue;   // another session got in the way: restore and look again
         failInfo(acc, e);
-        if (e.status !== 401 && e.status !== 403) return;   // not a rejected session: the older set would not help
+        // A rejected set, or one that keeps turning out to be another account's: the older set may still work.
+        if (!e.mismatch && e.status !== 401 && e.status !== 403) return;
         break;
       }
     }
@@ -243,7 +247,7 @@ const handlers = {
     // Riot does not always set the sub cookie, so the signed-in account is also recognized by its session cookie.
     const ssid = ssidOf(cookies);
     const currentSub = !isLoggedIn(cookies) ? null
-      : subOf(cookies) || accounts.find((a) => a.cookies && ssidOf(a.cookies) === ssid)?.sub || null;
+      : accounts.find((a) => a.cookies && ssidOf(a.cookies) === ssid)?.sub || subOf(cookies) || null;
     // Opening the popup while signed in to an unsaved account is one more chance to save it (see checkLogin).
     if (isLoggedIn(cookies) && !p && !accounts.some((a) => a.sub && a.sub === currentSub)) scheduleCheck(0);
     return { accounts, currentSub, loggedIn: isLoggedIn(cookies), busy: !!p, progress: p, autoSave: await autoSaveOn(), lastSaved,
@@ -281,7 +285,7 @@ const handlers = {
     return { msg: [isNew ? "msgSaved" : "msgRefreshed", label] };
   },
 
-  async switch({ id, page }) {
+  async switch({ id, page, again = false }) {
     const accounts = await getAccounts();
     const target = accounts.find((a) => a.id === id);
     if (!target) return { msg: ["msgNotFound"] };
@@ -295,6 +299,7 @@ const handlers = {
     } finally {
       progress("");
     }
+    if (target.info?.ok && !again) verifySwitch(target);
     const label = target.info?.riotId || target.name || { k: "accountFallback" };
     return { msg: target.info?.ok ? ["msgSwitched", label]
       : ["msgSwitchFailed", label, { k: target.info.error === "expired" ? "errExpired" : "errFailed" }] };
@@ -449,6 +454,22 @@ const handlers = {
   },
 };
 
+// A few seconds after a switch, Riot is asked once more who is signed in. A request of the previous account that was
+// still on its way can land after the switch and put the browser back on that account; then the switch is done
+// again, once. Any other command in between cancels the check.
+let lastSwitch = null;
+function verifySwitch(acc) {
+  const mark = lastSwitch = { id: acc.id };
+  setTimeout(() => { queue = queue.then(async () => {
+    if (lastSwitch !== mark) return;
+    lastSwitch = null;
+    const info = await fetchInfo().catch(() => null);
+    if (!info?.sub || info.sub === acc.sub) return;
+    working++;
+    try { await handlers.switch({ id: acc.id, again: true }); } finally { working--; }
+  }).catch(() => {}); }, 5000);
+}
+
 // Commands run one at a time so they never overlap.
 let queue = Promise.resolve();
 // Greater than zero while the extension itself is changing cookies (switch, check all, save). Cookie changes in that time are not treated as a sign-in.
@@ -458,7 +479,7 @@ const SESSION_CHANGES = new Set(["switch", "scanAll", "save", "moveStart", "move
 chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
   const reads = req.type === "status" || req.type === "seenSaved";   // these never change cookies
   const run = async () => {
-    if (!reads) working++;
+    if (!reads) { working++; lastSwitch = null; }
     let r;
     try { r = await handlers[req.type](req); }
     catch (e) { r = { msg: ["msgError", e.message] }; }
@@ -501,8 +522,9 @@ async function checkLogin(attempt = 0) {
   const cookies = await getRiotCookies();
   if (!isLoggedIn(cookies)) { await setLastSub(""); return; }
   const accounts = await getAccounts();
-  const cookieSub = subOf(cookies);
-  let acc = cookieSub && accounts.find((a) => a.sub === cookieSub);
+  // The same session as a saved account (its other cookies may have been renewed): keep them with it.
+  const ssid = ssidOf(cookies);
+  let acc = accounts.find((a) => a.cookies && ssidOf(a.cookies) === ssid);
   if (acc) {
     setCookies(acc, pack(cookies));
     await saveAccounts(accounts);
@@ -511,13 +533,15 @@ async function checkLogin(attempt = 0) {
     if (isFreshSignIn(prev, acc.sub)) await announce(acc, false);
     return;
   }
-  if (ssidOf(cookies) === lastSeen) return;
+  if (ssid === lastSeen) return;
   working++;
   try {
-    // Ask Riot who this is. The cookie alone does not always say, and the details are shown on the saved account.
+    // A session cookie SwapPass has not seen: ask Riot whose it is. The sub cookie is not proof, because a request
+    // of the account the browser was on before a switch can land afterwards and write its own session cookie next to
+    // the other account's sub cookie; saving that under the sub cookie's account broke that account.
     let info = null;
     try { info = await fetchInfo(); } catch {}
-    const id = info?.sub || cookieSub;
+    const id = info?.sub;
     if (!id) {
       // Not identifiable yet (the sign-in may still be finishing): look again a few times, then give up.
       if (attempt < 3) scheduleCheck(4000, attempt + 1);
