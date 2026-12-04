@@ -18,6 +18,11 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ### Changed
 
+- Moving Game Pass says beforehand that Riot signs the account the link leaves out (it does, every time), and after
+  the move that account's row says "Signed out by Riot when Game Pass moved" with a "Sign in" button.
+- With only one account to move Game Pass to, the popup asks once ("Move Game Pass to …?") instead of showing a list.
+- The guide on Riot's page asks only for the Microsoft account pick, and stays out of Riot's own "Checking" and
+  "Success" windows; its "Linked" note comes after Riot's window is closed.
 - Saved sign-ins are kept fresh: every few hours, while no Riot page is open, SwapPass renews each saved account
   through Riot's sign-in and puts the browser back on the account it was on. "Check all accounts" renews them too.
   This needs the `alarms` permission (no prompt).

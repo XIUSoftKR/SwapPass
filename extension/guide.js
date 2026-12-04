@@ -153,6 +153,15 @@
     send("moveCheck");
   }
 
+  // Riot's own window (a fixed layer over the middle of the page) is open. The guide's layer takes no pointer
+  // events, so it is not what the point finds.
+  function riotWindowOpen() {
+    for (let el = document.elementFromPoint(innerWidth / 2, innerHeight / 2); el && el !== document.body; el = el.parentElement) {
+      if (getComputedStyle(el).position === "fixed") return true;
+    }
+    return false;
+  }
+
   // ---------- Steps ----------
   let pointText = "";
   async function show() {
@@ -170,13 +179,17 @@
       target = null;
       // Riot comes back here from Microsoft with ?result=…&method=xbox. Anything but success: offer to try again.
       const q = new URLSearchParams(location.search);
-      const failed = q.get("method") === "xbox" && q.get("result") && q.get("result") !== "success";
-      const c = card({ step: 2, title: failed ? t("guideLinkFailed") : t("guideLinkTitle"), body: t("guideLinkBody", name) });
+      const back = q.get("method") === "xbox" && q.get("result");
+      const failed = back && q.get("result") !== "success";
+      // Back from Microsoft with success: Riot shows its own window ("Checking…", then "Success"), so the guide stays
+      // out of its way and only keeps asking whether the link is there.
+      const c = back && !failed ? (remove(), null)
+        : card({ step: 2, title: failed ? t("guideLinkFailed") : t("guideLinkTitle"), body: t("guideLinkBody", name) });
       // Riot's own "connect" button opens the link address from this page; so does the guide, once.
       if (!failed && MARKED("link")) {
         send("moveOpenLink").then((r) => { if (r?.go) location.assign(r.url); });
       }
-      if (failed) {
+      if (failed && c) {
         const b = document.createElement("button");
         b.type = "button"; b.className = "pick"; b.textContent = t("guideRetry");
         b.onclick = () => { b.disabled = true; send("moveRetry"); };
@@ -205,8 +218,18 @@
       }
     } else if (move.step === "done") {
       target = null;
-      card({ title: t("guideDone", name), ok: true });
-      setTimeout(() => { send("moveStop"); remove(); }, 8000);
+      remove();
+      // Riot says "Success" in its own window first; the guide's word comes after that window is closed, together
+      // with what happened to the account the link left (Riot signed it out).
+      const from = move.fromLabel ? t("guideDoneOut", label(move.fromLabel)) : "";
+      const since = Date.now();
+      const wait = setInterval(() => {
+        if (riotWindowOpen() && Date.now() - since < 30000) return;
+        clearInterval(wait);
+        card({ title: t("guideDone", name), body: from, ok: true });
+        setTimeout(() => { send("moveStop"); remove(); }, from ? 12000 : 8000);
+      }, 400);
+      return;
     }
     point(pointText);
     // While a step waits for the user, ask whether it is done.

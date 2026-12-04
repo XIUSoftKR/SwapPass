@@ -153,13 +153,34 @@
     "message": "Xbox로 로그인해 연결"
   },
   "guideLinkBody": {
-    "message": "$1에 연결 · Microsoft 로그인과 \"예\" 후 Riot 로그인까지 마치면 이 페이지에서 이어서 안내"
+    "message": "$1에 연결 · Microsoft 계정만 고르면 끝"
   },
   "guideLinkHere": {
     "message": "이 버튼으로 시작"
   },
   "guideDone": {
     "message": "연결 완료 · Game Pass는 이제 $1"
+  },
+  "moveWarn": {
+    "message": "옮기면 Riot이 $1 로그아웃 · 그 계정은 다시 로그인 한 번 필요"
+  },
+  "moveConfirm": {
+    "message": "$1(으)로 Game Pass 옮기기"
+  },
+  "moveConfirmGo": {
+    "message": "옮기기"
+  },
+  "errSignedOut": {
+    "message": "Game Pass 이동으로 로그아웃됨"
+  },
+  "reloginBtn": {
+    "message": "다시 로그인"
+  },
+  "reloginHint": {
+    "message": "$1(으)로 로그인하면 자동 저장"
+  },
+  "guideDoneOut": {
+    "message": "$1은(는) Riot이 로그아웃시킴 · 팝업에서 다시 로그인"
   },
   "guideStop": {
     "message": "안내 그만두기"
@@ -171,7 +192,7 @@
     "message": "아래 목록에서 Xbox를 연결할 계정 선택"
   },
   "heroMoveNote": {
-    "message": "해제 후 연결까지 자동 진행 · Microsoft 로그인이 필요하면 한 번만"
+    "message": "해제 후 연결까지 자동 진행 · Microsoft 계정만 고르면 끝"
   },
   "guideUnlinking": {
     "message": "$1의 Xbox 연결 해제 중"

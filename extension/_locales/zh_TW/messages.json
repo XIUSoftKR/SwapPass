@@ -153,13 +153,34 @@
     "message": "使用 Xbox 登入以連結"
   },
   "guideLinkBody": {
-    "message": "將連結到 $1。完成 Microsoft 登入、按「是」並登入 Riot 後，回到此頁面會繼續提示。"
+    "message": "正在連結到 $1。只要選擇 Microsoft 帳戶"
   },
   "guideLinkHere": {
     "message": "從這個按鈕開始"
   },
   "guideDone": {
     "message": "連結完成。Game Pass 現在在 $1。"
+  },
+  "moveWarn": {
+    "message": "轉移後 Riot 會讓 $1 登出，之後需再登入一次"
+  },
+  "moveConfirm": {
+    "message": "將 Game Pass 轉移到 $1？"
+  },
+  "moveConfirmGo": {
+    "message": "轉移"
+  },
+  "errSignedOut": {
+    "message": "因轉移 Game Pass 已登出"
+  },
+  "reloginBtn": {
+    "message": "重新登入"
+  },
+  "reloginHint": {
+    "message": "以 $1 登入後會自動儲存"
+  },
+  "guideDoneOut": {
+    "message": "Riot 已讓 $1 登出，請在 SwapPass 中重新登入"
   },
   "guideStop": {
     "message": "停止引導"
@@ -171,7 +192,7 @@
     "message": "在下方清單中選擇要連結 Xbox 的帳號"
   },
   "heroMoveNote": {
-    "message": "自動完成解除與連結。如果 Microsoft 要求登入，只需登入一次。"
+    "message": "自動解除並連結 · 只要選擇 Microsoft 帳戶"
   },
   "guideUnlinking": {
     "message": "正在解除 $1 的 Xbox 連結…"

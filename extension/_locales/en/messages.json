@@ -153,13 +153,34 @@
     "message": "Sign in with Xbox to link"
   },
   "guideLinkBody": {
-    "message": "Linking to $1. Finish the Microsoft sign-in, \"Yes\" and the Riot sign-in; the guide continues when you are back here."
+    "message": "Linking to $1. Just pick your Microsoft account."
   },
   "guideLinkHere": {
     "message": "Start with this button"
   },
   "guideDone": {
     "message": "Linked. Game Pass is now on $1."
+  },
+  "moveWarn": {
+    "message": "Riot signs $1 out when the link moves. Sign in to it once more afterwards."
+  },
+  "moveConfirm": {
+    "message": "Move Game Pass to $1?"
+  },
+  "moveConfirmGo": {
+    "message": "Move"
+  },
+  "errSignedOut": {
+    "message": "Signed out by Riot when Game Pass moved"
+  },
+  "reloginBtn": {
+    "message": "Sign in"
+  },
+  "reloginHint": {
+    "message": "Sign in as $1 and it is saved again"
+  },
+  "guideDoneOut": {
+    "message": "Riot signed $1 out. Sign in to it again from SwapPass."
   },
   "guideStop": {
     "message": "Stop the guide"
@@ -171,7 +192,7 @@
     "message": "Pick the account below to link Xbox to"
   },
   "heroMoveNote": {
-    "message": "Unlinks and links for you. If Microsoft asks you to sign in, do it once."
+    "message": "Unlinks and links for you. You only pick your Microsoft account."
   },
   "guideUnlinking": {
     "message": "Unlinking Xbox from $1…"

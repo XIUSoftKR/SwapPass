@@ -153,13 +153,34 @@
     "message": "Entre com o Xbox para vincular"
   },
   "guideLinkBody": {
-    "message": "Vinculando a $1. Conclua o login da Microsoft, “Sim” e o login da Riot; ao voltar aqui, o guia continua."
+    "message": "Vinculando a $1. É só escolher sua conta Microsoft."
   },
   "guideLinkHere": {
     "message": "Comece por este botão"
   },
   "guideDone": {
     "message": "Vinculado. O Game Pass agora está em $1."
+  },
+  "moveWarn": {
+    "message": "Ao mover, a Riot desconecta $1. Depois entre nela mais uma vez."
+  },
+  "moveConfirm": {
+    "message": "Mover o Game Pass para $1?"
+  },
+  "moveConfirmGo": {
+    "message": "Mover"
+  },
+  "errSignedOut": {
+    "message": "Desconectada ao mover o Game Pass"
+  },
+  "reloginBtn": {
+    "message": "Entrar"
+  },
+  "reloginHint": {
+    "message": "Entre com $1 e ela será salva de novo"
+  },
+  "guideDoneOut": {
+    "message": "A Riot desconectou $1. Entre de novo pelo SwapPass."
   },
   "guideStop": {
     "message": "Parar o guia"
@@ -171,7 +192,7 @@
     "message": "Escolha abaixo a conta para vincular ao Xbox"
   },
   "heroMoveNote": {
-    "message": "Desvincula e vincula para você. Se a Microsoft pedir login, entre uma vez."
+    "message": "Desvincula e vincula para você. Você só escolhe sua conta Microsoft."
   },
   "guideUnlinking": {
     "message": "Desvinculando o Xbox de $1…"

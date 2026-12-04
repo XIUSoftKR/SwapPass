@@ -124,7 +124,10 @@ function applyInfo(acc, info) {
   if (info.sub) acc.sub = info.sub;
 }
 function failInfo(acc, e) {
-  acc.info = { ...(acc.info || {}), ok: false, error: e.status === 401 || e.status === 403 ? "expired" : "failed", checked: Date.now() };
+  const rejected = e.status === 401 || e.status === 403;
+  // A sign-in Riot ended because the Game Pass link moved keeps saying so (see moveCheck).
+  const error = rejected && acc.info?.error === "signedOut" ? "signedOut" : rejected ? "expired" : "failed";
+  acc.info = { ...(acc.info || {}), ok: false, error, checked: Date.now() };
 }
 
 // If the current browser session belongs to a saved account, refresh its saved cookies. Riot renews the session
@@ -427,6 +430,9 @@ const handlers = {
     const acc = info.sub && accounts.find((a) => a.sub === info.sub);
     if (acc) { applyInfo(acc, info); await saveAccounts(accounts); }
     if ((move.step === "unlink" || move.step === "unlinking") && !info.xbox) {
+      // Riot ends the sign-ins of the account the link was taken from. Say so on its row, with a way to sign in again.
+      const from = accounts.find((a) => a.id === move.from);
+      if (from) { from.info = { ...(from.info || {}), ok: false, error: "signedOut", xbox: false, checked: Date.now() }; await saveAccounts(accounts); }
       // Unlinked by hand: go on to the account chosen in the popup, or let the user pick one.
       if (move.to) { await startLink(move, move.to); return { move: await getMove() }; }
       await setMove({ ...move, step: "pick" });
@@ -649,7 +655,7 @@ chrome.alarms?.onAlarm.addListener((a) => { if (a.name === FRESH_ALARM) queue = 
 async function keepFresh() {
   if (working || (await getMove())) return;
   const accounts = await getAccounts();
-  const due = accounts.filter((a) => a.cookies && a.info?.error !== "expired" && Date.now() - (a.updated || 0) > FRESH_MS - 600000);
+  const due = accounts.filter((a) => a.cookies && !["expired", "signedOut"].includes(a.info?.error) && Date.now() - (a.updated || 0) > FRESH_MS - 600000);
   if (!due.length || (await riotTabs({ withParked: true })).length) return;   // not while the user is on a Riot page
   working++;
   try {

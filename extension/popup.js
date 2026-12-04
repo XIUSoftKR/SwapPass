@@ -51,6 +51,7 @@ async function run(type, data, busyKey) {
 
 // Phosphor Icons (Regular, MIT), 256 x 256 paths
 const ICONS = {
+  warn: "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z",
   arrow: "M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z",
   out: "M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z",
   pencil: "M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z",
@@ -109,7 +110,7 @@ const gpChip = (a) => (a.info?.ok !== false && a.info?.xbox ? '<span class="chip
 function sublineHtml(a, isNow, note) {
   const inf = a.info;
   if (inf && !inf.ok) {
-    const msg = inf.error === "expired" ? t("errExpiredLong") : errorText(inf.error);
+    const msg = inf.error === "signedOut" ? t("errSignedOut") : inf.error === "expired" ? t("errExpiredLong") : errorText(inf.error);
     return `<div class="sub warn"><span class="d" aria-hidden="true"></span><span>${esc(msg)}</span></div>`;
   }
   const parts = [a.name || inf?.username || (inf ? "" : t("tapToLoad"))];
@@ -150,11 +151,26 @@ function renderHero(accounts, dense) {
   const hero = $("#hero");
   const linked = accounts.find((a) => a.info?.ok !== false && a.info?.xbox);
   if (picking) {
+    // Riot signs the account the link leaves out, so that is said before anything moves.
+    const warn = linked ? `<p class="pick-warn">${icon("warn", 14)}<span>${esc(t("moveWarn", labelOf(linked)))}</span></p>` : "";
+    const targets = targetsOf(accounts, linked);
+    if (linked && targets.length === 1) {
+      // Only one place it can go: ask once instead of showing a list to pick from.
+      const to = targets[0];
+      hero.className = "hero picking confirm";
+      hero.innerHTML = `
+        <div class="pick-k">${esc(t("moveConfirm", labelOf(to)))}</div>
+        <p class="pick-note">${esc(t("heroMoveNote"))}</p>${warn}
+        <div class="pick-acts"><button class="btn2 fill main" id="pickGo"><span>${esc(t("moveConfirmGo"))}</span>${icon("arrow", 15)}</button><button class="btn2 line" id="pickCancel">${esc(t("memoCancel"))}</button></div>`;
+      hero.querySelector("#pickGo").onclick = () => moveTo(to.id);
+      hero.querySelector("#pickCancel").onclick = () => choose(accounts, false);
+      return;
+    }
     // Choose mode: the card only says what to do; the rows below carry the buttons.
     hero.className = linked ? "hero picking" : "hero empty picking";
     hero.innerHTML = `
       <div class="pick-top"><div class="pick-k">${esc(t(linked ? "heroMovePick" : "heroLinkPick"))}</div><button class="btn2 line" id="pickCancel">${esc(t("memoCancel"))}</button></div>
-      <p class="pick-note">${esc(t("heroMoveNote"))}</p>`;
+      <p class="pick-note">${esc(t("heroMoveNote"))}</p>${warn}`;
     hero.querySelector("#pickCancel").onclick = () => choose(accounts, false);
     return;
   }
@@ -255,6 +271,7 @@ async function render() {
       <span class="ft">${serverBadge(a)}</span>
       <div class="info"><div class="rid">${ridHtml(a)}</div>${sublineHtml(a, isNow, note)}</div>
       ${gpChip(a)}
+      ${!picking && inf.ok === false && inf.error === "signedOut" ? `<button class="pickbtn relogin" title="${esc(t("reloginHint", labelOf(a)))}">${esc(t("reloginBtn"))}${icon("arrow", 13)}</button>` : ""}
       ${pickable ? `<button class="pickbtn">${esc(t(linkedNow ? "rowMoveHere" : "rowLinkHere"))}${icon("arrow", 13)}</button>` : ""}
       <div class="acts">
         <button class="act ren" title="${esc(t("editMemo"))}" aria-label="${esc(t("editMemo"))}">${icon("pencil")}</button>
@@ -267,7 +284,9 @@ async function render() {
       continue;
     }
 
-    li.onclick = (e) => { if (!busy && !e.target.closest(".acts") && !li.classList.contains("editing")) run("switch", { id: a.id }, "switching"); };
+    // A sign-in Riot ended because the link moved cannot be switched to: the row signs in again instead.
+    const signedOut = inf.ok === false && inf.error === "signedOut";
+    li.onclick = (e) => { if (!busy && !e.target.closest(".acts") && !li.classList.contains("editing")) run(signedOut ? "newLogin" : "switch", { id: a.id }, "switching"); };
 
     // Edit the note in place: the second line turns into a field with save and cancel buttons.
     li.querySelector(".ren").onclick = (e) => {

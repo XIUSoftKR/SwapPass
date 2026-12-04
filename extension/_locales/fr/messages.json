@@ -153,13 +153,34 @@
     "message": "Se connecter avec Xbox pour lier"
   },
   "guideLinkBody": {
-    "message": "Liaison à $1. Terminez la connexion Microsoft, « Oui » et la connexion Riot ; le guide reprend à votre retour ici."
+    "message": "Liaison à $1. Choisissez simplement votre compte Microsoft."
   },
   "guideLinkHere": {
     "message": "Commencez par ce bouton"
   },
   "guideDone": {
     "message": "Lié. Le Game Pass est maintenant sur $1."
+  },
+  "moveWarn": {
+    "message": "Riot déconnecte $1 quand le lien change de compte. Reconnectez-vous ensuite une fois."
+  },
+  "moveConfirm": {
+    "message": "Déplacer Game Pass vers $1 ?"
+  },
+  "moveConfirmGo": {
+    "message": "Déplacer"
+  },
+  "errSignedOut": {
+    "message": "Déconnecté lors du déplacement de Game Pass"
+  },
+  "reloginBtn": {
+    "message": "Se connecter"
+  },
+  "reloginHint": {
+    "message": "Connectez-vous avec $1 : il sera enregistré à nouveau"
+  },
+  "guideDoneOut": {
+    "message": "Riot a déconnecté $1. Reconnectez-le depuis SwapPass."
   },
   "guideStop": {
     "message": "Arrêter le guide"
@@ -171,7 +192,7 @@
     "message": "Choisissez ci-dessous le compte à lier à Xbox"
   },
   "heroMoveNote": {
-    "message": "Délie et lie pour vous. Si Microsoft demande de vous connecter, faites-le une fois."
+    "message": "Déliaison et liaison automatiques. Vous choisissez seulement votre compte Microsoft."
   },
   "guideUnlinking": {
     "message": "Déliaison de Xbox de $1…"

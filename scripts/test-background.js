@@ -224,6 +224,7 @@ const tests = {
     await br.send({ type: "moveCheck" });
     assert.strictEqual(br.local.move.step, "pick");
     assert.strictEqual(br.local.accounts.find((x) => x.sub === "sub-a").info.xbox, false, "the popup sees the unlink at once");
+    assert.strictEqual(br.local.accounts.find((x) => x.sub === "sub-a").info.error, "signedOut", "and that Riot signed that account out");
     const { targets } = await br.send({ type: "moveTargets" });
     assert.deepStrictEqual(targets.map((x) => x.id), [accB.id], "the account that just lost the link is not offered");
 

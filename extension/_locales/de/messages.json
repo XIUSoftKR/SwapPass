@@ -153,13 +153,34 @@
     "message": "Mit Xbox anmelden und verknüpfen"
   },
   "guideLinkBody": {
-    "message": "Verknüpfung mit $1. Microsoft-Anmeldung, „Ja“ und Riot-Anmeldung abschließen; zurück auf dieser Seite geht es weiter."
+    "message": "Verknüpfung mit $1. Wähle nur dein Microsoft-Konto."
   },
   "guideLinkHere": {
     "message": "Mit dieser Schaltfläche beginnen"
   },
   "guideDone": {
     "message": "Verknüpft. Game Pass liegt jetzt bei $1."
+  },
+  "moveWarn": {
+    "message": "Beim Verschieben meldet Riot $1 ab. Melde dich danach einmal neu an."
+  },
+  "moveConfirm": {
+    "message": "Game Pass zu $1 verschieben?"
+  },
+  "moveConfirmGo": {
+    "message": "Verschieben"
+  },
+  "errSignedOut": {
+    "message": "Beim Verschieben von Game Pass abgemeldet"
+  },
+  "reloginBtn": {
+    "message": "Anmelden"
+  },
+  "reloginHint": {
+    "message": "Melde dich als $1 an, dann wird es wieder gespeichert"
+  },
+  "guideDoneOut": {
+    "message": "Riot hat $1 abgemeldet. Melde es in SwapPass wieder an."
   },
   "guideStop": {
     "message": "Anleitung beenden"
@@ -171,7 +192,7 @@
     "message": "Konto unten wählen, das Xbox bekommt"
   },
   "heroMoveNote": {
-    "message": "Löst und verknüpft automatisch. Fragt Microsoft nach einer Anmeldung, melde dich einmal an."
+    "message": "Lösen und Verknüpfen laufen automatisch. Du wählst nur dein Microsoft-Konto."
   },
   "guideUnlinking": {
     "message": "Xbox-Verknüpfung von $1 wird gelöst …"

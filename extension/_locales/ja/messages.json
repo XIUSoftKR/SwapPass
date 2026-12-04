@@ -153,13 +153,34 @@
     "message": "Xbox でサインインしてリンク"
   },
   "guideLinkBody": {
-    "message": "$1 にリンクします。Microsoft のサインイン、「はい」、Riot のサインインを済ませてこのページに戻ると案内が続きます。"
+    "message": "$1 にリンクします。Microsoft アカウントを選ぶだけです"
   },
   "guideLinkHere": {
     "message": "このボタンから始めます"
   },
   "guideDone": {
     "message": "リンク完了。Game Pass は $1 に移りました。"
+  },
+  "moveWarn": {
+    "message": "移すと Riot が $1 をログアウトします。あとで一度ログインし直してください"
+  },
+  "moveConfirm": {
+    "message": "Game Pass を $1 に移しますか？"
+  },
+  "moveConfirmGo": {
+    "message": "移す"
+  },
+  "errSignedOut": {
+    "message": "Game Pass の移動でログアウトされました"
+  },
+  "reloginBtn": {
+    "message": "ログイン"
+  },
+  "reloginHint": {
+    "message": "$1 でログインすると自動で保存されます"
+  },
+  "guideDoneOut": {
+    "message": "$1 は Riot によりログアウトされました。SwapPass から再ログインしてください"
   },
   "guideStop": {
     "message": "案内をやめる"
@@ -171,7 +192,7 @@
     "message": "下の一覧から Xbox をリンクするアカウントを選択"
   },
   "heroMoveNote": {
-    "message": "解除からリンクまで自動で進みます。Microsoft のサインインを求められたら一度だけ行ってください。"
+    "message": "解除からリンクまで自動 · Microsoft アカウントを選ぶだけ"
   },
   "guideUnlinking": {
     "message": "$1 の Xbox リンクを解除しています…"
