@@ -14,6 +14,7 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
   kept failing (it looked like the sign-in had ended). A sign-in SwapPass has not seen is now saved only under the
   account Riot names for it, a saved sign-in that turns out to be another account's falls back to the one before it,
   and a few seconds after a switch Riot is asked again and the switch is redone if the browser ended up elsewhere.
+- A switch Riot refuses leaves the browser on the account it was on, not on the session that no longer works.
 - "Add account" and switching open Riot's page in the window you are looking at, not in a Riot tab of another window.
 
 ### Changed
@@ -23,8 +24,11 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
   switched to and a short mark when it arrives, and buttons that give under the finger. The page shown while the
   account changes draws the SwapPass arrows trading places, with two dots for the two steps of moving Game Pass.
   Reduced motion keeps the colours and drops the movement.
-- Moving Game Pass says beforehand that Riot signs the account the link leaves out (it does, every time), and after
-  the move that account's row says "Signed out by Riot when Game Pass moved" with a "Sign in" button.
+- Moving Game Pass tries to keep the account the link leaves signed in: right after the unlink SwapPass renews that
+  account's sign-in and keeps the new one (Riot ends that account's sign-ins after an unlink, but not always at once).
+  When Riot ends it anyway, the guide's "Linked" note and the account's row offer "Sign in again": Riot's sign-in page
+  opens with "Stay signed in" ticked and the username filled in (the one that account last signed in with on this
+  device; Riot itself shows usernames only in part), and once saved the browser goes back to the account it was on.
 - With only one account to move Game Pass to, the popup asks once ("Move Game Pass to …?") instead of showing a list.
 - The guide on Riot's page asks only for the Microsoft account pick, and stays out of Riot's own "Checking" and
   "Success" windows; its "Linked" note comes after Riot's window is closed.

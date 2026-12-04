@@ -224,7 +224,7 @@ const tests = {
     await br.send({ type: "moveCheck" });
     assert.strictEqual(br.local.move.step, "pick");
     assert.strictEqual(br.local.accounts.find((x) => x.sub === "sub-a").info.xbox, false, "the popup sees the unlink at once");
-    assert.strictEqual(br.local.accounts.find((x) => x.sub === "sub-a").info.error, "signedOut", "and that Riot signed that account out");
+    assert.strictEqual(br.local.accounts.find((x) => x.sub === "sub-a").info.ok, true, "the old account's sign-in was renewed and kept");
     const { targets } = await br.send({ type: "moveTargets" });
     assert.deepStrictEqual(targets.map((x) => x.id), [accB.id], "the account that just lost the link is not offered");
 
@@ -413,6 +413,61 @@ const tests = {
     assert.deepStrictEqual(tabs[0].visited, ["chrome-extension://test/switching.html", "https://account.riotgames.com/"]);
     assert.strictEqual(tabs[1].visited, undefined, "other sites are left alone");
     assert.strictEqual(b.session.progress, "", "the switching text is cleared");
+  },
+  async "when Riot ends the old account's sign-in after the unlink, its row says so"() {
+    const a = { ...A }, b = { ...B };
+    const br = browser({ sessions: { "a-1": a, "b-1": b } });
+    br.signIn("a-1");
+    await br.settle();
+    await br.send({ type: "newLogin" });
+    br.signIn("b-1");
+    await br.settle();
+    const accB = br.local.accounts.find((x) => x.sub === "sub-b");
+    await br.send({ type: "moveTo", to: accB.id });
+    await br.send({ type: "moveClaim" });
+    a.xbox = false;
+    const checking = br.send({ type: "moveCheck" });
+    await new Promise((r) => setImmediate(r));
+    delete br.sessions["a-1"];   // Riot ends A's sign-in while SwapPass waits on it
+    await checking;
+    assert.strictEqual(br.local.accounts.find((x) => x.sub === "sub-a").info.error, "signedOut");
+    assert.strictEqual(br.local.move.step, "link", "and the move goes on to B");
+  },
+  async "a switch Riot refuses leaves the browser on the account it was on"() {
+    const b = browser({ sessions: { "a-1": A, "b-1": B } });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "newLogin" });
+    b.signIn("b-1");
+    await b.settle();
+    delete b.sessions["a-1"];
+    const r = await b.send({ type: "switch", id: b.local.accounts.find((x) => x.sub === "sub-a").id });
+    assert.strictEqual(r.msg[0], "msgSwitchFailed");
+    assert.strictEqual(b.ssid(), "b-1");
+  },
+  async "signing in again to a signed-out account saves it and goes back to the account the browser was on"() {
+    const b = browser({ sessions: { "a-1": A, "b-1": B } });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "newLogin" });
+    b.signIn("b-1");
+    await b.settle();
+    const a = b.local.accounts.find((x) => x.sub === "sub-a");
+    a.info = { ...a.info, ok: false, error: "signedOut" };
+    delete b.sessions["a-1"];
+    const r = await b.send({ type: "reloginStart", id: a.id });
+    assert.strictEqual(r.msg[0], "reloginPagePick");
+    assert.strictEqual(b.local.relogin.username, "", "Riot shows usernames only in part: none known yet");
+    assert.strictEqual(b.ssid(), undefined, "signed out for the sign-in");
+    b.sessions["a-2"] = A;
+    b.signIn("a-2");   // the user enters the password on Riot's page
+    await b.settle();
+    const saved = b.local.accounts.find((x) => x.sub === "sub-a");
+    assert.strictEqual(saved.info.ok, true);
+    assert.strictEqual(saved.cookies.find((c) => c.name === "ssid").value, "a-2");
+    assert.strictEqual(b.ssid(), "b-1", "back on the account it was on");
+    assert.strictEqual(b.local.notice.msg[0], "msgReloginDone");
+    assert.strictEqual(b.local.relogin, undefined);
   },
   async "a session cookie of another account next to this account's sub cookie is not saved under this account"() {
     const b = browser({ sessions: { "a-1": A, "b-1": B } });

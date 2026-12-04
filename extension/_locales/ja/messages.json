@@ -161,9 +161,6 @@
   "guideDone": {
     "message": "リンク完了。Game Pass は $1 に移りました。"
   },
-  "moveWarn": {
-    "message": "移すと Riot が $1 をログアウトします。あとで一度ログインし直してください"
-  },
   "moveConfirm": {
     "message": "Game Pass を $1 に移しますか？"
   },
@@ -180,7 +177,19 @@
     "message": "$1 でログインすると自動で保存されます"
   },
   "guideDoneOut": {
-    "message": "$1 は Riot によりログアウトされました。SwapPass から再ログインしてください"
+    "message": "$1 は Riot によりログアウトされました。下のボタンから再ログインできます"
+  },
+  "reloginGo": {
+    "message": "$1 に再ログイン"
+  },
+  "reloginPage": {
+    "message": "$1 に再ログイン。ユーザー名と「ログイン状態を保持」は入力済み、パスワードだけ入力してください"
+  },
+  "msgReloginDone": {
+    "message": "$1 を再保存しました。$2 に戻りました"
+  },
+  "reloginPagePick": {
+    "message": "$1 に再ログイン。「ログイン状態を保持」はチェック済み、ユーザー名欄で Chrome に保存したアカウントを選択"
   },
   "guideStop": {
     "message": "案内をやめる"

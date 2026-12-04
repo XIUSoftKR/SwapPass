@@ -161,9 +161,6 @@
   "guideDone": {
     "message": "Vinculado. O Game Pass agora está em $1."
   },
-  "moveWarn": {
-    "message": "Ao mover, a Riot desconecta $1. Depois entre nela mais uma vez."
-  },
   "moveConfirm": {
     "message": "Mover o Game Pass para $1?"
   },
@@ -180,7 +177,19 @@
     "message": "Entre com $1 e ela será salva de novo"
   },
   "guideDoneOut": {
-    "message": "A Riot desconectou $1. Entre de novo pelo SwapPass."
+    "message": "A Riot desconectou $1. Entre de novo com o botão abaixo."
+  },
+  "reloginGo": {
+    "message": "Entrar de novo em $1"
+  },
+  "reloginPage": {
+    "message": "Entrando de novo em $1. Usuário e \"Manter conectado\" já preenchidos; digite só a senha."
+  },
+  "msgReloginDone": {
+    "message": "$1 foi salva de novo. De volta em $2."
+  },
+  "reloginPagePick": {
+    "message": "Entrando de novo em $1. \"Manter conectado\" está marcado; escolha no campo de usuário a conta salva no Chrome."
   },
   "guideStop": {
     "message": "Parar o guia"

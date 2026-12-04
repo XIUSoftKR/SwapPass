@@ -161,9 +161,6 @@
   "guideDone": {
     "message": "Verknüpft. Game Pass liegt jetzt bei $1."
   },
-  "moveWarn": {
-    "message": "Beim Verschieben meldet Riot $1 ab. Melde dich danach einmal neu an."
-  },
   "moveConfirm": {
     "message": "Game Pass zu $1 verschieben?"
   },
@@ -180,7 +177,19 @@
     "message": "Melde dich als $1 an, dann wird es wieder gespeichert"
   },
   "guideDoneOut": {
-    "message": "Riot hat $1 abgemeldet. Melde es in SwapPass wieder an."
+    "message": "Riot hat $1 abgemeldet. Mit der Schaltfläche unten wieder anmelden."
+  },
+  "reloginGo": {
+    "message": "Wieder bei $1 anmelden"
+  },
+  "reloginPage": {
+    "message": "Neu anmelden bei $1. Benutzername und „Angemeldet bleiben“ sind ausgefüllt, nur noch das Passwort."
+  },
+  "msgReloginDone": {
+    "message": "$1 ist wieder gespeichert. Zurück bei $2."
+  },
+  "reloginPagePick": {
+    "message": "Neu anmelden bei $1. „Angemeldet bleiben“ ist angehakt; wähle im Benutzernamenfeld das in Chrome gespeicherte Konto."
   },
   "guideStop": {
     "message": "Anleitung beenden"

@@ -1,8 +1,11 @@
 // SwapPass hint on the Riot sign-in page. It points at the "Stay signed in" checkbox, because without it Riot
 // gives a temporary session and the saved account stops working soon.
-// This script only looks for that checkbox and shows a bubble next to it. It never reads or changes what is typed
-// into the form, never ticks the box itself, and sends nothing anywhere. Once the user ticks the box, the bubble
-// confirms it with a check mark and goes away.
+// This script only looks for that checkbox and shows a bubble next to it, and sends nothing anywhere. Once the user
+// ticks the box, the bubble confirms it with a check mark and goes away.
+// One exception: when the user asked SwapPass to sign in again to a saved account (storage.local "relogin", set by
+// background.js), it fills in that account's username and ticks the box, so only the password is left. For that it
+// keeps the username a sign-in was sent with (storage.local "typedName", this device only), because Riot shows a
+// saved account's username only in part. It never reads or fills the password.
 (() => {
   const t = (key) => chrome.i18n.getMessage(key) || key;
   let host = null;     // the bubble's own element
@@ -147,6 +150,38 @@
     const found = findBox();
     if (found !== box) { remove(); box = found; if (box) show(); }
     else if (host) place();
+  });
+
+  // Signing in again to a saved account: its username and "Stay signed in", once the form is there.
+  function setValue(input, value) {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, value);   // what the page's own code listens for
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  const userField = () => {
+    const el = document.querySelector('input[name="username"], [data-testid="input-username"]');
+    return el && (el.matches("input") ? el : el.querySelector("input"));
+  };
+  // The username a sign-in is sent with: background.js keeps it with the account once that sign-in is saved.
+  const remember = () => { const v = userField()?.value?.trim(); if (v) chrome.storage.local.set({ typedName: { value: v, at: Date.now() } }); };
+  document.addEventListener("submit", remember, true);
+  document.addEventListener("keydown", (e) => { if (e.key === "Enter") remember(); }, true);
+  document.addEventListener("click", (e) => { if (e.target.closest?.('button[type="submit"], [data-testid="btn-signin-submit"]')) remember(); }, true);
+
+  chrome.storage.local.get("relogin").then(({ relogin }) => {
+    if (!relogin || Date.now() - relogin.at > 15 * 60 * 1000) return;
+    let tries = 0;
+    const timer = setInterval(() => {
+      const user = userField();
+      if (!user && ++tries < 40) return;
+      clearInterval(timer);
+      if (!user) return;
+      const stay = findBox();
+      if (stay && !stay.checked) stay.click();
+      // Without a known username, the field gets the focus, where Chrome offers the sign-ins it has saved.
+      if (relogin.username && !user.value) setValue(user, relogin.username);
+      (relogin.username ? document.querySelector('input[type="password"]') : user)?.focus();
+    }, 250);
   });
 
   chrome.storage.local.get("hideLoginHint").then(({ hideLoginHint }) => {

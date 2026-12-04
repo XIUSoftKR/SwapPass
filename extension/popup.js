@@ -151,8 +151,6 @@ function renderHero(accounts, dense) {
   const hero = $("#hero");
   const linked = accounts.find((a) => a.info?.ok !== false && a.info?.xbox);
   if (picking) {
-    // Riot signs the account the link leaves out, so that is said before anything moves.
-    const warn = linked ? `<p class="pick-warn">${icon("warn", 14)}<span>${esc(t("moveWarn", labelOf(linked)))}</span></p>` : "";
     const targets = targetsOf(accounts, linked);
     if (linked && targets.length === 1) {
       // Only one place it can go: ask once instead of showing a list to pick from.
@@ -160,7 +158,7 @@ function renderHero(accounts, dense) {
       hero.className = "hero picking confirm";
       hero.innerHTML = `
         <div class="pick-k">${esc(t("moveConfirm", labelOf(to)))}</div>
-        <p class="pick-note">${esc(t("heroMoveNote"))}</p>${warn}
+        <p class="pick-note">${esc(t("heroMoveNote"))}</p>
         <div class="pick-acts"><button class="btn2 fill main" id="pickGo"><span>${esc(t("moveConfirmGo"))}</span>${icon("arrow", 15)}</button><button class="btn2 line" id="pickCancel">${esc(t("memoCancel"))}</button></div>`;
       hero.querySelector("#pickGo").onclick = () => moveTo(to.id);
       hero.querySelector("#pickCancel").onclick = () => choose(accounts, false);
@@ -170,7 +168,7 @@ function renderHero(accounts, dense) {
     hero.className = linked ? "hero picking" : "hero empty picking";
     hero.innerHTML = `
       <div class="pick-top"><div class="pick-k">${esc(t(linked ? "heroMovePick" : "heroLinkPick"))}</div><button class="btn2 line" id="pickCancel">${esc(t("memoCancel"))}</button></div>
-      <p class="pick-note">${esc(t("heroMoveNote"))}</p>${warn}`;
+      <p class="pick-note">${esc(t("heroMoveNote"))}</p>`;
     hero.querySelector("#pickCancel").onclick = () => choose(accounts, false);
     return;
   }
@@ -291,7 +289,7 @@ async function render() {
     const signedOut = inf.ok === false && inf.error === "signedOut";
     li.onclick = (e) => {
       if (busy || e.target.closest(".acts") || li.classList.contains("editing")) return;
-      if (signedOut) { run("newLogin", {}, "switching"); return; }
+      if (signedOut) { run("reloginStart", { id: a.id }, "switching"); return; }
       // The row itself shows the switch: a ring turns around its flag, and once it is the signed-in account its row
       // gets a short "arrived" mark.
       li.classList.add("switching");

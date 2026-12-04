@@ -296,7 +296,10 @@ const handlers = {
     try {
       await parkRiotTabs();   // nothing of this session still on its way while it is saved and replaced
       await refreshCurrent(accounts);
+      const before = pack(await getRiotCookies());
       await probe(target); // switch + refresh details
+      // A sign-in Riot refused leaves the browser where it was, not on a session that no longer works.
+      if (!target.info?.ok) await loadSession(cookiesToReturnTo(accounts, before));
       await saveAccounts(accounts);
       await reloadRiotTabs(page);
     } finally {
@@ -329,6 +332,23 @@ const handlers = {
     const msg = [linked.length ? ["msgXboxLinked", linked.map((a) => a.info.riotId).join(", ")] : ["msgNoXbox"]];
     if (failed) msg.push(["msgFailedCount", failed]);
     return { msg }; // the popup joins several messages with " · "
+  },
+
+  // Sign in again to a saved account Riot signed out: the sign-in page opens with its username filled in (hint.js),
+  // and once it is saved the browser goes back to the account it was on (checkLogin).
+  async reloginStart({ id }) {
+    const accounts = await getAccounts();
+    const acc = accounts.find((a) => a.id === id);
+    if (!acc) return { msg: ["msgNotFound"] };
+    const cookies = await getRiotCookies();
+    const cur = isLoggedIn(cookies) ? accounts.find((a) => a.cookies && ssidOf(a.cookies) === ssidOf(cookies)) : null;
+    await chrome.storage.local.set({ relogin: { id, username: acc.loginName || "", back: cur && cur.id !== id ? cur.id : null, at: Date.now() } });
+    await parkRiotTabs();
+    await refreshCurrent(accounts);
+    await saveAccounts(accounts);
+    await clearRiotCookies();
+    await reloadRiotTabs();
+    return { msg: [acc.loginName ? "reloginPage" : "reloginPagePick", labelOf(acc)] };
   },
 
   async newLogin() {
@@ -430,9 +450,17 @@ const handlers = {
     const acc = info.sub && accounts.find((a) => a.sub === info.sub);
     if (acc) { applyInfo(acc, info); await saveAccounts(accounts); }
     if ((move.step === "unlink" || move.step === "unlinking") && !info.xbox) {
-      // Riot ends the sign-ins of the account the link was taken from. Say so on its row, with a way to sign in again.
+      // Riot ends the sign-ins the account the link was taken from had, but not at once: the browser is still signed
+      // in right after the unlink. So SwapPass stays on that account a few seconds, renews its sign-in and keeps the
+      // new one. Only if Riot refuses that is the row marked "signed out", with a way to sign in again.
       const from = accounts.find((a) => a.id === move.from);
-      if (from) { from.info = { ...(from.info || {}), ok: false, error: "signedOut", xbox: false, checked: Date.now() }; await saveAccounts(accounts); }
+      if (from) {
+        await setMove({ ...move, step: "keeping" });
+        const kept = await keepSignedIn(from);
+        if (!kept) from.info = { ...(from.info || {}), ok: false, error: "signedOut", xbox: false, checked: Date.now() };
+        await saveAccounts(accounts);
+        move.kept = kept;
+      }
       // Unlinked by hand: go on to the account chosen in the popup, or let the user pick one.
       if (move.to) { await startLink(move, move.to); return { move: await getMove() }; }
       await setMove({ ...move, step: "pick" });
@@ -482,6 +510,7 @@ let queue = Promise.resolve();
 let working = 0;
 // Commands that put other cookies in the browser.
 const SESSION_CHANGES = new Set(["switch", "scanAll", "save", "moveStart", "movePick", "moveTo", "moveRetry"]);
+const SIGNS_OUT = new Set(["newLogin", "reloginStart"]);   // leave the browser signed out for a sign-in
 chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
   const reads = req.type === "status" || req.type === "seenSaved";   // these never change cookies
   const run = async () => {
@@ -492,7 +521,7 @@ chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
     finally { if (!reads) working--; }
     // SwapPass changed the session itself: the next look must not take that for a sign-in. "Add account" leaves the
     // browser signed out, so the sign-in that follows is a fresh one.
-    if (req.type === "newLogin") await setLastSub("");
+    if (SIGNS_OUT.has(req.type)) await setLastSub("");
     else if (SESSION_CHANGES.has(req.type)) await forgetLastSub();
     // A result goes to the page the user is on. onPage tells the popup whether that worked; if not, it shows the text itself.
     if (r?.msg) { r.kind = kindOf(r.msg); r.onPage = await notify(r.msg, r.kind, true); }
@@ -555,18 +584,34 @@ async function checkLogin(attempt = 0) {
     }
     const fresh = pack(await getRiotCookies());
     lastSeen = ssidOf(fresh);
+    const { typedName } = await chrome.storage.local.get("typedName");
     acc = accounts.find((a) => a.sub === id);
     const isNew = !acc;
     if (isNew) { acc = { id: crypto.randomUUID(), name: "", sub: id }; accounts.push(acc); }
     setCookies(acc, fresh);
     if (info) applyInfo(acc, info);
+    // The username this sign-in was sent with (hint.js), for filling in a later sign-in again
+    if (typedName && Date.now() - typedName.at < 10 * 60 * 1000) { acc.loginName = typedName.value; chrome.storage.local.remove("typedName"); }
     await saveAccounts(accounts);
     const prev = await getLastSub();
     await setLastSub(id);
+    if (await finishRelogin(acc)) return;
     if (isNew || isFreshSignIn(prev, id)) await announce(acc, isNew);
   } finally {
     working--;
   }
+}
+
+// A sign-in SwapPass asked for (reloginStart) is saved: go back to the account the browser was on and say both.
+async function finishRelogin(acc) {
+  const { relogin } = await chrome.storage.local.get("relogin");
+  if (!relogin || relogin.id !== acc.id || Date.now() - relogin.at > 15 * 60 * 1000) return false;
+  await chrome.storage.local.remove("relogin");
+  const accounts = await getAccounts();
+  const back = relogin.back && accounts.find((a) => a.id === relogin.back);
+  if (back) await handlers.switch({ id: back.id, again: true });
+  await notify(back ? ["msgReloginDone", labelOf(acc), labelOf(back)] : ["msgSignInSaved", labelOf(acc)]);
+  return true;
 }
 
 // Tells the user that a sign-in was saved: a notice on the page they are on and a mark on the row the next time
@@ -607,6 +652,21 @@ const LINK_PAGE = "https://account.riotgames.com/api/links/v1/redirects/xbox";
 // A query, not a hash: a tab already on the account page would take a new hash without reloading.
 const UNLINK_START = ACCOUNT_PAGE + "?swappass=unlink";
 const LINK_START = ACCOUNT_PAGE + "?swappass=link";
+
+// After the unlink: renew the sign-in of the account it was taken from (twice, a few seconds apart) and keep the
+// renewed cookies if Riot still says it is that account. Returns whether it is still signed in.
+async function keepSignedIn(acc) {
+  for (const wait of [0, 3000]) {
+    await new Promise((r) => setTimeout(r, wait));
+    await fetch(SIGN_IN_PAGE, { credentials: "include", cache: "no-store" }).catch(() => {});
+    let info = null;
+    try { info = await fetchInfo(); } catch {}
+    if (!info || info.sub !== acc.sub) return false;
+    applyInfo(acc, info);
+    setCookies(acc, pack(await getRiotCookies()));
+  }
+  return true;
+}
 
 // Signs in to `to` and opens Riot's account page, where guide.js goes on to the Xbox link address.
 async function startLink(move, to) {

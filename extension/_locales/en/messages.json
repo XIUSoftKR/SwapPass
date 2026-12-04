@@ -161,9 +161,6 @@
   "guideDone": {
     "message": "Linked. Game Pass is now on $1."
   },
-  "moveWarn": {
-    "message": "Riot signs $1 out when the link moves. Sign in to it once more afterwards."
-  },
   "moveConfirm": {
     "message": "Move Game Pass to $1?"
   },
@@ -180,7 +177,19 @@
     "message": "Sign in as $1 and it is saved again"
   },
   "guideDoneOut": {
-    "message": "Riot signed $1 out. Sign in to it again from SwapPass."
+    "message": "Riot signed $1 out. Sign in to it again with the button below."
+  },
+  "reloginGo": {
+    "message": "Sign in to $1 again"
+  },
+  "reloginPage": {
+    "message": "Signing in to $1 again. Username and \"Stay signed in\" are filled in; just enter the password."
+  },
+  "msgReloginDone": {
+    "message": "$1 is saved again. Back on $2."
+  },
+  "reloginPagePick": {
+    "message": "Signing in to $1 again. \"Stay signed in\" is ticked; pick the account Chrome saved in the username field."
   },
   "guideStop": {
     "message": "Stop the guide"

@@ -221,13 +221,22 @@
       remove();
       // Riot says "Success" in its own window first; the guide's word comes after that window is closed, together
       // with what happened to the account the link left (Riot signed it out).
-      const from = move.fromLabel ? t("guideDoneOut", label(move.fromLabel)) : "";
+      const from = move.kept === false && move.fromLabel ? t("guideDoneOut", label(move.fromLabel)) : "";
       const since = Date.now();
       const wait = setInterval(() => {
         if (riotWindowOpen() && Date.now() - since < 30000) return;
         clearInterval(wait);
-        card({ title: t("guideDone", name), body: from, ok: true });
-        setTimeout(() => { send("moveStop"); remove(); }, from ? 12000 : 8000);
+        const c = card({ title: t("guideDone", name), body: from, ok: true });
+        if (from && move.from) {
+          // One click on to that account's sign-in page, its username already filled in
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "pick";
+          b.textContent = t("reloginGo", label(move.fromLabel));
+          b.onclick = () => { b.disabled = true; send("moveStop"); send("reloginStart", { id: move.from }); };
+          c.querySelector(".list").append(b);
+        } else {
+          setTimeout(() => { send("moveStop"); remove(); }, 8000);
+        }
       }, 400);
       return;
     }

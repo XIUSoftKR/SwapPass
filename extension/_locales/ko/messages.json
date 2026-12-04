@@ -161,9 +161,6 @@
   "guideDone": {
     "message": "연결 완료 · Game Pass는 이제 $1"
   },
-  "moveWarn": {
-    "message": "옮기면 Riot이 $1 로그아웃 · 그 계정은 다시 로그인 한 번 필요"
-  },
   "moveConfirm": {
     "message": "$1(으)로 Game Pass 옮기기"
   },
@@ -180,7 +177,19 @@
     "message": "$1(으)로 로그인하면 자동 저장"
   },
   "guideDoneOut": {
-    "message": "$1은(는) Riot이 로그아웃시킴 · 팝업에서 다시 로그인"
+    "message": "$1은(는) Riot이 로그아웃시킴 · 아래 버튼으로 바로 다시 로그인"
+  },
+  "reloginGo": {
+    "message": "$1 다시 로그인"
+  },
+  "reloginPage": {
+    "message": "$1 다시 로그인 · 아이디와 로그인 상태 유지는 채워 둠, 비밀번호만 입력"
+  },
+  "msgReloginDone": {
+    "message": "$1 다시 저장 · $2(으)로 돌아옴"
+  },
+  "reloginPagePick": {
+    "message": "$1 다시 로그인 · 로그인 상태 유지는 체크해 둠, 아이디 칸에서 Chrome에 저장된 계정 선택"
   },
   "guideStop": {
     "message": "안내 그만두기"

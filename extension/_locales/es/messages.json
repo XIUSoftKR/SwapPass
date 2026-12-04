@@ -161,9 +161,6 @@
   "guideDone": {
     "message": "Vinculado. Game Pass ahora está en $1."
   },
-  "moveWarn": {
-    "message": "Al moverlo, Riot cierra la sesión de $1. Después inicia sesión una vez más."
-  },
   "moveConfirm": {
     "message": "¿Mover Game Pass a $1?"
   },
@@ -180,7 +177,19 @@
     "message": "Inicia sesión con $1 y se guardará de nuevo"
   },
   "guideDoneOut": {
-    "message": "Riot cerró la sesión de $1. Vuelve a iniciarla desde SwapPass."
+    "message": "Riot cerró la sesión de $1. Vuelve a entrar con el botón de abajo."
+  },
+  "reloginGo": {
+    "message": "Volver a entrar en $1"
+  },
+  "reloginPage": {
+    "message": "Volviendo a entrar en $1. Usuario y \"Mantener sesión\" ya están; solo escribe la contraseña."
+  },
+  "msgReloginDone": {
+    "message": "$1 se guardó de nuevo. De vuelta en $2."
+  },
+  "reloginPagePick": {
+    "message": "Volviendo a entrar en $1. \"Mantener sesión\" está marcado; elige en el campo de usuario la cuenta que guardó Chrome."
   },
   "guideStop": {
     "message": "Detener la guía"

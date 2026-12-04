@@ -161,9 +161,6 @@
   "guideDone": {
     "message": "关联完成。Game Pass 现在在 $1。"
   },
-  "moveWarn": {
-    "message": "转移后 Riot 会让 $1 退出登录，之后需再登录一次"
-  },
   "moveConfirm": {
     "message": "将 Game Pass 转移到 $1？"
   },
@@ -180,7 +177,19 @@
     "message": "以 $1 登录后会自动保存"
   },
   "guideDoneOut": {
-    "message": "Riot 已让 $1 退出登录，请在 SwapPass 中重新登录"
+    "message": "Riot 已让 $1 退出登录，可用下方按钮重新登录"
+  },
+  "reloginGo": {
+    "message": "重新登录 $1"
+  },
+  "reloginPage": {
+    "message": "重新登录 $1。用户名和“保持登录”已填好，只需输入密码"
+  },
+  "msgReloginDone": {
+    "message": "已重新保存 $1，已切回 $2"
+  },
+  "reloginPagePick": {
+    "message": "重新登录 $1。“保持登录”已勾选，在用户名栏选择 Chrome 保存的账号"
   },
   "guideStop": {
     "message": "停止引导"

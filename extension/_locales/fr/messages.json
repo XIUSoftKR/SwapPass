@@ -161,9 +161,6 @@
   "guideDone": {
     "message": "Lié. Le Game Pass est maintenant sur $1."
   },
-  "moveWarn": {
-    "message": "Riot déconnecte $1 quand le lien change de compte. Reconnectez-vous ensuite une fois."
-  },
   "moveConfirm": {
     "message": "Déplacer Game Pass vers $1 ?"
   },
@@ -180,7 +177,19 @@
     "message": "Connectez-vous avec $1 : il sera enregistré à nouveau"
   },
   "guideDoneOut": {
-    "message": "Riot a déconnecté $1. Reconnectez-le depuis SwapPass."
+    "message": "Riot a déconnecté $1. Reconnectez-vous avec le bouton ci-dessous."
+  },
+  "reloginGo": {
+    "message": "Se reconnecter à $1"
+  },
+  "reloginPage": {
+    "message": "Reconnexion à $1. Nom d'utilisateur et « Rester connecté » sont remplis : saisissez le mot de passe."
+  },
+  "msgReloginDone": {
+    "message": "$1 est de nouveau enregistré. Retour sur $2."
+  },
+  "reloginPagePick": {
+    "message": "Reconnexion à $1. « Rester connecté » est coché ; choisissez le compte enregistré par Chrome dans le champ du nom d'utilisateur."
   },
   "guideStop": {
     "message": "Arrêter le guide"

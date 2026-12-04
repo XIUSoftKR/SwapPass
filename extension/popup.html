@@ -341,10 +341,6 @@
   @keyframes morph { from { opacity:.4; transform:scale(.98); } }
   .acc.pickable .pickbtn { animation:slide-in .3s var(--ease-out) both; animation-delay:calc(var(--i, 0) * 30ms); }
   @keyframes slide-in { from { opacity:0; transform:translateX(10px); } }
-  .pick-warn { display:flex; gap:6px; align-items:flex-start; padding:8px 10px; border-radius:10px; font-size:12px; line-height:1.45; font-weight:600;
-               background:rgba(255,255,255,.12); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); }
-  .pick-warn svg { margin-top:1px; }
-  .hero.empty .pick-warn { background:var(--warnTint); color:var(--warn); box-shadow:none; }
   .hero.confirm { gap:10px; }
   .hero.confirm::before { opacity:.08; }
   .hero.confirm ~ #list .pickbtn { display:none; }   /* the card asks; the row does not ask again */
