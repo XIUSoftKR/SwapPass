@@ -217,6 +217,7 @@ async function go(type, data) {
   window.close();
 }
 
+let arriving = null;  // the account just switched to: its row plays the "arrived" mark once
 let autoOn = true;   // save automatically on sign-in (the switch in the footer)
 async function render() {
   const st = await send("status");
@@ -258,11 +259,13 @@ async function render() {
   const linkedNow = accounts.find((x) => x.info?.ok !== false && x.info?.xbox);
   const targets = targetsOf(accounts, linkedNow);
 
-  for (const a of sorted) {
+  sorted.forEach((a, i) => {
     const isNow = current && current.id === a.id;
     const li = document.createElement("li");
+    li.style.setProperty("--i", Math.min(i, 8));   // its place in the opening stagger
     const pickable = picking && targets.includes(a);
-    li.className = "acc" + (isNow ? " now" : "") + (fresh && fresh.id === a.id ? " fresh" : "") + (picking ? (pickable ? " pickable" : " nopick") : "");
+    li.className = "acc" + (isNow ? " now" : "") + (fresh && fresh.id === a.id ? " fresh" : "") + (picking ? (pickable ? " pickable" : " nopick") : "")
+      + (isNow && arriving === a.id ? " arrived" : "");
     const note = sessionNote(a);
     li.title = note ? note.hint : t("rowTitle");
     const inf = a.info || {};
@@ -281,12 +284,20 @@ async function render() {
     if (picking) {
       li.onclick = () => { if (pickable && !busy) moveTo(a.id); };
       ul.appendChild(li);
-      continue;
+      return;
     }
 
     // A sign-in Riot ended because the link moved cannot be switched to: the row signs in again instead.
     const signedOut = inf.ok === false && inf.error === "signedOut";
-    li.onclick = (e) => { if (!busy && !e.target.closest(".acts") && !li.classList.contains("editing")) run(signedOut ? "newLogin" : "switch", { id: a.id }, "switching"); };
+    li.onclick = (e) => {
+      if (busy || e.target.closest(".acts") || li.classList.contains("editing")) return;
+      if (signedOut) { run("newLogin", {}, "switching"); return; }
+      // The row itself shows the switch: a ring turns around its flag, and once it is the signed-in account its row
+      // gets a short "arrived" mark.
+      li.classList.add("switching");
+      arriving = a.id;
+      run("switch", { id: a.id }, "switching");
+    };
 
     // Edit the note in place: the second line turns into a field with save and cancel buttons.
     li.querySelector(".ren").onclick = (e) => {
@@ -349,7 +360,8 @@ async function render() {
     li.addEventListener("mouseenter", () => { if (li.classList.contains("confirming")) armFor(CONFIRM_MS); });
     li.addEventListener("mouseleave", () => { if (li.classList.contains("confirming")) armFor(1500); });
     ul.appendChild(li);
-  }
+  });
+  if (!busy && current?.id === arriving) arriving = null;   // the mark plays once
   const none = document.createElement("div");
   none.className = "none"; none.id = "noMatch"; none.hidden = true;
   none.textContent = t("searchNone");
@@ -429,4 +441,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
     render();
   }, 150);
 });
+// Opening the popup: the card and the rows come up one after another, once.
+document.body.classList.add("opening");
+setTimeout(() => document.body.classList.remove("opening"), 900);
 render();

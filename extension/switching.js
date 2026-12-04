@@ -17,6 +17,10 @@ async function render() {
   if (move?.step === "unlinking" || move?.step === "unlink") { step = t("guideStep", 1); title = t("guideUnlinking", label(move.label)); }
   else if (move?.step === "link") { step = t("guideStep", 2); title = t("guideSwitching", label(move.label)); }
   $("step").textContent = step;
+  // Moving Game Pass: two dots for the two steps
+  const n = move?.step === "link" ? 2 : step ? 1 : 0;
+  $("dots").hidden = !n;
+  [...$("dots").children].forEach((d, i) => d.classList.toggle("on", i < n));
   $("title").textContent = title;
   document.title = `${title} · SwapPass`;
 }

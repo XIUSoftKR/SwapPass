@@ -18,6 +18,11 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ### Changed
 
+- A livelier popup: a glow behind the header, a Game Pass card with depth, a slow sheen and a live Xbox-green dot,
+  rows that come up one after another when the popup opens, a ring that turns around an account's flag while it is
+  switched to and a short mark when it arrives, and buttons that give under the finger. The page shown while the
+  account changes draws the SwapPass arrows trading places, with two dots for the two steps of moving Game Pass.
+  Reduced motion keeps the colours and drops the movement.
 - Moving Game Pass says beforehand that Riot signs the account the link leaves out (it does, every time), and after
   the move that account's row says "Signed out by Riot when Game Pass moved" with a "Sign in" button.
 - With only one account to move Game Pass to, the popup asks once ("Move Game Pass to …?") instead of showing a list.
