@@ -465,6 +465,11 @@ M = {
         "Prüfe alle Konten… läuft weiter, auch wenn du das Popup schließt", "Vérification de tous les comptes… elle continue même si vous fermez la fenêtre",
         "Comprobando todas las cuentas… sigue aunque cierres la ventana", "Verificando todas as contas… continua mesmo se você fechar a janela",
     ],
+    "switchingNote": [
+        "끝나면 Riot 페이지로 돌아갑니다", "You will be back on the Riot page in a moment.", "終わると Riot のページに戻ります",
+        "完成后将返回 Riot 页面", "完成後將回到 Riot 頁面", "Gleich geht es zurück zur Riot-Seite.", "Vous revenez sur la page Riot dans un instant.",
+        "En un momento vuelves a la página de Riot.", "Em instantes você volta para a página da Riot.",
+    ],
     "progressScan": ["확인 중… $1/$2", "Checking… $1/$2", "確認中… $1/$2", "正在检查… $1/$2", "正在檢查… $1/$2", "Prüfe… $1/$2", "Vérification… $1/$2", "Comprobando… $1/$2", "Verificando… $1/$2"],
     # ---- results (background.js returns these keys) ----
     "accountFallback": ["계정", "Account", "アカウント", "账号", "帳號", "Konto", "Compte", "Cuenta", "Conta"],

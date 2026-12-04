@@ -10,7 +10,7 @@ const assert = require("assert");
 const SOURCE = fs.readFileSync(path.join(__dirname, "..", "extension", "background.js"), "utf8");
 
 // One fake browser: a cookie jar, extension storage, and a Riot that knows which session belongs to whom.
-function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = true }) {
+function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = true, tabs = [] }) {
   let lateWrite = null;   // a cookie that an old request writes back on the next account call (see setLateWrite)
   const jar = new Map();                       // "domain|name" -> cookie
   const local = {}, session = {};
@@ -40,9 +40,9 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
     },
     storage: { local: store(local), session: store(session) },
     tabs: {
-      query: async (q) => (q?.active && activeTab ? [activeTab] : []),
+      query: async (q) => (q?.active ? (activeTab ? [activeTab] : []) : tabs.map((t) => ({ ...t }))),
       create: (t) => { opened.push(t.url); },
-      update: () => {},
+      update: async (id, { url }) => { const t = tabs.find((x) => x.id === id); if (t && url) { t.url = url; t.visited = [...(t.visited || []), url]; } },
       onUpdated: { addListener: (f) => listeners.tabs.push(f) },
     },
     scripting: {
@@ -64,7 +64,9 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
   };
   // Riot: the ssid cookie decides who is signed in. With rotate, every answer issues a new ssid for that account.
   const unlinks = [];
+  const fetches = [];
   const fetch = async (url, opts = {}) => {
+    fetches.push(url);
     const ssid = [...jar.values()].find((c) => c.name === "ssid");
     const who = ssid && sessions[ssid.value];
     if (lateWrite) { const c = lateWrite; lateWrite = null; put(c, false); }   // the old request lands after the restore
@@ -110,7 +112,8 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
   const setDevice = (value) => put({ name: "tdid", value, domain: ".riotgames.com", path: "/", secure: true, httpOnly: true, hostOnly: false, session: false, expirationDate: Date.now() / 1000 + 86400 * 365 }, false);
   const device = () => [...jar.values()].find((c) => c.name === "tdid")?.value;
   const setLateWrite = (value) => { lateWrite = { ...[...jar.values()].find((c) => c.name === "ssid"), value }; };
-  return { local, session, badge, opened, injected, unlinks, send, signOut, pageLoad, setLateWrite, setDevice, device, settle, signIn, ssid, sessions };
+  const alarm = () => context.keepFresh().then(settle);
+  return { local, session, badge, opened, injected, unlinks, fetches, tabs, alarm, send, signOut, pageLoad, setLateWrite, setDevice, device, settle, signIn, ssid, sessions };
 }
 
 const A = { sub: "sub-a", username: "alpha", name: "Alpha", xbox: true, gamePass: "ACTIVE" };
@@ -394,6 +397,64 @@ const tests = {
     await b.settle();
     assert.strictEqual(JSON.stringify(b.local.notice.msg), JSON.stringify(r.msg), "a switch is not taken for a sign-in");
     assert.strictEqual(r.onPage, false, "with no tab to draw on, the popup is told to show the text itself");
+  },
+  async "while switching, Riot tabs show the switching page, then Riot's account page"() {
+    const tabs = [{ id: 3, url: "https://account.riotgames.com/" }, { id: 4, url: "https://example.com/" }];
+    const b = browser({ sessions: { "a-1": A, "b-1": B }, tabs });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "newLogin" });
+    b.signIn("b-1");
+    await b.settle();
+    tabs[0].visited = [];
+    const a = b.local.accounts.find((x) => x.sub === "sub-a");
+    await b.send({ type: "switch", id: a.id });
+    assert.deepStrictEqual(tabs[0].visited, ["chrome-extension://test/switching.html", "https://account.riotgames.com/"]);
+    assert.strictEqual(tabs[1].visited, undefined, "other sites are left alone");
+    assert.strictEqual(b.session.progress, "", "the switching text is cleared");
+  },
+  async "after check all, Riot tabs go back to the pages they were on"() {
+    const tabs = [{ id: 3, url: "https://account.riotgames.com/security" }];
+    const b = browser({ sessions: { "a-1": A, "b-1": B }, tabs });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "newLogin" });
+    b.signIn("b-1");
+    await b.settle();
+    tabs[0].url = "https://account.riotgames.com/security";
+    tabs[0].visited = [];
+    await b.send({ type: "scanAll" });
+    assert.deepStrictEqual(tabs[0].visited, ["chrome-extension://test/switching.html", "https://account.riotgames.com/security"]);
+    assert.strictEqual(b.ssid(), "b-1");
+  },
+  async "saved sign-ins are renewed in the background and the browser stays on its account"() {
+    const b = browser({ sessions: { "a-1": A, "b-1": B }, rotate: true });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "newLogin" });
+    b.signIn("b-1");
+    await b.settle();
+    const current = b.ssid();
+    for (const acc of b.local.accounts) acc.updated = 0;
+    b.fetches.length = 0;
+    const notice = b.local.notice.n;
+    await b.alarm();
+    assert.ok(b.fetches.filter((u) => u.endsWith("/log-in")).length >= 2, "each account went through Riot's sign-in");
+    const a = b.local.accounts.find((x) => x.sub === "sub-a");
+    assert.ok(a.updated > 0 && a.info.ok, "the renewed sign-in is saved");
+    assert.strictEqual(b.sessions[b.ssid()].sub, "sub-b", "the browser is back on the account it was on");
+    assert.notStrictEqual(b.ssid(), current, "with the renewed session of that account");
+    assert.strictEqual(b.local.notice.n, notice, "no notice of its own");
+  },
+  async "background renewal waits while a Riot page is open"() {
+    const tabs = [{ id: 3, url: "https://account.riotgames.com/" }];
+    const b = browser({ sessions: { "a-1": A }, tabs });
+    b.signIn("a-1");
+    await b.settle();
+    b.local.accounts[0].updated = 0;
+    b.fetches.length = 0;
+    await b.alarm();
+    assert.deepStrictEqual(b.fetches, []);
   },
   async "a result is drawn on the page the user is looking at"() {
     const b = browser({ sessions: { "a-1": A }, activeTab: { id: 7, url: "https://example.com/" } });

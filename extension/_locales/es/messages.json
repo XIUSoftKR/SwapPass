@@ -227,6 +227,9 @@
   "scanning": {
     "message": "Comprobando todas las cuentas… sigue aunque cierres la ventana"
   },
+  "switchingNote": {
+    "message": "En un momento vuelves a la página de Riot."
+  },
   "progressScan": {
     "message": "Comprobando… $1/$2"
   },

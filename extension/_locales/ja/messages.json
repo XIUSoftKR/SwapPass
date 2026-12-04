@@ -227,6 +227,9 @@
   "scanning": {
     "message": "すべてのアカウントを確認中… ポップアップを閉じても続行します"
   },
+  "switchingNote": {
+    "message": "終わると Riot のページに戻ります"
+  },
   "progressScan": {
     "message": "確認中… $1/$2"
   },

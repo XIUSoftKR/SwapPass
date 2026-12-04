@@ -227,6 +227,9 @@
   "scanning": {
     "message": "전체 계정 확인 중… 팝업을 닫아도 계속 진행"
   },
+  "switchingNote": {
+    "message": "끝나면 Riot 페이지로 돌아갑니다"
+  },
   "progressScan": {
     "message": "확인 중… $1/$2"
   },

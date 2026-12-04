@@ -227,6 +227,9 @@
   "scanning": {
     "message": "Checking all accounts… this continues even if you close the popup"
   },
+  "switchingNote": {
+    "message": "You will be back on the Riot page in a moment."
+  },
   "progressScan": {
     "message": "Checking… $1/$2"
   },

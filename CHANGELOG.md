@@ -4,6 +4,18 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Fixed
+
+- Riot tabs no longer show a blank page (`about:blank`) while the account changes, and after "Check all accounts" they
+  were left blank; they now show a SwapPass page that says what is happening (which step of moving the link, too)
+  and then go on to Riot's account page, or back to the page they were on after a check.
+
+### Changed
+
+- Saved sign-ins are kept fresh: every few hours, while no Riot page is open, SwapPass renews each saved account
+  through Riot's sign-in and puts the browser back on the account it was on. "Check all accounts" renews them too.
+  This needs the `alarms` permission (no prompt).
+
 ## [1.0.5] - 2026-12-03
 
 ### Fixed

@@ -227,6 +227,9 @@
   "scanning": {
     "message": "Prüfe alle Konten… läuft weiter, auch wenn du das Popup schließt"
   },
+  "switchingNote": {
+    "message": "Gleich geht es zurück zur Riot-Seite."
+  },
   "progressScan": {
     "message": "Prüfe… $1/$2"
   },

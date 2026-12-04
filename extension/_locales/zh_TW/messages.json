@@ -227,6 +227,9 @@
   "scanning": {
     "message": "正在檢查所有帳號… 關閉彈出視窗也會繼續"
   },
+  "switchingNote": {
+    "message": "完成後將回到 Riot 頁面"
+  },
   "progressScan": {
     "message": "正在檢查… $1/$2"
   },

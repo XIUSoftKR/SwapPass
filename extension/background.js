@@ -7,6 +7,7 @@
 const DOMAIN = "riotgames.com";
 const ACCOUNT_PAGE = "https://account.riotgames.com/";
 const API = "https://account.riotgames.com/api";
+const SIGN_IN_PAGE = "https://account.riotgames.com/log-in";
 
 // ---------- Storage ----------
 async function getAccounts() {
@@ -138,9 +139,40 @@ async function refreshCurrent(accounts) {
   if (acc) setCookies(acc, pack(await getRiotCookies()));   // read again: asking may have renewed them
 }
 
+// ---------- Riot tabs while the account changes ----------
+// Before the browser changes account, open Riot tabs are put on SwapPass's own "switching" page, so no request of
+// the old session is still on its way when the new one is restored. Afterwards they go to Riot's account page
+// (reloadRiotTabs) or, after "check all", back to where they were (returnRiotTabs).
+const SWITCHING_PAGE = chrome.runtime.getURL("switching.html");
+const isRiotUrl = (url) => { try { const h = new URL(url).hostname; return h === DOMAIN || h.endsWith("." + DOMAIN); } catch { return false; } };
+const urlOf = (t) => t.url || t.pendingUrl || "";
+let parked = [];   // [{ id, url }] tabs on the switching page and where they were before
+
+async function riotTabs({ withParked = false } = {}) {
+  const tabs = await chrome.tabs.query({});
+  return tabs.filter((t) => isRiotUrl(urlOf(t)) || (withParked && urlOf(t).startsWith(SWITCHING_PAGE)));
+}
+
+async function parkRiotTabs() {
+  const tabs = await riotTabs();
+  if (!tabs.length) return;
+  parked = [...parked.filter((p) => !tabs.some((t) => t.id === p.id)), ...tabs.map((t) => ({ id: t.id, url: urlOf(t) }))];
+  await Promise.all(tabs.map((t) => chrome.tabs.update(t.id, { url: SWITCHING_PAGE }).catch(() => {})));
+  await new Promise((r) => setTimeout(r, 400));
+}
+
+// Sends the parked tabs back to the pages they were on.
+async function returnRiotTabs() {
+  const back = parked;
+  parked = [];
+  const open = await riotTabs({ withParked: true });
+  for (const p of back) if (open.some((t) => t.id === p.id && urlOf(t).startsWith(SWITCHING_PAGE))) chrome.tabs.update(p.id, { url: p.url }).catch(() => {});
+}
+
 // Puts every open Riot tab on the account page (the first one on `page`, and brings it forward), or opens one.
 async function reloadRiotTabs(page = ACCOUNT_PAGE) {
-  const tabs = await chrome.tabs.query({ url: "*://*.riotgames.com/*" });
+  parked = [];
+  const tabs = await riotTabs({ withParked: true });
   if (tabs.length) {
     for (const t of tabs) chrome.tabs.update(t.id, { url: t === tabs[0] ? page : ACCOUNT_PAGE });
     chrome.tabs.update(tabs[0].id, { active: true });
@@ -153,11 +185,14 @@ async function reloadRiotTabs(page = ACCOUNT_PAGE) {
 // A request that a Riot page sent with the previous session can come back after the restore and write that
 // session's cookies over it. So the cookies are stored only once they are shown to belong to this account; if they
 // changed meanwhile, Riot is asked again, and if they now belong to someone else the set is restored once more.
-async function probe(acc) {
+// With renew, the account site is first asked to sign in again (its sign-in address always goes through Riot's
+// sign-in), which renews the saved sign-in the way a visit to Riot's site does.
+async function probe(acc, { renew = false } = {}) {
   // The latest cookie set first; if Riot rejects it, the one it replaced.
   for (const set of [acc.cookies, acc.prev].filter(Boolean)) {
     for (let attempt = 0; attempt < 3; attempt++) {
       await loadSession(set);
+      if (renew) await fetch(SIGN_IN_PAGE, { credentials: "include", cache: "no-store" }).catch(() => {});
       try {
         const info = await fetchInfo();
         if (acc.sub && info.sub && acc.sub !== info.sub) throw Object.assign(new Error("account mismatch"), { mismatch: true });
@@ -182,13 +217,14 @@ async function probe(acc) {
   }
 }
 
-// Puts open Riot tabs on a blank page before the browser changes account, so no request of the old session is
-// still on its way when the new one is restored. reloadRiotTabs() brings them back on the new account.
-async function parkRiotTabs() {
-  const tabs = await chrome.tabs.query({ url: "*://*.riotgames.com/*" });
-  if (!tabs.length) return;
-  await Promise.all(tabs.map((t) => chrome.tabs.update(t.id, { url: "about:blank" }).catch(() => {})));
-  await new Promise((r) => setTimeout(r, 400));
+// The account that was signed in before SwapPass went through other accounts. Its own check may have renewed its
+// session, so the saved copy is used when there is one: the cookies captured before can be out of date by now.
+// Found by the sub cookie, or (when Riot set none) by the session cookie it had before.
+function cookiesToReturnTo(accounts, original) {
+  const ssid = ssidOf(original);
+  const back = accounts.find((a) => a.sub && a.sub === subOf(original))
+    || (ssid && accounts.find((a) => [a.cookies, a.prev].some((set) => set && ssidOf(set) === ssid)));
+  return back ? back.cookies : original;
 }
 
 // Progress text is also [messageKey, ...args]. It is cleared with "" when done.
@@ -245,13 +281,18 @@ const handlers = {
 
   async switch({ id, page }) {
     const accounts = await getAccounts();
-    await parkRiotTabs();   // nothing of this session still on its way while it is saved and replaced
-    await refreshCurrent(accounts);
     const target = accounts.find((a) => a.id === id);
     if (!target) return { msg: ["msgNotFound"] };
-    await probe(target); // switch + refresh details
-    await saveAccounts(accounts);
-    await reloadRiotTabs(page);
+    progress(["guideSwitching", labelOf(target)]);   // also shown on the switching page
+    try {
+      await parkRiotTabs();   // nothing of this session still on its way while it is saved and replaced
+      await refreshCurrent(accounts);
+      await probe(target); // switch + refresh details
+      await saveAccounts(accounts);
+      await reloadRiotTabs(page);
+    } finally {
+      progress("");
+    }
     const label = target.info?.riotId || target.name || { k: "accountFallback" };
     return { msg: target.info?.ok ? ["msgSwitched", label]
       : ["msgSwitchFailed", label, { k: target.info.error === "expired" ? "errExpired" : "errFailed" }] };
@@ -265,17 +306,12 @@ const handlers = {
     try {
       for (let i = 0; i < accounts.length; i++) {
         progress(["progressScan", i + 1, accounts.length]);
-        await probe(accounts[i]);
+        await probe(accounts[i], { renew: true });
       }
     } finally {
-      // Back to the account that was signed in. Its check above may have renewed its session, so use the
-      // saved copy when there is one: the cookies captured before the scan can be out of date by now.
-      // Found by the sub cookie, or (when Riot set none) by the session cookie it had before the scan.
-      const ssid = ssidOf(original);
-      const back = accounts.find((a) => a.sub && a.sub === subOf(original))
-        || accounts.find((a) => [a.cookies, a.prev].some((set) => set && ssidOf(set) === ssid));
-      await loadSession(back ? back.cookies : original);
+      await loadSession(cookiesToReturnTo(accounts, original));
       progress("");
+      await returnRiotTabs();
     }
     await saveAccounts(accounts);
     const linked = accounts.filter((a) => a.info?.ok && a.info.xbox);
@@ -573,6 +609,38 @@ async function notify(msg, kind = "ok", popup = false) {
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["notice.js"] });   // does nothing if it is already there
     return true;
   } catch { return false; }
+}
+
+// ---------- Keeping saved sign-ins fresh ----------
+// Riot ends a sign-in that is not used for a while, and every saved account other than the one in use sits unused.
+// So every few hours, while no Riot page is open, SwapPass renews each saved account that has not been renewed for
+// that long (as "check all" does, without a notice) and then puts the browser back on the account it was on.
+const FRESH_ALARM = "keepFresh";
+const FRESH_MS = 6 * 3600 * 1000;
+chrome.alarms?.get(FRESH_ALARM).then((a) => { if (!a) chrome.alarms.create(FRESH_ALARM, { delayInMinutes: 5, periodInMinutes: FRESH_MS / 60000 }); }).catch(() => {});
+chrome.alarms?.onAlarm.addListener((a) => { if (a.name === FRESH_ALARM) queue = queue.then(keepFresh, keepFresh); });
+
+async function keepFresh() {
+  if (working || (await getMove())) return;
+  const accounts = await getAccounts();
+  const due = accounts.filter((a) => a.cookies && a.info?.error !== "expired" && Date.now() - (a.updated || 0) > FRESH_MS - 600000);
+  if (!due.length || (await riotTabs({ withParked: true })).length) return;   // not while the user is on a Riot page
+  working++;
+  try {
+    await refreshCurrent(accounts);
+    const original = pack(await getRiotCookies());
+    try {
+      for (const acc of due) {
+        if ((await riotTabs()).length) break;   // a Riot page was opened meanwhile: stop and give it its account back
+        await probe(acc, { renew: true });
+      }
+    } finally {
+      await loadSession(cookiesToReturnTo(accounts, original));
+    }
+    await saveAccounts(accounts);
+  } finally {
+    working--;
+  }
 }
 
 let checkTimer = null;
