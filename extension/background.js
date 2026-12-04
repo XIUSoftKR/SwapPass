@@ -169,16 +169,18 @@ async function returnRiotTabs() {
   for (const p of back) if (open.some((t) => t.id === p.id && urlOf(t).startsWith(SWITCHING_PAGE))) chrome.tabs.update(p.id, { url: p.url }).catch(() => {});
 }
 
-// Puts every open Riot tab on the account page (the first one on `page`, and brings it forward), or opens one.
+// Puts every open Riot tab on the account page and shows `page` in the window the user is looking at: in its Riot
+// tab if it has one, otherwise in a new tab there (a Riot tab in another window is only reloaded, so the result
+// never happens out of sight).
 async function reloadRiotTabs(page = ACCOUNT_PAGE) {
   parked = [];
   const tabs = await riotTabs({ withParked: true });
-  if (tabs.length) {
-    for (const t of tabs) chrome.tabs.update(t.id, { url: t === tabs[0] ? page : ACCOUNT_PAGE });
-    chrome.tabs.update(tabs[0].id, { active: true });
-  } else {
-    chrome.tabs.create({ url: page });
-  }
+  const [here] = await chrome.tabs.query({ active: true, lastFocusedWindow: true }).catch(() => []);
+  const win = here?.windowId;
+  const front = tabs.find((t) => t.windowId === win && t.active) || tabs.find((t) => t.windowId === win);
+  for (const t of tabs) if (t !== front) chrome.tabs.update(t.id, { url: ACCOUNT_PAGE }).catch(() => {});
+  if (front) chrome.tabs.update(front.id, { url: page, active: true }).catch(() => {});
+  else chrome.tabs.create({ url: page, ...(win !== undefined ? { windowId: win } : {}) });
 }
 
 // Loads one account session, checks its details and stores the refreshed cookies.

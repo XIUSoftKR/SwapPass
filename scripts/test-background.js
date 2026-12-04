@@ -413,6 +413,15 @@ const tests = {
     assert.strictEqual(tabs[1].visited, undefined, "other sites are left alone");
     assert.strictEqual(b.session.progress, "", "the switching text is cleared");
   },
+  async "the account page opens in the window the user is looking at"() {
+    const tabs = [{ id: 3, windowId: 2, url: "https://authenticate.riotgames.com/" }];
+    const b = browser({ sessions: { "a-1": A }, tabs, activeTab: { id: 7, windowId: 1, url: "https://example.com/" } });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "newLogin" });
+    assert.deepStrictEqual(b.opened, ["https://account.riotgames.com/"], "a new tab here, not only the Riot tab in the other window");
+    assert.strictEqual(tabs[0].url, "https://account.riotgames.com/", "the other window's Riot tab is reloaded");
+  },
   async "after check all, Riot tabs go back to the pages they were on"() {
     const tabs = [{ id: 3, url: "https://account.riotgames.com/security" }];
     const b = browser({ sessions: { "a-1": A, "b-1": B }, tabs });
