@@ -4,12 +4,13 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-05
+
 ### Fixed
 
 - Riot tabs no longer show a blank page (`about:blank`) while the account changes, and after "Check all accounts" they
   were left blank; they now show a SwapPass page that says what is happening (which step of moving the link, too)
   and then go on to Riot's account page, or back to the page they were on after a check.
-
 - Switching quickly could save one account's sign-in under another account, after which switching to that account
   kept failing (it looked like the sign-in had ended). A sign-in SwapPass has not seen is now saved only under the
   account Riot names for it, a saved sign-in that turns out to be another account's falls back to the one before it,
@@ -25,7 +26,7 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 - A livelier popup: a glow behind the header, a Game Pass card with depth, a slow sheen and a live Xbox-green dot,
   rows that come up one after another when the popup opens, a ring that turns around an account's flag while it is
   switched to and a short mark when it arrives, and buttons that give under the finger. The page shown while the
-  account changes draws the SwapPass arrows trading places, with two dots for the two steps of moving Game Pass.
+  account changes shows the icon in a turning ring, with two dots for the two steps of moving Game Pass.
   Reduced motion keeps the colours and drops the movement.
 - Moving Game Pass tries to keep the account the link leaves signed in: right after the unlink SwapPass renews that
   account's sign-in and keeps the new one (Riot ends that account's sign-ins after an unlink, but not always at once).
@@ -141,6 +142,7 @@ First public release.
 - Ticking "Stay signed in" turns the hint into a short "done" confirmation with a check animation, then it goes away.
 - After an automatic save the popup no longer opens by itself: the page shows the notice and the toolbar icon a badge.
 
+[1.0.6]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.6
 [1.0.5]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.5
 [1.0.4]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.4
 [1.0.3]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.3
