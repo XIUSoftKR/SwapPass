@@ -18,23 +18,16 @@
   main { width:min(360px, calc(100vw - 32px)); padding:32px 28px 28px; border-radius:24px; background:var(--card); text-align:center;
          animation:in .3s cubic-bezier(.2,.8,.2,1); }
   @keyframes in { from { opacity:0; transform:translateY(8px); } }
-  /* The SwapPass mark, drawn here so its two arrows can trade places: the top one runs right, the bottom one left,
-     inside a tile with a turning ring of light */
-  .mark { position:relative; width:72px; height:72px; margin:0 auto 20px; }
-  .tile { position:absolute; inset:6px; border-radius:18px; background:linear-gradient(150deg, #2659c8, #17399a); overflow:hidden;
-          box-shadow:0 10px 30px -8px rgba(38,89,200,.8), inset 0 1px 0 rgba(255,255,255,.25); }
-  .ring { position:absolute; inset:0; border-radius:24px; background:conic-gradient(from 0deg, transparent 0 60%, #3572e0 85%, #9cc2ff 100%);
+  /* The SwapPass icon inside a turning ring of light, bobbing gently while the account changes */
+  .mark { position:relative; width:80px; height:80px; margin:0 auto 20px; }
+  .tile { position:absolute; inset:6px; border-radius:18px; overflow:hidden; box-shadow:0 10px 30px -8px rgba(16,124,16,.7);
+          animation:bob 1.6s cubic-bezier(.45,0,.55,1) infinite; }
+  .tile img { display:block; width:100%; height:100%; }
+  .ring { position:absolute; inset:0; border-radius:24px; background:conic-gradient(from 0deg, transparent 0 60%, #107c10 85%, #6fe26f 100%);
           -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
                   mask:radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); animation:turn 1.2s linear infinite; }
   @keyframes turn { to { transform:rotate(360deg); } }
-  .arrow { position:absolute; left:14px; right:14px; height:6px; border-radius:3px; }
-  .arrow::after { content:""; position:absolute; top:-5px; width:12px; height:12px; border:solid currentColor; border-width:3px 3px 0 0; border-radius:2px; }
-  .a1 { top:20px; color:#fff; background:#fff; animation:go-r 1.6s cubic-bezier(.77,0,.175,1) infinite; }
-  .a1::after { right:0; transform:rotate(45deg); }
-  .a2 { bottom:20px; color:#ffc53d; background:#ffc53d; animation:go-l 1.6s cubic-bezier(.77,0,.175,1) infinite; }
-  .a2::after { left:0; transform:rotate(-135deg); }
-  @keyframes go-r { 0%, 15% { transform:translateX(-7px); } 50%, 65% { transform:translateX(7px); } 100% { transform:translateX(-7px); } }
-  @keyframes go-l { 0%, 15% { transform:translateX(7px); } 50%, 65% { transform:translateX(-7px); } 100% { transform:translateX(7px); } }
+  @keyframes bob { 50% { transform:translateY(-3px); } }
   main { position:relative; overflow:hidden; box-shadow:0 30px 60px -30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.05); }
   main::before { content:""; position:absolute; inset:-40% -20% auto; height:70%; background:radial-gradient(closest-side, rgba(53,114,224,.25), transparent); pointer-events:none; }
   body { background:radial-gradient(80% 60% at 50% 0%, rgba(53,114,224,.18), transparent 70%), var(--bg); }
@@ -48,12 +41,12 @@
   .bar i { display:block; width:40%; height:100%; border-radius:2px; background:var(--grad); animation:run 1.1s ease-in-out infinite; }
   @keyframes run { from { transform:translateX(-100%); } to { transform:translateX(250%); } }
   p { margin:16px 0 0; font-size:13px; color:var(--text2); word-break:keep-all; }
-  @media (prefers-reduced-motion: reduce) { main, .bar i, .ring, .a1, .a2 { animation:none; } .bar i { width:100%; opacity:.6; } }
+  @media (prefers-reduced-motion: reduce) { main, .bar i, .ring, .tile { animation:none; } .bar i { width:100%; opacity:.6; } }
 </style>
 </head>
 <body>
 <main role="status">
-  <div class="mark" aria-hidden="true"><div class="ring"></div><div class="tile"><i class="arrow a1"></i><i class="arrow a2"></i></div></div>
+  <div class="mark" aria-hidden="true"><div class="ring"></div><div class="tile"><img src="icons/icon128.png" alt=""></div></div>
   <span class="step" id="step"></span>
   <h1 id="title"></h1>
   <div class="bar"><i></i></div>

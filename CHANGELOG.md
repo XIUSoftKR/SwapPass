@@ -19,6 +19,8 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ### Changed
 
+- New icon: Siwoo, the XIUSoft mascot, with a game controller on its head, on Xbox green. The page shown while the
+  account changes uses it too. Images are re-rendered.
 - A livelier popup: a glow behind the header, a Game Pass card with depth, a slow sheen and a live Xbox-green dot,
   rows that come up one after another when the popup opens, a ring that turns around an account's flag while it is
   switched to and a short mark when it arrives, and buttons that give under the finger. The page shown while the
