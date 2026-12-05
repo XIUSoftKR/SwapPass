@@ -48,16 +48,16 @@
     root.innerHTML = `
       <style>
         /* The brand gradient, the same as the sign-in hint, large enough to be seen at a glance */
-        .bubble { display:flex; align-items:center; gap:14px; padding:16px 12px 16px 18px; border-radius:20px; background:linear-gradient(135deg, #17399a 0%, #2659c8 55%, #3572e0 100%); color:#fff;
+        .bubble { display:flex; align-items:center; gap:14px; padding:16px 12px 16px 18px; border-radius:20px; background:linear-gradient(135deg, #0a560a 0%, #107c10 55%, #178a17 100%); color:#fff;
                   font:600 15.5px/1.45 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
                   box-shadow:0 16px 56px rgba(20,24,40,.36), 0 0 0 1px rgba(255,255,255,.08); word-break:keep-all; overflow-wrap:break-word;
                   animation:in .34s cubic-bezier(.2,.9,.25,1.15); transition:opacity .24s, transform .24s; }
         .bubble.out { opacity:0; transform:translateY(-10px); }
         @keyframes in { from { opacity:0; transform:translateY(-18px) scale(.96); } }
         .mark { flex:none; width:36px; height:36px; }
-        .mark circle { fill:#22c77a; transform-origin:center; animation:pop .36s cubic-bezier(.2,.9,.25,1.4) .08s backwards; }
+        .mark circle { fill:#fff; transform-origin:center; animation:pop .36s cubic-bezier(.2,.9,.25,1.4) .08s backwards; }
         .warn .mark circle { fill:#f0ba59; }
-        .mark path { fill:none; stroke:#04210f; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round;
+        .mark path { fill:none; stroke:#107c10; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round;
                      stroke-dasharray:30; stroke-dashoffset:30; animation:draw .32s ease-out .3s forwards; }
         .warn .mark path { stroke:#3a2700; }
         @keyframes pop { from { transform:scale(0); } }
@@ -67,7 +67,7 @@
         button { pointer-events:auto; flex:none; align-self:flex-start; width:30px; height:30px; margin:-6px 0 0; padding:0; border:0; border-radius:8px; background:transparent;
                  color:inherit; display:grid; place-items:center; cursor:pointer; opacity:.7; }
         button:hover { opacity:1; background:rgba(255,255,255,.14); }
-        button:focus-visible { outline:2px solid #77a9f0; outline-offset:1px; }
+        button:focus-visible { outline:2px solid #6fd26f; outline-offset:1px; }
         @media (prefers-reduced-motion: reduce) {
           .bubble, .mark circle { animation:none; } .bubble { transition:none; }
           .mark path { animation:none; stroke-dashoffset:0; }

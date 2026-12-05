@@ -95,7 +95,7 @@
       <style>
         /* The brand gradient. Done turns to the ok fill with its dark text. */
         .bubble { position:relative; display:flex; align-items:flex-start; gap:10px; padding:12px 10px 12px 14px; border-radius:16px;
-                  background:linear-gradient(135deg, #17399a 0%, #2659c8 55%, #3572e0 100%); color:#fff; font:500 13.5px/1.5 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
+                  background:linear-gradient(135deg, #0a560a 0%, #107c10 55%, #178a17 100%); color:#fff; font:500 13.5px/1.5 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
                   box-shadow:0 12px 48px rgba(20,24,40,.18); word-break:keep-all; overflow-wrap:break-word;
                   transition:opacity .26s, transform .26s, background-color .2s; }
         .bubble.out { opacity:0; transform:scale(.94); }
@@ -113,7 +113,7 @@
           .bubble { transition:none; } .bubble.done, .mark circle { animation:none; }
           .mark path { animation:none; stroke-dashoffset:0; }
         }
-        .bubble::before { content:""; position:absolute; top:-6px; left:22px; width:12px; height:12px; background:#17399a; border-radius:2px; transform:rotate(45deg); }
+        .bubble::before { content:""; position:absolute; top:-6px; left:22px; width:12px; height:12px; background:#0a560a; border-radius:2px; transform:rotate(45deg); }
         .bubble.done::before { background:#22c77a; }
         .bubble.beside::before { top:16px; left:-6px; }
         .bubble.done { background:#22c77a; color:#04210f; }
@@ -125,7 +125,7 @@
                  color:inherit; display:grid; place-items:center; cursor:pointer; opacity:.75; }
         button:hover { opacity:1; background:rgba(255,255,255,.14); }
         .done button:hover { background:rgba(4,33,15,.12); }
-        button:focus-visible { outline:2px solid #77a9f0; outline-offset:1px; }
+        button:focus-visible { outline:2px solid #6fd26f; outline-offset:1px; }
       </style>
       <div class="bubble" role="note">
         <img src="${chrome.runtime.getURL("icons/icon48.png")}" alt="">

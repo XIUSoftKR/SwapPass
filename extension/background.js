@@ -620,7 +620,7 @@ async function announce(acc, isNew = true) {
   await chrome.storage.session?.set({ lastSaved: { id: acc.id, at: Date.now() } }).catch(() => {});
   if (isNew) {
     try {
-      await chrome.action.setBadgeBackgroundColor({ color: "#2b5bc4" });
+      await chrome.action.setBadgeBackgroundColor({ color: "#107c10" });
       await chrome.action.setBadgeText({ text: "+1" });
     } catch {}
   }

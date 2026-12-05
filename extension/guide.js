@@ -63,7 +63,7 @@
         :host { all: initial; }
         * { box-sizing: border-box; }
         .card { position:absolute; top:20px; left:50%; transform:translateX(-50%); width:min(440px, calc(100vw - 32px)); pointer-events:auto;
-                padding:16px 14px 14px 18px; border-radius:20px; color:#fff; background:linear-gradient(135deg, #17399a 0%, #2659c8 55%, #3572e0 100%);
+                padding:16px 14px 14px 18px; border-radius:20px; color:#fff; background:linear-gradient(135deg, #0a560a 0%, #107c10 55%, #178a17 100%);
                 font:500 14px/1.5 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif; word-break:keep-all;
                 box-shadow:0 16px 56px rgba(20,24,40,.36), 0 0 0 1px rgba(255,255,255,.08); animation:in .3s cubic-bezier(.2,.9,.25,1.15); }
         .card.ok { background:#22c77a; color:#04210f; }
@@ -78,16 +78,16 @@
         p { margin:0; }
         .list { display:grid; gap:6px; margin-top:12px; }
         .pick { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; min-height:44px; padding:8px 14px; border:0; border-radius:12px;
-                background:#fff; color:#17399a; font:700 15px/1.3 inherit; font-family:inherit; text-align:left; cursor:pointer; }
+                background:#fff; color:#0a560a; font:700 15px/1.3 inherit; font-family:inherit; text-align:left; cursor:pointer; }
         .pick:hover { background:#e8f0ff; }
         .pick span { font-weight:500; font-size:13px; color:#4e5968; }
         .pick[disabled] { opacity:.6; cursor:default; }
         .mark { width:22px; height:22px; flex:none; }
         .mark circle { fill:#04210f; } .mark path { fill:none; stroke:#22c77a; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:22; stroke-dashoffset:22; animation:draw .3s ease-out .15s forwards; }
         @keyframes draw { to { stroke-dashoffset:0; } }
-        .ring { position:fixed; border-radius:12px; box-shadow:0 0 0 3px #3572e0, 0 0 0 8px rgba(53,114,224,.28); transition:all .2s; animation:pulse 1.4s ease-in-out infinite; }
-        @keyframes pulse { 50% { box-shadow:0 0 0 3px #3572e0, 0 0 0 14px rgba(53,114,224,.12); } }
-        .tip { position:fixed; max-width:240px; padding:8px 12px; border-radius:12px; background:#17399a; color:#fff; font:700 13px/1.4 "Pretendard Variable", Pretendard, system-ui, sans-serif; word-break:keep-all; box-shadow:0 8px 28px rgba(20,24,40,.3); }
+        .ring { position:fixed; border-radius:12px; box-shadow:0 0 0 3px #178a17, 0 0 0 8px rgba(31,160,31,.28); transition:all .2s; animation:pulse 1.4s ease-in-out infinite; }
+        @keyframes pulse { 50% { box-shadow:0 0 0 3px #178a17, 0 0 0 14px rgba(31,160,31,.12); } }
+        .tip { position:fixed; max-width:240px; padding:8px 12px; border-radius:12px; background:#0a560a; color:#fff; font:700 13px/1.4 "Pretendard Variable", Pretendard, system-ui, sans-serif; word-break:keep-all; box-shadow:0 8px 28px rgba(20,24,40,.3); }
         @media (prefers-reduced-motion: reduce) { .card, .ring { animation:none; } .mark path { animation:none; stroke-dashoffset:0; } }
       </style>
       <div class="card" role="status"></div><div class="ring" hidden></div><div class="tip" hidden></div>`;

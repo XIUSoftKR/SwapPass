@@ -9,9 +9,9 @@
 <style>
   /* Shown in the Riot tabs while SwapPass changes the account (see parkRiotTabs in background.js), in place of a
      blank page. XIUSoft tokens: dark by default, light when the system is light. */
-  :root { --bg:#101114; --card:#1c1d22; --text:#f2f3f5; --text2:#b0b8c1; --track:#2e3138; --step:#77a9f0;
-          --grad:linear-gradient(135deg, #17399a 0%, #2659c8 55%, #3572e0 100%); color-scheme:dark; }
-  @media (prefers-color-scheme: light) { :root { --bg:#f2f4f6; --card:#fff; --text:#191f28; --text2:#4e5968; --track:#e5e8eb; --step:#2659c8; color-scheme:light; } }
+  :root { --bg:#101114; --card:#1c1d22; --text:#f2f3f5; --text2:#b0b8c1; --track:#2e3138; --step:#6fd26f;
+          --grad:linear-gradient(135deg, #0a560a 0%, #107c10 55%, #178a17 100%); color-scheme:dark; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f2f4f6; --card:#fff; --text:#191f28; --text2:#4e5968; --track:#e5e8eb; --step:#107c10; color-scheme:light; } }
   html, body { height:100%; margin:0; }
   body { display:grid; place-items:center; background:var(--bg); color:var(--text);
          font:500 15px/1.5 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
@@ -29,11 +29,11 @@
   @keyframes turn { to { transform:rotate(360deg); } }
   @keyframes bob { 50% { transform:translateY(-3px); } }
   main { position:relative; overflow:hidden; box-shadow:0 30px 60px -30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.05); }
-  main::before { content:""; position:absolute; inset:-40% -20% auto; height:70%; background:radial-gradient(closest-side, rgba(53,114,224,.25), transparent); pointer-events:none; }
-  body { background:radial-gradient(80% 60% at 50% 0%, rgba(53,114,224,.18), transparent 70%), var(--bg); }
+  main::before { content:""; position:absolute; inset:-40% -20% auto; height:70%; background:radial-gradient(closest-side, rgba(31,160,31,.25), transparent); pointer-events:none; }
+  body { background:radial-gradient(80% 60% at 50% 0%, rgba(31,160,31,.18), transparent 70%), var(--bg); }
   .dots { display:flex; justify-content:center; gap:6px; margin-top:16px; }
   .dots i { width:6px; height:6px; border-radius:50%; background:var(--track); transition:background-color .3s, transform .3s; }
-  .dots i.on { background:#3572e0; transform:scale(1.3); }
+  .dots i.on { background:#178a17; transform:scale(1.3); }
   .dots[hidden] { display:none; }
   .step { display:block; min-height:20px; font-size:13px; font-weight:700; color:var(--step); }
   h1 { margin:2px 0 20px; font-size:19px; font-weight:700; letter-spacing:-.2px; word-break:keep-all; }
