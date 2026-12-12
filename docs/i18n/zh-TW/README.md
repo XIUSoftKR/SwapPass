@@ -16,9 +16,6 @@
 
 </div>
 
-> [!CAUTION]
-> **SwapPass 已停止開發（2026 年 12 月）。** 轉移 Game Pass 連結需要在原 Riot 帳號上解除 Xbox 連結，而 Riot 隨後會讓該帳號在瀏覽器、Riot 用戶端和其他應用程式等所有地方登出。這無法從 Riot 之外避免，因此無法再兌現「不必登出即可轉移」的承諾。已從 Chrome 線上應用程式商店下架，已安裝的副本仍可繼續使用。程式碼以唯讀方式保留。
-
 > [!NOTE]
 > SwapPass 是非官方工具，與 Riot Games 和 Microsoft 沒有關聯，也未獲得其認可或贊助。
 

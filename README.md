@@ -22,12 +22,6 @@ Find the account your Game Pass is linked to, and switch between Riot accounts w
 
 </div>
 
-> [!CAUTION]
-> **SwapPass is no longer developed (December 2026).** Moving the Game Pass link means unlinking Xbox from the
-> old Riot account, and Riot then signs that account out everywhere: browsers, the Riot Client and other apps. That
-> cannot be avoided from outside Riot, so the extension cannot keep its promise of moving the link without signing
-> out. It was taken off the Chrome Web Store; copies already installed keep working. The code stays here, read-only.
-
 > [!NOTE]
 > SwapPass is an unofficial tool. It is not affiliated with, endorsed by or sponsored by Riot Games or Microsoft.
 
