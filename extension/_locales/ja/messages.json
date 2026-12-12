@@ -177,7 +177,7 @@
     "message": "$1 でログインすると自動で保存されます"
   },
   "guideDoneOut": {
-    "message": "$1 は Riot によりログアウトされました。下のボタンから再ログインできます"
+    "message": "$1 は Riot によりログアウトされました。$2 秒後に $1 のログイン画面を開きます。"
   },
   "reloginGo": {
     "message": "$1 に再ログイン"
@@ -190,6 +190,15 @@
   },
   "reloginPagePick": {
     "message": "$1 に再ログイン。「ログイン状態を保持」はチェック済み、ユーザー名欄で Chrome に保存したアカウントを選択"
+  },
+  "moveWarn": {
+    "message": "移すと Riot が $1 をゲームクライアントを含むすべての場所でログアウトさせます。移した後に一度ログインし直す必要があります。"
+  },
+  "guideKeeping": {
+    "message": "$1 の Xbox 連携を解除しました。次のアカウントへ移っています…"
+  },
+  "guideLater": {
+    "message": "あとで"
   },
   "guideStop": {
     "message": "案内をやめる"

@@ -177,7 +177,7 @@
     "message": "Entre com $1 e ela será salva de novo"
   },
   "guideDoneOut": {
-    "message": "A Riot desconectou $1. Entre de novo com o botão abaixo."
+    "message": "A Riot desconectou $1. A página de login abre em $2 s."
   },
   "reloginGo": {
     "message": "Entrar de novo em $1"
@@ -190,6 +190,15 @@
   },
   "reloginPagePick": {
     "message": "Entrando de novo em $1. \"Manter conectado\" está marcado; escolha no campo de usuário a conta salva no Chrome."
+  },
+  "moveWarn": {
+    "message": "Ao mover, a Riot desconecta $1 em todo lugar, inclusive no cliente do jogo. Depois você entra de novo uma vez."
+  },
+  "guideKeeping": {
+    "message": "Xbox desvinculado de $1. Indo para a próxima conta…"
+  },
+  "guideLater": {
+    "message": "Depois"
   },
   "guideStop": {
     "message": "Parar o guia"

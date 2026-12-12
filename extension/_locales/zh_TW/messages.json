@@ -177,7 +177,7 @@
     "message": "以 $1 登入後會自動儲存"
   },
   "guideDoneOut": {
-    "message": "Riot 已讓 $1 登出，可用下方按鈕重新登入"
+    "message": "Riot 已讓 $1 登出。$2 秒後開啟 $1 的登入頁。"
   },
   "reloginGo": {
     "message": "重新登入 $1"
@@ -190,6 +190,15 @@
   },
   "reloginPagePick": {
     "message": "重新登入 $1。「保持登入」已勾選，在使用者名稱欄選擇 Chrome 儲存的帳號"
+  },
+  "moveWarn": {
+    "message": "轉移後 Riot 會讓 $1 在所有地方（包括遊戲用戶端）登出，之後需要再登入一次。"
+  },
+  "guideKeeping": {
+    "message": "已解除 $1 的 Xbox 連結，正在前往下一個帳號…"
+  },
+  "guideLater": {
+    "message": "稍後"
   },
   "guideStop": {
     "message": "停止引導"

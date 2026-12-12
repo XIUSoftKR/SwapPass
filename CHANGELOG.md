@@ -4,8 +4,15 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Changed
+
+- Before Game Pass moves, the popup says that Riot signs the old account out everywhere, the game client included.
+- After the move, the old account's sign-in page opens by itself after a 5-second countdown (or at once, or later).
+
 ### Fixed
 
+- Moving Game Pass shows one message at a time: no notice bubbles on top of the guide, no extra switch check while
+  Riot's pages take over, and a step for the moment between unlinking and the next account.
 - The popup no longer jumps between layouts as accounts are added (3 to 4 accounts shrank the Game Pass card, 5 to 6
   squeezed the rows). The card is always the slim band, rows keep their size and the list scrolls; from 10 accounts the
   rows turn to one line, with the search field.

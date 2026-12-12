@@ -160,6 +160,7 @@ function renderHero(accounts, dense) {
       hero.innerHTML = `
         <div class="pick-k">${esc(t("moveConfirm", labelOf(to)))}</div>
         <p class="pick-note">${esc(t("heroMoveNote"))}</p>
+        <p class="pick-warn">${icon("warn", 14)}<span>${esc(t("moveWarn", labelOf(linked)))}</span></p>
         <div class="pick-acts"><button class="btn2 fill main" id="pickGo"><span>${esc(t("moveConfirmGo"))}</span>${icon("arrow", 15)}</button><button class="btn2 line" id="pickCancel">${esc(t("memoCancel"))}</button></div>`;
       hero.querySelector("#pickGo").onclick = () => moveTo(to.id);
       hero.querySelector("#pickCancel").onclick = () => choose(accounts, false);
@@ -169,7 +170,7 @@ function renderHero(accounts, dense) {
     hero.className = linked ? "hero picking" : "hero empty picking";
     hero.innerHTML = `
       <div class="pick-top"><div class="pick-k">${esc(t(linked ? "heroMovePick" : "heroLinkPick"))}</div><button class="btn2 line" id="pickCancel">${esc(t("memoCancel"))}</button></div>
-      <p class="pick-note">${esc(t("heroMoveNote"))}</p>`;
+      <p class="pick-note">${esc(t("heroMoveNote"))}</p>${linked ? `<p class="pick-warn">${icon("warn", 14)}<span>${esc(t("moveWarn", labelOf(linked)))}</span></p>` : ""}`;
     hero.querySelector("#pickCancel").onclick = () => choose(accounts, false);
     return;
   }

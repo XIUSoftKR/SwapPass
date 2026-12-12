@@ -177,7 +177,7 @@
     "message": "$1(으)로 로그인하면 자동 저장"
   },
   "guideDoneOut": {
-    "message": "$1은(는) Riot이 로그아웃시킴 · 아래 버튼으로 바로 다시 로그인"
+    "message": "$1은(는) Riot이 로그아웃시켰어요. $2초 뒤 $1 로그인 화면을 열어요."
   },
   "reloginGo": {
     "message": "$1 다시 로그인"
@@ -190,6 +190,15 @@
   },
   "reloginPagePick": {
     "message": "$1 다시 로그인 · 로그인 상태 유지는 체크해 둠, 아이디 칸에서 Chrome에 저장된 계정 선택"
+  },
+  "moveWarn": {
+    "message": "옮기면 Riot이 $1을(를) 게임 클라이언트까지 모든 곳에서 로그아웃시켜요. 옮긴 뒤 한 번 다시 로그인해야 해요."
+  },
+  "guideKeeping": {
+    "message": "$1의 Xbox 연결을 해제했어요 · 다음 계정으로 넘어가는 중"
+  },
+  "guideLater": {
+    "message": "나중에"
   },
   "guideStop": {
     "message": "안내 그만두기"

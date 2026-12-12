@@ -177,7 +177,7 @@
     "message": "以 $1 登录后会自动保存"
   },
   "guideDoneOut": {
-    "message": "Riot 已让 $1 退出登录，可用下方按钮重新登录"
+    "message": "Riot 已让 $1 退出登录。$2 秒后打开 $1 的登录页。"
   },
   "reloginGo": {
     "message": "重新登录 $1"
@@ -190,6 +190,15 @@
   },
   "reloginPagePick": {
     "message": "重新登录 $1。“保持登录”已勾选，在用户名栏选择 Chrome 保存的账号"
+  },
+  "moveWarn": {
+    "message": "转移后 Riot 会让 $1 在所有地方（包括游戏客户端）退出登录，之后需要再登录一次。"
+  },
+  "guideKeeping": {
+    "message": "已解除 $1 的 Xbox 关联，正在前往下一个账号…"
+  },
+  "guideLater": {
+    "message": "稍后"
   },
   "guideStop": {
     "message": "停止引导"

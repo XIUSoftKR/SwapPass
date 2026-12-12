@@ -177,7 +177,7 @@
     "message": "Sign in as $1 and it is saved again"
   },
   "guideDoneOut": {
-    "message": "Riot signed $1 out. Sign in to it again with the button below."
+    "message": "Riot signed $1 out. Its sign-in page opens in $2 s."
   },
   "reloginGo": {
     "message": "Sign in to $1 again"
@@ -190,6 +190,15 @@
   },
   "reloginPagePick": {
     "message": "Signing in to $1 again. \"Stay signed in\" is ticked; pick the account Chrome saved in the username field."
+  },
+  "moveWarn": {
+    "message": "Riot signs $1 out everywhere when the link moves, the game client included. You sign in to it once more afterwards."
+  },
+  "guideKeeping": {
+    "message": "Xbox unlinked from $1. Moving on to the next account…"
+  },
+  "guideLater": {
+    "message": "Later"
   },
   "guideStop": {
     "message": "Stop the guide"

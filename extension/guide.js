@@ -82,6 +82,7 @@
         .pick:hover { background:#e8f0ff; }
         .pick span { font-weight:500; font-size:13px; color:#4e5968; }
         .pick[disabled] { opacity:.6; cursor:default; }
+        .pick.later { background:transparent; color:inherit; box-shadow:inset 0 0 0 1px currentColor; justify-content:center; }
         .mark { width:22px; height:22px; flex:none; }
         .mark circle { fill:#04210f; } .mark path { fill:none; stroke:#22c77a; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:22; stroke-dashoffset:22; animation:draw .3s ease-out .15s forwards; }
         @keyframes draw { to { stroke-dashoffset:0; } }
@@ -175,6 +176,9 @@
       target = findButton(UNLINK);
       card({ step: 1, title: t("guideUnlinkTitle"), body: target ? t("guideUnlinkHere", name) : t("guideUnlinkFind") });
       pointText = t("guideUnlinkTitle");
+    } else if (move.step === "keeping") {
+      target = null;
+      card({ step: 1, title: t("guideKeeping", label(move.fromLabel)) });
     } else if (move.step === "link") {
       target = null;
       // Riot comes back here from Microsoft with ?result=…&method=xbox. Anything but success: offer to try again.
@@ -226,14 +230,23 @@
       const wait = setInterval(() => {
         if (riotWindowOpen() && Date.now() - since < 30000) return;
         clearInterval(wait);
-        const c = card({ title: t("guideDone", name), body: from, ok: true });
+        const c = card({ title: t("guideDone", name), body: "", ok: true });
         if (from && move.from) {
-          // One click on to that account's sign-in page, its username already filled in
-          const b = document.createElement("button");
-          b.type = "button"; b.className = "pick";
-          b.textContent = t("reloginGo", label(move.fromLabel));
-          b.onclick = () => { b.disabled = true; send("moveStop"); send("reloginStart", { id: move.from }); };
-          c.querySelector(".list").append(b);
+          // Riot signed the old account out: its sign-in page opens by itself after a short countdown (the username
+          // filled in, "Stay signed in" ticked), or at once with the button. "Later" leaves it for the popup's row.
+          const old = label(move.fromLabel);
+          const p = c.querySelector("p");
+          const go = document.createElement("button");
+          go.type = "button"; go.className = "pick"; go.textContent = t("reloginGo", old);
+          const later = document.createElement("button");
+          later.type = "button"; later.className = "pick later"; later.textContent = t("guideLater");
+          c.querySelector(".list").append(go, later);
+          let left = 5, done = false;
+          const open = () => { if (done) return; done = true; clearInterval(tick); go.disabled = later.disabled = true; send("moveStop"); send("reloginStart", { id: move.from }); };
+          const tick = setInterval(() => { left--; if (left <= 0) open(); else p.textContent = t("guideDoneOut", old, left); }, 1000);
+          p.textContent = t("guideDoneOut", old, left);
+          go.onclick = open;
+          later.onclick = () => { done = true; clearInterval(tick); send("moveStop"); remove(); };
         } else {
           setTimeout(() => { send("moveStop"); remove(); }, 8000);
         }

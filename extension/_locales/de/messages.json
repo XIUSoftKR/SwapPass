@@ -177,7 +177,7 @@
     "message": "Melde dich als $1 an, dann wird es wieder gespeichert"
   },
   "guideDoneOut": {
-    "message": "Riot hat $1 abgemeldet. Mit der Schaltfläche unten wieder anmelden."
+    "message": "Riot hat $1 abgemeldet. Die Anmeldeseite öffnet sich in $2 s."
   },
   "reloginGo": {
     "message": "Wieder bei $1 anmelden"
@@ -190,6 +190,15 @@
   },
   "reloginPagePick": {
     "message": "Neu anmelden bei $1. „Angemeldet bleiben“ ist angehakt; wähle im Benutzernamenfeld das in Chrome gespeicherte Konto."
+  },
+  "moveWarn": {
+    "message": "Beim Verschieben meldet Riot $1 überall ab, auch im Spielclient. Danach meldest du dich einmal neu an."
+  },
+  "guideKeeping": {
+    "message": "Xbox von $1 gelöst. Weiter zum nächsten Konto …"
+  },
+  "guideLater": {
+    "message": "Später"
   },
   "guideStop": {
     "message": "Anleitung beenden"

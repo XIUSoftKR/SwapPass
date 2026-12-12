@@ -305,7 +305,7 @@ const handlers = {
     } finally {
       progress("");
     }
-    if (target.info?.ok && !again) verifySwitch(target);
+    if (target.info?.ok && !again && !page) verifySwitch(target);   // not during a move: Riot's own pages take over
     // A plain switch to an account whose sign-in Riot no longer accepts goes straight to signing in to it again.
     if (!target.info?.ok && !page && !again && ["expired", "signedOut"].includes(target.info?.error)) return handlers.reloginStart({ id });
     const label = target.info?.riotId || target.name || { k: "accountFallback" };
@@ -696,6 +696,8 @@ const setMove = (move) => (move ? chrome.storage.local.set({ move: { ...move, at
 const WARN = new Set(["msgError", "msgNotLoggedIn", "msgNotFound", "msgSwitchFailed"]);
 const kindOf = (msg) => (WARN.has(Array.isArray(msg[0]) ? msg[0][0] : msg[0]) ? "warn" : "ok");
 async function notify(msg, kind = "ok", popup = false) {
+  // While the Game Pass link moves, the guide on Riot's page is the one voice: no bubble on top of it.
+  if (await getMove()) return false;
   await chrome.storage.local.set({ notice: { msg, kind, popup, at: Date.now(), n: crypto.randomUUID() } }).catch(() => {});
   try {
     const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });

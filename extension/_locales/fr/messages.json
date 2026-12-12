@@ -177,7 +177,7 @@
     "message": "Connectez-vous avec $1 : il sera enregistré à nouveau"
   },
   "guideDoneOut": {
-    "message": "Riot a déconnecté $1. Reconnectez-vous avec le bouton ci-dessous."
+    "message": "Riot a déconnecté $1. Sa page de connexion s’ouvre dans $2 s."
   },
   "reloginGo": {
     "message": "Se reconnecter à $1"
@@ -190,6 +190,15 @@
   },
   "reloginPagePick": {
     "message": "Reconnexion à $1. « Rester connecté » est coché ; choisissez le compte enregistré par Chrome dans le champ du nom d'utilisateur."
+  },
+  "moveWarn": {
+    "message": "Riot déconnecte $1 partout quand le lien change de compte, client de jeu compris. Reconnectez-vous ensuite une fois."
+  },
+  "guideKeeping": {
+    "message": "Xbox délié de $1. Passage au compte suivant…"
+  },
+  "guideLater": {
+    "message": "Plus tard"
   },
   "guideStop": {
     "message": "Arrêter le guide"

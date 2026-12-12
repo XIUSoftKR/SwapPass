@@ -177,7 +177,7 @@
     "message": "Inicia sesión con $1 y se guardará de nuevo"
   },
   "guideDoneOut": {
-    "message": "Riot cerró la sesión de $1. Vuelve a entrar con el botón de abajo."
+    "message": "Riot cerró la sesión de $1. Su página de inicio de sesión se abre en $2 s."
   },
   "reloginGo": {
     "message": "Volver a entrar en $1"
@@ -190,6 +190,15 @@
   },
   "reloginPagePick": {
     "message": "Volviendo a entrar en $1. \"Mantener sesión\" está marcado; elige en el campo de usuario la cuenta que guardó Chrome."
+  },
+  "moveWarn": {
+    "message": "Al moverlo, Riot cierra la sesión de $1 en todas partes, también en el cliente del juego. Después vuelves a entrar una vez."
+  },
+  "guideKeeping": {
+    "message": "Xbox desvinculado de $1. Pasando a la siguiente cuenta…"
+  },
+  "guideLater": {
+    "message": "Más tarde"
   },
   "guideStop": {
     "message": "Detener la guía"
