@@ -6,7 +6,7 @@
 
 **管理 Riot 账号的 Xbox Game Pass 关联。**
 
-找出已关联 Game Pass 的账号，并且无需退出登录即可切换 Riot 账号，方便转移关联。
+找出已关联 Game Pass 的账号，并可一键切换已保存的 Riot 账号，方便转移关联。
 
 [English](../../../README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · **简体中文** · [繁體中文](../zh-TW/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Português (Brasil)](../pt-BR/README.md)
 
@@ -25,7 +25,7 @@ Xbox Game Pass 权益只能关联一个 Riot 账号。如果您有多个账号�
 
 1. 显示已保存的账号中当前关联了 Game Pass 的那一个。
 2. 选择要接收 Game Pass 的账号（点击一次；上次转出的账号会直接显示在卡片上）。
-3. SwapPass 解除旧账号的关联，并以新账号打开 Riot 的 Xbox 关联页面。如果 Microsoft 询问，只需选择一次 Microsoft 账号。
+3. SwapPass 解除旧账号的关联，并以新账号打开 Riot 的 Xbox 关联页面。如果 Microsoft 询问，只需选择一次 Microsoft 账号。此时 Riot 会让旧账号在所有地方退出登录，包括游戏客户端。SwapPass 会在转移前提醒你，并在转移后立即打开该账号的登录页面。
 
 只有在您点击“转移关联”时，SwapPass 才会更改关联，它从 [account.riotgames.com](https://account.riotgames.com/) 页面发送与 Riot 按钮相同的请求。
 

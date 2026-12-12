@@ -1,6 +1,6 @@
 {
   "extDesc": {
-    "message": "管理 Riot 账号的 Xbox Game Pass 关联。找出已关联的账号，无需退出登录即可切换账号、转移关联。（非官方工具）"
+    "message": "管理 Riot 账号的 Xbox Game Pass 关联。找出已关联的账号，一键切换已保存的账号、转移关联。（非官方工具）"
   },
   "loading": {
     "message": "加载中…"

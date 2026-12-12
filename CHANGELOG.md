@@ -6,6 +6,8 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ### Changed
 
+- Descriptions no longer say the link moves "without signing out": switching saved accounts is one click, but Riot
+  signs the old account out when the link moves, and the store listing and READMEs now say so.
 - New icon: a white game pad between two swap arrows on Xbox green, readable at toolbar size.
 - Quieter look: the Game Pass card and "Add account" are no longer solid green; they are surfaces with a thin green edge,
   and green is kept for what acts. Notices, the move guide and the sign-in hint on Riot's pages are dark glass instead of

@@ -6,7 +6,7 @@
 
 **Manage the Xbox Game Pass link on your Riot accounts.**
 
-Find the account your Game Pass is linked to, and switch between Riot accounts without signing out so you can move the link.
+Find the account your Game Pass is linked to, and switch between your saved Riot accounts in one click so you can move the link.
 
 [![CI](https://github.com/XIUSoftKR/SwapPass/actions/workflows/ci.yml/badge.svg)](https://github.com/XIUSoftKR/SwapPass/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1f46a1.svg)](LICENSE)
@@ -34,7 +34,8 @@ other account and linking. SwapPass does all of that for you:
 1. It shows which of your saved accounts currently has Game Pass linked.
 2. You pick the account that should get it (one click; the card offers the account you last moved it from).
 3. SwapPass unlinks Xbox from the old account and opens Riot's Xbox link page as the new one. If Microsoft asks,
-   you pick your Microsoft account once.
+   you pick your Microsoft account once. Riot then signs the old account out everywhere, the game client included;
+   SwapPass warns you before the move and opens that account's sign-in page right after.
 
 SwapPass changes the link only when you choose "Move the link". It sends the same requests as Riot's own buttons on
 [account.riotgames.com](https://account.riotgames.com/), from that page.

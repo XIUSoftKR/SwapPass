@@ -6,7 +6,7 @@
 
 **Riot 계정의 Xbox Game Pass 연동을 관리합니다.**
 
-Game Pass가 연결된 계정을 찾아 주고, 로그아웃 없이 Riot 계정을 바꿔 연결을 옮길 수 있게 해 줍니다.
+Game Pass가 연결된 계정을 찾아 주고, 저장한 Riot 계정을 클릭 한 번으로 바꿔 연결을 옮길 수 있게 해 줍니다.
 
 [English](../../../README.md) · **한국어** · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Português (Brasil)](../pt-BR/README.md)
 
@@ -25,7 +25,7 @@ Xbox Game Pass 혜택은 Riot 계정 하나에만 연결할 수 있습니다. �
 
 1. 저장한 계정 가운데 지금 Game Pass가 연결된 계정을 보여 줍니다.
 2. Game Pass를 받을 계정을 고릅니다(클릭 한 번. 직전에 옮겨 온 계정은 카드에 바로 나옵니다).
-3. SwapPass가 이전 계정의 연결을 해제하고 새 계정으로 Riot의 Xbox 연결 페이지를 엽니다. Microsoft가 물으면 Microsoft 계정을 한 번 고릅니다.
+3. SwapPass가 이전 계정의 연결을 해제하고 새 계정으로 Riot의 Xbox 연결 페이지를 엽니다. Microsoft가 물으면 Microsoft 계정을 한 번 고릅니다. 이때 Riot은 이전 계정을 게임 클라이언트를 포함한 모든 곳에서 로그아웃시킵니다. SwapPass는 옮기기 전에 알려 주고, 옮긴 직후 그 계정의 로그인 화면을 엽니다.
 
 SwapPass는 "연결 옮기기"를 누를 때만 연결을 바꾸며, [account.riotgames.com](https://account.riotgames.com/) 페이지에서 Riot 버튼과 같은 요청을 보냅니다.
 

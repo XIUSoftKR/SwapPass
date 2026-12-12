@@ -6,7 +6,7 @@
 
 **Riot アカウントの Xbox Game Pass 連携を管理します。**
 
-Game Pass が連携されているアカウントを見つけ、ログアウトせずに Riot アカウントを切り替えて連携を移せるようにします。
+Game Pass が連携されているアカウントを見つけ、保存した Riot アカウントをワンクリックで切り替えて連携を移せるようにします。
 
 [English](../../../README.md) · [한국어](../ko/README.md) · **日本語** · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Português (Brasil)](../pt-BR/README.md)
 
@@ -25,7 +25,7 @@ Xbox Game Pass の特典は Riot アカウント 1 つにしかリンクでき�
 
 1. 保存したアカウントのうち、現在 Game Pass がリンクされているものを表示します。
 2. Game Pass を移すアカウントを選びます（ワンクリック。直前に移したアカウントはカードにすぐ表示されます）。
-3. SwapPass が元のアカウントのリンクを解除し、新しいアカウントで Riot の Xbox リンクページを開きます。Microsoft に尋ねられたら Microsoft アカウントを一度選びます。
+3. SwapPass が元のアカウントのリンクを解除し、新しいアカウントで Riot の Xbox リンクページを開きます。Microsoft に尋ねられたら Microsoft アカウントを一度選びます。 このとき Riot は、ゲームクライアントを含むすべての場所で元のアカウントをログアウトさせます。SwapPass は移す前に知らせ、移した直後にそのアカウントのログイン画面を開きます。
 
 SwapPass がリンクを変えるのは「リンクを移す」を押したときだけで、[account.riotgames.com](https://account.riotgames.com/) のページから Riot のボタンと同じリクエストを送ります。
 

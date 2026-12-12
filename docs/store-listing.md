@@ -17,13 +17,14 @@ When a feature changes, update all nine descriptions together. Korean is the ref
 ### English (`en`)
 
 ```
-SwapPass helps you manage the Xbox Game Pass link on your Riot accounts. It finds the account your Game Pass is linked to and switches accounts without signing out, so you can move the link.
+SwapPass helps you manage the Xbox Game Pass link on your Riot accounts. It finds the account your Game Pass is linked to and switches between your saved accounts in one click, so you can move the link.
 
 Xbox Game Pass benefits can be linked to only one Riot account. If you have several accounts, moving the link means signing out and back in every time. SwapPass saves the sign-in state of each account and restores it instantly.
 
 Features
 • Finds the account linked to Game Pass and shows it at the top
-• Switch accounts in one click (no sign-out, no sign-in)
+• Switch between saved accounts in one click
+• Warns before the link moves and opens the old account's sign-in page afterwards
 • Saves an account automatically when you sign in to Riot (can be turned off)
 • Shows Riot ID, username and region flag
 • Marks accounts whose sign-in has expired; notes for each account
@@ -35,6 +36,7 @@ Privacy
 • No ads, no analytics.
 
 Good to know
+• When the link moves, Riot signs the old account out everywhere, the game client included. This is Riot's rule; SwapPass opens that account's sign-in page right after so you can sign in again.
 • Signing out on the Riot website invalidates the saved copy of that account. Use SwapPass to change accounts.
 • This is an unofficial tool. It is not affiliated with Riot Games or Microsoft.
 ```
@@ -42,13 +44,14 @@ Good to know
 ### Korean (`ko`)
 
 ```
-SwapPass는 Riot 계정의 Xbox Game Pass 연동을 관리하는 확장 프로그램입니다. Game Pass가 어느 계정에 연결돼 있는지 찾아 주고, 로그아웃 없이 계정을 바꿔 연결을 옮길 수 있게 해 줍니다.
+SwapPass는 Riot 계정의 Xbox Game Pass 연동을 관리하는 확장 프로그램입니다. Game Pass가 어느 계정에 연결돼 있는지 찾아 주고, 저장한 계정을 클릭 한 번으로 바꿔 연결을 옮길 수 있게 해 줍니다.
 
 Xbox Game Pass 혜택은 Riot 계정 하나에만 연결됩니다. 계정이 여러 개라면 연결을 옮길 때마다 로그아웃하고 다시 로그인해야 합니다. SwapPass는 계정별 로그인 상태를 저장해 두었다가 바로 불러옵니다.
 
 기능
 • Game Pass가 연결된 계정을 자동으로 찾아 맨 위에 표시
-• 클릭 한 번으로 계정 전환 (로그아웃·재로그인 없음)
+• 저장한 계정 사이를 클릭 한 번으로 전환
+• 연결을 옮기기 전에 알려 주고, 옮긴 뒤 이전 계정의 로그인 화면을 바로 열어 줌
 • Riot에 로그인하면 계정을 자동으로 저장 (끌 수 있음)
 • Riot ID, 계정 아이디, 지역 국기 표시
 • 로그인이 만료된 계정 표시, 계정별 메모
@@ -60,6 +63,7 @@ Xbox Game Pass 혜택은 Riot 계정 하나에만 연결됩니다. 계정이 여
 • 광고와 분석 도구가 없습니다.
 
 알아 둘 점
+• 연결을 옮기면 Riot이 이전 계정을 게임 클라이언트를 포함한 모든 곳에서 로그아웃시킵니다. Riot의 규칙이며, SwapPass는 옮긴 직후 그 계정의 로그인 화면을 열어 다시 로그인할 수 있게 합니다.
 • Riot 사이트에서 직접 로그아웃하면 그 계정의 저장본은 쓸 수 없게 됩니다. 계정을 바꿀 때는 SwapPass를 쓰십시오.
 • 비공식 도구입니다. Riot Games, Microsoft와 관련이 없습니다.
 ```
@@ -67,13 +71,14 @@ Xbox Game Pass 혜택은 Riot 계정 하나에만 연결됩니다. 계정이 여
 ### Japanese (`ja`)
 
 ```
-SwapPass は、Riot アカウントの Xbox Game Pass 連携を管理する拡張機能です。Game Pass がどのアカウントに連携されているかを見つけ、ログアウトせずにアカウントを切り替えて連携を移せます。
+SwapPass は、Riot アカウントの Xbox Game Pass 連携を管理する拡張機能です。Game Pass がどのアカウントに連携されているかを見つけ、保存したアカウントをワンクリックで切り替えて連携を移せます。
 
 Xbox Game Pass の特典を連携できる Riot アカウントは 1 つだけです。アカウントが複数あると、連携を移すたびにログアウトとログインが必要になります。SwapPass はアカウントごとのログイン状態を保存し、すぐに呼び出します。
 
 機能
 • Game Pass に連携中のアカウントを自動で見つけて一番上に表示
-• ワンクリックでアカウント切り替え（ログアウト・再ログイン不要）
+• 保存したアカウントをワンクリックで切り替え
+• 連携を移す前に知らせ、移した後は前のアカウントのログイン画面を開く
 • Riot にログインするとアカウントを自動保存（オフにできます）
 • Riot ID、ユーザー名、地域の国旗を表示
 • ログインが切れたアカウントの表示、アカウントごとのメモ
@@ -85,6 +90,7 @@ Xbox Game Pass の特典を連携できる Riot アカウントは 1 つだけ�
 • 広告も解析ツールもありません。
 
 ご注意
+• 連携を移すと、Riot はゲームクライアントを含むすべての場所で前のアカウントをログアウトさせます。これは Riot の仕様です。SwapPass は移した直後にそのアカウントのログイン画面を開くので、すぐに再ログインできます。
 • Riot のサイトで直接ログアウトすると、そのアカウントの保存データは使えなくなります。アカウントの切り替えには SwapPass を使ってください。
 • 非公式ツールです。Riot Games および Microsoft とは関係ありません。
 ```
@@ -92,13 +98,14 @@ Xbox Game Pass の特典を連携できる Riot アカウントは 1 つだけ�
 ### Chinese, Simplified (`zh_CN`)
 
 ```
-SwapPass 是一款管理 Riot 账号 Xbox Game Pass 关联的扩展程序。它会找出 Game Pass 关联在哪个账号上，并让你无需退出登录即可切换账号、转移关联。
+SwapPass 是一款管理 Riot 账号 Xbox Game Pass 关联的扩展程序。它会找出 Game Pass 关联在哪个账号上，并让你一键切换已保存的账号、转移关联。
 
 Xbox Game Pass 权益只能关联一个 Riot 账号。如果你有多个账号，每次转移关联都要退出再重新登录。SwapPass 会保存每个账号的登录状态，并立即恢复。
 
 功能
 • 自动找出已关联 Game Pass 的账号并显示在最上方
-• 一键切换账号（无需退出、无需重新登录）
+• 一键切换已保存的账号
+• 转移关联前先提醒，转移后打开原账号的登录页面
 • 登录 Riot 时自动保存账号（可关闭）
 • 显示 Riot ID、用户名和地区旗帜
 • 标出登录已过期的账号，可为每个账号添加备注
@@ -110,6 +117,7 @@ Xbox Game Pass 权益只能关联一个 Riot 账号。如果你有多个账号�
 • 无广告，无统计分析。
 
 注意事项
+• 转移关联后，Riot 会让原账号在所有地方退出登录，包括游戏客户端。这是 Riot 的规则；SwapPass 会在转移后立即打开该账号的登录页面，方便你重新登录。
 • 在 Riot 网站上直接退出登录后，该账号的保存记录将失效。切换账号请使用 SwapPass。
 • 本工具为非官方工具，与 Riot Games 和 Microsoft 无关。
 ```
@@ -117,13 +125,14 @@ Xbox Game Pass 权益只能关联一个 Riot 账号。如果你有多个账号�
 ### Chinese, Traditional (`zh_TW`)
 
 ```
-SwapPass 是一款管理 Riot 帳號 Xbox Game Pass 連結的擴充功能。它會找出 Game Pass 連結在哪個帳號上，並讓你不必登出即可切換帳號、轉移連結。
+SwapPass 是一款管理 Riot 帳號 Xbox Game Pass 連結的擴充功能。它會找出 Game Pass 連結在哪個帳號上，並讓你一鍵切換已儲存的帳號、轉移連結。
 
 Xbox Game Pass 權益只能連結一個 Riot 帳號。如果你有多個帳號，每次轉移連結都要登出再重新登入。SwapPass 會儲存每個帳號的登入狀態，並立即還原。
 
 功能
 • 自動找出已連結 Game Pass 的帳號並顯示在最上方
-• 一鍵切換帳號（不必登出、不必重新登入）
+• 一鍵切換已儲存的帳號
+• 轉移連結前先提醒，轉移後開啟原帳號的登入頁面
 • 登入 Riot 時自動儲存帳號（可關閉）
 • 顯示 Riot ID、使用者名稱和地區旗幟
 • 標示登入已過期的帳號，可為每個帳號加上備註
@@ -135,6 +144,7 @@ Xbox Game Pass 權益只能連結一個 Riot 帳號。如果你有多個帳號�
 • 沒有廣告，沒有分析工具。
 
 注意事項
+• 轉移連結後，Riot 會讓原帳號在所有地方登出，包括遊戲用戶端。這是 Riot 的規則；SwapPass 會在轉移後立即開啟該帳號的登入頁面，方便你重新登入。
 • 在 Riot 網站上直接登出後，該帳號的儲存記錄將失效。切換帳號請使用 SwapPass。
 • 本工具為非官方工具，與 Riot Games 和 Microsoft 無關。
 ```
@@ -142,13 +152,14 @@ Xbox Game Pass 權益只能連結一個 Riot 帳號。如果你有多個帳號�
 ### German (`de`)
 
 ```
-SwapPass hilft dir, die Xbox-Game-Pass-Verknüpfung deiner Riot-Konten zu verwalten. Es findet das Konto, mit dem dein Game Pass verknüpft ist, und wechselt ohne Abmeldung das Konto, damit du die Verknüpfung verschieben kannst.
+SwapPass hilft dir, die Xbox-Game-Pass-Verknüpfung deiner Riot-Konten zu verwalten. Es findet das Konto, mit dem dein Game Pass verknüpft ist, und wechselt mit einem Klick zwischen deinen gespeicherten Konten, damit du die Verknüpfung verschieben kannst.
 
 Die Vorteile von Xbox Game Pass lassen sich nur mit einem Riot-Konto verknüpfen. Wer mehrere Konten hat, muss sich für jeden Wechsel der Verknüpfung ab- und wieder anmelden. SwapPass speichert den Anmeldestatus jedes Kontos und stellt ihn sofort wieder her.
 
 Funktionen
 • Findet das mit Game Pass verknüpfte Konto und zeigt es ganz oben an
-• Kontowechsel mit einem Klick (kein Ab- und Anmelden)
+• Wechsel zwischen gespeicherten Konten mit einem Klick
+• Warnt vor dem Verschieben der Verknüpfung und öffnet danach die Anmeldeseite des alten Kontos
 • Speichert ein Konto automatisch, wenn du dich bei Riot anmeldest (abschaltbar)
 • Zeigt Riot-ID, Benutzernamen und Regionsflagge
 • Markiert Konten mit abgelaufener Anmeldung; Notizen pro Konto
@@ -160,6 +171,7 @@ Datenschutz
 • Keine Werbung, keine Analyse-Tools.
 
 Gut zu wissen
+• Wenn die Verknüpfung umzieht, meldet Riot das alte Konto überall ab, auch im Spielclient. Das ist Riots Regel; SwapPass öffnet direkt danach die Anmeldeseite dieses Kontos, damit du dich wieder anmelden kannst.
 • Wenn du dich auf der Riot-Website abmeldest, wird die gespeicherte Kopie dieses Kontos ungültig. Wechsle Konten mit SwapPass.
 • Dies ist ein inoffizielles Tool. Es besteht keine Verbindung zu Riot Games oder Microsoft.
 ```
@@ -167,13 +179,14 @@ Gut zu wissen
 ### French (`fr`)
 
 ```
-SwapPass vous aide à gérer le lien Xbox Game Pass de vos comptes Riot. Il repère le compte auquel votre Game Pass est lié et change de compte sans déconnexion, pour que vous puissiez déplacer le lien.
+SwapPass vous aide à gérer le lien Xbox Game Pass de vos comptes Riot. Il repère le compte auquel votre Game Pass est lié et passe d’un compte enregistré à l’autre en un clic, pour que vous puissiez déplacer le lien.
 
 Les avantages du Xbox Game Pass ne peuvent être liés qu’à un seul compte Riot. Avec plusieurs comptes, déplacer le lien oblige à se déconnecter puis à se reconnecter à chaque fois. SwapPass enregistre la session de chaque compte et la restaure instantanément.
 
 Fonctionnalités
 • Repère le compte lié au Game Pass et l’affiche en haut
-• Changement de compte en un clic (sans déconnexion ni reconnexion)
+• Passage d’un compte enregistré à l’autre en un clic
+• Prévient avant de déplacer le lien et ouvre ensuite la page de connexion de l’ancien compte
 • Enregistre automatiquement un compte quand vous vous connectez à Riot (désactivable)
 • Affiche le Riot ID, le nom d’utilisateur et le drapeau de la région
 • Signale les comptes dont la session a expiré ; note pour chaque compte
@@ -185,6 +198,7 @@ Confidentialité
 • Ni publicité ni outil d’analyse.
 
 Bon à savoir
+• Quand le lien est déplacé, Riot déconnecte l’ancien compte partout, client de jeu compris. C’est une règle de Riot ; SwapPass ouvre ensuite la page de connexion de ce compte pour que vous puissiez vous reconnecter.
 • Si vous vous déconnectez sur le site de Riot, la copie enregistrée de ce compte devient inutilisable. Changez de compte avec SwapPass.
 • Outil non officiel, sans lien avec Riot Games ni Microsoft.
 ```
@@ -192,13 +206,14 @@ Bon à savoir
 ### Spanish (`es`)
 
 ```
-SwapPass te ayuda a gestionar el vínculo de Xbox Game Pass de tus cuentas de Riot. Encuentra la cuenta a la que está vinculado tu Game Pass y cambia de cuenta sin cerrar sesión para que puedas mover el vínculo.
+SwapPass te ayuda a gestionar el vínculo de Xbox Game Pass de tus cuentas de Riot. Encuentra la cuenta a la que está vinculado tu Game Pass y cambia entre tus cuentas guardadas con un clic para que puedas mover el vínculo.
 
 Las ventajas de Xbox Game Pass solo se pueden vincular a una cuenta de Riot. Si tienes varias cuentas, mover el vínculo obliga a cerrar sesión y volver a iniciarla cada vez. SwapPass guarda la sesión de cada cuenta y la restaura al instante.
 
 Funciones
 • Encuentra la cuenta vinculada a Game Pass y la muestra arriba
-• Cambio de cuenta con un clic (sin cerrar ni volver a iniciar sesión)
+• Cambio entre cuentas guardadas con un clic
+• Avisa antes de mover el vínculo y luego abre la página de inicio de sesión de la cuenta anterior
 • Guarda una cuenta automáticamente al iniciar sesión en Riot (se puede desactivar)
 • Muestra el Riot ID, el nombre de usuario y la bandera de la región
 • Señala las cuentas con la sesión caducada; notas para cada cuenta
@@ -210,6 +225,7 @@ Privacidad
 • Sin anuncios ni herramientas de análisis.
 
 Ten en cuenta
+• Al mover el vínculo, Riot cierra la sesión de la cuenta anterior en todas partes, incluido el cliente del juego. Es una norma de Riot; SwapPass abre justo después la página de inicio de sesión de esa cuenta para que vuelvas a entrar.
 • Si cierras sesión en el sitio de Riot, la copia guardada de esa cuenta deja de funcionar. Cambia de cuenta con SwapPass.
 • Es una herramienta no oficial. No tiene relación con Riot Games ni con Microsoft.
 ```
@@ -217,13 +233,14 @@ Ten en cuenta
 ### Portuguese, Brazil (`pt_BR`)
 
 ```
-O SwapPass ajuda você a gerenciar o vínculo do Xbox Game Pass das suas contas Riot. Ele encontra a conta à qual o seu Game Pass está vinculado e alterna de conta sem sair, para que você possa mover o vínculo.
+O SwapPass ajuda você a gerenciar o vínculo do Xbox Game Pass das suas contas Riot. Ele encontra a conta à qual o seu Game Pass está vinculado e alterna entre as suas contas salvas com um clique, para que você possa mover o vínculo.
 
 Os benefícios do Xbox Game Pass só podem ser vinculados a uma conta Riot. Com várias contas, mover o vínculo exige sair e entrar de novo toda vez. O SwapPass salva a sessão de cada conta e a restaura na hora.
 
 Recursos
 • Encontra a conta vinculada ao Game Pass e a mostra no topo
-• Troca de conta com um clique (sem sair nem entrar de novo)
+• Troca entre contas salvas com um clique
+• Avisa antes de mover o vínculo e depois abre a página de login da conta anterior
 • Salva uma conta automaticamente quando você entra na Riot (pode ser desativado)
 • Mostra o Riot ID, o nome de usuário e a bandeira da região
 • Indica as contas com a sessão expirada; notas para cada conta
@@ -235,6 +252,7 @@ Privacidade
 • Sem anúncios e sem ferramentas de análise.
 
 Bom saber
+• Ao mover o vínculo, a Riot desconecta a conta anterior em todos os lugares, inclusive no cliente do jogo. É uma regra da Riot; o SwapPass abre logo depois a página de login dessa conta para você entrar de novo.
 • Se você sair da conta no site da Riot, a cópia salva dessa conta deixa de funcionar. Troque de conta pelo SwapPass.
 • Esta é uma ferramenta não oficial. Não tem vínculo com a Riot Games nem com a Microsoft.
 ```
@@ -246,7 +264,7 @@ These are written in English, the language reviewers read.
 **Single purpose**
 
 ```
-Manage which Riot Games account the user's Xbox Game Pass is linked to: show the linked account, and save and switch Riot account sign-in sessions in one click so the link can be moved without signing out.
+Manage which Riot Games account the user's Xbox Game Pass is linked to: show the linked account, and save and switch Riot account sign-in sessions in one click so the link can be moved, and open the old account's sign-in page after a move (Riot signs that account out when its Xbox link is removed).
 ```
 
 **cookies**

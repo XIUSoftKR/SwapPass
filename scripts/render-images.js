@@ -36,8 +36,8 @@ const stub = ({ m, list, current, lang, saved }) => {
 const iconB64 = fs.readFileSync(path.join(ext, 'icons/icon128.png')).toString('base64');
 const font = path.join(ext, 'fonts/pretendard.css');
 const COPY = {
-  en: { h1a: 'Game Pass linking', h1b: 'for Riot accounts', p: 'Find the linked account and switch<br>without signing out to move the link.' },
-  ko: { h1a: 'Riot 계정의', h1b: 'Game Pass 연결 관리', p: '연결된 계정을 찾아 주고<br>로그아웃 없이 계정을 바꿔 연결을 옮깁니다.' },
+  en: { h1a: 'Game Pass linking', h1b: 'for Riot accounts', p: 'Find the linked account and move it<br>between saved accounts in one click.' },
+  ko: { h1a: 'Riot 계정의', h1b: 'Game Pass 연결 관리', p: '연결된 계정을 찾아 주고<br>저장한 계정을 클릭 한 번으로 바꿉니다.' },
 };
 function compose(lang) {
   const c = COPY[lang];

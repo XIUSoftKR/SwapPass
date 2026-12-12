@@ -6,7 +6,7 @@
 
 **Verwalte die Xbox-Game-Pass-Verknüpfung deiner Riot-Konten.**
 
-Findet das Konto, mit dem dein Game Pass verknüpft ist, und wechselt ohne Abmelden zwischen Riot-Konten, damit du die Verknüpfung umziehen kannst.
+Findet das Konto, mit dem dein Game Pass verknüpft ist, und wechselt mit einem Klick zwischen deinen gespeicherten Riot-Konten, damit du die Verknüpfung umziehen kannst.
 
 [English](../../../README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · **Deutsch** · [Français](../fr/README.md) · [Español](../es/README.md) · [Português (Brasil)](../pt-BR/README.md)
 
@@ -25,7 +25,7 @@ Die Vorteile von Xbox Game Pass lassen sich nur mit einem Riot-Konto verknüpfen
 
 1. Es zeigt, welches deiner gespeicherten Konten gerade mit Game Pass verknüpft ist.
 2. Du wählst das Konto, das Game Pass bekommen soll (ein Klick; das Konto, von dem du zuletzt umgezogen bist, steht direkt in der Karte).
-3. SwapPass löst die Verknüpfung beim alten Konto und öffnet Riots Xbox-Verknüpfungsseite als neues Konto. Fragt Microsoft, wählst du einmal dein Microsoft-Konto.
+3. SwapPass löst die Verknüpfung beim alten Konto und öffnet Riots Xbox-Verknüpfungsseite als neues Konto. Fragt Microsoft, wählst du einmal dein Microsoft-Konto. Riot meldet das alte Konto dabei überall ab, auch im Spielclient; SwapPass warnt vorher und öffnet direkt danach die Anmeldeseite dieses Kontos.
 
 SwapPass ändert die Verknüpfung nur, wenn du „Verknüpfung verschieben“ wählst, und sendet dabei von [account.riotgames.com](https://account.riotgames.com/) aus dieselben Anfragen wie Riots eigene Schaltflächen.
 

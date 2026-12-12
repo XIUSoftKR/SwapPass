@@ -19,15 +19,15 @@ LOCALES = ["ko", "en", "ja", "zh_CN", "zh_TW", "de", "fr", "es", "pt_BR"]
 M = {
     # ---- manifest ----
     "extDesc": [
-        "Riot 계정의 Xbox Game Pass 연동을 관리합니다. 연결된 계정을 찾아 주고, 로그아웃 없이 계정을 바꿔 연결을 옮길 수 있습니다. (비공식 도구)",
-        "Manage the Xbox Game Pass link on your Riot accounts. Finds the linked account and switches without signing out. (Unofficial)",
-        "Riot アカウントの Xbox Game Pass 連携を管理します。連携中のアカウントを見つけ、ログアウトせずに切り替えて連携を移せます。（非公式ツール）",
-        "管理 Riot 账号的 Xbox Game Pass 关联。找出已关联的账号，无需退出登录即可切换账号、转移关联。（非官方工具）",
-        "管理 Riot 帳號的 Xbox Game Pass 連結。找出已連結的帳號，不必登出即可切換帳號、轉移連結。（非官方工具）",
-        "Verwaltet die Xbox-Game-Pass-Verknüpfung deiner Riot-Konten: findet das verknüpfte Konto, Kontowechsel ohne Abmeldung. (Inoffiziell)",
-        "Gérez le lien Xbox Game Pass de vos comptes Riot : repère le compte lié et change de compte sans déconnexion. (Non officiel)",
-        "Gestiona el vínculo de Xbox Game Pass de tus cuentas de Riot: encuentra la cuenta vinculada y cambia sin cerrar sesión. (No oficial)",
-        "Gerencie o vínculo do Xbox Game Pass das suas contas Riot: encontra a conta vinculada e alterna sem sair da conta. (Não oficial)",
+        "Riot 계정의 Xbox Game Pass 연동을 관리합니다. 연결된 계정을 찾아 주고, 저장한 계정을 클릭 한 번으로 바꿔 연결을 옮깁니다. (비공식 도구)",
+        "Manage the Xbox Game Pass link on your Riot accounts. Finds the linked account and switches accounts in one click. (Unofficial)",
+        "Riot アカウントの Xbox Game Pass 連携を管理します。連携中のアカウントを見つけ、保存したアカウントをワンクリックで切り替えて連携を移せます。（非公式ツール）",
+        "管理 Riot 账号的 Xbox Game Pass 关联。找出已关联的账号，一键切换已保存的账号、转移关联。（非官方工具）",
+        "管理 Riot 帳號的 Xbox Game Pass 連結。找出已連結的帳號，一鍵切換已儲存的帳號、轉移連結。（非官方工具）",
+        "Verwaltet die Xbox-Game-Pass-Verknüpfung deiner Riot-Konten: findet das verknüpfte Konto, Kontowechsel per Klick. (Inoffiziell)",
+        "Gérez le lien Xbox Game Pass de vos comptes Riot : repère le compte lié et change de compte en un clic. (Non officiel)",
+        "Gestiona el vínculo de Xbox Game Pass de tus cuentas de Riot: encuentra la cuenta vinculada y cambia con un clic. (No oficial)",
+        "Gerencie o vínculo do Xbox Game Pass das suas contas Riot: encontra a conta vinculada e troca de conta com um clique. (Não oficial)",
     ],
     # ---- popup: static text ----
     "loading": ["불러오는 중…", "Loading…", "読み込み中…", "加载中…", "載入中…", "Wird geladen…", "Chargement…", "Cargando…", "Carregando…"],

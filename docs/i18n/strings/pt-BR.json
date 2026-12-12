@@ -1,6 +1,6 @@
 {
  "tag": "Gerencie o vínculo do Xbox Game Pass nas suas contas Riot.",
- "lead": "Encontra a conta à qual o seu Game Pass está vinculado e alterna entre contas Riot sem sair, para você mover o vínculo.",
+ "lead": "Encontra a conta à qual o seu Game Pass está vinculado e alterna entre as suas contas Riot salvas com um clique, para você mover o vínculo.",
  "links": [
   "Site",
   "Política de Privacidade",
@@ -13,7 +13,7 @@
  "steps": [
   "Mostra qual das suas contas salvas está com o Game Pass vinculado agora.",
   "Você escolhe a conta que deve recebê-lo (um clique; a conta de onde você o moveu por último aparece no cartão).",
-  "O SwapPass desvincula a conta antiga e abre a página de vinculação do Xbox da Riot com a nova. Se a Microsoft pedir, você escolhe sua conta Microsoft uma vez."
+  "O SwapPass desvincula a conta antiga e abre a página de vinculação do Xbox da Riot com a nova. Se a Microsoft pedir, você escolhe sua conta Microsoft uma vez. A Riot então desconecta a conta antiga em todos os lugares, inclusive no cliente do jogo; o SwapPass avisa antes e abre logo depois a página de login dessa conta."
  ],
  "why_end": "O SwapPass só altera o vínculo quando você escolhe “Mover o vínculo”, enviando a partir de [account.riotgames.com](https://account.riotgames.com/) as mesmas solicitações que os botões da Riot.",
  "feat_h": "Recursos",
