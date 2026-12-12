@@ -367,6 +367,34 @@
   .auto input::after { transition:transform .32s cubic-bezier(.3,1.5,.6,1); box-shadow:0 1px 3px rgba(0,0,0,.3); }
   .auto input:checked { background:var(--grad); }
 
+  /* ---------- Quieter surfaces (v3) ----------
+     Solid green fills were too loud. The Game Pass card is now a dark (or light) surface with a thin green edge and a
+     soft green tint in one corner; green is kept for what acts: the main button in the card, the live dot and the chip.
+     "Add account" becomes a tonal button. */
+  .hero:not(.empty) { --onGrad:var(--text);
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(31,160,31,.20), transparent 55%),
+      linear-gradient(180deg, rgba(31,160,31,.06), transparent 60%),
+      var(--card);
+    box-shadow:inset 0 0 0 1px rgba(31,160,31,.38), 0 10px 26px -16px rgba(16,124,16,.65); }
+  .hero:not(.empty)::before { opacity:.05; filter:var(--markFilter, none); }
+  .hero:not(.empty)::after { background:linear-gradient(105deg, transparent 35%, rgba(61,220,132,.14) 50%, transparent 65%); }
+  .hero .dot { background:#3ddc84; animation:live 2.4s ease-out infinite; }
+  .hero .rid .tag { color:var(--text3); }
+  .hero-meta, .hero-meta .hint { color:var(--text2); }
+  .hero .flag { box-shadow:0 0 0 1px var(--raised2); }
+  .hero-id .rid { text-shadow:none; }
+  .hero .btn2.fill { background:var(--grad); color:#fff; box-shadow:0 6px 16px -8px rgba(16,124,16,.8), inset 0 1px 0 rgba(255,255,255,.18); }
+  .hero .btn2.fill:hover:not(:disabled) { background:var(--grad); filter:brightness(1.08); }
+  .hero .btn2.line { border-color:var(--raised2); color:var(--text2); }
+  .hero .btn2.line:hover { background:var(--cardHover); }
+  .pick-warn { background:var(--warnTint); color:var(--warn); box-shadow:none; }
+  .btn.primary { background:rgba(31,160,31,.14); color:var(--primaryText); box-shadow:inset 0 0 0 1px rgba(31,160,31,.40); }
+  .btn.primary:hover:not(:disabled) { background:rgba(31,160,31,.22); filter:none; }
+  .btn.primary::after { background:linear-gradient(105deg, transparent 35%, rgba(61,220,132,.18) 50%, transparent 65%); }
+  #notice:not([hidden]) { background:var(--card); color:var(--text); box-shadow:inset 0 0 0 1px rgba(31,160,31,.38), 0 10px 24px -14px rgba(0,0,0,.6); }
+  @media (prefers-color-scheme: light) { :root { --markFilter:invert(1); } }
+
   @media (prefers-reduced-motion: reduce) {
     .opening .hero, .opening .listhead, .opening #list, .opening footer, .opening .acc, .hero.picking, .acc.pickable .pickbtn, #notice:not([hidden]) { animation:fade .2s ease both; }
     .opening .hero:not(.empty)::after, .acc.switching::after, .acc.arrived .ft, .pick-acts .btn2.main svg, .hero .dot, .chip .dot { animation:none; }

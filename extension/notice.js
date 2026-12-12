@@ -47,29 +47,34 @@
     const warn = notice.kind === "warn";
     root.innerHTML = `
       <style>
-        /* The brand gradient, the same as the sign-in hint, large enough to be seen at a glance */
-        .bubble { display:flex; align-items:center; gap:14px; padding:16px 12px 16px 18px; border-radius:20px; background:linear-gradient(135deg, #0a560a 0%, #107c10 55%, #178a17 100%); color:#fff;
-                  font:600 15.5px/1.45 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
-                  box-shadow:0 16px 56px rgba(20,24,40,.36), 0 0 0 1px rgba(255,255,255,.08); word-break:keep-all; overflow-wrap:break-word;
-                  animation:in .34s cubic-bezier(.2,.9,.25,1.15); transition:opacity .24s, transform .24s; }
-        .bubble.out { opacity:0; transform:translateY(-10px); }
-        @keyframes in { from { opacity:0; transform:translateY(-18px) scale(.96); } }
+        /* Dark glass, so the bubble sits on any page without shouting; green only for the check mark and the
+           countdown line. It springs in, and the line shows how long it stays (it waits while the pointer is on it). */
+        .bubble { pointer-events:auto; position:relative; overflow:hidden; display:flex; align-items:center; gap:14px; padding:14px 10px 14px 16px; border-radius:18px; background:rgba(20,22,26,.84); -webkit-backdrop-filter:blur(18px) saturate(1.5); backdrop-filter:blur(18px) saturate(1.5); color:#f2f3f5; box-shadow:0 18px 48px -12px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.09), inset 0 1px 0 rgba(255,255,255,.06);
+                  font:600 15px/1.45 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif; word-break:keep-all; overflow-wrap:break-word;
+                  animation:in .46s cubic-bezier(.22,1.2,.36,1) both; transition:opacity .22s ease, transform .22s ease, filter .22s ease; }
+        .bubble.out { opacity:0; transform:translateY(-8px) scale(.98); filter:blur(2px); }
+        @keyframes in { from { opacity:0; transform:translateY(-16px) scale(.94); filter:blur(4px); } }
+        .timer { position:absolute; left:0; right:0; bottom:0; height:2px; background:linear-gradient(90deg, #22c77a, #6fe2a3); transform-origin:left;
+                  animation:timer var(--stay) linear forwards; }
+        .warn .timer { background:linear-gradient(90deg, #f0ba59, #ffd88a); }
+        .bubble:hover .timer { animation-play-state:paused; }
+        @keyframes timer { to { transform:scaleX(0); } }
         .mark { flex:none; width:36px; height:36px; }
-        .mark circle { fill:#fff; transform-origin:center; animation:pop .36s cubic-bezier(.2,.9,.25,1.4) .08s backwards; }
+        .mark circle { fill:#22c77a; transform-origin:center; animation:pop .36s cubic-bezier(.2,.9,.25,1.4) .08s backwards; }
         .warn .mark circle { fill:#f0ba59; }
-        .mark path { fill:none; stroke:#107c10; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round;
+        .mark path { fill:none; stroke:#04210f; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round;
                      stroke-dasharray:30; stroke-dashoffset:30; animation:draw .32s ease-out .3s forwards; }
         .warn .mark path { stroke:#3a2700; }
         @keyframes pop { from { transform:scale(0); } }
         @keyframes draw { to { stroke-dashoffset:0; } }
         .body { flex:1; min-width:0; }
-        .name { display:block; font-size:12px; font-weight:700; color:#fff; letter-spacing:.2px; }
+        .name { display:block; font-size:12px; font-weight:700; color:#8fe3b4; letter-spacing:.2px; }
         button { pointer-events:auto; flex:none; align-self:flex-start; width:30px; height:30px; margin:-6px 0 0; padding:0; border:0; border-radius:8px; background:transparent;
                  color:inherit; display:grid; place-items:center; cursor:pointer; opacity:.7; }
         button:hover { opacity:1; background:rgba(255,255,255,.14); }
         button:focus-visible { outline:2px solid #6fd26f; outline-offset:1px; }
         @media (prefers-reduced-motion: reduce) {
-          .bubble, .mark circle { animation:none; } .bubble { transition:none; }
+          .bubble, .mark circle, .timer { animation:none; } .bubble { transition:none; } .timer { display:none; }
           .mark path { animation:none; stroke-dashoffset:0; }
         }
       </style>
@@ -77,6 +82,7 @@
         <svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18"/>
           <path d="${warn ? "M18 10v10M18 25.5v.5" : "M10.5 18.5l5 5 10-10.5"}"/></svg>
         <div class="body"><span class="name">SwapPass</span><span class="text"></span></div>
+        <i class="timer" aria-hidden="true"></i>
         <button type="button"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
       </div>`;
     const bubble = root.querySelector(".bubble");
@@ -85,8 +91,13 @@
     close.title = t("memoCancel");
     close.setAttribute("aria-label", close.title);
     close.onclick = hide;
+    bubble.style.setProperty("--stay", `${STAY}ms`);
     document.documentElement.appendChild(host);
-    timer = setTimeout(() => leave(bubble), STAY);
+    // Stays while the pointer is on it: the remaining time is kept and resumes when the pointer leaves.
+    let remain = STAY, since = Date.now();
+    timer = setTimeout(() => leave(bubble), remain);
+    bubble.addEventListener("mouseenter", () => { clearTimeout(timer); remain -= Date.now() - since; });
+    bubble.addEventListener("mouseleave", () => { since = Date.now(); timer = setTimeout(() => leave(bubble), Math.max(800, remain)); });
   }
 
   // Shown once per notice, only while it is fresh, and only on a tab that is being looked at.

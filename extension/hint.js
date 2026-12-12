@@ -95,8 +95,8 @@
       <style>
         /* The brand gradient. Done turns to the ok fill with its dark text. */
         .bubble { position:relative; display:flex; align-items:flex-start; gap:10px; padding:12px 10px 12px 14px; border-radius:16px;
-                  background:linear-gradient(135deg, #0a560a 0%, #107c10 55%, #178a17 100%); color:#fff; font:500 13.5px/1.5 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
-                  box-shadow:0 12px 48px rgba(20,24,40,.18); word-break:keep-all; overflow-wrap:break-word;
+                  background:rgba(20,22,26,.9); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); color:#f2f3f5; font:500 13.5px/1.5 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
+                  box-shadow:0 14px 40px -10px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.1); word-break:keep-all; overflow-wrap:break-word;
                   transition:opacity .26s, transform .26s, background-color .2s; }
         .bubble.out { opacity:0; transform:scale(.94); }
         .bubble.done { align-items:center; animation:bump .36s cubic-bezier(.2,.9,.25,1.4); }
@@ -104,8 +104,8 @@
         .mark { display:none; flex:none; width:24px; height:24px; }
         .done .mark { display:block; }
         .done img, .done button { display:none; }
-        .mark circle { fill:#04210f; transform-origin:center; animation:pop .32s cubic-bezier(.2,.9,.25,1.4) backwards; }
-        .mark path { fill:none; stroke:#22c77a; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round;
+        .mark circle { fill:#22c77a; transform-origin:center; animation:pop .32s cubic-bezier(.2,.9,.25,1.4) backwards; }
+        .mark path { fill:none; stroke:#04210f; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round;
                      stroke-dasharray:22; stroke-dashoffset:22; animation:draw .3s ease-out .2s forwards; }
         @keyframes pop { from { transform:scale(0); } }
         @keyframes draw { to { stroke-dashoffset:0; } }
@@ -113,18 +113,18 @@
           .bubble { transition:none; } .bubble.done, .mark circle { animation:none; }
           .mark path { animation:none; stroke-dashoffset:0; }
         }
-        .bubble::before { content:""; position:absolute; top:-6px; left:22px; width:12px; height:12px; background:#0a560a; border-radius:2px; transform:rotate(45deg); }
-        .bubble.done::before { background:#22c77a; }
+        .bubble::before { content:""; position:absolute; top:-6px; left:22px; width:12px; height:12px; background:rgba(20,22,26,.9); box-shadow:-1px -1px 0 rgba(255,255,255,.1); border-radius:2px; transform:rotate(45deg); }
+        .bubble.done::before { background:rgba(20,22,26,.9); }
         .bubble.beside::before { top:16px; left:-6px; }
-        .bubble.done { background:#22c77a; color:#04210f; }
+        .bubble.done { box-shadow:0 14px 40px -10px rgba(0,0,0,.5), inset 0 0 0 1px rgba(34,199,122,.6); }
         img { flex:none; width:22px; height:22px; border-radius:6px; }
         .text { flex:1; }
         .name { display:block; font-size:12px; font-weight:700; color:#fff; }
-        .done .name { color:#04210f; }
+        .done .name { color:#8fe3b4; }
         button { pointer-events:auto; flex:none; width:28px; height:28px; margin:-4px -2px 0 0; padding:0; border:0; border-radius:8px; background:transparent;
                  color:inherit; display:grid; place-items:center; cursor:pointer; opacity:.75; }
         button:hover { opacity:1; background:rgba(255,255,255,.14); }
-        .done button:hover { background:rgba(4,33,15,.12); }
+        .done button:hover { background:rgba(255,255,255,.12); }
         button:focus-visible { outline:2px solid #6fd26f; outline-offset:1px; }
       </style>
       <div class="bubble" role="note">
