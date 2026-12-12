@@ -6,6 +6,7 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ### Changed
 
+- New icon: a white game pad between two swap arrows on Xbox green, readable at toolbar size.
 - Quieter look: the Game Pass card and "Add account" are no longer solid green; they are surfaces with a thin green edge,
   and green is kept for what acts. Notices, the move guide and the sign-in hint on Riot's pages are dark glass instead of
   a green block. Notices spring in, show a countdown line and wait while the pointer is on them; the guide cross-fades
