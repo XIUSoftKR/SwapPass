@@ -4,6 +4,8 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-12
+
 ### Changed
 
 - Descriptions no longer say the link moves "without signing out": switching saved accounts is one click, but Riot
@@ -165,6 +167,7 @@ First public release.
 - Ticking "Stay signed in" turns the hint into a short "done" confirmation with a check animation, then it goes away.
 - After an automatic save the popup no longer opens by itself: the page shows the notice and the toolbar icon a badge.
 
+[1.0.7]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.7
 [1.0.6]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.6
 [1.0.5]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.5
 [1.0.4]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.4
