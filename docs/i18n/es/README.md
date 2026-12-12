@@ -16,6 +16,9 @@ Encuentra la cuenta a la que está vinculado tu Game Pass y cambia entre cuentas
 
 </div>
 
+> [!CAUTION]
+> **SwapPass ya no se desarrolla (diciembre de 2026).** Para mover el vínculo de Game Pass hay que desvincular Xbox de la cuenta de Riot anterior, y Riot cierra entonces la sesión de esa cuenta en todas partes: navegadores, el cliente de Riot y otras apps. Eso no se puede evitar desde fuera de Riot, así que la extensión ya no puede cumplir su promesa de moverlo sin cerrar sesión. Se retiró de Chrome Web Store; las copias ya instaladas siguen funcionando. El código queda aquí, de solo lectura.
+
 > [!NOTE]
 > SwapPass es una herramienta no oficial. No está afiliada a Riot Games ni a Microsoft, ni cuenta con su aprobación o patrocinio.
 

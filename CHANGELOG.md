@@ -4,6 +4,12 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Discontinued
+
+- SwapPass is no longer developed. Moving the Game Pass link requires unlinking Xbox from the old Riot account, and
+  Riot then signs that account out everywhere (browsers, Riot Client, other apps), which cannot be avoided from
+  outside Riot. The extension was taken off the Chrome Web Store and the repository is archived.
+
 ## [1.0.6] - 2026-12-05
 
 ### Fixed
