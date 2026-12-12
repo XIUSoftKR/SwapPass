@@ -11,17 +11,17 @@ const now = Date.now() / 1000;
 const long = [{ name: 'ssid', expirationDate: now + 86400 * 30 }];
 const sample = {
   en: [
-    { id: 'a', sub: 's1', name: 'main', info: { ok: true, riotId: 'SiwooMain#KR1', region: 'KR', xbox: true, gamePass: 'ACTIVE', gamertag: 'XiuPom', username: 'xiu_main' }, cookies: long },
-    { id: 'b', sub: 's2', name: 'practice', info: { ok: true, riotId: 'Mido#0412', region: 'JP', xbox: false, username: 'xiu_practice' }, cookies: long },
-    { id: 'c', sub: 's3', name: '', info: { ok: false, error: 'expired', riotId: 'NightOwl#JP1', region: 'AP', username: 'owl99' }, cookies: long },
-    { id: 'd', sub: 's4', name: 'NA alt', info: { ok: true, riotId: 'NorthAmericaAlt#NA1', region: 'NA', xbox: false, username: 'xiu_na' }, cookies: long },
+    { id: 'a', sub: 's1', name: 'main', info: { ok: true, riotId: 'XIUisCute#KR1', region: 'KR', xbox: true, gamePass: 'ACTIVE', gamertag: 'XiuPom', username: 'xiu_main' }, cookies: long },
+    { id: 'b', sub: 's2', name: 'practice', info: { ok: true, riotId: 'SneakyXIU#SHH', region: 'JP', xbox: false, username: 'xiu_practice' }, cookies: long },
+    { id: 'c', sub: 's3', name: '', info: { ok: false, error: 'expired', riotId: 'XIUSignedOut#OOPS', region: 'AP', username: 'owl99' }, cookies: long },
+    { id: 'd', sub: 's4', name: 'NA alt', info: { ok: true, riotId: 'XIUSnackStash#SNACK', region: 'NA', xbox: false, username: 'xiu_na' }, cookies: long },
     { id: 'e', sub: 's5', name: 'second account', cookies: long },
   ],
   ko: [
     { id: 'a', sub: 's1', name: '본계', info: { ok: true, riotId: '시우는귀여워#KR1', region: 'KR', xbox: true, gamePass: 'ACTIVE', gamertag: 'XiuPom', username: 'xiu_main' }, cookies: long },
-    { id: 'b', sub: 's2', name: '연습용', info: { ok: true, riotId: 'Mido#0412', region: 'JP', xbox: false, username: 'xiu_practice' }, cookies: long },
-    { id: 'c', sub: 's3', name: '', info: { ok: false, error: 'expired', riotId: 'NightOwl#JP1', region: 'AP', username: 'owl99' }, cookies: long },
-    { id: 'd', sub: 's4', name: '북미 서버', info: { ok: true, riotId: 'NorthAmericaAlt#NA1', region: 'NA', xbox: false, username: 'xiu_na' }, cookies: long },
+    { id: 'b', sub: 's2', name: '연습용', info: { ok: true, riotId: '시우몰래한판#SHH', region: 'JP', xbox: false, username: 'xiu_practice' }, cookies: long },
+    { id: 'c', sub: 's3', name: '', info: { ok: false, error: 'expired', riotId: '시우가로그아웃함#OOPS', region: 'AP', username: 'owl99' }, cookies: long },
+    { id: 'd', sub: 's4', name: '북미 서버', info: { ok: true, riotId: '시우의간식창고#SNACK', region: 'NA', xbox: false, username: 'xiu_na' }, cookies: long },
     { id: 'e', sub: 's5', name: '친구 계정', cookies: long },
   ],
 };
