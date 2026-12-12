@@ -306,6 +306,8 @@ const handlers = {
       progress("");
     }
     if (target.info?.ok && !again) verifySwitch(target);
+    // A plain switch to an account whose sign-in Riot no longer accepts goes straight to signing in to it again.
+    if (!target.info?.ok && !page && !again && ["expired", "signedOut"].includes(target.info?.error)) return handlers.reloginStart({ id });
     const label = target.info?.riotId || target.name || { k: "accountFallback" };
     return { msg: target.info?.ok ? ["msgSwitched", label]
       : ["msgSwitchFailed", label, { k: target.info.error === "expired" ? "errExpired" : "errFailed" }] };

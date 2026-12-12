@@ -100,6 +100,9 @@ function sessionNote(a) {
   return { text: days <= 0 ? t("sessToday") : t("sessDays", days), hint: t("sessDaysHint") };
 }
 
+// A saved sign-in Riot no longer accepts (ended, or signed out when Game Pass moved): its row signs in again.
+const needsSignIn = (a) => a.info?.ok === false && (a.info.error === "expired" || a.info.error === "signedOut");
+
 // Why a check failed.
 const errorText = (e) => t(e === "expired" ? "errExpired" : "errFailed");
 
@@ -121,9 +124,7 @@ function sublineHtml(a, isNow, note) {
   return `<div class="sub${isNow ? " now" : ""}">${isNow ? '<span class="d" aria-hidden="true"></span>' : ""}<span>${esc(text)}${soon}</span></div>`;
 }
 
-// While every account fits, the popup keeps its roomy layout. When the list would have to scroll, the Game Pass
-// card first becomes a slim band; if that is not enough the popup turns dense: one line per account and a tighter
-// footer. From SEARCH_AT accounts a search field appears as well.
+// From SEARCH_AT accounts the popup turns dense (one line per account, a tighter footer) and shows a search field.
 const SEARCH_AT = 10;
 
 let moving = null;    // a move of the Game Pass link under way (status.move)
@@ -242,7 +243,7 @@ async function render() {
   // An account was saved by a sign-in a moment ago: the page already said so, here its row is marked once.
   const fresh = st.lastSaved && Date.now() - st.lastSaved.at < 120000 ? accounts.find((a) => a.id === st.lastSaved.id) : null;
   if (st.lastSaved) send("seenSaved");
-  renderHero(accounts, false);
+  renderHero(accounts, true);
 
   const sorted = [...accounts].sort((x, y) =>
     (y.info?.xbox ? 1 : 0) - (x.info?.xbox ? 1 : 0) ||
@@ -272,7 +273,7 @@ async function render() {
       <span class="ft">${serverBadge(a)}</span>
       <div class="info"><div class="rid">${ridHtml(a)}</div>${sublineHtml(a, isNow, note)}</div>
       ${gpChip(a)}
-      ${!picking && inf.ok === false && inf.error === "signedOut" ? `<button class="pickbtn relogin" title="${esc(t("reloginHint", labelOf(a)))}">${esc(t("reloginBtn"))}${icon("arrow", 13)}</button>` : ""}
+      ${!picking && needsSignIn(a) ? `<button class="pickbtn relogin" title="${esc(t("reloginHint", labelOf(a)))}">${esc(t("reloginBtn"))}${icon("arrow", 13)}</button>` : ""}
       ${pickable ? `<button class="pickbtn">${esc(t(linkedNow ? "rowMoveHere" : "rowLinkHere"))}${icon("arrow", 13)}</button>` : ""}
       <div class="acts">
         <button class="act ren" title="${esc(t("editMemo"))}" aria-label="${esc(t("editMemo"))}">${icon("pencil")}</button>
@@ -286,7 +287,7 @@ async function render() {
     }
 
     // A sign-in Riot ended because the link moved cannot be switched to: the row signs in again instead.
-    const signedOut = inf.ok === false && inf.error === "signedOut";
+    const signedOut = needsSignIn(a);
     li.onclick = (e) => {
       if (busy || e.target.closest(".acts") || li.classList.contains("editing")) return;
       if (signedOut) { run("reloginStart", { id: a.id }, "switching"); return; }
@@ -364,10 +365,11 @@ async function render() {
   none.className = "none"; none.id = "noMatch"; none.hidden = true;
   none.textContent = t("searchNone");
   ul.appendChild(none);
-  // Measured, not counted: how many rows fit depends on the card above and on the language.
-  const overflows = () => ul.scrollHeight > ul.clientHeight + 1;
-  if (overflows()) renderHero(accounts, true);
-  const dense = overflows();
+  // One layout per account count, so the popup does not jump between looks as accounts are added: the Game Pass card is
+  // always the slim band, rows keep their size and the list scrolls once it is full, and from SEARCH_AT accounts the
+  // rows turn to one line each (together with the search field).
+  const dense = accounts.length >= SEARCH_AT;
+  document.body.classList.toggle("dense", dense);
   document.body.classList.toggle("dense", dense);
   filter();
   if (!st.busy && busy) setBusy(false);

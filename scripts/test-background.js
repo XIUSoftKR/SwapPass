@@ -433,7 +433,7 @@ const tests = {
     assert.strictEqual(br.local.accounts.find((x) => x.sub === "sub-a").info.error, "signedOut");
     assert.strictEqual(br.local.move.step, "link", "and the move goes on to B");
   },
-  async "a switch Riot refuses leaves the browser on the account it was on"() {
+  async "a switch Riot refuses opens that account's sign-in page"() {
     const b = browser({ sessions: { "a-1": A, "b-1": B } });
     b.signIn("a-1");
     await b.settle();
@@ -442,8 +442,7 @@ const tests = {
     await b.settle();
     delete b.sessions["a-1"];
     const r = await b.send({ type: "switch", id: b.local.accounts.find((x) => x.sub === "sub-a").id });
-    assert.strictEqual(r.msg[0], "msgSwitchFailed");
-    assert.strictEqual(b.ssid(), "b-1");
+    assert.strictEqual(r.msg[0], "reloginPagePick", "an account Riot refused goes to its sign-in page");
   },
   async "signing in again to a signed-out account saves it and goes back to the account the browser was on"() {
     const b = browser({ sessions: { "a-1": A, "b-1": B } });

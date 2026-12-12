@@ -4,6 +4,14 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Fixed
+
+- The popup no longer jumps between layouts as accounts are added (3 to 4 accounts shrank the Game Pass card, 5 to 6
+  squeezed the rows). The card is always the slim band, rows keep their size and the list scrolls; from 10 accounts the
+  rows turn to one line, with the search field.
+- Clicking an account whose sign-in ended opens Riot's sign-in page for it (with "Stay signed in" ticked), instead of
+  only saying the switch failed.
+
 ## [1.0.6] - 2026-12-05
 
 ### Fixed
