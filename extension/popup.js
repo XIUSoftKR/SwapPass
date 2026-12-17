@@ -179,7 +179,7 @@ function renderHero(accounts, dense) {
     hero.className = accounts.length ? "hero empty" : "hero empty first";
     hero.innerHTML = accounts.length
       ? `<b>${esc(t("heroNoneTitle"))}</b>${esc(t("heroNoneBody"))}${targetsOf(accounts, null).length ? `<div class="go-row">${moveButtons(accounts, null, 15)}</div>` : ""}`
-      : `<img class="siwoo" src="art/siwoo-empty.webp" width="104" height="104" alt=""><b>${esc(t("heroEmptyTitle"))}</b>${esc(t(autoOn ? "heroEmptyBodyAuto" : "heroEmptyBody"))}`;
+      : `<img class="xiu" src="art/xiu-empty.webp" width="104" height="104" alt=""><b>${esc(t("heroEmptyTitle"))}</b>${esc(t(autoOn ? "heroEmptyBodyAuto" : "heroEmptyBody"))}`;
     wireMove(hero, accounts);
     return;
   }
