@@ -8,7 +8,6 @@
 
 Find the account your Game Pass is linked to, and switch between your saved Riot accounts in one click so you can move the link.
 
-[![CI](https://github.com/XIUSoftKR/SwapPass/actions/workflows/ci.yml/badge.svg)](https://github.com/XIUSoftKR/SwapPass/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1f46a1.svg)](LICENSE)
 ![Manifest V3](https://img.shields.io/badge/manifest-v3-1f46a1.svg)
 ![Languages: 9](https://img.shields.io/badge/languages-9-ffd36b.svg)
@@ -115,6 +114,13 @@ sh scripts/check.sh          # syntax, generated locales, manifest and file refe
 python3 scripts/build-locales.py   # regenerate extension/_locales after editing text
 python3 scripts/build-docs.py      # regenerate the translated READMEs after editing docs/i18n/strings
 sh scripts/package.sh        # dist/SwapPass-<version>.zip
+```
+
+Before you push, run the full local check (the static checks, then the package build). There is no CI on GitHub;
+checks run on our own machines. On XIUSoft machines run it through the shared queue:
+
+```sh
+dev-lock run build-light-mac -- sh -c 'sh scripts/check.sh && sh scripts/package.sh'
 ```
 
 After changing code, press the reload button on the SwapPass card in `chrome://extensions`.

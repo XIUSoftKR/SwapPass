@@ -1,5 +1,5 @@
 #!/bin/sh
-# Static checks run locally and in CI: JavaScript syntax, generated locales, manifest and file references.
+# Static checks, run locally before every push: JavaScript syntax, generated locales, manifest and file references.
 set -eu
 cd "$(dirname "$0")/.."
 for f in extension/*.js; do node --check "$f"; done
