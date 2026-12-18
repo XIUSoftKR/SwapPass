@@ -13,3 +13,8 @@ Shared XIUSoft rules: /Volumes/SSD/XIUSoft/dev-rules/AGENTS.md (on Windows C:\de
 - Examples: `feat(android): add home summary card`, `fix(apple): keep split pane on rotate`, `chore(release): 1.1.0`.
 - Body (optional) explains why, wrapped at 72 characters.
 - Merge PRs with a merge commit; PR titles follow the same format.
+
+## Checks
+
+- There is no GitHub Actions CI. Run the full check locally before you push, under the queue:
+  `dev-lock run build-light-mac -- sh -c 'sh scripts/check.sh && sh scripts/package.sh'`
