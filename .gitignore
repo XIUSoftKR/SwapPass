@@ -11,9 +11,8 @@ Thumbs.db
 .vscode/
 *.swp
 
-# Python
-__pycache__/
-*.pyc
+# Rust (tools/)
+target/
 
 # Node (no dependencies today; ignored in case tooling is added)
 node_modules/

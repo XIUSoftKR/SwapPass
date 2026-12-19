@@ -1,0 +1,9 @@
+# Repository scripts and tools, in Rust. The extension itself (extension/) is plain JavaScript and has no build step.
+[workspace]
+members = ["tools"]
+resolver = "2"
+
+[profile.release]
+opt-level = 3
+debug = false
+strip = true
