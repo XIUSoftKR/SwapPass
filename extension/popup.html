@@ -198,6 +198,9 @@
   .dense footer { display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:center; gap:8px 12px; padding:10px 16px; }
   .dense .auto { max-width:150px; gap:8px; font-size:11.5px; line-height:1.3; }
   .dense .foot { grid-column:1 / -1; }
+  /* Two buttons ("Save current" as well): each as wide as its label needs, and a line of their own in the dense footer */
+  .row:not(:has(> [hidden])) .btn { flex:1 1 auto; }
+  .dense .row:not(:has(> [hidden])), .dense .row:not(:has(> [hidden])) + .auto { grid-column:1 / -1; max-width:none; }
   .dense .btn { height:40px; border-radius:14px; }
   .dense .foot { padding-top:8px; }
   /* Editing a note: the row gives its whole width to the field and its two buttons */
