@@ -21,6 +21,8 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ### Fixed
 
+- Deleting the account the browser is signed in to no longer brings it back at once while automatic saving is on. It is
+  saved again when you press "Save current" or sign in to it anew.
 - The "Move to another account" button no longer squeezes the linked account's name out of view in German, English and
   other longer languages, and status lines in the popup are no longer cut off.
 

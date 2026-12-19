@@ -252,9 +252,14 @@ const handlers = {
     const currentSub = !isLoggedIn(cookies) ? null
       : accounts.find((a) => a.cookies && ssidOf(a.cookies) === ssid)?.sub || subOf(cookies) || null;
     // Opening the popup while signed in to an unsaved account is one more chance to save it (see checkLogin).
-    if (isLoggedIn(cookies) && !p && !accounts.some((a) => a.sub && a.sub === currentSub)) scheduleCheck(0);
+    const unsaved = isLoggedIn(cookies) && !accounts.some((a) => a.sub && a.sub === currentSub);
+    if (unsaved && !p) scheduleCheck(0);
+    await forgetDeletedIfSignedOut();
+    // Signed in to an account the user deleted: it is not saved by itself, so the popup offers to (see "Deleted accounts").
+    const deleted = await getDeleted();
+    const currentDeleted = unsaved && deleted.length > 0 && (!currentSub || deleted.includes(currentSub));
     return { accounts, currentSub, loggedIn: isLoggedIn(cookies), busy: !!p, progress: p, autoSave: await autoSaveOn(), lastSaved,
-             move: await getMove() };
+             currentDeleted, move: await getMove() };
   },
 
   // The popup has shown the account that was just saved.
@@ -284,6 +289,7 @@ const handlers = {
     setCookies(acc, pack(await getRiotCookies()));
     if (info) applyInfo(acc, info);
     await saveAccounts(accounts);
+    await forgetDeleted();
     const label = info?.riotId || acc.name || { k: "accountFallback" };
     return { msg: [isNew ? "msgSaved" : "msgRefreshed", label] };
   },
@@ -484,7 +490,9 @@ const handlers = {
   },
 
   async remove({ id, label }) {
-    const accounts = (await getAccounts()).filter((a) => a.id !== id);
+    const all = await getAccounts();
+    const accounts = all.filter((a) => a.id !== id);
+    await rememberDeleted(all.find((a) => a.id === id), accounts);
     await saveAccounts(accounts);
     return { msg: ["deleted", label || { k: "accountFallback" }] };
   },
@@ -523,7 +531,7 @@ chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
     finally { if (!reads) working--; }
     // SwapPass changed the session itself: the next look must not take that for a sign-in. "Add account" leaves the
     // browser signed out, so the sign-in that follows is a fresh one.
-    if (SIGNS_OUT.has(req.type)) await setLastSub("");
+    if (SIGNS_OUT.has(req.type)) { await setLastSub(""); await forgetDeletedIfSignedOut(); }
     else if (SESSION_CHANGES.has(req.type)) await forgetLastSub();
     // A result goes to the page the user is on. onPage tells the popup whether that worked; if not, it shows the text itself.
     if (r?.msg) { r.kind = kindOf(r.msg); r.onPage = await notify(r.msg, r.kind, true); }
@@ -536,8 +544,9 @@ chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
 
 // ---------- Save automatically on sign-in ----------
 // When the browser becomes signed in to an account that is not saved yet, save it and say so with a notice on the
-// page (see announce). When the user signs in again to an account that is already saved, its cookies are updated and
-// the page says so too. Cookies that Riot renews while the user stays signed in are updated silently.
+// page (see announce); an account deleted during this sign-in is left alone (see "Deleted accounts"). When the user
+// signs in again to an account that is already saved, its cookies are updated and the page says so too. Cookies that
+// Riot renews while the user stays signed in are updated silently.
 // The popup switch turns this off (storage.local autoSave, on by default).
 //
 // A sign-in is noticed in three ways, because none of them is reliable alone: a session cookie being set,
@@ -554,8 +563,34 @@ const setLastSub = (sub) => chrome.storage.session?.set({ lastSub: sub }).catch(
 const forgetLastSub = () => chrome.storage.session?.remove("lastSub").catch(() => {});
 const isFreshSignIn = (prev, sub) => prev !== undefined && prev !== sub;
 
+// ---------- Deleted accounts ----------
+// Deleting an account does not sign the browser out of it, so without more the next look at the sign-in would save it
+// again as a new account. Therefore the Riot account id (sub) of a deleted account the browser may still be signed in
+// to is kept in storage.local "deleted" (so that it outlasts the browser), and checkLogin leaves that account alone.
+// It is forgotten as soon as the browser is signed out of Riot, because the next sign-in is a new one, or when the
+// user saves the current account. Switching accounts does not count: the cookies only change hands, and a late request
+// can still bring the deleted account's session back.
+const getDeleted = async () => (await chrome.storage.local.get("deleted")).deleted || [];
+const forgetDeleted = () => chrome.storage.local.remove("deleted");
+// Not while SwapPass itself goes through the accounts: the browser has no session for moments then.
+async function forgetDeletedIfSignedOut() {
+  if (working || !(await getDeleted()).length) return;
+  if (!isLoggedIn(await getRiotCookies()) && !working) await forgetDeleted();
+}
+// left: the accounts that stay saved. If the session is one of theirs, the browser is not on the deleted account.
+async function rememberDeleted(acc, left) {
+  const ssid = ssidOf(await getRiotCookies());
+  if (!acc || !ssid || left.some((a) => a.cookies && ssidOf(a.cookies) === ssid)) return;
+  // An account saved while Riot did not answer has no id yet
+  const sub = acc.sub || (acc.cookies && ssidOf(acc.cookies) === ssid && (await fetchInfo().catch(() => null))?.sub);
+  const deleted = await getDeleted();
+  if (sub && !deleted.includes(sub)) await chrome.storage.local.set({ deleted: [...deleted, sub] });
+}
+
 async function checkLogin(attempt = 0) {
-  if (working || !(await autoSaveOn())) return;
+  if (working) return;
+  await forgetDeletedIfSignedOut();
+  if (!(await autoSaveOn())) return;
   const cookies = await getRiotCookies();
   if (!isLoggedIn(cookies)) { await setLastSub(""); return; }
   const accounts = await getAccounts();
@@ -589,6 +624,7 @@ async function checkLogin(attempt = 0) {
     const { typedName } = await chrome.storage.local.get("typedName");
     acc = accounts.find((a) => a.sub === id);
     const isNew = !acc;
+    if (isNew && (await getDeleted()).includes(id)) { await setLastSub(id); return; }   // the user deleted it
     if (isNew) { acc = { id: crypto.randomUUID(), name: "", sub: id }; accounts.push(acc); }
     setCookies(acc, fresh);
     if (info) applyInfo(acc, info);

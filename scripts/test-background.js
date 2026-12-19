@@ -91,12 +91,20 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
   };
   // Timers run at once: the delays in background.js only wait for cookies to settle.
   const timers = [];
-  const context = vm.createContext({
+  const start = () => vm.createContext({
     chrome, fetch, console, URL, crypto: { randomUUID: () => `id-${++serial}` },
     setTimeout: (f) => { const t = setImmediate(f); timers.push(t); return t; },
     clearTimeout: (t) => clearImmediate(t),
   });
+  let context = start();
   vm.runInContext(SOURCE, context);
+  // The browser is closed and opened again: cookies and storage.local stay, everything else starts anew.
+  const restart = () => {
+    for (const list of Object.values(listeners)) list.length = 0;
+    for (const k of Object.keys(session)) delete session[k];
+    context = start();
+    vm.runInContext(SOURCE, context);
+  };
   const send = (req) => new Promise((resolve) => listeners.message.forEach((f) => f(req, null, resolve)));
   const settle = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setImmediate(r)); };
   const signIn = (value, { sub = true } = {}) => {
@@ -113,7 +121,7 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
   const device = () => [...jar.values()].find((c) => c.name === "tdid")?.value;
   const setLateWrite = (value) => { lateWrite = { ...[...jar.values()].find((c) => c.name === "ssid"), value }; };
   const alarm = () => context.keepFresh().then(settle);
-  return { local, session, badge, opened, injected, unlinks, fetches, tabs, alarm, send, signOut, pageLoad, setLateWrite, setDevice, device, settle, signIn, ssid, sessions };
+  return { local, session, badge, opened, injected, unlinks, fetches, tabs, alarm, restart, send, signOut, pageLoad, setLateWrite, setDevice, device, settle, signIn, ssid, sessions };
 }
 
 const A = { sub: "sub-a", username: "alpha", name: "Alpha", xbox: true, gamePass: "ACTIVE" };
@@ -554,6 +562,140 @@ const tests = {
     assert.strictEqual(r.onPage, false);
   },
 };
+
+// ---------- Deleting the account the browser is signed in to ----------
+const subs = (b) => (b.local.accounts || []).map((a) => a.sub).sort().join(" ");
+// Everything that makes SwapPass look at the sign-in: the popup opens, a Riot page loads, Riot renews the session.
+const look = async (b) => {
+  await b.send({ type: "status" });
+  await b.settle();
+  b.pageLoad("https://account.riotgames.com/");
+  await b.settle();
+};
+// B is saved too, A is signed in and then deleted.
+async function deletedA({ rotate = false, sub = true, sessions = {}, tabs = [] } = {}) {
+  const b = browser({ sessions: { "a-1": A, "b-1": B, ...sessions }, rotate, tabs });
+  b.signIn("b-1", { sub });
+  await b.settle();
+  await b.send({ type: "newLogin" });
+  b.signIn("a-1", { sub });
+  await b.settle();
+  assert.strictEqual(subs(b), "sub-a sub-b");
+  await b.send({ type: "remove", id: b.local.accounts.find((x) => x.sub === "sub-a").id });
+  assert.strictEqual(subs(b), "sub-b");
+  return b;
+}
+Object.assign(tests, {
+  async "a deleted account stays away while its sign-in continues, and the browser stays signed in"() {
+    for (const sub of [true, false]) {
+      const b = await deletedA({ sub, sessions: { "a-2": A } });
+      await look(b);
+      assert.strictEqual(subs(b), "sub-b");
+      b.signIn("a-2", { sub });   // Riot renews the session
+      await b.settle();
+      await look(b);
+      assert.strictEqual(subs(b), "sub-b", "a renewed session is the same sign-in");
+      assert.strictEqual(b.ssid(), "a-2");
+    }
+  },
+  async "a deleted account stays away after the browser is opened again"() {
+    const b = await deletedA();
+    for (let i = 0; i < 2; i++) {
+      b.restart();
+      await look(b);
+      assert.strictEqual(subs(b), "sub-b");
+    }
+    assert.strictEqual(b.ssid(), "a-1");
+  },
+  async "a deleted account stays away after check all and background renewal, with the popup open meanwhile"() {
+    for (const work of ["scanAll", "alarm"]) {
+      const b = await deletedA({ rotate: true });
+      for (const a of b.local.accounts) a.updated = 0;
+      let done = false;
+      const running = (work === "alarm" ? b.alarm() : b.send({ type: work })).then(() => { done = true; });
+      while (!done) { await b.send({ type: "status" }); await new Promise((r) => setImmediate(r)); }   // the popup asks again and again
+      await running;
+      await look(b);
+      assert.strictEqual(subs(b), "sub-b", work);
+      assert.strictEqual(b.sessions[b.ssid()].sub, "sub-a", `${work}: the browser is back on the sign-in it had`);
+      assert.ok(b.local.accounts[0].info.ok);
+    }
+  },
+  async "a deleted account stays away when automatic saving is switched off and on"() {
+    const b = await deletedA();
+    await b.send({ type: "setAutoSave", on: false });
+    await b.send({ type: "setAutoSave", on: true });
+    await look(b);
+    assert.strictEqual(subs(b), "sub-b");
+  },
+  async "deleting another account as well does not bring the first one back"() {
+    const b = await deletedA();
+    await b.send({ type: "remove", id: b.local.accounts[0].id });
+    b.restart();
+    await look(b);
+    assert.strictEqual(subs(b), "");
+  },
+  async "a deleted account that was saved without its Riot id stays away too"() {
+    const b = await deletedA({ sub: false });
+    await b.send({ type: "save", memo: "" });
+    delete b.local.accounts.find((x) => x.sub === "sub-a").sub;
+    await b.send({ type: "remove", id: b.local.accounts.find((x) => !x.sub).id });
+    b.restart();
+    await look(b);
+    assert.strictEqual(subs(b), "sub-b");
+  },
+  async "Save current account saves a deleted account again, and the popup offers it"() {
+    const b = await deletedA();
+    assert.strictEqual((await b.send({ type: "status" })).currentDeleted, true);
+    const r = await b.send({ type: "save", memo: "" });
+    assert.strictEqual(r.msg[0], "msgSaved");
+    b.restart();
+    await look(b);
+    assert.strictEqual(subs(b), "sub-a sub-b");
+    assert.strictEqual((await b.send({ type: "status" })).currentDeleted, false);
+    assert.strictEqual(b.local.deleted, undefined, "nothing is remembered any more");
+  },
+  async "a new sign-in saves a deleted account again: after signing out at Riot, or with Add account"() {
+    for (const autoSave of [true, false]) for (const how of ["Riot", "newLogin"]) {
+      const b = await deletedA({ sessions: { "a-2": A } });
+      await look(b);
+      if (!autoSave) await b.send({ type: "setAutoSave", on: false });
+      if (how === "Riot") { b.signOut(); b.pageLoad(); } else await b.send({ type: "newLogin" });
+      await b.settle();
+      assert.strictEqual(b.local.deleted, undefined, "nothing is remembered once the sign-in is over");
+      b.signIn("a-2");
+      await b.settle();
+      if (!autoSave) { assert.strictEqual(subs(b), "sub-b"); await b.send({ type: "setAutoSave", on: true }); await b.settle(); }
+      assert.strictEqual(subs(b), "sub-a sub-b", how);
+    }
+  },
+  async "after switching away from a deleted account, a late request of it does not save it"() {
+    const b = await deletedA();
+    await b.send({ type: "switch", id: b.local.accounts[0].id });
+    await b.settle();
+    assert.strictEqual(b.ssid(), "b-1");
+    b.signIn("a-1", { sub: false });
+    await b.settle();
+    await look(b);
+    assert.strictEqual(subs(b), "sub-b");
+  },
+  async "other accounts are saved as before after a delete, and only the account id is remembered"() {
+    const C = { sub: "sub-c", username: "charlie", name: "Charlie" };
+    const b = await deletedA({ sessions: { "c-1": C } });
+    assert.strictEqual(JSON.stringify(b.local.deleted), '["sub-a"]');
+    b.signIn("c-1");
+    await b.settle();
+    assert.strictEqual(subs(b), "sub-b sub-c");
+    const one = browser({ sessions: { "a-1": A, "b-1": B } });
+    one.signIn("a-1");
+    await one.settle();
+    await one.send({ type: "newLogin" });
+    one.signIn("b-1");
+    await one.settle();
+    await one.send({ type: "remove", id: one.local.accounts.find((x) => x.sub === "sub-a").id });
+    assert.strictEqual(one.local.deleted, undefined, "an account the browser is not signed in to needs no remembering");
+  },
+});
 
 (async () => {
   let failed = 0;

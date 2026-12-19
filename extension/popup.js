@@ -324,9 +324,10 @@ async function render() {
   document.body.classList.remove("dense");
   $("#search").hidden = accounts.length < SEARCH_AT;
   if ($("#search").hidden) $("#search").value = "";
-  // "Save current" is only for when automatic saving is switched off and the browser is signed in to an
-  // account that is not saved yet. Otherwise the footer has the one "add account" button.
-  const canSave = st.loggedIn && !current && !autoOn;
+  // "Save current" is only for when the browser is signed in to an account that is not saved and will not be saved by
+  // itself: automatic saving is switched off, or the user deleted that account. Otherwise the footer has the one
+  // "add account" button.
+  const canSave = st.loggedIn && !current && (!autoOn || st.currentDeleted);
   $("#saveBtn").hidden = !canSave;
   document.body.classList.toggle("first", !accounts.length);
 
