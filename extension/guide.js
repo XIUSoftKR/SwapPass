@@ -80,7 +80,7 @@
         p { margin:0; }
         .list { display:grid; gap:6px; margin-top:12px; }
         .pick { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; min-height:44px; padding:8px 14px; border:0; border-radius:12px;
-                background:linear-gradient(135deg, #0a560a, #178a17); color:#fff; font:700 15px/1.3 inherit; font-family:inherit; text-align:left; cursor:pointer; }
+                background:linear-gradient(135deg, #0a560a, #168516); color:#fff; font:700 15px/1.3 inherit; font-family:inherit; text-align:left; cursor:pointer; }
         .pick:hover { filter:brightness(1.1); }
         .pick span { font-weight:500; font-size:13px; color:rgba(255,255,255,.75); }
         .pick[disabled] { opacity:.6; cursor:default; }
@@ -88,8 +88,8 @@
         .mark { width:22px; height:22px; flex:none; }
         .mark circle { fill:#22c77a; } .mark path { fill:none; stroke:#04210f; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:22; stroke-dashoffset:22; animation:draw .3s ease-out .15s forwards; }
         @keyframes draw { to { stroke-dashoffset:0; } }
-        .ring { position:fixed; border-radius:12px; box-shadow:0 0 0 3px #178a17, 0 0 0 8px rgba(31,160,31,.28); transition:all .2s; animation:pulse 1.4s ease-in-out infinite; }
-        @keyframes pulse { 50% { box-shadow:0 0 0 3px #178a17, 0 0 0 14px rgba(31,160,31,.12); } }
+        .ring { position:fixed; border-radius:12px; box-shadow:0 0 0 3px #168516, 0 0 0 8px rgba(31,160,31,.28); transition:all .2s; animation:pulse 1.4s ease-in-out infinite; }
+        @keyframes pulse { 50% { box-shadow:0 0 0 3px #168516, 0 0 0 14px rgba(31,160,31,.12); } }
         .tip { position:fixed; max-width:240px; padding:8px 12px; border-radius:12px; background:rgba(20,22,26,.92); color:#fff; border:1px solid rgba(34,199,122,.5); font:700 13px/1.4 "Pretendard Variable", Pretendard, system-ui, sans-serif; word-break:keep-all; box-shadow:0 8px 28px rgba(20,24,40,.3); }
         @media (prefers-reduced-motion: reduce) { .card, .card.swap, .ring { animation:none; } .mark path { animation:none; stroke-dashoffset:0; } }
       </style>

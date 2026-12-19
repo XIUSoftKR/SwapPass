@@ -20,7 +20,9 @@ SwapPass green. Confirmed on 2026-12-18.
 White on the lightest gradient stop, `#168516`, is 4.77:1. The earlier end, `#178A17`, was 4.48:1, below the 4.5:1 that
 text needs. Neutral and status colours are the design system's and are not changed here.
 
-The pages carry their own copy of the tokens: `extension/popup.html` and `extension/switching.html`. Change both.
+The pages carry their own copy of the tokens: `extension/popup.html` and `extension/switching.html`. Change both. The move
+guide on Riot's pages (`extension/guide.js`) has no tokens: its buttons run from `#0A560A` to `#168516`, and the ring
+around Riot's button is `#168516`.
 
 ## Components
 
