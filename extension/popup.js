@@ -35,15 +35,18 @@ $("#noticeClose").onclick = () => { $("#notice").hidden = true; };
 const tell = (r) => { if (r?.msg && !r.onPage) toast(tr(r.msg), r.kind); };
 // Progress of running work is written in the header line; render() puts the usual text back.
 const progress = (text) => { if (text) $("#current").textContent = text; };
-function setBusy(b) {
+// While work runs, nothing else can be started. The button that started it (from) shows a spinner.
+function setBusy(b, from) {
   busy = b;
-  document.querySelectorAll("header button, footer button, footer input, #heroMove").forEach((x) => (x.disabled = b));
+  document.querySelectorAll("header button, footer button, footer input, #hero button, .pickbtn").forEach((x) => (x.disabled = b));
+  if (from) from.setAttribute("aria-busy", "true");
+  if (!b) document.querySelectorAll("button[aria-busy]").forEach((x) => x.removeAttribute("aria-busy"));
   $("#scanBtn").classList.toggle("spin", b);
   $("#progress").classList.toggle("on", b);
 }
 
-async function run(type, data, busyKey) {
-  setBusy(true);
+async function run(type, data, busyKey, from) {
+  setBusy(true, from);
   if (busyKey) progress(t(busyKey));
   try { tell(await send(type, data)); }
   finally { setBusy(false); render(); }
@@ -140,7 +143,7 @@ function moveButtons(accounts, linked, size) {
 }
 function wireMove(hero, accounts) {
   const mv = hero.querySelector("#heroMove");
-  if (mv) { mv.disabled = busy; mv.onclick = () => (moving ? go("moveStart") : choose(accounts, true)); }
+  if (mv) { mv.disabled = busy; mv.onclick = () => (moving ? go("moveStart", {}, mv) : choose(accounts, true)); }
 }
 function choose(accounts, on) {
   if (busy) return;
@@ -162,7 +165,7 @@ function renderHero(accounts, dense) {
         <p class="pick-note">${esc(t("heroMoveNote"))}</p>
         <p class="pick-warn">${icon("warn", 14)}<span>${esc(t("moveWarn", labelOf(linked)))}</span></p>
         <div class="pick-acts"><button class="btn2 fill main" id="pickGo"><span>${esc(t("moveConfirmGo"))}</span>${icon("arrow", 15)}</button><button class="btn2 line" id="pickCancel">${esc(t("memoCancel"))}</button></div>`;
-      hero.querySelector("#pickGo").onclick = () => moveTo(to.id);
+      hero.querySelector("#pickGo").onclick = (e) => moveTo(to.id, e.currentTarget);
       hero.querySelector("#pickCancel").onclick = () => choose(accounts, false);
       return;
     }
@@ -206,10 +209,10 @@ function renderHero(accounts, dense) {
 
 // Unlinking and linking then run in the background and on Riot's page, where the guide shows each step, so the
 // popup closes. If something goes wrong at once (a saved sign-in expired), the popup stays and says why.
-const moveTo = (id) => go("moveTo", { to: id });
-async function go(type, data) {
+const moveTo = (id, from) => go("moveTo", { to: id }, from);
+async function go(type, data, from) {
   if (busy) return;
-  setBusy(true);
+  setBusy(true, from);
   progress(t("switching"));
   const r = await send(type, data);
   picking = false;
@@ -282,7 +285,7 @@ async function render() {
       </div>`;
 
     if (picking) {
-      li.onclick = () => { if (pickable && !busy) moveTo(a.id); };
+      li.onclick = () => { if (pickable && !busy) moveTo(a.id, li.querySelector(".pickbtn")); };
       ul.appendChild(li);
       return;
     }
@@ -291,7 +294,7 @@ async function render() {
     const signedOut = needsSignIn(a);
     li.onclick = (e) => {
       if (busy || e.target.closest(".acts") || li.classList.contains("editing")) return;
-      if (signedOut) { run("reloginStart", { id: a.id }, "switching"); return; }
+      if (signedOut) { run("reloginStart", { id: a.id }, "switching", li.querySelector(".relogin")); return; }
       // The row itself shows the switch: a ring turns around its flag, and once it is the signed-in account its row
       // gets a short "arrived" mark.
       li.classList.add("switching");
@@ -307,13 +310,14 @@ async function render() {
       li.title = "";
       const sub = li.querySelector(".sub");
       sub.outerHTML = `<div class="memo-edit">
-        <input class="memo-in" maxlength="40" placeholder="${esc(t("memoEditPlaceholder"))}" value="${esc(a.name || "")}" aria-label="${esc(t("editMemo"))}">
+        <label class="field memo"><input maxlength="40" placeholder=" " value="${esc(a.name || "")}"><span>${esc(t("memoEditPlaceholder"))}</span></label>
         <button class="mini ok" title="${esc(t("memoSave"))}" aria-label="${esc(t("memoSave"))}">${icon("check", 14)}</button>
         <button class="mini no" title="${esc(t("memoCancel"))}" aria-label="${esc(t("memoCancel"))}">${icon("x", 14)}</button>
       </div>`;
       const edit = li.querySelector(".memo-edit");
       const inp = edit.querySelector("input");
       inp.focus(); inp.select();
+      li.scrollIntoView({ block: "nearest" });   // the row is taller now
       let closed = false;
       const done = async (save) => {
         if (closed) return;
@@ -347,6 +351,7 @@ async function render() {
       if (del.classList.contains("danger")) {
         clearTimeout(disarm);
         del.disabled = true;
+        del.setAttribute("aria-busy", "true");
         tell(await send("remove", { id: a.id, label: labelOf(a) }));
         li.classList.remove("confirming");
         render();
@@ -389,9 +394,9 @@ $("#search").oninput = filter;
 $("#search").onfocus = () => { $("#list").style.minHeight = `${$("#list").clientHeight}px`; };
 $("#search").onblur = () => { if (!$("#search").value) $("#list").style.minHeight = ""; };
 
-$("#saveBtn").onclick = () => run("save", { memo: "" }, "saving");
+$("#saveBtn").onclick = () => run("save", { memo: "" }, "saving", $("#saveBtn"));
 // Add an account: clear the session (without signing out) and open the Riot sign-in page.
-$("#newBtn").onclick = () => run("newLogin");
+$("#newBtn").onclick = () => run("newLogin", {}, undefined, $("#newBtn"));
 $("#autoSave").onchange = async (e) => { await send("setAutoSave", { on: e.target.checked }); render(); };
 $("#scanBtn").onclick = () => run("scanAll", {}, "scanning");
 
@@ -411,8 +416,9 @@ $("#updBtn").onclick = async () => {
   if (b.dataset.url) { chrome.tabs.create({ url: b.dataset.url }); return; }
   if (b.dataset.restart) { chrome.runtime.reload(); return; }
   b.disabled = true;
+  b.setAttribute("aria-busy", "true");
   b.textContent = t("updChecking");
-  const show = (key, arg) => { b.textContent = t(key, arg); b.disabled = false; };
+  const show = (key, arg) => { b.textContent = t(key, arg); b.disabled = false; b.removeAttribute("aria-busy"); };
   try {
     const self = await chrome.management.getSelf();
     if (self.installType === "normal") {

@@ -10,17 +10,18 @@
      main action (Add account). */
   :root {
     --bg:#101114; --surface:#17181c; --card:#1c1d22; --cardHover:#26282e; --cardSelected:#1d2a1f;
-    --raised:#26282e; --raised2:#2e3138; --field:#26282e; --onBg:#26282e; --border:#26282e; --divider:#26282e; --switchOff:#3e4045;
+    --raised:#26282e; --raised2:#2e3138; --field:#26282e; --fieldEdge:#6e7384; --onBg:#26282e; --border:#26282e; --divider:#26282e; --switchOff:#3e4045;
     --text:#f2f3f5; --text2:#b0b8c1; --text3:#9aa3ae; --placeholder:#8a92a6; --iconButton:#b0b8c1;
     --inverseBg:#f2f3f5; --inverseText:#11131a;
-    --primary:#107c10; --onPrimary:#fff; --primaryText:#6fd26f; --primaryTint:#1f3322;
+    --primary:#107c10; --onPrimary:#fff; --primaryText:#6ad18a; --primaryTint:#1f3322;
+    --disabled:#26282e; --onDisabled:#7a808b; --pressed:#3a3d45;
     --ok:#6ad18a; --okTint:#283a33; --dotOk:#3dd68c;
     --warn:#f0ba59; --warnTint:#3e362b; --dotWarn:#ffb547;
     --danger:#f66d67; --dangerFill:#d63a41; --onDanger:#fff;
     --shadow-toast:0 6px 30px rgba(0,0,0,.5);
-    /* XIUSoft accent gradient (gradientFrom, gradientVia, gradientTo) and the text on it. White keeps 4.5:1 on every stop,
-       so text on the gradient is never translucent. */
-    --grad:linear-gradient(135deg, #0a560a 0%, #107c10 55%, #178a17 100%); --onGrad:#fff;
+    /* SwapPass green (docs/DESIGN.md): gradientFrom, gradientVia, gradientTo, and the text on it. White keeps 4.5:1 on
+       every stop, so text on the gradient is never translucent. */
+    --grad:linear-gradient(135deg, #0a560a 0%, #107c10 55%, #168516 100%); --onGrad:#fff;
     --ease:cubic-bezier(.2,.8,.2,1);
     --font:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", system-ui, sans-serif;
     color-scheme:dark;
@@ -28,10 +29,11 @@
   @media (prefers-color-scheme: light) {
     :root {
       --bg:#f2f4f6; --surface:#fff; --card:#fff; --cardHover:#f2f4f6; --cardSelected:#edf6ed;
-      --raised:#f2f4f6; --raised2:#e5e8eb; --field:#fff; --onBg:#fff; --border:#e5e8eb; --divider:#e5e8eb; --switchOff:#c6c9d1;
+      --raised:#f2f4f6; --raised2:#e5e8eb; --field:#fff; --fieldEdge:#7c808a; --onBg:#fff; --border:#e5e8eb; --divider:#e5e8eb; --switchOff:#c6c9d1;
       --text:#191f28; --text2:#4e5968; --text3:#5e6875; --placeholder:#62666e; --iconButton:#4e5968;
       --inverseBg:#191f28; --inverseText:#fff;
       --primary:#107c10; --primaryText:#0b5e0b; --primaryTint:#e7f3e7;
+      --disabled:#e5e8eb; --onDisabled:#8b929c; --pressed:#d8dce1;
       --ok:#007332; --okTint:#e0eee6; --dotOk:#12a15e;
       --warn:#945000; --warnTint:#f2eae0; --dotWarn:#c77a00;
       --danger:#be222a;
@@ -47,7 +49,7 @@
   header, #progress, #notice, footer { flex:none; }
   :lang(ko) { word-break:keep-all; }  /* Korean breaks between words; Japanese and Chinese keep breaking between characters */
   button { font:inherit; color:inherit; background:none; border:none; cursor:pointer; }
-  button:disabled { opacity:.45; cursor:default; }
+  button:disabled { cursor:default; }
   :focus-visible { outline:2px solid var(--primaryText); outline-offset:2px; }
   svg { display:block; flex:none; }
 
@@ -56,7 +58,7 @@
   .logo { width:32px; height:32px; border-radius:8px; flex:none; display:block; }
   .brand { flex:1; min-width:0; }
   .brand b { display:block; font-size:17px; font-weight:700; line-height:1.2; letter-spacing:-.2px; }
-  .brand span { display:block; margin-top:2px; font-size:13px; line-height:1.3; color:var(--text3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .brand span { display:block; margin-top:2px; font-size:13px; line-height:1.3; color:var(--text3); }
   .iconbtn { width:36px; height:36px; border-radius:10px; flex:none; display:grid; place-items:center; background:var(--onBg); color:var(--iconButton);
              transition:background-color .2s var(--ease); }
   .iconbtn:hover:not(:disabled) { background:var(--raised2); }
@@ -90,7 +92,6 @@
   .hero-acts .btn2.main { flex:1 1 auto; }
   .btn2.other { flex:none; padding:0 12px; }
   .btn2.icon { flex:none; width:40px; padding:0; }
-  .hero.slim .btn2.main { max-width:none; flex:0 1 auto; }
   .hero.slim .btn2.other { width:auto; height:34px; border-radius:10px; font-size:12.5px; padding:0 14px; }
   .go-row { display:flex; gap:8px; margin-top:8px; }
   .go-row .btn2.main { background:var(--grad); color:var(--onGrad); flex:0 1 auto; }
@@ -124,6 +125,8 @@
   .hero.slim .hero-id .flag { width:18px; height:13.5px; }
   .hero.slim .btn2 { flex:none; height:34px; max-width:132px; border-radius:10px; }
   .hero.slim .btn2.line:not(.other) { width:34px; padding:0; }
+  /* A long label (German, French) takes a second line, so the account's name keeps its room */
+  .hero.slim .btn2.main { height:auto; min-height:34px; max-width:172px; padding:5px 10px; line-height:1.25; white-space:normal; text-align:center; text-wrap:balance; }
   /* No linked account: a quiet notice. No saved account at all: the mascot. */
   .hero.empty { background:var(--card); border:1px solid var(--border); gap:4px; padding:12px 14px; font-size:13px; line-height:1.45; color:var(--text2); }
   .hero.empty b { font-size:14px; font-weight:700; color:var(--text); }
@@ -151,7 +154,7 @@
   .sub { display:flex; align-items:center; gap:5px; font-size:12.5px; line-height:1.4; color:var(--text3); white-space:nowrap; overflow:hidden; }
   .sub > span:last-child { overflow:hidden; text-overflow:ellipsis; }
   .sub.now { color:var(--primaryText); }
-  .sub.warn { color:var(--warn); }
+  .sub.warn { color:var(--warn); white-space:normal; }
   .sub .soon { color:var(--warn); }
   .sub .d { flex:none; width:6px; height:6px; border-radius:50%; background:currentColor; }
   .sub.warn .d { width:7px; height:7px; background:none; border:2px solid var(--dotWarn); }
@@ -171,12 +174,8 @@
   .none[hidden], .acc[hidden] { display:none; }
   /* The list's heading, with a search field once there are many accounts */
   .listhead { display:flex; align-items:center; gap:10px; min-height:16px; margin-bottom:-8px; }
-  .listhead[hidden], #search[hidden] { display:none; }
+  .listhead[hidden], .field:has(> input[hidden]) { display:none; }
   .listhead .label { flex:1; margin:0; }
-  #search { flex:none; width:170px; height:28px; padding:0 10px; border-radius:999px; border:1px solid var(--border); background:var(--field); color:var(--text);
-            font:inherit; font-size:12.5px; outline:none; }
-  #search::placeholder { color:var(--placeholder); }
-  #search:focus { border-color:var(--primaryText); }
   /* Many accounts (body.dense): one line per account, and a tighter footer */
   .dense .listhead { margin-bottom:-4px; }
   .dense .acc { min-height:30px; gap:8px; padding:2px 8px 2px 10px; }
@@ -184,6 +183,7 @@
   .dense .info { display:flex; align-items:baseline; gap:8px; }
   .dense .acc .rid { flex:0 1 auto; max-width:72%; font-size:13.5px; }
   .dense .sub { flex:1 1 0; min-width:0; font-size:12px; }
+  .dense .info:has(.sub.warn) { display:block; }   /* why an account needs a new sign-in is never cut: its row takes two lines */
   .dense .chip { height:20px; padding:0 6px; font-size:11px; }
   .dense .act { width:26px; height:26px; border-radius:8px; }
   .dense .acc.editing .info { display:block; padding:3px 0; }
@@ -195,19 +195,15 @@
   .dense .btn { height:40px; border-radius:14px; }
   .dense .foot { padding-top:8px; }
   /* Editing a note: the row gives its whole width to the field and its two buttons */
-  .acc.editing { cursor:default; }
+  .acc.editing { cursor:default; gap:8px; }
   .acc.editing .chip, .acc.editing .acts { display:none; }
   .acc.confirming .acts { display:flex; }   /* stays visible while it asks to confirm a delete */
   .acc.confirming .chip { display:none; }
-  .memo-edit { display:flex; align-items:center; gap:6px; margin-top:4px; }
-  .memo-in { flex:1; min-width:0; height:32px; background:var(--field); border:2px solid transparent; border-radius:10px; color:var(--text);
-             padding:0 8px; font:inherit; font-size:13px; outline:none; box-shadow:inset 0 0 0 1px var(--raised2); }
-  .memo-in::placeholder { color:var(--placeholder); }
-  .memo-in:focus { border-color:var(--primaryText); box-shadow:none; }
-  .mini { flex:none; width:32px; height:32px; border-radius:10px; display:grid; place-items:center; color:var(--iconButton); background:var(--raised);
+  .memo-edit { display:flex; align-items:center; gap:6px; margin-top:6px; }
+  .mini { flex:none; width:34px; height:36px; border-radius:12px; display:grid; place-items:center; color:var(--iconButton); background:var(--raised);
           transition:background-color .2s var(--ease), color .2s var(--ease); }
   .mini:hover { background:var(--raised2); color:var(--text); }
-  .mini.ok { background:var(--primary); color:var(--onPrimary); }
+  .mini.ok, .mini.ok:hover { background:var(--grad); color:var(--onGrad); }
 
   /* footer */
   footer { position:relative; display:flex; flex-direction:column; gap:10px; padding:12px 16px; border-top:1px solid var(--divider); background:var(--surface); }
@@ -286,7 +282,6 @@
 
   /* Pressable things give a little under the finger */
   .btn, .btn2, .pickbtn, .iconbtn, .act, .mini, .upd { transition:transform .16s var(--ease-out), background-color .2s var(--ease), filter .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
-  .btn:active:not(:disabled), .btn2:active:not(:disabled), .pickbtn:active, .iconbtn:active:not(:disabled), .act:active, .mini:active { transform:scale(.96); }
   .acc { transition:background-color .2s var(--ease), transform .16s var(--ease-out); }
   .acc:active:not(.nopick):not(.editing) { transform:scale(.985); }
 
@@ -395,6 +390,47 @@
   #notice:not([hidden]) { background:var(--card); color:var(--text); box-shadow:inset 0 0 0 1px rgba(31,160,31,.38), 0 10px 24px -14px rgba(0,0,0,.6); }
   @media (prefers-color-scheme: light) { :root { --markFilter:invert(1); } }
 
+  /* ---------- Common XIUSoft components (docs/DESIGN.md) ----------
+     Button A states. Pressed: .97 and one step darker. Disabled: a grey surface with faint text, not transparency.
+     Busy (aria-busy, the button that started the work): keeps its colours, a spinner takes the place of its icon. */
+  .btn:active:not(:disabled), .btn2:active:not(:disabled), .pickbtn:active:not(:disabled), .iconbtn:active:not(:disabled),
+  .act:active:not(:disabled), .mini:active { transform:scale(.97); }
+  .hero .btn2.fill:active:not(:disabled), .go-row .btn2.main:active:not(:disabled), .pickbtn:active:not(:disabled), .mini.ok:active,
+  .act.danger:active:not(:disabled), .upd.new:active { filter:brightness(.86); }
+  .btn.primary:active:not(:disabled) { background:rgba(31,160,31,.34); }
+  .btn.ghost:active:not(:disabled), .iconbtn:active:not(:disabled), .act:active:not(.danger), .mini.no:active, .hero .btn2.line:active,
+  .upd:active:not(.new):not(:disabled) { background:var(--pressed); }
+  .btn:disabled:not([aria-busy]), .hero .btn2:disabled:not([aria-busy]), .pickbtn:disabled:not([aria-busy]), .iconbtn:disabled {
+    background:var(--disabled); color:var(--onDisabled); border-color:transparent; box-shadow:none; }
+  .btn:disabled::after { display:none; }
+  .iconbtn.spin:disabled { color:var(--primaryText); }
+  .upd:disabled { color:var(--text3); }
+  [aria-busy="true"] > svg { display:none; }
+  [aria-busy="true"]::before { content:""; flex:none; width:14px; height:14px; border-radius:50%; border:2.2px solid currentColor; border-right-color:transparent;
+                               animation:spin .8s linear infinite; }
+  .act[aria-busy="true"], .upd[aria-busy="true"] { display:flex; align-items:center; gap:6px; }
+  .act[aria-busy="true"]::before, .upd[aria-busy="true"]::before { width:11px; height:11px; border-width:1.8px; }
+
+  /* Input A1: one edge all round; focus is a 2px edge in the accent text colour with a soft 4px ring, and the label or
+     the leading icon takes that colour. Compact heights, because the popup is 380px wide and 600px tall at most. */
+  .field { position:relative; display:flex; align-items:center; border-radius:14px; background:var(--field); color:var(--text);
+           box-shadow:inset 0 0 0 1px var(--fieldEdge); transition:box-shadow .15s var(--ease); }
+  .field:focus-within { box-shadow:inset 0 0 0 2px var(--primaryText), 0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent); }
+  .field input { width:100%; min-width:0; height:100%; border:0; background:none; color:inherit; font:inherit; outline:none; }
+  .field.search { flex:none; width:196px; height:36px; padding:0 10px; gap:8px; border-radius:12px; cursor:text; }
+  .field.search svg { color:var(--text3); transition:color .15s var(--ease); }
+  .field.search:focus-within svg { color:var(--primaryText); }
+  .field.search input { font-size:13px; }
+  .field.search input::placeholder { color:var(--placeholder); }
+  /* The label is the placeholder while the field is empty and moves up inside it once there is text or focus. It takes
+     no pointer events: a press on it must not take the focus from the input, which would close the editor. */
+  .field.memo { flex:1; min-width:0; height:48px; }
+  .field.memo input { padding:17px 12px 3px; font-size:14px; }
+  .field.memo span { position:absolute; left:12px; right:4px; letter-spacing:-.2px; top:15px; font-size:13px; line-height:18px; color:var(--placeholder); pointer-events:none;
+                     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:top .15s var(--ease), font-size .15s var(--ease), color .15s var(--ease); }
+  .field.memo input:focus + span, .field.memo input:not(:placeholder-shown) + span { top:5px; font-size:11px; line-height:14px; font-weight:600; color:var(--text3); }
+  .field.memo input:focus + span { color:var(--primaryText); }
+
   @media (prefers-reduced-motion: reduce) {
     .opening .hero, .opening .listhead, .opening #list, .opening footer, .opening .acc, .hero.picking, .acc.pickable .pickbtn, #notice:not([hidden]) { animation:fade .2s ease both; }
     .opening .hero:not(.empty)::after, .acc.switching::after, .acc.arrived .ft, .pick-acts .btn2.main svg, .hero .dot, .chip .dot { animation:none; }
@@ -404,7 +440,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     * { transition-property:opacity, background-color, color !important; }
-    .iconbtn.spin svg { animation:none; }
+    .iconbtn.spin svg, [aria-busy="true"]::before { animation:none; }
+    button:active { transform:none !important; }
     #progress.on::after { animation:none; width:100%; }
   }
 </style>
@@ -425,7 +462,7 @@
 
   <main>
     <section id="hero" class="hero" data-i18n-aria="labelGamePass"></section>
-    <div class="listhead" id="listhead"><div class="label" id="count"></div><input id="search" type="search" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchPlaceholder" hidden></div>
+    <div class="listhead" id="listhead"><div class="label" id="count"></div><label class="field search"><svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input id="search" type="search" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchPlaceholder" hidden></label></div>
     <ul id="list"></ul>
   </main>
 

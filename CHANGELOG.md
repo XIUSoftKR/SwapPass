@@ -4,6 +4,18 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Changed
+
+- The look follows the common XIUSoft components: the green ends one step darker so white text on it is readable, buttons
+  that cannot be used turn grey instead of fading, a pressed button gets darker, and the button that started the work
+  shows a spinner.
+- The search field has a magnifier and a clear edge; the note field says what it is for while you type.
+
+### Fixed
+
+- The "Move to another account" button no longer squeezes the linked account's name out of view in German, English and
+  other longer languages, and status lines in the popup are no longer cut off.
+
 ## [1.0.7] - 2026-12-12
 
 ### Changed

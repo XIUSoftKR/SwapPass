@@ -2,6 +2,10 @@ Shared XIUSoft rules: /Volumes/SSD/XIUSoft/dev-rules/AGENTS.md (on Windows C:\de
 
 # SwapPass agent instructions
 
+## Design
+
+- Colors, component states and the parts that stay SwapPass's own: `docs/DESIGN.md`. Read it before changing the look.
+
 ## Branches
 
 - Branch names: `feat/<topic>`, `fix/<topic>`, `chore/<topic>`, `docs/<topic>`, `release/<version>`; lowercase kebab-case topic. Do not use `claude/`, `ticket/`, `design/`, `integrate/`, or a username prefix (such as `XIU-kr/`).
