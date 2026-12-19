@@ -15,10 +15,10 @@
     --inverseBg:#f2f3f5; --inverseText:#11131a;
     --primary:#107c10; --onPrimary:#fff; --primaryText:#6ad18a; --primaryTint:#1f3322;
     --disabled:#26282e; --onDisabled:#7a808b; --pressed:#3a3d45;
-    --ok:#6ad18a; --okTint:#283a33; --dotOk:#3dd68c;
+    --ok:#6ad18a; --okTint:#283a33; --halo:30%; --dotOk:#3dd68c;
     --warn:#f0ba59; --warnTint:#3e362b; --dotWarn:#ffb547;
     --danger:#f66d67; --dangerFill:#d63a41; --onDanger:#fff;
-    --shadow-toast:0 6px 30px rgba(0,0,0,.5);
+    --shadow-toast:0 6px 15px rgba(0,0,0,.5); --edge:rgba(255,255,255,.06);
     /* SwapPass green (docs/DESIGN.md): gradientFrom, gradientVia, gradientTo, and the text on it. White keeps 4.5:1 on
        every stop, so text on the gradient is never translucent. */
     --grad:linear-gradient(135deg, #0a560a 0%, #107c10 55%, #168516 100%); --onGrad:#fff;
@@ -34,10 +34,10 @@
       --inverseBg:#191f28; --inverseText:#fff;
       --primary:#107c10; --primaryText:#0b5e0b; --primaryTint:#e7f3e7;
       --disabled:#e5e8eb; --onDisabled:#8b929c; --pressed:#d8dce1;
-      --ok:#007332; --okTint:#e0eee6; --dotOk:#12a15e;
+      --ok:#007332; --okTint:#e0eee6; --halo:20%; --dotOk:#12a15e;
       --warn:#945000; --warnTint:#f2eae0; --dotWarn:#c77a00;
       --danger:#be222a;
-      --shadow-toast:0 6px 30px rgba(0,0,0,.25);
+      --shadow-toast:0 6px 15px rgba(0,0,0,.14); --edge:transparent;
       color-scheme:light;
     }
   }
@@ -46,7 +46,7 @@
      only the list scrolls (never the whole popup). */
   body { width:380px; max-height:600px; display:flex; flex-direction:column; overflow:hidden; background:var(--bg); color:var(--text);
          font:14px/1.45 var(--font); overflow-wrap:break-word; -webkit-font-smoothing:antialiased; }
-  header, #progress, #notice, footer { flex:none; }
+  header, #progress, #toasts, footer { flex:none; }
   :lang(ko) { word-break:keep-all; }  /* Korean breaks between words; Japanese and Chinese keep breaking between characters */
   button { font:inherit; color:inherit; background:none; border:none; cursor:pointer; }
   button:disabled { cursor:default; }
@@ -127,15 +127,13 @@
   .hero.slim .btn2.line:not(.other) { width:34px; padding:0; }
   /* A long label (German, French) takes a second line, so the account's name keeps its room */
   .hero.slim .btn2.main { height:auto; min-height:34px; max-width:172px; padding:5px 10px; line-height:1.25; white-space:normal; text-align:center; text-wrap:balance; }
-  /* No linked account: a quiet notice. No saved account at all: the mascot. */
+  /* No linked account: a quiet notice. No saved account at all: the getting-started screen
+     (.hero.first, with the common components). */
   .hero.empty { background:var(--card); border:1px solid var(--border); gap:4px; padding:12px 14px; font-size:13px; line-height:1.45; color:var(--text2); }
   .hero.empty b { font-size:14px; font-weight:700; color:var(--text); }
   .btn2.go { align-self:flex-start; margin-top:8px; background:var(--grad); color:var(--onGrad); }
   .hero.picking { gap:10px; }
   .btn2.go:hover:not(:disabled) { filter:brightness(1.08); }
-  .hero.first { flex:1 1 auto; justify-content:center; align-items:center; text-align:center; gap:6px; padding:24px 20px; border-radius:22px; }
-  .hero.first .xiu { width:104px; height:104px; margin-bottom:6px; }
-  .hero.first b { font-size:17px; line-height:1.35; }
 
   /* Account list: rows in one card, separated by dividers */
   /* The card is as tall as its rows; when they do not fit it shrinks (one row at least) and scrolls. */
@@ -223,16 +221,6 @@
                        transition:transform .3s var(--ease); }
   .auto input:checked { background:var(--primary); }
   .auto input:checked::after { transform:translateX(14px); }
-  /* Results are shown on the page behind the popup. This banner is the fallback for browser pages that take no
-     script (the new tab page): the same inverse look, under the header, in its own room. */
-  #notice { flex:none; display:flex; align-items:flex-start; gap:10px; margin:10px 16px 0; padding:10px 8px 10px 14px; border-radius:14px;
-            background:var(--grad); color:var(--onGrad); font-size:13px; font-weight:600; line-height:1.45; }
-  #notice[hidden] { display:none; }
-  #notice .d { flex:none; width:8px; height:8px; margin-top:6px; border-radius:50%; background:var(--dotOk); }
-  #notice.warn .d { background:var(--dotWarn); }
-  #notice .text { flex:1; min-width:0; }
-  #notice button { flex:none; width:26px; height:26px; margin:-3px 0; border-radius:8px; display:grid; place-items:center; color:inherit; opacity:.7; }
-  #notice button:hover { opacity:1; background:color-mix(in srgb, currentColor 14%, transparent); }
   .foot { display:flex; align-items:center; justify-content:center; gap:10px; padding-top:10px; border-top:1px solid var(--divider); }
   /* Maker credit: a small version of the XIUSoft site logo and name */
   .maker { flex:none; display:flex; align-items:center; gap:6px; padding:4px 6px; margin:-4px -6px; border-radius:8px;
@@ -353,9 +341,7 @@
   .dense .acc.now .ft { box-shadow:none; }
   .pickbtn.relogin { background:var(--warnTint); color:var(--warn); box-shadow:none; }
 
-  /* The fallback notice and the progress bar */
-  #notice:not([hidden]) { animation:drop .3s var(--ease-out); box-shadow:0 10px 24px -12px rgba(16,124,16,.8); }
-  @keyframes drop { from { opacity:0; transform:translateY(-6px) scale(.98); } }
+  /* The progress bar */
   #progress.on::after { background:linear-gradient(90deg, #7fe07f, var(--primary)); }
 
   /* The switch gives a little spring */
@@ -387,7 +373,6 @@
   .btn.primary { background:rgba(31,160,31,.14); color:var(--primaryText); box-shadow:inset 0 0 0 1px rgba(31,160,31,.40); }
   .btn.primary:hover:not(:disabled) { background:rgba(31,160,31,.22); filter:none; }
   .btn.primary::after { background:linear-gradient(105deg, transparent 35%, rgba(61,220,132,.18) 50%, transparent 65%); }
-  #notice:not([hidden]) { background:var(--card); color:var(--text); box-shadow:inset 0 0 0 1px rgba(31,160,31,.38), 0 10px 24px -14px rgba(0,0,0,.6); }
   @media (prefers-color-scheme: light) { :root { --markFilter:invert(1); } }
 
   /* ---------- Common XIUSoft components (docs/DESIGN.md) ----------
@@ -431,8 +416,59 @@
   .field.memo input:focus + span, .field.memo input:not(:placeholder-shown) + span { top:5px; font-size:11px; line-height:14px; font-weight:600; color:var(--text3); }
   .field.memo input:focus + span { color:var(--primaryText); }
 
+  /* Toast A2: a pill as wide as its text, in its own room under the header. Results are normally shown on the page behind
+     the popup (notice.js); this is for browser pages that take no script (the new tab page). One line of success is on
+     the gradient; longer text and problems are on the card surface. The newest is in front, an older one that still has
+     time left waits behind it, smaller and fainter. */
+  #toasts { position:relative; display:flex; justify-content:center; margin:8px 16px 4px; }
+  #toasts:empty { display:none; }
+  #toasts:has(.behind) { padding-top:14px; }
+  .toast { position:relative; z-index:1; display:flex; align-items:center; gap:10px; min-height:40px; max-width:100%; padding:6px; border-radius:20px;
+           background:var(--card); color:var(--text); box-shadow:var(--shadow-toast), inset 0 0 0 1px var(--edge); font-size:13px; font-weight:600; line-height:1.45;
+           animation:drop .3s var(--ease-out); }
+  @keyframes drop { from { opacity:0; transform:translateY(-6px) scale(.98); } }
+  .toast .ic { flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--okTint); color:var(--ok); }
+  .toast.warn .ic { background:var(--warnTint); color:var(--warn); }
+  .toast.brief { background:var(--grad); color:var(--onGrad); box-shadow:0 12px 13px -6px var(--glow); }
+  .toast.brief .ic { background:rgba(255,255,255,.2); color:var(--onGrad); }
+  .toast .text { flex:1; min-width:0; }
+  .toast button { flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; color:inherit; transition:background-color .2s var(--ease); }
+  .toast button:hover { background:color-mix(in srgb, currentColor 12%, transparent); }
+  .toast button:active { background:color-mix(in srgb, currentColor 22%, transparent); }
+  .toast.brief button:focus-visible { outline-color:var(--onGrad); outline-offset:-2px; }
+  .toast.behind { position:absolute; z-index:0; top:0; height:40px; overflow:hidden; transform:scale(.92); transform-origin:top; opacity:.55; filter:saturate(.6); animation:none; }
+  .toast.behind .text { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  /* Getting started A2, when nothing is saved yet: XIU on a soft light, what this is, and the ways to begin as rows. The
+     first way is the recommended one and has the gradient tile. The rows replace the footer's buttons. */
+  .hero.first { background:none; border:0; align-items:center; gap:4px; padding:10px 0 8px; text-align:center; }
+  .hero.first .xiu { width:116px; height:116px; }
+  .hero.first .halo { position:relative; display:grid; }
+  .hero.first .halo::before { content:""; position:absolute; inset:-28px -70px; border-radius:50%; pointer-events:none;
+                              background:radial-gradient(closest-side, color-mix(in srgb, #168516 var(--halo), transparent), transparent); }
+  .hero.first .halo img { position:relative; }
+  .hero.first h2 { margin-top:8px; font-size:20px; font-weight:800; line-height:1.3; letter-spacing:-.3px; color:var(--text); text-wrap:balance; }
+  .hero.first p { font-size:14px; color:var(--text2); text-wrap:balance; }
+  .ways { align-self:stretch; display:flex; flex-direction:column; gap:8px; margin-top:14px; }
+  .way { display:flex; align-items:center; gap:12px; width:100%; min-height:64px; padding:12px 14px; border-radius:18px; text-align:left; color:var(--text);
+         background:var(--card); box-shadow:inset 0 1px 0 var(--edge); transition:transform .16s var(--ease-out), background-color .2s var(--ease); }
+  .way:hover:not(:disabled) { background:color-mix(in srgb, var(--text) 3%, var(--card)); }
+  .way:active:not(:disabled) { background:color-mix(in srgb, var(--text) 7%, var(--card)); transform:scale(.98); }
+  .way .tile { flex:none; width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:color-mix(in srgb, var(--primary) 18%, var(--card)); color:var(--primaryText); }
+  .way:first-child .tile { background:var(--grad); color:var(--onGrad); }
+  .way .grow { flex:1; min-width:0; }
+  .way b { display:block; font-size:14.5px; font-weight:700; line-height:1.35; color:inherit; }
+  .way small { display:block; font-size:12.5px; line-height:1.4; color:var(--text3); }
+  .way > svg { color:var(--text3); }
+  .way:disabled:not([aria-busy]), .way:disabled:not([aria-busy]) small, .way:disabled:not([aria-busy]) > svg { color:var(--onDisabled); }
+  .way:disabled:not([aria-busy]) .tile { background:var(--disabled); color:var(--onDisabled); }
+  .way[aria-busy="true"]::before { content:none; }
+  .way[aria-busy="true"] .tile svg { display:none; }
+  .way[aria-busy="true"] .tile::before { content:""; width:18px; height:18px; border-radius:50%; border:2.4px solid currentColor; border-right-color:transparent; animation:spin .8s linear infinite; }
+  body.first footer .row { display:none; }
+
   @media (prefers-reduced-motion: reduce) {
-    .opening .hero, .opening .listhead, .opening #list, .opening footer, .opening .acc, .hero.picking, .acc.pickable .pickbtn, #notice:not([hidden]) { animation:fade .2s ease both; }
+    .opening .hero, .opening .listhead, .opening #list, .opening footer, .opening .acc, .hero.picking, .acc.pickable .pickbtn, #toasts .toast, .way { animation:fade .2s ease both; }
     .opening .hero:not(.empty)::after, .acc.switching::after, .acc.arrived .ft, .pick-acts .btn2.main svg, .hero .dot, .chip .dot { animation:none; }
     .acc.switching .ft::after { animation:none; }
     @keyframes fade { from { opacity:0; } }
@@ -440,7 +476,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     * { transition-property:opacity, background-color, color !important; }
-    .iconbtn.spin svg, [aria-busy="true"]::before { animation:none; }
+    .iconbtn.spin svg, [aria-busy="true"]::before, .way[aria-busy="true"] .tile::before { animation:none; }
     button:active { transform:none !important; }
     #progress.on::after { animation:none; width:100%; }
   }
@@ -455,10 +491,7 @@
     </button>
   </header>
   <div id="progress"></div>
-  <div id="notice" role="status" hidden>
-    <span class="d" aria-hidden="true"></span><span class="text"></span>
-    <button id="noticeClose" data-i18n-title="memoCancel"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
-  </div>
+  <div id="toasts" role="status"></div>
 
   <main>
     <section id="hero" class="hero" data-i18n-aria="labelGamePass"></section>

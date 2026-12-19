@@ -315,7 +315,10 @@
     "message": "Enregistrer automatiquement à la connexion"
   },
   "heroEmptyBodyAuto": {
-    "message": "Connectez-vous à Riot avec [Ajouter un compte] : le compte est enregistré automatiquement"
+    "message": "Connectez-vous à Riot avec [Ajouter un compte] : le compte est enregistré automatiquement"
+  },
+  "wayAddHint": {
+    "message": "Ouvre la page de connexion de Riot"
   },
   "savedCount": {
     "message": "$1 comptes enregistrés"

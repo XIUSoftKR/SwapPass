@@ -317,6 +317,9 @@
   "heroEmptyBodyAuto": {
     "message": "Melde dich über [Konto hinzufügen] bei Riot an, dann wird das Konto automatisch gespeichert"
   },
+  "wayAddHint": {
+    "message": "Öffnet die Riot-Anmeldeseite"
+  },
   "savedCount": {
     "message": "$1 gespeicherte Konten"
   },

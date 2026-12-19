@@ -317,6 +317,9 @@
   "heroEmptyBodyAuto": {
     "message": "透過［新增帳號］登入 Riot 後會自動儲存"
   },
+  "wayAddHint": {
+    "message": "開啟 Riot 登入頁"
+  },
   "savedCount": {
     "message": "已儲存 $1 個帳號"
   },

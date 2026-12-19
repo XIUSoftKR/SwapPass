@@ -1201,9 +1201,20 @@
           "通过［添加账号］登录 Riot 后会自动保存",
           "透過［新增帳號］登入 Riot 後會自動儲存",
           "Melde dich über [Konto hinzufügen] bei Riot an, dann wird das Konto automatisch gespeichert",
-          "Connectez-vous à Riot avec [Ajouter un compte] : le compte est enregistré automatiquement",
+          "Connectez-vous à Riot avec [Ajouter un compte] : le compte est enregistré automatiquement",
           "Inicia sesión en Riot con [Añadir cuenta] y la cuenta se guarda automáticamente",
           "Entre na Riot com [Adicionar conta] e a conta é salva automaticamente"
+        ],
+        "wayAddHint": [
+          "Riot 로그인 화면 열기",
+          "Opens the Riot sign-in page",
+          "Riot のログイン画面を開きます",
+          "打开 Riot 登录页",
+          "開啟 Riot 登入頁",
+          "Öffnet die Riot-Anmeldeseite",
+          "Ouvre la page de connexion de Riot",
+          "Abre la página de inicio de sesión de Riot",
+          "Abre a página de login da Riot"
         ],
         "savedCount": [
           "저장한 계정 $1개",

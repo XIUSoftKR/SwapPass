@@ -28,6 +28,8 @@ The pages carry their own copy of the tokens: `extension/popup.html` and `extens
 |---|---|---|
 | Button A | `.btn`, `.btn2`, `.pickbtn`, `.iconbtn`, `.act`, `.mini`, `.upd` in `popup.html` | Pressed: 0.97 and one step darker. Disabled: grey surface and faint text, no transparency. Busy: `aria-busy="true"` on the button that started the work; a spinner takes the place of its icon and the label stays. Keyboard focus: a 2px outline. A long label wraps; it is not cut. |
 | Input A1 | `.field` | Edge 1px; focus 2px in `--primaryText` with a soft 4px ring. The note field has the floating label. The search field has the leading icon and no floating label, as the search form on the sample page. |
+| Toast A2 | `#toasts`, `.toast`; `toast()` in `popup.js` | Only for browser pages that take no script; everywhere else the result is a notice on the page. One line of success is on the gradient, the rest on the card surface. Newest in front, one older seen behind. Each stays 8 s and can be closed. |
+| Getting started A2 | `.hero.first`, `.way`; `renderStart()` in `popup.js` | No account saved yet. The rows do what the footer's buttons do, so those are hidden meanwhile. The first row is the recommended one. The picture is SwapPass's own XIU with an empty safe, without a border. |
 
 ### Compact sizes
 
