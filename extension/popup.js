@@ -19,19 +19,41 @@ document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("a
 document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t(el.dataset.i18nTitle); el.setAttribute("aria-label", el.title); });
 
 let busy = false;
-// Results are shown on the page behind the popup (notice.js), where they are easy to see. The banner here is only
-// the fallback for browser pages that take no script, such as the new tab page.
-let toastTimer = null;
+// Results are shown on the page behind the popup (notice.js), where they are easy to see. The toasts here are only
+// the fallback for browser pages that take no script, such as the new tab page. The newest is in front; one that came
+// before it waits behind and is in front again if it still has time when the newer one is closed.
+const TOAST_MS = 8000;
+let toasts = [];   // oldest first: { el, key }
+function showToasts() {
+  toasts.forEach(({ el }, i) => {
+    const front = i === toasts.length - 1;
+    el.classList.toggle("behind", !front);
+    el.inert = !front;
+    el.hidden = i < toasts.length - 2;   // only one is seen behind
+  });
+}
+function closeToast(item) {
+  clearTimeout(item.timer);
+  item.el.remove();
+  toasts = toasts.filter((x) => x !== item);
+  showToasts();
+}
 function toast(text, kind = "ok") {
   if (!text) return;
-  const el = $("#notice");
-  el.querySelector(".text").textContent = text;
-  el.className = kind;
-  el.hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.hidden = true; }, 8000);
+  const key = `${kind}|${text}`;
+  toasts.filter((x) => x.key === key).forEach(closeToast);   // the same result again: show it once, from now
+  const el = document.createElement("div");
+  el.className = `toast ${kind}`;
+  el.innerHTML = `<span class="ic">${icon(kind === "ok" ? "check" : "warn")}</span><span class="text">${esc(text)}</span>
+    <button title="${esc(t("memoCancel"))}" aria-label="${esc(t("memoCancel"))}">${icon("x", 14)}</button>`;
+  const item = { el, key };
+  el.querySelector("button").onclick = () => closeToast(item);
+  item.timer = setTimeout(() => closeToast(item), TOAST_MS);
+  toasts.push(item);
+  $("#toasts").append(el);
+  showToasts();
+  if (kind === "ok" && el.querySelector(".text").offsetHeight < 30) el.classList.add("brief");   // success on one line
 }
-$("#noticeClose").onclick = () => { $("#notice").hidden = true; };
 const tell = (r) => { if (r?.msg && !r.onPage) toast(tr(r.msg), r.kind); };
 // Progress of running work is written in the header line; render() puts the usual text back.
 const progress = (text) => { if (text) $("#current").textContent = text; };
@@ -60,6 +82,8 @@ const ICONS = {
   pencil: "M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z",
   trash: "M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z",
   check: "M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z",
+  plus: "M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z",
+  next: "M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z",
   x: "M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z",
 };
 const icon = (n, size = 16) => `<svg width="${size}" height="${size}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
@@ -151,7 +175,19 @@ function choose(accounts, on) {
   render();
 }
 
-function renderHero(accounts, dense) {
+// Nothing saved yet: the ways to begin. They do what the footer's buttons do, which are hidden meanwhile.
+function renderStart(hero, canSave) {
+  const way = (id, i, title, detail) => `<button class="way" id="${id}"><span class="tile">${icon(i, 18)}</span><span class="grow"><b>${esc(title)}</b><small>${esc(detail)}</small></span>${icon("next", 16)}</button>`;
+  hero.className = "hero empty first";
+  hero.innerHTML = `<span class="halo"><img class="xiu" src="art/xiu-empty.webp" width="116" height="116" alt=""></span>
+    <h2>${esc(t("heroEmptyTitle"))}</h2><p>${esc(t(autoOn ? "heroEmptyBodyAuto" : "heroEmptyBody"))}</p>
+    <div class="ways">${canSave ? way("waySave", "check", t("saveCurrent"), t("currentUnsaved")) : ""}${way("wayAdd", "plus", t("addAccount"), t("wayAddHint"))}</div>`;
+  hero.querySelectorAll(".way").forEach((b) => { b.disabled = busy; });
+  hero.querySelector("#wayAdd").onclick = (e) => addAccount(e.currentTarget);
+  if (canSave) hero.querySelector("#waySave").onclick = (e) => saveCurrent(e.currentTarget);
+}
+
+function renderHero(accounts, dense, canSave) {
   const hero = $("#hero");
   const linked = accounts.find((a) => a.info?.ok !== false && a.info?.xbox);
   if (picking) {
@@ -178,11 +214,10 @@ function renderHero(accounts, dense) {
     return;
   }
   if (!linked) {
-    // No saved account: the mascot (next to an empty safe). Accounts but no link: a quiet notice.
-    hero.className = accounts.length ? "hero empty" : "hero empty first";
-    hero.innerHTML = accounts.length
-      ? `<b>${esc(t("heroNoneTitle"))}</b>${esc(t("heroNoneBody"))}${targetsOf(accounts, null).length ? `<div class="go-row">${moveButtons(accounts, null, 15)}</div>` : ""}`
-      : `<img class="xiu" src="art/xiu-empty.webp" width="104" height="104" alt=""><b>${esc(t("heroEmptyTitle"))}</b>${esc(t(autoOn ? "heroEmptyBodyAuto" : "heroEmptyBody"))}`;
+    if (!accounts.length) return renderStart(hero, canSave);
+    // Accounts but no link: a quiet notice.
+    hero.className = "hero empty";
+    hero.innerHTML = `<b>${esc(t("heroNoneTitle"))}</b>${esc(t("heroNoneBody"))}${targetsOf(accounts, null).length ? `<div class="go-row">${moveButtons(accounts, null, 15)}</div>` : ""}`;
     wireMove(hero, accounts);
     return;
   }
@@ -242,12 +277,14 @@ async function render() {
   if ($("#search").hidden) $("#search").value = "";
   // "Save current" is only for when automatic saving is switched off and the browser is signed in to an
   // account that is not saved yet. Otherwise the footer has the one "add account" button.
-  $("#saveBtn").hidden = !(st.loggedIn && !current && !autoOn);
+  const canSave = st.loggedIn && !current && !autoOn;
+  $("#saveBtn").hidden = !canSave;
+  document.body.classList.toggle("first", !accounts.length);
 
   // An account was saved by a sign-in a moment ago: the page already said so, here its row is marked once.
   const fresh = st.lastSaved && Date.now() - st.lastSaved.at < 120000 ? accounts.find((a) => a.id === st.lastSaved.id) : null;
   if (st.lastSaved) send("seenSaved");
-  renderHero(accounts, true);
+  renderHero(accounts, true, canSave);
 
   const sorted = [...accounts].sort((x, y) =>
     (y.info?.xbox ? 1 : 0) - (x.info?.xbox ? 1 : 0) ||
@@ -394,9 +431,11 @@ $("#search").oninput = filter;
 $("#search").onfocus = () => { $("#list").style.minHeight = `${$("#list").clientHeight}px`; };
 $("#search").onblur = () => { if (!$("#search").value) $("#list").style.minHeight = ""; };
 
-$("#saveBtn").onclick = () => run("save", { memo: "" }, "saving", $("#saveBtn"));
+const saveCurrent = (from) => run("save", { memo: "" }, "saving", from);
+$("#saveBtn").onclick = () => saveCurrent($("#saveBtn"));
 // Add an account: clear the session (without signing out) and open the Riot sign-in page.
-$("#newBtn").onclick = () => run("newLogin", {}, undefined, $("#newBtn"));
+const addAccount = (from) => run("newLogin", {}, undefined, from);
+$("#newBtn").onclick = () => addAccount($("#newBtn"));
 $("#autoSave").onchange = async (e) => { await send("setAutoSave", { on: e.target.checked }); render(); };
 $("#scanBtn").onclick = () => run("scanAll", {}, "scanning");
 

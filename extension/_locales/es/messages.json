@@ -317,6 +317,9 @@
   "heroEmptyBodyAuto": {
     "message": "Inicia sesión en Riot con [Añadir cuenta] y la cuenta se guarda automáticamente"
   },
+  "wayAddHint": {
+    "message": "Abre la página de inicio de sesión de Riot"
+  },
   "savedCount": {
     "message": "$1 cuentas guardadas"
   },

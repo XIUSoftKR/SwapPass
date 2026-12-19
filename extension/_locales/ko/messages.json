@@ -317,6 +317,9 @@
   "heroEmptyBodyAuto": {
     "message": "[계정 추가]로 Riot에 로그인하면 자동 저장"
   },
+  "wayAddHint": {
+    "message": "Riot 로그인 화면 열기"
+  },
   "savedCount": {
     "message": "저장한 계정 $1개"
   },

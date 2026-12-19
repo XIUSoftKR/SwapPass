@@ -317,6 +317,9 @@
   "heroEmptyBodyAuto": {
     "message": "Use [Add account] to sign in to Riot and the account is saved automatically"
   },
+  "wayAddHint": {
+    "message": "Opens the Riot sign-in page"
+  },
   "savedCount": {
     "message": "$1 saved accounts"
   },
