@@ -14,7 +14,7 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 - The look follows the common XIUSoft components: the green ends one step darker so white text on it is readable, buttons
   that cannot be used turn grey instead of fading, a pressed button gets darker, and the button that started the work
   shows a spinner.
-- The move guide on Riot's pages uses the same corrected green.
+- The move guide on Riot's pages uses the same corrected green, and the note on its account buttons is fully white.
 - With no saved account the popup shows the ways to begin as rows, the recommended one first.
 - Results shown inside the popup are small pills; a newer one no longer wipes out the one before it.
 - The search field has a magnifier and a clear edge; the note field says what it is for while you type.

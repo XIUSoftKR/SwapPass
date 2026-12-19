@@ -82,7 +82,7 @@
         .pick { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; min-height:44px; padding:8px 14px; border:0; border-radius:12px;
                 background:linear-gradient(135deg, #0a560a, #168516); color:#fff; font:700 15px/1.3 inherit; font-family:inherit; text-align:left; cursor:pointer; }
         .pick:hover { filter:brightness(1.1); }
-        .pick span { font-weight:500; font-size:13px; color:rgba(255,255,255,.75); }
+        .pick span { font-weight:500; font-size:13px; color:#fff; }
         .pick[disabled] { opacity:.6; cursor:default; }
         .pick.later { background:transparent; color:inherit; box-shadow:inset 0 0 0 1px currentColor; justify-content:center; }
         .mark { width:22px; height:22px; flex:none; }
