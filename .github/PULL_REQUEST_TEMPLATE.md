@@ -12,7 +12,7 @@
 
 <!-- What you tried in a real browser. Delete the lines that do not apply. -->
 
-- [ ] `sh scripts/check.sh` passes
+- [ ] `target/release/tools check` passes
 - [ ] Saving an account
 - [ ] Switching between accounts
 - [ ] "Check all accounts"
@@ -25,5 +25,5 @@
 ## Checklist
 
 - [ ] No new permission or host access (or the description explains why it is needed)
-- [ ] User-facing text was changed in `scripts/build-locales.py` and `extension/_locales/` was regenerated
+- [ ] User-facing text was changed in `scripts/locales.json` and `extension/_locales/` was regenerated
 - [ ] `CHANGELOG.md` has a line for user-visible changes

@@ -26,7 +26,8 @@ Changes that are out of scope:
 
 ## Setup
 
-There is nothing to install besides Node.js and Python 3.
+To run the checks you need Node.js and [Rust](https://rustup.rs). Build the repository tools once, and again when `tools/`
+changes: `cargo build --release -p tools`.
 
 1. Fork and clone the repository.
 2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `extension/` folder.
@@ -34,17 +35,18 @@ There is nothing to install besides Node.js and Python 3.
 
 ## Making a change
 
-- **Text**: every user-facing string lives in [`scripts/build-locales.py`](scripts/build-locales.py), one row per message with nine
-  entries. Edit the table and run `python3 scripts/build-locales.py`. Do not edit `extension/_locales/` by hand.
+- **Text**: every user-facing string lives in [`scripts/locales.json`](scripts/locales.json), one list per message with nine
+  entries in the order of `locales`. Edit it and run `target/release/tools build-locales`. Do not edit `extension/_locales/` by hand.
   If you add a message and cannot translate it into every language, add your best English and say so in the pull request.
 - **README**: `README.md` (English) is the source. The translated READMEs in `docs/i18n/<lang>/` are generated from
-  `docs/i18n/strings/<lang>.json` by `python3 scripts/build-docs.py`; edit the strings, not the generated files.
+  `docs/i18n/strings/<lang>.json` by `target/release/tools build-docs`; edit the strings, not the generated files.
   If you change the README and cannot update a translation, say so in the pull request. The other documents and
   the issue forms are in English only.
 - **Style**: plain JavaScript, no build step, no dependencies. Follow the code around your change. Colors come from the
   `--xs-*` tokens in the stylesheets; do not add one-off colors.
 - **Permissions**: a pull request that adds a permission or a host must explain why nothing narrower works.
-- **Checks**: run `sh scripts/check.sh` and `sh scripts/package.sh` before you push; there is no CI on GitHub. It includes
+- **Checks**: run `target/release/tools check` and `target/release/tools package` before you push; there is no CI on
+  GitHub. If you changed `tools/`, also run `cargo test -p tools`. The check includes
   `scripts/test-background.js`, which runs the service worker against a fake browser; add a case there when you change
   saving, switching or "check all".
 - **Testing**: there is no automated browser test. Describe in the pull request what you tried in a real browser

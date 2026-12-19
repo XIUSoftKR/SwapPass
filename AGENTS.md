@@ -16,5 +16,15 @@ Shared XIUSoft rules: /Volumes/SSD/XIUSoft/dev-rules/AGENTS.md (on Windows C:\de
 
 ## Checks
 
-- There is no GitHub Actions CI. Run the full check locally before you push, under the queue:
-  `dev-lock run build-light-mac -- sh -c 'sh scripts/check.sh && sh scripts/package.sh'`
+- There is no GitHub Actions CI. Run the full check locally before you push. Build the tools first (again after pulling
+  changes to `tools/`), and when you change `tools/` also run its tests:
+  - `dev-lock run build-light-mac -- cargo build --release -p tools`
+  - `dev-lock run build-light-mac -- cargo test -p tools`
+  - `target/release/tools check` and `target/release/tools package` (they take the `build-light-mac` slot themselves)
+
+## Scripts and tools
+
+- Repository tools are subcommands of the Rust crate `tools/`; `target/release/tools --help` lists them. UI text lives in
+  `scripts/locales.json`.
+- `scripts/test-background.js` (needs Node.js; `tools check` runs it) and `scripts/render-images.js` (needs Node.js,
+  Playwright and Chromium or Chrome) are still JavaScript.

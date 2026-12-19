@@ -82,7 +82,7 @@ SwapPass is a Manifest V3 extension with no server and no dependencies.
 | Sign-in hint | [`extension/hint.js`](extension/hint.js) | Content script on Riot's sign-in page: a bubble next to "Stay signed in" |
 | Move guide | [`extension/guide.js`](extension/guide.js) | Content script on Riot's account page: sends Riot's unlink request and opens Riot's Xbox link page when you move the link, and shows each step |
 | Notices | [`extension/notice.js`](extension/notice.js) | Shows what SwapPass just did (saved, switched, checked) as a bubble at the top of the page you are on |
-| Text | [`scripts/build-locales.py`](scripts/build-locales.py) | One table for all nine languages, generates `extension/_locales/` |
+| Text | [`scripts/locales.json`](scripts/locales.json) | One table for all nine languages, generates `extension/_locales/` |
 
 Switching works by saving every `riotgames.com` cookie of an account, and later clearing the site's cookies and
 putting the saved set back. The extension never signs you out on Riot's side, which is why saved sessions stay valid.
@@ -107,20 +107,24 @@ The full policy is at [swappass.xiu.kr/privacy](https://swappass.xiu.kr/en/priva
 
 ## Development
 
-You need Node.js (for syntax checks) and Python 3. There is nothing to install.
+The extension has no build step. The repository tools need [Rust](https://rustup.rs) and Node.js (syntax checks and
+background logic tests).
 
 ```sh
-sh scripts/check.sh          # syntax, generated locales, manifest and file references, background logic tests
-python3 scripts/build-locales.py   # regenerate extension/_locales after editing text
-python3 scripts/build-docs.py      # regenerate the translated READMEs after editing docs/i18n/strings
-sh scripts/package.sh        # dist/SwapPass-<version>.zip
+cargo build --release -p tools       # once, and again when tools/ changes
+target/release/tools check           # syntax, generated locales, manifest and file references, background logic tests
+target/release/tools build-locales   # regenerate extension/_locales after editing scripts/locales.json
+target/release/tools build-docs      # regenerate the translated READMEs after editing docs/i18n/strings
+target/release/tools package         # dist/SwapPass-<version>.zip
 ```
 
 Before you push, run the full local check (the static checks, then the package build). There is no CI on GitHub;
-checks run on our own machines. On XIUSoft machines run it through the shared queue:
+checks run on our own machines. On XIUSoft machines the build goes through the shared queue; `check` and
+`package` join it by themselves:
 
 ```sh
-dev-lock run build-light-mac -- sh -c 'sh scripts/check.sh && sh scripts/package.sh'
+dev-lock run build-light-mac -- cargo build --release -p tools
+target/release/tools check && target/release/tools package
 ```
 
 After changing code, press the reload button on the SwapPass card in `chrome://extensions`.
@@ -130,9 +134,10 @@ extension/        the extension itself (this folder is what gets packaged)
   _locales/       generated, do not edit by hand
   art/ icons/     brand assets (see LICENSE)
   flags/ fonts/   third-party assets (see THIRD_PARTY_NOTICES.md)
-scripts/          text source, checks, packaging
+scripts/          UI text source (locales.json), background logic tests, image rendering
+tools/            checks, generators and packaging, in Rust
 docs/             store listing text, images
-  i18n/           translated READMEs (generated from i18n/strings/ by scripts/build-docs.py)
+  i18n/           translated READMEs (generated from i18n/strings/ by tools build-docs)
 ```
 
 ## Contributing
