@@ -54,13 +54,16 @@ function toast(text, kind = "ok") {
   showToasts();
   if (kind === "ok" && el.querySelector(".text").offsetHeight < 30) el.classList.add("brief");   // success on one line
 }
-const tell = (r) => { if (r?.msg && !r.onPage) toast(tr(r.msg), r.kind); };
+// Said by screen readers only. A result shown on the page behind the popup would otherwise not be heard here.
+const say = (text) => { $("#say").textContent = text; };
+const tell = (r) => { if (r?.msg) (r.onPage ? say : toast)(tr(r.msg), r.kind); };
 // Progress of running work is written in the header line; render() puts the usual text back.
 const progress = (text) => { if (text) $("#current").textContent = text; };
 // While work runs, nothing else can be started. The button that started it (from) shows a spinner.
 function setBusy(b, from) {
   busy = b;
   document.querySelectorAll("header button, footer button, footer input, #hero button, .pickbtn").forEach((x) => (x.disabled = b));
+  document.querySelectorAll(".go").forEach((x) => x.setAttribute("aria-disabled", b));   // not disabled: it keeps the focus
   if (from) from.setAttribute("aria-busy", "true");
   if (!b) document.querySelectorAll("button[aria-busy]").forEach((x) => x.removeAttribute("aria-busy"));
   $("#scanBtn").classList.toggle("spin", b);
@@ -255,6 +258,52 @@ async function go(type, data, from) {
   window.close();
 }
 
+// ---------- Keyboard in the account list ----------
+// Every row has real buttons: the row itself (.go, or the button it shows instead), edit and delete. Tab goes through
+// them, the up and down arrows go to the same button of the next row.
+// The rows are drawn anew after each action, so the focus is put back: on the same button, or on the one of the nearest
+// row when that row is gone. This is only for the keyboard; a click (detail 1 or more) leaves the focus alone.
+const MAIN = ".go, .pickbtn";
+const controlOf = (el) => [".ren", ".del"].find((s) => el.matches(s)) || MAIN;
+const shownRows = () => [...document.querySelectorAll("#list .acc:not([hidden])")];
+let focusNext = null;   // { ids: rows to try in this order, at: which button }
+function placeFrom(li, at) {
+  const rows = shownRows(), i = rows.indexOf(li);
+  return { ids: [...rows.slice(i), ...rows.slice(0, i).reverse()].map((x) => x.dataset.id), at };
+}
+const returnTo = (e, li, at) => { if (e.detail === 0) focusNext = placeFrom(li, at); };
+// Asked before the rows are drawn anew: where the focus belongs afterwards, if it is in the list or was lost with a button.
+function focusPlace() {
+  const el = document.activeElement, li = el.closest(".acc"), next = focusNext;
+  focusNext = null;
+  if (!li && el !== document.body) return null;   // the user went on to something else
+  return next || (li && !li.classList.contains("editing") && el.matches("button:focus-visible") ? placeFrom(li, controlOf(el)) : null);
+}
+function focusRow({ ids, at }) {
+  const rows = shownRows();
+  for (const id of ids) {
+    const li = rows.find((x) => x.dataset.id === id);
+    const b = li?.querySelector(at) || li?.querySelector(MAIN);
+    if (b) { b.focus(); return; }
+  }
+  // No row is left to go to: the search that hides the others, or the title of the first-run message (not its button,
+  // so that nothing is started by pressing once more).
+  const title = $("#hero h2");
+  if (title) title.tabIndex = -1;
+  ($("#search").hidden ? title || $("#list button") : $("#search"))?.focus();
+}
+$("#list").addEventListener("keydown", (e) => {
+  // Enter held down must not press again what comes up next (confirm a delete), and while a character is being
+  // composed (Korean, Japanese, Chinese) Enter and Escape belong to the input method.
+  if (e.isComposing) { e.stopPropagation(); return; }
+  if (e.key === "Enter" && e.repeat) { e.preventDefault(); e.stopPropagation(); return; }
+  const li = e.target.closest(".acc");
+  if ((e.key !== "ArrowDown" && e.key !== "ArrowUp") || e.ctrlKey || e.metaKey || e.altKey || !li || !e.target.matches("button") || li.classList.contains("editing")) return;
+  e.preventDefault();   // the list scrolls with the focus
+  const rows = shownRows().filter((x) => x.querySelector(MAIN));
+  rows[rows.indexOf(li) + (e.key === "ArrowDown" ? 1 : -1)]?.querySelector(controlOf(e.target)).focus();
+}, true);
+
 let arriving = null;  // the account just switched to: its row plays the "arrived" mark once
 let autoOn = true;   // save automatically on sign-in (the switch in the footer)
 async function render() {
@@ -291,6 +340,7 @@ async function render() {
     (x.info?.riotId || x.name || "").localeCompare(y.info?.riotId || y.name || ""));
 
   const ul = $("#list");
+  const place = focusPlace();
   ul.innerHTML = "";
   if (document.activeElement !== $("#search")) ul.style.minHeight = "";
   if (!sorted.length) { ul.innerHTML = `<div class="none">${esc(t("listEmpty"))}</div>`; }
@@ -309,29 +359,36 @@ async function render() {
     const note = sessionNote(a);
     li.title = note ? note.hint : t("rowTitle");
     const inf = a.info || {};
+    li.dataset.id = a.id;
     li.dataset.k = [inf.riotId, inf.username, a.name, inf.country, inf.region, inf.gamertag, inf.xbox ? "game pass xbox" : ""].filter(Boolean).join(" ").toLowerCase();
+    // A button is named by its own label and the account next to it ("Delete XIU#KR1").
+    const named = (id) => `id="${id}${i}" aria-labelledby="${id}${i} rid${i}"`;
+    const relogin = !picking && needsSignIn(a);
     li.innerHTML = `
+      ${picking || relogin ? "" : `<button class="go" aria-label="${esc(t("rowSwitch", labelOf(a)))}" aria-describedby="sub${i} chip${i}" aria-disabled="${busy}"${isNow ? ' aria-current="true"' : ""}></button>`}
       <span class="ft">${serverBadge(a)}</span>
-      <div class="info"><div class="rid">${ridHtml(a)}</div>${sublineHtml(a, isNow, note)}</div>
+      <div class="info"><div class="rid" id="rid${i}">${ridHtml(a)}</div>${sublineHtml(a, isNow, note)}</div>
       ${gpChip(a)}
-      ${!picking && needsSignIn(a) ? `<button class="pickbtn relogin" title="${esc(t("reloginHint", labelOf(a)))}">${esc(t("reloginBtn"))}${icon("arrow", 13)}</button>` : ""}
-      ${pickable ? `<button class="pickbtn">${esc(t(linkedNow ? "rowMoveHere" : "rowLinkHere"))}${icon("arrow", 13)}</button>` : ""}
+      ${relogin ? `<button class="pickbtn relogin" ${named("main")} title="${esc(t("reloginHint", labelOf(a)))}">${esc(t("reloginBtn"))}${icon("arrow", 13)}</button>` : ""}
+      ${pickable ? `<button class="pickbtn" ${named("main")}>${esc(t(linkedNow ? "rowMoveHere" : "rowLinkHere"))}${icon("arrow", 13)}</button>` : ""}
       <div class="acts">
-        <button class="act ren" title="${esc(t("editMemo"))}" aria-label="${esc(t("editMemo"))}">${icon("pencil")}</button>
-        <button class="act del" title="${esc(t("delete"))}" aria-label="${esc(t("delete"))}">${icon("trash")}</button>
+        <button class="act ren" ${named("ren")} title="${esc(t("editMemo"))}" aria-label="${esc(t("editMemo"))}">${icon("pencil")}</button>
+        <button class="act del" ${named("del")} title="${esc(t("delete"))}" aria-label="${esc(t("delete"))}">${icon("trash")}</button>
       </div>`;
+    li.querySelector(".sub").id = `sub${i}`;
+    if (li.querySelector(".chip")) li.querySelector(".chip").id = `chip${i}`;
 
     if (picking) {
-      li.onclick = () => { if (pickable && !busy) moveTo(a.id, li.querySelector(".pickbtn")); };
+      li.onclick = (e) => { if (pickable && !busy) { returnTo(e, li, MAIN); moveTo(a.id, li.querySelector(".pickbtn")); } };
       ul.appendChild(li);
       return;
     }
 
-    // A sign-in Riot ended because the link moved cannot be switched to: the row signs in again instead.
-    const signedOut = needsSignIn(a);
     li.onclick = (e) => {
       if (busy || e.target.closest(".acts") || li.classList.contains("editing")) return;
-      if (signedOut) { run("reloginStart", { id: a.id }, "switching", li.querySelector(".relogin")); return; }
+      returnTo(e, li, MAIN);
+      // A sign-in Riot ended because the link moved cannot be switched to: the row signs in again instead.
+      if (relogin) { run("reloginStart", { id: a.id }, "switching", li.querySelector(".relogin")); return; }
       // The row itself shows the switch: a ring turns around its flag, and once it is the signed-in account its row
       // gets a short "arrived" mark.
       li.classList.add("switching");
@@ -347,7 +404,7 @@ async function render() {
       li.title = "";
       const sub = li.querySelector(".sub");
       sub.outerHTML = `<div class="memo-edit">
-        <label class="field memo"><input maxlength="40" placeholder=" " value="${esc(a.name || "")}"><span>${esc(t("memoEditPlaceholder"))}</span></label>
+        <label class="field memo"><input maxlength="40" aria-describedby="rid${i}" placeholder=" " value="${esc(a.name || "")}"><span>${esc(t("memoEditPlaceholder"))}</span></label>
         <button class="mini ok" title="${esc(t("memoSave"))}" aria-label="${esc(t("memoSave"))}">${icon("check", 14)}</button>
         <button class="mini no" title="${esc(t("memoCancel"))}" aria-label="${esc(t("memoCancel"))}">${icon("x", 14)}</button>
       </div>`;
@@ -356,28 +413,38 @@ async function render() {
       inp.focus(); inp.select();
       li.scrollIntoView({ block: "nearest" });   // the row is taller now
       let closed = false;
-      const done = async (save) => {
+      const done = async (save, e) => {
         if (closed) return;
         closed = true;
+        if (e) returnTo(e, li, ".ren");
         if (save && inp.value.trim() !== (a.name || "")) await send("rename", { id: a.id, memo: inp.value.trim() });
         render();
       };
-      inp.onkeydown = (e) => { if (e.key === "Enter") done(true); if (e.key === "Escape") done(false); };
-      edit.querySelector(".ok").onclick = () => done(true);
-      edit.querySelector(".no").onclick = () => done(false);
+      // The key ends here: Escape would also close the popup, and Enter would press the button that gets the focus.
+      edit.onkeydown = (e) => {
+        const enter = e.key === "Enter" && e.target === inp;
+        if (!enter && e.key !== "Escape") return;
+        e.preventDefault();
+        done(enter, e);
+      };
+      edit.querySelector(".ok").onclick = (e) => done(true, e);
+      edit.querySelector(".no").onclick = (e) => done(false, e);
       // Clicking elsewhere keeps what was typed
       edit.addEventListener("focusout", (e) => { if (!edit.contains(e.relatedTarget)) done(true); });
     };
 
     // Deleting needs a second click to confirm. The confirm state stays while the pointer is on the row and for
     // CONFIRM_MS after, and only this button goes back to normal (the list is not redrawn under the pointer).
+    // Asked with the keyboard, Escape or leaving the button takes the question back at once.
     const del = li.querySelector(".del");
-    let disarm = null;
+    let disarm = null, byKey = false;
     const unconfirm = () => {
       clearTimeout(disarm);
       li.classList.remove("confirming");
       del.classList.remove("danger");
       del.innerHTML = icon("trash");
+      del.setAttribute("aria-label", t("delete"));
+      say("");
       if (pendingRender) render();
     };
     const armFor = (ms) => { clearTimeout(disarm); disarm = setTimeout(unconfirm, ms); };
@@ -387,6 +454,7 @@ async function render() {
       e.stopPropagation();
       if (del.classList.contains("danger")) {
         clearTimeout(disarm);
+        returnTo(e, li, ".del");   // on the next row's delete button: pressing once more by mistake only asks
         del.disabled = true;
         del.setAttribute("aria-busy", "true");
         tell(await send("remove", { id: a.id, label: labelOf(a) }));
@@ -397,8 +465,17 @@ async function render() {
       li.classList.add("confirming");
       del.classList.add("danger");
       del.textContent = t("deleteConfirm");
+      del.setAttribute("aria-label", t("deleteConfirm"));
+      say(`${t("deleteConfirm")} ${labelOf(a)}`);
+      byKey = e.detail === 0;
       armFor(CONFIRM_MS);
     };
+    del.onkeydown = (e) => {
+      if (e.key !== "Escape" || !li.classList.contains("confirming")) return;
+      e.preventDefault();   // the popup stays open
+      unconfirm();
+    };
+    del.addEventListener("focusout", () => { if (byKey && !del.disabled && li.classList.contains("confirming")) unconfirm(); });
     li.addEventListener("mouseenter", () => { if (li.classList.contains("confirming")) armFor(CONFIRM_MS); });
     li.addEventListener("mouseleave", () => { if (li.classList.contains("confirming")) armFor(1500); });
     ul.appendChild(li);
@@ -415,6 +492,7 @@ async function render() {
   document.body.classList.toggle("dense", dense);
   document.body.classList.toggle("dense", dense);
   filter();
+  if (place) focusRow(place);
   if (!st.busy && busy) setBusy(false);
 }
 

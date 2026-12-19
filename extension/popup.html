@@ -51,6 +51,7 @@
   button { font:inherit; color:inherit; background:none; border:none; cursor:pointer; }
   button:disabled { cursor:default; }
   :focus-visible { outline:2px solid var(--primaryText); outline-offset:2px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }   /* only for screen readers */
   svg { display:block; flex:none; }
 
   /* header */
@@ -143,7 +144,11 @@
   .acc + .acc { border-top:1px solid var(--divider); }
   .acc.now { background:var(--cardSelected); }
   .acc.fresh { box-shadow:inset 3px 0 0 var(--primary); }   /* just saved by a sign-in */
-  .acc:hover, .acc.editing { background:var(--cardHover); }
+  .acc:hover, .acc.editing, .acc:has(button:focus-visible) { background:var(--cardHover); }
+  /* What the keyboard and screen readers press to switch. It covers the row, so its focus ring goes around the row, and
+     takes no pointer events: the mouse still meets the row itself. */
+  .go { position:absolute; inset:0; z-index:1; border-radius:14px; outline-offset:-3px; pointer-events:none; }
+  .acc.editing .go { display:none; }
   .ft { flex:none; width:36px; height:36px; border-radius:12px; background:var(--raised); display:grid; place-items:center; }
   .info { flex:1; min-width:0; }
   .rid { font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -161,9 +166,10 @@
   .flag.code { width:auto; height:auto; box-shadow:none; color:var(--text2); font-size:10.5px; font-weight:700; line-height:1.5; }
   .chip { flex:none; height:24px; display:inline-flex; align-items:center; gap:6px; padding:0 8px; border-radius:6px; white-space:nowrap;
           font-size:12px; font-weight:700; background:var(--okTint); color:var(--ok); }
-  .acts { display:none; gap:2px; flex:none; }
-  .acc:hover .acts { display:flex; }
-  .acc:hover .chip { display:none; }
+  /* Seen while the pointer or the keyboard is on the row; until then they take no room but can be reached. */
+  .acts { display:flex; gap:2px; flex:none; }
+  .acc:not(:hover, .confirming, :has(button:focus-visible)) .acts { position:absolute; right:12px; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .acc:hover .chip, .acc:has(button:focus-visible) .chip { display:none; }
   .act { width:32px; height:32px; border-radius:10px; display:grid; place-items:center; color:var(--iconButton); transition:background-color .2s var(--ease), color .2s var(--ease); }
   .act:hover { background:var(--raised2); color:var(--text); }
   .act.del:hover { color:var(--danger); }
@@ -183,7 +189,9 @@
   .dense .sub { flex:1 1 0; min-width:0; font-size:12px; }
   .dense .info:has(.sub.warn) { display:block; }   /* why an account needs a new sign-in is never cut: its row takes two lines */
   .dense .chip { height:20px; padding:0 6px; font-size:11px; }
-  .dense .act { width:26px; height:26px; border-radius:8px; }
+  .dense .act { width:26px; height:26px; border-radius:8px; outline-offset:0; }
+  .dense .act.danger { width:auto; }
+  .dense .go { border-radius:8px; outline-offset:-2px; }
   .dense .acc.editing .info { display:block; padding:3px 0; }
   .dense main { gap:8px; padding-bottom:8px; }
   /* The switch moves next to the button, so the footer is one row shorter */
@@ -492,11 +500,12 @@
   </header>
   <div id="progress"></div>
   <div id="toasts" role="status"></div>
+  <div id="say" class="sr" role="status"></div>
 
   <main>
     <section id="hero" class="hero" data-i18n-aria="labelGamePass"></section>
     <div class="listhead" id="listhead"><div class="label" id="count"></div><label class="field search"><svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input id="search" type="search" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchPlaceholder" hidden></label></div>
-    <ul id="list"></ul>
+    <ul id="list" aria-labelledby="count"></ul>
   </main>
 
   <footer>

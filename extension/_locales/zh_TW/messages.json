@@ -56,6 +56,9 @@
   "rowTitle": {
     "message": "點擊切換"
   },
+  "rowSwitch": {
+    "message": "切換到 $1"
+  },
   "editMemo": {
     "message": "編輯備註"
   },

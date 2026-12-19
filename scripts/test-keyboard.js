@@ -1,0 +1,341 @@
+#!/usr/bin/env node
+// Tests the keyboard in the popup's account list: the real extension in a test browser with a throwaway profile,
+// made-up accounts, no network, and real key presses. Not part of `tools check`, because it needs a browser.
+//   node scripts/test-keyboard.js      needs Playwright and its Chromium (Chrome itself takes no test extensions)
+// CHROMIUM=<path> uses another Chromium, EXTENSION=<folder> tests another copy of extension/.
+let chromium;
+try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require("playwright-core")); }
+const assert = require("assert"), fs = require("fs"), os = require("os"), path = require("path");
+const ext = path.resolve(process.env.EXTENSION || path.join(__dirname, "../extension"));
+
+const until = Date.now() / 1000 + 86400 * 30;
+const cookie = (name, value) => ({ name, value, domain: "auth.riotgames.com", path: "/", secure: true, httpOnly: name === "ssid", sameSite: "no_restriction", hostOnly: true, session: false, expirationDate: until });
+const account = (id, riotId, name, info = {}) => ({ id, sub: `sub-${id}`, name, updated: Date.now(), cookies: [cookie("ssid", `fake-${id}`), cookie("sub", `sub-${id}`)], info: { ok: true, riotId, region: "KR", username: `test_${id}`, ...info } });
+// In the order the list shows them. a has the Game Pass link, b is signed in, d needs a new sign-in.
+const A = () => [
+  account("a", "TestAlpha#A1", "main", { xbox: true, gamePass: "ACTIVE", gamertag: "TestTag" }),
+  account("b", "TestBravo#B2", "practice"),
+  account("c", "TestCharlie#C3", "note c"),
+  account("d", "TestDelta#D4", "", { ok: false, error: "expired" }),
+  account("e", "TestEcho#E5", "note e"),
+];
+const MANY = () => [...A(), ..."fghijkl".split("").map((x, i) => account(x, `TestMore${i}#${x}`, `note ${x}`))];
+
+let failed = 0, passed = 0;
+(async () => {
+  const dir = fs.mkdtempSync(path.join(process.env.TEST_TMP || os.tmpdir(), "swappass-"));
+  const ctx = await chromium.launchPersistentContext(dir, {
+    ...(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : { channel: "chromium" }),
+    headless: true, viewport: { width: 380, height: 600 },
+    args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`, "--host-resolver-rules=MAP * ~NOTFOUND"],
+  });
+  const sw = ctx.serviceWorkers()[0] || await ctx.waitForEvent("serviceworker");
+  const id = sw.url().split("/")[2];
+  const stored = () => sw.evaluate(async () => (await chrome.storage.local.get("accounts")).accounts);
+  const noteOf = async (x) => (await stored()).find((a) => a.id === x).name;
+  const idsOf = async () => (await stored()).map((a) => a.id).join("");
+
+  // Opens the popup page with these accounts. Messages to background.js are noted in window.sent; a type named in
+  // `answer` gets that answer instead of the real one, and `null` never answers.
+  async function open(accounts, answer = {}) {
+    await sw.evaluate(async (accounts) => {
+      await chrome.storage.local.clear(); await chrome.storage.session.clear(); await clearRiotCookies();
+      await chrome.storage.session.set({ lastSub: accounts.find((a) => a.id === "b")?.sub || "" });
+      await chrome.storage.local.set({ accounts });
+      const b = accounts.find((a) => a.id === "b");
+      if (b) await restoreCookies(b.cookies);
+      // A made-up Riot that knows these accounts by their session cookie, so that switching works without a network.
+      self.fetch = async (url) => {
+        const ssid = ssidOf(await getRiotCookies()), a = accounts.find((x) => `fake-${x.id}` === ssid);
+        if (!a || !String(url).endsWith("/account/v1/user")) return new Response("{}", { status: 404 });
+        const [game_name, tag_line] = a.info.riotId.split("#");
+        return Response.json({ sub: a.sub, username: a.info.username, region: "KOR", alias: { game_name, tag_line }, federated_identities: a.info.xbox ? ["xbox"] : [] });
+      };
+    }, accounts);
+    const p = await ctx.newPage();
+    p.errors = [];
+    p.setDefaultTimeout(10000);
+    p.on("pageerror", (e) => p.errors.push(String(e)));
+    await p.addInitScript((answer) => {
+      const send = chrome.runtime.sendMessage.bind(chrome.runtime);
+      window.sent = [];
+      chrome.runtime.sendMessage = (m) => {
+        if (m.type !== "status" && m.type !== "seenSaved") window.sent.push([m.type, m.id || m.to].filter(Boolean).join(" "));
+        return m.type in answer ? (answer[m.type] ? Promise.resolve(answer[m.type]) : new Promise(() => {})) : send(m);
+      };
+    }, answer);
+    await p.goto(`chrome-extension://${id}/popup.html`);
+    await p.waitForFunction((n) => document.querySelectorAll(".acc").length === n && !document.body.classList.contains("opening"), accounts.length);
+    return p;
+  }
+  // Where the focus is: "c.del" is the delete button of account c.
+  const here = (p) => p.evaluate(() => {
+    const el = document.activeElement, li = el.closest(".acc");
+    const what = ["go", "ren", "del", "ok", "no", "relogin", "pickbtn"].find((c) => el.classList.contains(c)) || el.tagName.toLowerCase();
+    return li ? `${li.dataset.id}.${what}` : el.id || (el === document.body ? "nothing" : what);
+  });
+  const at = async (p, want) => {
+    for (let i = 0; i < 60; i++) { if (await here(p) === want) return; await p.waitForTimeout(50); }
+    assert.equal(await here(p), want);
+  };
+  const press = async (p, ...keys) => { for (const k of keys) await p.keyboard.press(k); };
+  const hold = async (p, key, times = 6) => { for (let i = 0; i < times; i++) await p.keyboard.down(key); await p.waitForTimeout(250); await p.keyboard.up(key); };
+  // Goes to a button of a row the way a person does: with Tab from the start of the popup.
+  const go = async (p, want) => { for (let i = 0; i < 60; i++) { if (await here(p) === want) return; await press(p, "Tab"); } assert.fail(`Tab does not reach ${want}`); };
+  const sent = (p) => p.evaluate(() => window.sent.join(","));
+  const asking = (p) => p.evaluate(() => [...document.querySelectorAll(".acc.confirming")].map((x) => x.dataset.id).join(""));
+  const settle = (p) => p.waitForTimeout(350);   // longer than the redraw after a change (150 ms)
+  // Name and description as the browser hands them to a screen reader.
+  async function spoken(p, selector) {
+    const cdp = await ctx.newCDPSession(p);
+    const { result } = await cdp.send("Runtime.evaluate", { expression: `document.querySelector(${JSON.stringify(selector)})` });
+    const { nodes } = await cdp.send("Accessibility.getPartialAXTree", { objectId: result.objectId, fetchRelatives: false });
+    await cdp.detach();
+    return { role: nodes[0].role?.value, name: nodes[0].name?.value, description: nodes[0].description?.value, ignored: nodes[0].ignored };
+  }
+  async function test(name, accounts, f, answer) {
+    let p;
+    try {
+      p = await open(accounts, answer);
+      await f(p);
+      assert.deepEqual(p.errors, []);
+      passed++; console.log("ok  ", name);
+    } catch (e) { failed++; console.log("FAIL", name, "\n     ", String(e.message || e).split("\n").slice(0, 8).join("\n      ")); }
+    await p?.close().catch(() => {});
+  }
+
+  // ---------- Reaching and leaving ----------
+  const order = ["scanBtn", "heroMove", "a.go", "a.ren", "a.del", "b.go", "b.ren", "b.del", "c.go", "c.ren", "c.del", "d.relogin", "d.ren", "d.del", "e.go", "e.ren", "e.del", "newBtn", "autoSave"];
+  await test("Tab goes through every row and on to the footer, Shift+Tab goes back", A(), async (p) => {
+    const there = [], back = [];
+    for (const _ of order) { await press(p, "Tab"); there.push(await here(p)); }
+    assert.deepEqual(there, order);
+    for (const _ of order.slice(1)) { await press(p, "Shift+Tab"); back.push(await here(p)); }
+    assert.deepEqual(back, order.slice(0, -1).reverse());
+    assert.equal(await sent(p), "");
+  });
+  await test("every button in a row is visible with a focus ring that is not cut off", MANY(), async (p) => {
+    for (const x of MANY()) for (const b of [x.id === "d" ? "relogin" : "go", "ren", "del"]) {
+      await go(p, `${x.id}.${b}`);
+      const s = await p.evaluate(() => {
+        const el = document.activeElement, c = getComputedStyle(el), r = el.getBoundingClientRect(), list = document.querySelector("#list").getBoundingClientRect();
+        const out = parseFloat(c.outlineWidth) + parseFloat(c.outlineOffset), acts = el.closest(".acc").querySelector(".acts").getBoundingClientRect();
+        return { ring: `${c.outlineStyle} ${c.outlineWidth}`, inside: r.top - out >= list.top - 1 && r.bottom + out <= list.bottom + 1 && r.right + out <= list.right, width: r.width, acts: acts.width };
+      });
+      assert(s.ring === "solid 2px" && s.inside && s.width > 20 && s.acts > 50, `${x.id}.${b} ${JSON.stringify(s)}`);
+    }
+  });
+  await test("arrow keys go to the same button of the next row and stop at the ends", A(), async (p) => {
+    await go(p, "a.go");
+    await press(p, "ArrowUp"); await at(p, "a.go");
+    await press(p, "ArrowDown", "ArrowDown"); await at(p, "c.go");
+    await press(p, "ArrowDown"); await at(p, "d.relogin");
+    await press(p, "ArrowDown", "ArrowDown"); await at(p, "e.go");
+    await press(p, "Tab", "Tab", "ArrowUp"); await at(p, "d.del");
+    assert.equal(await sent(p), "");
+  });
+
+  // ---------- Switching ----------
+  for (const key of ["Enter", "Space"]) await test(`${key} switches to the row, once, and the focus stays on it`, A(), async (p) => {
+    await go(p, "c.go");
+    await press(p, key);
+    await p.waitForFunction(() => document.querySelector(".acc.now")?.dataset.id === "c" && !document.querySelector("button:disabled"));
+    await settle(p); await at(p, "c.go");
+    assert.equal(await sent(p), "switch c");
+    assert.equal(await p.evaluate(() => document.querySelector('[aria-current="true"]').closest(".acc").dataset.id), "c");
+  });
+  await test("Enter held down switches once; nothing starts while work runs", A(), async (p) => {
+    await go(p, "c.go");
+    await hold(p, "Enter");
+    await press(p, "ArrowUp", "Enter");
+    assert.equal(await sent(p), "switch c");
+    assert.equal(await p.evaluate(() => document.activeElement.getAttribute("aria-disabled")), "true");
+  }, { switch: null });
+  await test("a row whose sign-in ended signs in again with Enter, and keeps the focus if that fails", A(), async (p) => {
+    await go(p, "d.relogin");
+    await press(p, "Enter");
+    await settle(p); await at(p, "d.relogin");
+    assert.equal(await sent(p), "reloginStart d");
+  }, { reloginStart: { msg: ["errFailed"], kind: "warn" } });
+
+  // ---------- Editing a note ----------
+  for (const key of ["Enter", "Space"]) await test(`note: ${key} opens it, Enter saves, the focus is back on the button`, A(), async (p) => {
+    await go(p, "c.ren");
+    await press(p, key); await at(p, "c.input");
+    assert.equal(await p.inputValue(".memo-edit input"), "note c");
+    await p.keyboard.type("new note"); await press(p, "Enter");
+    await at(p, "c.ren"); await settle(p); await at(p, "c.ren");
+    assert.equal(await noteOf("c"), "new note");
+    assert.equal(await p.locator(".memo-edit").count(), 0);
+    assert.equal(await sent(p), "rename c");
+  });
+  await test("note: Escape keeps the old one, from the field and from its buttons", A(), async (p) => {
+    for (const tabs of [0, 1, 2]) {
+      await go(p, "c.ren"); await press(p, "Enter"); await at(p, "c.input"); await p.keyboard.type("zzz");
+      for (let i = 0; i < tabs; i++) await press(p, "Tab");
+      await press(p, "Escape"); await at(p, "c.ren");
+    }
+    assert.equal(await sent(p), "");
+  });
+  await test("note: the save and cancel buttons", A(), async (p) => {
+    await go(p, "c.ren"); await press(p, "Enter"); await at(p, "c.input"); await p.keyboard.type("no");
+    await press(p, "Tab"); await at(p, "c.ok"); await press(p, "Tab"); await at(p, "c.no"); await press(p, "Enter"); await at(p, "c.ren");
+    assert.equal(await noteOf("c"), "note c");
+    await press(p, "Enter"); await at(p, "c.input"); await p.keyboard.type("yes"); await press(p, "Tab", "Space"); await at(p, "c.ren");
+    assert.equal(await noteOf("c"), "yes");
+  });
+  await test("note: leaving it with Tab or Shift+Tab keeps what was typed and the focus goes on", A(), async (p) => {
+    await go(p, "b.ren"); await press(p, "Enter"); await at(p, "b.input"); await p.keyboard.type("one");
+    await press(p, "Tab", "Tab", "Tab"); await settle(p); await at(p, "c.go");
+    assert.equal(await noteOf("b"), "one");
+    await press(p, "Tab", "Enter"); await at(p, "c.input"); await p.keyboard.type("two");
+    await press(p, "Shift+Tab"); await settle(p); await at(p, "b.del");
+    assert.equal(await noteOf("c"), "two");
+  });
+  await test("note: Enter held down on the button leaves the field open", A(), async (p) => {
+    await go(p, "c.ren"); await hold(p, "Enter"); await at(p, "c.input");
+    assert.equal(await sent(p), "");
+  });
+  await test("note: arrow keys stay in the field", A(), async (p) => {
+    await go(p, "c.ren"); await press(p, "Enter"); await at(p, "c.input"); await press(p, "ArrowDown", "ArrowUp"); await at(p, "c.input");
+    await press(p, "Tab", "ArrowDown"); await at(p, "c.ok");
+  });
+  await test("note: Enter that ends a composed character does not save yet", A(), async (p) => {
+    await go(p, "c.ren"); await press(p, "Enter"); await at(p, "c.input");
+    await p.evaluate(() => document.activeElement.addEventListener("keydown", (e) => { (window.composing ||= []).push(e.isComposing); }));
+    const cdp = await ctx.newCDPSession(p);
+    await cdp.send("Input.imeSetComposition", { text: "한", selectionStart: 1, selectionEnd: 1 });
+    const seen = await p.evaluate(() => { const e = new KeyboardEvent("keydown", { key: "Enter", isComposing: true, bubbles: true, cancelable: true }); document.activeElement.dispatchEvent(e); return document.querySelectorAll(".memo-edit").length; });
+    assert.equal(seen, 1); await settle(p); await at(p, "c.input");
+    await cdp.send("Input.insertText", { text: "한" }); await press(p, "Enter"); await at(p, "c.ren");
+    assert.equal(await noteOf("c"), "한");
+  });
+
+  // ---------- Deleting ----------
+  for (const key of ["Enter", "Space"]) await test(`delete: ${key} asks first, the second press deletes, the focus goes to the next row`, A(), async (p) => {
+    await go(p, "c.del");
+    await press(p, key);
+    assert.equal(await asking(p), "c"); await settle(p);
+    assert.equal(await idsOf(), "abcde"); await at(p, "c.del");
+    await press(p, key); await at(p, "d.del"); await settle(p); await at(p, "d.del");
+    assert.equal(await idsOf(), "abde");
+    assert.equal(await asking(p), "");
+    assert.equal(await sent(p), "remove c");
+  });
+  await test("delete: Enter held down only asks, also when it is pressed again and held", A(), async (p) => {
+    await go(p, "c.del"); await hold(p, "Enter");
+    assert.equal(await asking(p), "c"); assert.equal(await idsOf(), "abcde");
+    await hold(p, "Enter"); await settle(p);   // the confirming press: one account goes, the next one is not even asked about
+    assert.equal(await idsOf(), "abde"); assert.equal(await asking(p), ""); await at(p, "d.del");
+  });
+  for (const [how, keys, ends] of [["Escape", ["Escape"], "b.del"], ["Tab", ["Tab"], "c.go"], ["Shift+Tab", ["Shift+Tab"], "b.ren"], ["an arrow key", ["ArrowDown"], "c.del"]]) {
+    await test(`delete: ${how} takes the question back, and coming back asks again`, A(), async (p) => {
+      await go(p, "b.del"); await press(p, "Enter"); assert.equal(await asking(p), "b");
+      await press(p, ...keys); await at(p, ends); assert.equal(await asking(p), "");
+      for (let i = 0; i < 4 && await here(p) !== "b.del"; i++) await press(p, how === "Shift+Tab" ? "Tab" : "Shift+Tab");
+      await at(p, "b.del"); await press(p, "Enter"); await settle(p);
+      assert.equal(await asking(p), "b"); assert.equal(await idsOf(), "abcde");
+    });
+  }
+  await test("delete: the question ends by itself and the next press asks again", A(), async (p) => {
+    await go(p, "b.del"); await press(p, "Enter");
+    await p.waitForFunction(() => !document.querySelector(".acc.confirming"), null, { timeout: 8000 });
+    await at(p, "b.del"); await press(p, "Enter"); await settle(p);
+    assert.equal(await asking(p), "b"); assert.equal(await idsOf(), "abcde");
+  });
+  await test("delete: after the last row the focus goes to the row above", A(), async (p) => {
+    await go(p, "e.del"); await press(p, "Enter", "Enter"); await at(p, "d.del"); await settle(p); await at(p, "d.del");
+  });
+  await test("delete: after the only account the focus is on the first-run title, and Tab starts with its button", A().slice(2, 3), async (p) => {
+    await go(p, "c.del"); await press(p, "Enter", "Enter"); await at(p, "h2"); await press(p, "Enter"); await settle(p);
+    assert.equal(await sent(p), "remove c");
+    await press(p, "Tab"); await at(p, "wayAdd");
+  });
+  await test("delete: the question is readable in both row sizes", MANY(), async (p) => {
+    for (const dense of [true, false]) {
+      await p.evaluate((dense) => document.body.classList.toggle("dense", dense), dense);
+      await go(p, "c.del"); await press(p, "Enter");
+      assert(await p.evaluate(() => { const b = document.querySelector(".act.danger"); return b.scrollWidth <= b.clientWidth; }), `cut off, dense: ${dense}`);
+      await press(p, "Escape");
+    }
+  });
+  await test("delete: the only match of a search leads back to the search field", MANY(), async (p) => {
+    await go(p, "search"); await p.keyboard.type("testmore3"); await press(p, "Tab"); await at(p, "i.go");
+    await press(p, "Tab", "Tab", "Enter", "Enter"); await at(p, "search"); await settle(p); await at(p, "search");
+    assert.equal((await stored()).length, 11);
+  });
+
+  // Chrome closes the popup on an Escape the page did not handle. The popup is open as a page here, so this looks at
+  // whether the key was handled.
+  await test("Escape is handled while a note is edited or a delete is asked, and left to Chrome otherwise", A(), async (p) => {
+    await p.evaluate(() => addEventListener("keydown", (e) => { window.handled = e.defaultPrevented; }));
+    const escape = async () => { await press(p, "Escape"); return p.evaluate(() => window.handled); };
+    await go(p, "c.ren"); assert.equal(await escape(), false);
+    await press(p, "Enter"); await at(p, "c.input"); assert.equal(await escape(), true); await at(p, "c.ren");
+    await press(p, "Tab", "Enter"); assert.equal(await asking(p), "c"); assert.equal(await escape(), true);
+    assert.equal(await asking(p), ""); assert.equal(await escape(), false);
+  });
+
+  // ---------- Choosing where Game Pass goes ----------
+  await test("choose mode: Tab and arrows reach only rows that can take the link, Enter picks one", A(), async (p) => {
+    await go(p, "heroMove"); await press(p, "Enter"); await p.waitForSelector(".acc.pickable");
+    await go(p, "b.pickbtn"); await press(p, "Tab"); await at(p, "c.pickbtn"); await press(p, "ArrowDown"); await at(p, "e.pickbtn");
+    await press(p, "ArrowUp"); await at(p, "c.pickbtn"); await press(p, "Enter");
+    await settle(p); await at(p, "c.go");   // it did not work: the list is back, on the same row
+    assert.equal(await sent(p), "moveTo c");
+  }, { moveTo: { msg: ["errFailed"], kind: "warn" } });
+
+  // ---------- What a screen reader gets ----------
+  await test("names say what happens and to which account", A(), async (p) => {
+    const t = (...a) => p.evaluate((a) => t(...a), a);
+    const is = async (sel, name, description) => {
+      const s = await spoken(p, sel);
+      assert.equal(s.role, "button"); assert.equal(s.name, name);
+      if (description) assert.equal(s.description, description);
+    };
+    await is('[data-id="a"] .go', await t("rowSwitch", "TestAlpha#A1"), "main Game Pass");
+    await is('[data-id="b"] .go', await t("rowSwitch", "TestBravo#B2"), `practice · ${await t("subNow")}`);
+    await is('[data-id="c"] .ren', `${await t("editMemo")} TestCharlie#C3`);
+    await is('[data-id="c"] .del', `${await t("delete")} TestCharlie#C3`);
+    await is('[data-id="d"] .relogin', `${await t("reloginBtn")} TestDelta#D4`, await t("reloginHint", "TestDelta#D4"));
+    assert.notEqual(await t("rowSwitch", "x"), "rowSwitch");
+    await go(p, "c.del"); await press(p, "Enter");
+    await is('[data-id="c"] .del', `${await t("deleteConfirm")} TestCharlie#C3`);
+    assert.equal(await p.textContent("#say"), `${await t("deleteConfirm")} TestCharlie#C3`);
+    await press(p, "Escape"); await is('[data-id="c"] .del', `${await t("delete")} TestCharlie#C3`);
+    await press(p, "Shift+Tab", "Enter"); await at(p, "c.input");
+    const field = await spoken(p, ".memo-edit input");
+    assert.equal(field.name, await t("memoEditPlaceholder")); assert.equal(field.description, "TestCharlie#C3");
+  });
+
+  // ---------- Redraws, and the mouse as before ----------
+  await test("a redraw from elsewhere keeps the focus where it is, and does not take it from the footer", A(), async (p) => {
+    const change = () => sw.evaluate(async () => { const { accounts } = await chrome.storage.local.get("accounts"); accounts[4].name = `changed ${Math.random()}`; await chrome.storage.local.set({ accounts }); });
+    for (const where of ["c.ren", "newBtn"]) {
+      await go(p, where);
+      await p.evaluate(() => { document.querySelector(".acc").old = true; });
+      await change(); await p.waitForFunction(() => !document.querySelector(".acc").old);
+      await at(p, where);
+    }
+  });
+  await test("mouse: hover shows the buttons, clicks work, and no focus ring or focus jump appears", A(), async (p) => {
+    const ring = () => p.evaluate(() => document.querySelectorAll("#list :focus-visible").length);
+    const row = p.locator('[data-id="c"]');
+    const width = () => p.evaluate(() => document.querySelector('[data-id="c"] .acts').getBoundingClientRect().width);
+    await p.mouse.move(5, 5); assert((await width()) <= 1);
+    const box = await row.boundingBox();
+    assert.equal(await p.evaluate(([x, y]) => document.elementFromPoint(x, y).closest("button")?.className ?? "row", [box.x + box.width - 20, box.y + box.height / 2]), "row");
+    await row.hover(); assert((await width()) > 50);
+    await row.locator(".del").click(); assert.equal(await asking(p), "c");
+    await row.locator(".del").click(); await p.waitForSelector('[data-id="c"]', { state: "detached" }); await settle(p);
+    assert.equal(await ring(), 0); assert.equal(await here(p), "nothing"); assert.equal(await idsOf(), "abde");
+    await p.locator('[data-id="e"]').click({ position: { x: 100, y: 20 } });
+    await p.waitForFunction(() => document.querySelector(".acc.now")?.dataset.id === "e" && !document.querySelector("button:disabled"));
+    assert.equal(await ring(), 0); assert.equal(await sent(p), "remove c,switch e");
+  });
+
+  await ctx.close();
+  fs.rmSync(dir, { recursive: true, force: true });
+  console.log(failed ? `${failed} failed, ${passed} passed` : `all ${passed} passed`);
+  process.exit(failed ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

@@ -223,6 +223,17 @@
           "Haz clic para cambiar",
           "Clique para alternar"
         ],
+        "rowSwitch": [
+          "$1(으)로 전환",
+          "Switch to $1",
+          "$1 に切り替え",
+          "切换到 $1",
+          "切換到 $1",
+          "Zu $1 wechseln",
+          "Passer à $1",
+          "Cambiar a $1",
+          "Alternar para $1"
+        ],
         "editMemo": [
           "메모 수정",
           "Edit note",

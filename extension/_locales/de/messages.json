@@ -56,6 +56,9 @@
   "rowTitle": {
     "message": "Klicken zum Wechseln"
   },
+  "rowSwitch": {
+    "message": "Zu $1 wechseln"
+  },
   "editMemo": {
     "message": "Notiz bearbeiten"
   },

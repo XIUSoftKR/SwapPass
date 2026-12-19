@@ -4,6 +4,11 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+
+- The account list works with the keyboard: Tab or the arrow keys reach a row, Enter switches to it, edits its note or
+  deletes it (deleting still asks first), and screen readers hear the action and the account.
+
 ### Changed
 
 - The look follows the common XIUSoft components: the green ends one step darker so white text on it is readable, buttons
