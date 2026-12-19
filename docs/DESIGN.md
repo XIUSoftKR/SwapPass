@@ -1,0 +1,62 @@
+# SwapPass design
+
+SwapPass uses the common XIUSoft design system and its confirmed components (variant A+, 2026-12-18), written as plain
+CSS. This document records the SwapPass values, where each component lives, and what stays SwapPass's own. When a value
+here and the code differ, fix the code.
+
+## Colour
+
+SwapPass green. Confirmed on 2026-12-18.
+
+| Token | Dark | Light | Used for |
+|---|---|---|---|
+| `--grad` | `#0A560A` → `#107C10` (55%) → `#168516` | the same | the main action, the checked switch |
+| `--onGrad` | `#FFFFFF` | the same | text on the gradient, never translucent |
+| `--primary` | `#107C10` | the same | progress, the ring around the signed-in account |
+| `--primaryText` | `#6AD18A` | `#0B5E0B` | accent text, focus |
+| `--disabled`, `--onDisabled` | `#26282E`, `#7A808B` | `#E5E8EB`, `#8B929C` | buttons that cannot be used |
+| `--fieldEdge` | `#6E7384` | `#7C808A` | the edge of an input |
+
+White on the lightest gradient stop, `#168516`, is 4.77:1. The earlier end, `#178A17`, was 4.48:1, below the 4.5:1 that
+text needs. Neutral and status colours are the design system's and are not changed here.
+
+The pages carry their own copy of the tokens: `extension/popup.html` and `extension/switching.html`. Change both.
+
+## Components
+
+| Component | Where | Notes |
+|---|---|---|
+| Button A | `.btn`, `.btn2`, `.pickbtn`, `.iconbtn`, `.act`, `.mini`, `.upd` in `popup.html` | Pressed: 0.97 and one step darker. Disabled: grey surface and faint text, no transparency. Busy: `aria-busy="true"` on the button that started the work; a spinner takes the place of its icon and the label stays. Keyboard focus: a 2px outline. A long label wraps; it is not cut. |
+| Input A1 | `.field` | Edge 1px; focus 2px in `--primaryText` with a soft 4px ring. The note field has the floating label. The search field has the leading icon and no floating label, as the search form on the sample page. |
+
+### Compact sizes
+
+The popup is 380px wide and Chrome allows 600px of height, so the components are smaller than on a phone: footer buttons
+44 (40 in the dense list), the button in the Game Pass card 34, the note field 48, the search field 36. Corners shrink
+with them.
+
+### Not used
+
+These common components have no matching situation in SwapPass. Add one only together with the feature that needs it.
+
+- **Status card**: the Game Pass card is SwapPass's own (below).
+- **Popup and sheet**: the question before a move is asked inside the Game Pass card, and deleting asks in the row.
+- **Step progress**: "Check all accounts" has as many steps as there are accounts and shows `1/5` in the header. The move
+  has its own guide.
+- **Connection checklist**: there is no screen that only says "could not connect".
+
+## SwapPass's own
+
+These were confirmed with 1.0.7 and win over the common components.
+
+- **The quiet Game Pass card**: a surface with a thin green edge and a soft tint, not a solid green block. Because the
+  card holds the main action, "Add account" in the footer is a tonal button while accounts are saved.
+- **Dark glass on Riot's pages**: notices (`notice.js`), the sign-in hint (`hint.js`) and the move guide (`guide.js`) sit
+  on someone else's page, so they look the same in both themes and do not use the popup's tokens.
+- **The account list**: rows in one card; from 10 accounts one line each, with the search field.
+
+## Themes, motion, languages
+
+- Dark is the default and light follows the system. Check both.
+- With reduced motion, movement stops and colours stay: spinners stand still and pressed buttons do not shrink.
+- Nine languages. Check German and French at 380px; text wraps, only Riot IDs and notes may end in "…".

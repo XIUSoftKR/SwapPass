@@ -43,7 +43,8 @@ changes: `cargo build --release -p tools`.
   If you change the README and cannot update a translation, say so in the pull request. The other documents and
   the issue forms are in English only.
 - **Style**: plain JavaScript, no build step, no dependencies. Follow the code around your change. Colors come from the
-  `--xs-*` tokens in the stylesheets; do not add one-off colors.
+  tokens on `:root` in each page; do not add one-off colors. [docs/DESIGN.md](docs/DESIGN.md) has the values and the
+  component states.
 - **Permissions**: a pull request that adds a permission or a host must explain why nothing narrower works.
 - **Checks**: run `target/release/tools check` and `target/release/tools package` before you push; there is no CI on
   GitHub. If you changed `tools/`, also run `cargo test -p tools`. The check includes
