@@ -31,4 +31,5 @@ Shared XIUSoft rules: /Volumes/SSD/XIUSoft/dev-rules/AGENTS.md (on Windows C:\de
 - Repository tools are subcommands of the Rust crate `tools/`; `target/release/tools --help` lists them. UI text lives in
   `scripts/locales.json`.
 - `scripts/test-background.js` (needs Node.js; `tools check` runs it) and `scripts/render-images.js` (needs Node.js,
-  Playwright and Chromium or Chrome) are still JavaScript.
+  Playwright and Chromium or Chrome) are still JavaScript. So is `scripts/test-keyboard.js`, the keyboard test of the
+  account list in a test browser (needs Playwright and its Chromium); run it when you change the list.

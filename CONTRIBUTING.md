@@ -50,8 +50,10 @@ changes: `cargo build --release -p tools`.
   GitHub. If you changed `tools/`, also run `cargo test -p tools`. The check includes
   `scripts/test-background.js`, which runs the service worker against a fake browser; add a case there when you change
   saving, switching or "check all".
-- **Testing**: there is no automated browser test. Describe in the pull request what you tried in a real browser
-  (saving, switching, "check all", both themes).
+- **Testing**: `node scripts/test-keyboard.js` presses the keys of the account list in a test browser (it needs
+  [Playwright](https://playwright.dev) and its Chromium); run it when you change the list. Nothing else is tested in a
+  browser automatically, so describe in the pull request what you tried in a real one (saving, switching, "check all",
+  both themes).
 
 ## Commit messages
 

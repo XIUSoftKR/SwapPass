@@ -56,6 +56,9 @@
   "rowTitle": {
     "message": "Cliquez pour changer"
   },
+  "rowSwitch": {
+    "message": "Passer à $1"
+  },
   "editMemo": {
     "message": "Modifier la note"
   },

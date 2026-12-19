@@ -57,6 +57,25 @@ These were confirmed with 1.0.7 and win over the common components.
   on someone else's page, so they look the same in both themes and do not use the popup's tokens.
 - **The account list**: rows in one card; from 10 accounts one line each, with the search field.
 
+## Keyboard
+
+Every row of the account list has real buttons: the row itself (`.go`, or the button it shows instead, "Sign in" or
+"Move here"), edit and delete.
+
+- **Reach**: Tab goes through them row by row, the up and down arrows go to the same button of the next row. Edit and
+  delete appear while the pointer or the keyboard is on the row.
+- **Focus ring**: 2px in `--primaryText`. For switching it goes around the whole row, just inside its edge, because the
+  list cuts off what is outside.
+- **Delete asks first**. The second press deletes. Escape, going to another button, or 6 seconds take the question back.
+  Enter held down presses once.
+- **Note**: Enter saves, Escape cancels, leaving the field keeps what was typed. Escape does not close the popup while a
+  note is edited or a delete is asked.
+- **Focus after an action**: on the button it started from. After a delete it is on the delete button of the next row, or
+  the row above, so that one press too many only asks. With no row left it is on the title of the first-run message.
+- **Names**: the action and the account ("Delete XIU#KR1"); the second line and "Game Pass" are the description. The
+  question before a delete, and results shown on the page behind the popup, are also said through `#say`.
+- **The mouse** meets the row as before: `.go` takes no pointer events, and the focus is only moved after a key press.
+
 ## Themes, motion, languages
 
 - Dark is the default and light follows the system. Check both.
