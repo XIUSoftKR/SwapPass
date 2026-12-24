@@ -4,13 +4,15 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [1.0.8] - 2026-12-24
+
 ### Added
 
 - The toolbar icon shows the first letters of the signed-in account once more than one is saved, and a "!" when a saved
   sign-in has ended or ends within a day; its tooltip names the account and how many need a new sign-in. A switch in
   the popup turns the letters off.
 - Keyboard shortcuts: Alt+Shift+S opens the popup, Alt+Shift+Z switches back to the account before the last switch.
-  The "Shortcuts" link in the popup opens the browser's page to change them.
+  The "Shortcuts" link in the popup opens the browser's page to change them (in Edge too).
 - Once SwapPass has moved the link twice or switched fifteen times, the popup asks once for a Chrome Web Store review
   ("Later" asks again after two weeks, then never).
 - The account list works with the keyboard: Tab or the arrow keys reach a row, Enter switches to it, edits its note or
@@ -197,6 +199,7 @@ First public release.
 - Ticking "Stay signed in" turns the hint into a short "done" confirmation with a check animation, then it goes away.
 - After an automatic save the popup no longer opens by itself: the page shows the notice and the toolbar icon a badge.
 
+[1.0.8]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.8
 [1.0.7]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.7
 [1.0.6]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.6
 [1.0.5]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.5

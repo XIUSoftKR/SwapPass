@@ -28,6 +28,8 @@ Features
 • Saves an account automatically when you sign in to Riot (can be turned off)
 • Shows Riot ID, username and region flag
 • Marks accounts whose sign-in has expired; notes for each account
+• The toolbar icon shows the signed-in account and marks an account that needs a new sign-in
+• Keyboard shortcuts: Alt+Shift+S opens SwapPass, Alt+Shift+Z switches back to the previous account
 • Light and dark themes, 9 languages
 
 Privacy
@@ -55,6 +57,8 @@ Xbox Game Pass 혜택은 Riot 계정 하나에만 연결됩니다. 계정이 여
 • Riot에 로그인하면 계정을 자동으로 저장 (끌 수 있음)
 • Riot ID, 계정 아이디, 지역 국기 표시
 • 로그인이 만료된 계정 표시, 계정별 메모
+• 툴바 아이콘에 지금 로그인한 계정을 표시하고, 다시 로그인해야 하는 계정이 생기면 알림
+• 단축키: Alt+Shift+S로 열기, Alt+Shift+Z로 직전 계정으로 돌아가기
 • 라이트·다크 테마, 9개 언어
 
 개인정보
@@ -82,6 +86,8 @@ Xbox Game Pass の特典を連携できる Riot アカウントは 1 つだけ�
 • Riot にログインするとアカウントを自動保存（オフにできます）
 • Riot ID、ユーザー名、地域の国旗を表示
 • ログインが切れたアカウントの表示、アカウントごとのメモ
+• ツールバーのアイコンにログイン中のアカウントを表示し、再ログインが必要なアカウントを知らせる
+• ショートカット：Alt+Shift+S で開く、Alt+Shift+Z で直前のアカウントに戻る
 • ライト／ダークテーマ、9 言語
 
 プライバシー
@@ -109,6 +115,8 @@ Xbox Game Pass 权益只能关联一个 Riot 账号。如果你有多个账号�
 • 登录 Riot 时自动保存账号（可关闭）
 • 显示 Riot ID、用户名和地区旗帜
 • 标出登录已过期的账号，可为每个账号添加备注
+• 工具栏图标显示当前登录的账号，并提示需要重新登录的账号
+• 快捷键：Alt+Shift+S 打开，Alt+Shift+Z 切换回上一个账号
 • 浅色与深色主题，9 种语言
 
 隐私
@@ -136,6 +144,8 @@ Xbox Game Pass 權益只能連結一個 Riot 帳號。如果你有多個帳號�
 • 登入 Riot 時自動儲存帳號（可關閉）
 • 顯示 Riot ID、使用者名稱和地區旗幟
 • 標示登入已過期的帳號，可為每個帳號加上備註
+• 工具列圖示顯示目前登入的帳號，並提示需要重新登入的帳號
+• 快速鍵：Alt+Shift+S 開啟，Alt+Shift+Z 切換回上一個帳號
 • 淺色與深色主題，9 種語言
 
 隱私
@@ -163,6 +173,8 @@ Funktionen
 • Speichert ein Konto automatisch, wenn du dich bei Riot anmeldest (abschaltbar)
 • Zeigt Riot-ID, Benutzernamen und Regionsflagge
 • Markiert Konten mit abgelaufener Anmeldung; Notizen pro Konto
+• Das Symbol in der Symbolleiste zeigt das angemeldete Konto und markiert Konten, die neu angemeldet werden müssen
+• Tastenkürzel: Alt+Umschalt+S öffnet SwapPass, Alt+Umschalt+Z wechselt zum vorherigen Konto zurück
 • Helles und dunkles Design, 9 Sprachen
 
 Datenschutz
@@ -190,6 +202,8 @@ Fonctionnalités
 • Enregistre automatiquement un compte quand vous vous connectez à Riot (désactivable)
 • Affiche le Riot ID, le nom d’utilisateur et le drapeau de la région
 • Signale les comptes dont la session a expiré ; note pour chaque compte
+• L’icône de la barre d’outils indique le compte connecté et signale un compte à reconnecter
+• Raccourcis : Alt+Maj+S ouvre SwapPass, Alt+Maj+Z revient au compte précédent
 • Thèmes clair et sombre, 9 langues
 
 Confidentialité
@@ -217,6 +231,8 @@ Funciones
 • Guarda una cuenta automáticamente al iniciar sesión en Riot (se puede desactivar)
 • Muestra el Riot ID, el nombre de usuario y la bandera de la región
 • Señala las cuentas con la sesión caducada; notas para cada cuenta
+• El icono de la barra de herramientas muestra la cuenta activa y avisa de las cuentas que deben iniciar sesión de nuevo
+• Atajos: Alt+Mayús+S abre SwapPass, Alt+Mayús+Z vuelve a la cuenta anterior
 • Temas claro y oscuro, 9 idiomas
 
 Privacidad
@@ -244,6 +260,8 @@ Recursos
 • Salva uma conta automaticamente quando você entra na Riot (pode ser desativado)
 • Mostra o Riot ID, o nome de usuário e a bandeira da região
 • Indica as contas com a sessão expirada; notas para cada conta
+• O ícone da barra de ferramentas mostra a conta conectada e avisa quando uma conta precisa entrar de novo
+• Atalhos: Alt+Shift+S abre o SwapPass, Alt+Shift+Z volta para a conta anterior
 • Temas claro e escuro, 9 idiomas
 
 Privacidade
@@ -308,6 +326,26 @@ Needed to read and restore cookies for riotgames.com, to request the signed-in u
 **Data usage**: tick "Personally identifiable information" (Riot ID, username) and "Authentication information"
 (sign-in cookies). Both stay on the device. Tick all three certifications: no sale to third parties, no use
 unrelated to the single purpose, no use for creditworthiness.
+
+## Microsoft Edge Add-ons
+
+The same package (`dist/SwapPass-<version>.zip`) is submitted to Microsoft Partner Center
+(`https://partner.microsoft.com/dashboard/microsoftedge/`) unchanged; Edge runs Chrome extensions.
+
+- **Category**: Productivity
+- **Description**: the same nine blocks as above (Edge asks for at least 250 characters per language).
+- **Search terms** (at most 7): `Riot`, `Game Pass`, `Xbox`, `account switcher`, `Valorant`, `League of Legends`, `multi account`
+- **Privacy policy URL**, **website**: as above. **Support contact**: `https://github.com/XIUSoftKR/SwapPass/issues`
+- **Store logo**: `extension/icons/icon128.png` (1:1). **Small promo tile**: `docs/images/promo-440x280.png`.
+  **Screenshots**: `docs/images/screenshot-en.png`, `docs/images/screenshot-ko.png`.
+- **Notes for certification**:
+
+```
+SwapPass needs a Riot Games account to show anything beyond the first-run screen. Sign in at https://account.riotgames.com with any Riot account: SwapPass saves it and shows it in the popup. "Add account" lets you sign in to a second account; clicking a saved account switches between them. Moving the Xbox Game Pass link additionally needs a Riot account linked to Xbox. Sign-in data stays in the browser; nothing is sent to any server of ours.
+```
+
+The review request in the popup links to the Chrome Web Store, so it is not shown in Edge until the Edge listing
+exists and its address is added to `extension/popup.js`.
 
 ## Images
 

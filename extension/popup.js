@@ -521,7 +521,7 @@ $("#newBtn").onclick = () => addAccount($("#newBtn"));
 $("#autoSave").onchange = async (e) => { await send("setAutoSave", { on: e.target.checked }); render(); };
 $("#showCurrent").onchange = async (e) => { await send("setShowCurrent", { on: e.target.checked }); };
 // Keyboard shortcuts are set on the browser's own page; the link's tooltip says the default keys.
-$("#keysBtn").onclick = () => chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
+$("#keysBtn").onclick = () => chrome.tabs.create({ url: `${isEdge() ? "edge" : "chrome"}://extensions/shortcuts` });
 
 // ---------- Asking for a review ----------
 // background.js says when (status.askReview). Only an install from the Chrome Web Store is asked: the review page is
