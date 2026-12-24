@@ -27,6 +27,9 @@ Shared XIUSoft rules: /Volumes/SSD/XIUSoft/dev-rules/AGENTS.md (on Windows C:\de
   - `dev-lock run build-light-mac -- cargo build --release -p tools`
   - `dev-lock run build-light-mac -- cargo test -p tools`
   - `target/release/tools check` and `target/release/tools package` (they take the `build-light-mac` slot themselves)
+- Before the Chrome Web Store and Edge Add-ons submission and the GitHub release, deploy the website (platform
+  `sites/swappass`, https://swappass.xiu.kr) showing the new version, once the checks pass and the new screenshots exist
+  (shared rules, "The website goes first").
 
 ## Scripts and tools
 
