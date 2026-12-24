@@ -173,6 +173,10 @@
   .act { width:32px; height:32px; border-radius:10px; display:grid; place-items:center; color:var(--iconButton); transition:background-color .2s var(--ease), color .2s var(--ease); }
   .act:hover { background:var(--raised2); color:var(--text); }
   .act.del:hover { color:var(--danger); }
+  .act.pin[aria-pressed="true"] { color:var(--primaryText); }
+  /* A pinned row shows its pin without the pointer on it. While the buttons are seen, the pressed pin button says it. */
+  .pinmark { flex:none; display:grid; place-items:center; color:var(--text3); }
+  body:not(.picking) .acc:is(:hover, .confirming, .editing, :has(button:focus-visible)) .pinmark { display:none; }
   .act.danger, .act.danger:hover { width:auto; padding:0 12px; background:var(--dangerFill); color:var(--onDanger); font-size:12px; font-weight:700; }
   .none { text-align:center; color:var(--text3); font-size:13px; padding:24px 12px; }
   .none[hidden], .acc[hidden] { display:none; }
@@ -189,6 +193,7 @@
   .dense .sub { flex:1 1 0; min-width:0; font-size:12px; }
   .dense .info:has(.sub.warn) { display:block; }   /* why an account needs a new sign-in is never cut: its row takes two lines */
   .dense .chip { height:20px; padding:0 6px; font-size:11px; }
+  .dense .pinmark svg { width:12px; height:12px; }
   .dense .act { width:26px; height:26px; border-radius:8px; outline-offset:0; }
   .dense .act.danger { width:auto; }
   .dense .go { border-radius:8px; outline-offset:-2px; }

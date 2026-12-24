@@ -1441,6 +1441,44 @@
           "Depois"
         ]
       }
+    },
+    {
+      "about": "pinning accounts to the top of the list (popup rows)",
+      "messages": {
+        "pin": [
+          "맨 위에 고정",
+          "Pin to top",
+          "一番上に固定",
+          "置顶",
+          "置頂",
+          "Oben anheften",
+          "Épingler en haut",
+          "Fijar arriba",
+          "Fixar no topo"
+        ],
+        "unpin": [
+          "고정 해제",
+          "Unpin",
+          "固定を解除",
+          "取消置顶",
+          "取消置頂",
+          "Lösen",
+          "Désépingler",
+          "Desfijar",
+          "Desafixar"
+        ],
+        "pinnedMark": [
+          "고정됨",
+          "Pinned",
+          "固定中",
+          "已置顶",
+          "已置頂",
+          "Angeheftet",
+          "Épinglé",
+          "Fijado",
+          "Fixado"
+        ]
+      }
     }
   ]
 }

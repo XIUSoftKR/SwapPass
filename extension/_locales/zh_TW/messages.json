@@ -376,5 +376,14 @@
   },
   "reviewLater": {
     "message": "以後再說"
+  },
+  "pin": {
+    "message": "置頂"
+  },
+  "unpin": {
+    "message": "取消置頂"
+  },
+  "pinnedMark": {
+    "message": "已置頂"
   }
 }

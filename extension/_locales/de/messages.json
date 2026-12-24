@@ -376,5 +376,14 @@
   },
   "reviewLater": {
     "message": "Später"
+  },
+  "pin": {
+    "message": "Oben anheften"
+  },
+  "unpin": {
+    "message": "Lösen"
+  },
+  "pinnedMark": {
+    "message": "Angeheftet"
   }
 }

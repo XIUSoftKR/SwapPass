@@ -376,5 +376,14 @@
   },
   "reviewLater": {
     "message": "나중에"
+  },
+  "pin": {
+    "message": "맨 위에 고정"
+  },
+  "unpin": {
+    "message": "고정 해제"
+  },
+  "pinnedMark": {
+    "message": "고정됨"
   }
 }

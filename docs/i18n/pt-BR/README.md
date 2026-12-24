@@ -40,6 +40,7 @@ O SwapPass só altera o vínculo quando você escolhe “Mover o vínculo”, en
 - **O ícone avisa.** O ícone da barra de ferramentas mostra as iniciais da conta conectada e um "!" quando uma conta salva precisa entrar de novo. Pode ser desativado.
 - **Atalhos de teclado.** Alt+Shift+S abre a janela e Alt+Shift+Z volta para a conta anterior. As teclas podem ser alteradas na página de atalhos do navegador.
 - **Clara mesmo com muitas contas.** Quando a lista não cabe, cada conta ocupa uma linha, e a partir de 10 contas aparece um campo de busca. Mostra Riot ID, nome de usuário, bandeira, status do Game Pass e a sua nota.
+- **Fixa no topo as contas que você mais usa.** As contas fixadas ficam no topo da lista, até acima da vinculada ao Game Pass, e ganham um pequeno alfinete. A fixação fica salva apenas neste navegador.
 - **Temas claro e escuro, nove idiomas.** Coreano, inglês, japonês, chinês (simplificado e tradicional), alemão, francês, espanhol e português do Brasil.
 
 ## Instalação

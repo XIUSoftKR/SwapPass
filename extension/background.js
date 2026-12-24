@@ -514,6 +514,17 @@ const handlers = {
     return {};
   },
 
+  // Pinned accounts stay at the top of the popup's list (account.pinned, kept with the account like its note).
+  async pin({ id, on }) {
+    const accounts = await getAccounts();
+    const acc = accounts.find((a) => a.id === id);
+    if (acc) {
+      if (on) acc.pinned = true; else delete acc.pinned;
+      await saveAccounts(accounts);
+    }
+    return {};
+  },
+
   async rename({ id, memo }) {
     const accounts = await getAccounts();
     const acc = accounts.find((a) => a.id === id);

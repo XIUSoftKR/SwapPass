@@ -40,6 +40,7 @@ SwapPass ändert die Verknüpfung nur, wenn du „Verknüpfung verschieben“ w�
 - **Das Symbol zeigt es an.** Das Symbol in der Symbolleiste zeigt die Anfangsbuchstaben des angemeldeten Kontos und ein „!“, wenn ein gespeichertes Konto neu angemeldet werden muss. Lässt sich abschalten.
 - **Tastenkürzel.** Alt+Umschalt+S öffnet das Popup, Alt+Umschalt+Z wechselt zum vorherigen Konto zurück. Die Tasten lassen sich auf der Tastenkürzel-Seite des Browsers ändern.
 - **Übersichtlich auch mit vielen Konten.** Passt die Liste nicht mehr, nimmt jedes Konto eine Zeile ein, und ab 10 Konten gibt es ein Suchfeld. Angezeigt werden Riot-ID, Benutzername, Flagge, Game-Pass-Status und deine Notiz.
+- **Heftet häufig genutzte Konten oben an.** Angeheftete Konten stehen ganz oben in der Liste, sogar über dem mit Game Pass verknüpften Konto, und tragen eine kleine Stecknadel. Das Anheften wird nur in diesem Browser gespeichert.
 - **Helles und dunkles Design, neun Sprachen.** Koreanisch, Englisch, Japanisch, Chinesisch (vereinfacht und traditionell), Deutsch, Französisch, Spanisch und brasilianisches Portugiesisch.
 
 ## Installation

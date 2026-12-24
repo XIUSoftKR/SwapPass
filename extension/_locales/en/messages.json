@@ -376,5 +376,14 @@
   },
   "reviewLater": {
     "message": "Later"
+  },
+  "pin": {
+    "message": "Pin to top"
+  },
+  "unpin": {
+    "message": "Unpin"
+  },
+  "pinnedMark": {
+    "message": "Pinned"
   }
 }

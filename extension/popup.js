@@ -77,8 +77,11 @@ async function run(type, data, busyKey, from) {
   finally { setBusy(false); render(); }
 }
 
-// Phosphor Icons (Regular, MIT), 256 x 256 paths
+// Phosphor Icons (Regular, MIT), 256 x 256 paths. pinned is the Fill weight of PushPin: a pinned account shows its pin
+// filled, so the state reads at a glance and the button that takes it back looks pressed.
 const ICONS = {
+  pin: "M235.32,81.37,174.63,20.69a16,16,0,0,0-22.63,0L98.37,74.49c-10.66-3.34-35-7.37-60.4,13.14a16,16,0,0,0-1.29,23.78L85,159.71,42.34,202.34a8,8,0,0,0,11.32,11.32L96.29,171l48.29,48.29A16,16,0,0,0,155.9,224c.38,0,.75,0,1.13,0a15.93,15.93,0,0,0,11.64-6.33c19.64-26.1,17.75-47.32,13.19-60L235.33,104A16,16,0,0,0,235.32,81.37ZM224,92.69h0l-57.27,57.46a8,8,0,0,0-1.49,9.22c9.46,18.93-1.8,38.59-9.34,48.62L48,100.08c12.08-9.74,23.64-12.31,32.48-12.31A40.13,40.13,0,0,1,96.81,91a8,8,0,0,0,9.25-1.51L163.32,32,224,92.68Z",
+  pinned: "M235.33,104l-53.47,53.65c4.56,12.67,6.45,33.89-13.19,60A15.93,15.93,0,0,1,157,224c-.38,0-.75,0-1.13,0a16,16,0,0,1-11.32-4.69L96.29,171,53.66,213.66a8,8,0,0,1-11.32-11.32L85,159.71l-48.3-48.3A16,16,0,0,1,38,87.63c25.42-20.51,49.75-16.48,60.4-13.14L152,20.7a16,16,0,0,1,22.63,0l60.69,60.68A16,16,0,0,1,235.33,104Z",
   warn: "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z",
   arrow: "M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z",
   out: "M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z",
@@ -259,12 +262,12 @@ async function go(type, data, from) {
 }
 
 // ---------- Keyboard in the account list ----------
-// Every row has real buttons: the row itself (.go, or the button it shows instead), edit and delete. Tab goes through
+// Every row has real buttons: the row itself (.go, or the button it shows instead), pin, edit and delete. Tab goes through
 // them, the up and down arrows go to the same button of the next row.
 // The rows are drawn anew after each action, so the focus is put back: on the same button, or on the one of the nearest
 // row when that row is gone. This is only for the keyboard; a click (detail 1 or more) leaves the focus alone.
 const MAIN = ".go, .pickbtn";
-const controlOf = (el) => [".ren", ".del"].find((s) => el.matches(s)) || MAIN;
+const controlOf = (el) => [".pin", ".ren", ".del"].find((s) => el.matches(s)) || MAIN;
 const shownRows = () => [...document.querySelectorAll("#list .acc:not([hidden])")];
 let focusNext = null;   // { ids: rows to try in this order, at: which button }
 function placeFrom(li, at) {
@@ -339,7 +342,9 @@ async function render() {
   if (st.lastSaved) send("seenSaved");
   renderHero(accounts, true, canSave);
 
+  // Pinned accounts come first; within each group the one with the Game Pass link, then by Riot ID.
   const sorted = [...accounts].sort((x, y) =>
+    (y.pinned ? 1 : 0) - (x.pinned ? 1 : 0) ||
     (y.info?.xbox ? 1 : 0) - (x.info?.xbox ? 1 : 0) ||
     (x.info?.riotId || x.name || "").localeCompare(y.info?.riotId || y.name || ""));
 
@@ -368,14 +373,17 @@ async function render() {
     // A button is named by its own label and the account next to it ("Delete XIU#KR1").
     const named = (id) => `id="${id}${i}" aria-labelledby="${id}${i} rid${i}"`;
     const relogin = !picking && needsSignIn(a);
+    const pinned = !!a.pinned;
     li.innerHTML = `
-      ${picking || relogin ? "" : `<button class="go" aria-label="${esc(t("rowSwitch", labelOf(a)))}" aria-describedby="sub${i} chip${i}" aria-disabled="${busy}"${isNow ? ' aria-current="true"' : ""}></button>`}
+      ${picking || relogin ? "" : `<button class="go" aria-label="${esc(t("rowSwitch", labelOf(a)))}" aria-describedby="sub${i} chip${i} pinm${i}" aria-disabled="${busy}"${isNow ? ' aria-current="true"' : ""}></button>`}
       <span class="ft">${serverBadge(a)}</span>
       <div class="info"><div class="rid" id="rid${i}">${ridHtml(a)}</div>${sublineHtml(a, isNow, note)}</div>
+      ${pinned ? `<span class="pinmark" id="pinm${i}" role="img" aria-label="${esc(t("pinnedMark"))}" title="${esc(t("pinnedMark"))}">${icon("pinned", 14)}</span>` : ""}
       ${gpChip(a)}
       ${relogin ? `<button class="pickbtn relogin" ${named("main")} title="${esc(t("reloginHint", labelOf(a)))}">${esc(t("reloginBtn"))}${icon("arrow", 13)}</button>` : ""}
       ${pickable ? `<button class="pickbtn" ${named("main")}>${esc(t(linkedNow ? "rowMoveHere" : "rowLinkHere"))}${icon("arrow", 13)}</button>` : ""}
       <div class="acts">
+        <button class="act pin" ${named("pin")} aria-pressed="${pinned}" title="${esc(t(pinned ? "unpin" : "pin"))}" aria-label="${esc(t("pin"))}">${icon(pinned ? "pinned" : "pin")}</button>
         <button class="act ren" ${named("ren")} title="${esc(t("editMemo"))}" aria-label="${esc(t("editMemo"))}">${icon("pencil")}</button>
         <button class="act del" ${named("del")} title="${esc(t("delete"))}" aria-label="${esc(t("delete"))}">${icon("trash")}</button>
       </div>`;
@@ -398,6 +406,14 @@ async function render() {
       li.classList.add("switching");
       arriving = a.id;
       run("switch", { id: a.id }, "switching");
+    };
+
+    // Pin to the top, or take the pin back. The row moves, so the focus follows it to its pin button.
+    li.querySelector(".pin").onclick = async (e) => {
+      e.stopPropagation();
+      returnTo(e, li, ".pin");
+      await send("pin", { id: a.id, on: !pinned });
+      render();
     };
 
     // Edit the note in place: the second line turns into a field with save and cancel buttons.

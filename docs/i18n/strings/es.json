@@ -55,6 +55,10 @@
    "Cuando la lista no cabe, cada cuenta ocupa una línea, y a partir de 10 cuentas aparece un campo de búsqueda. Se muestran Riot ID, nombre de usuario, bandera, estado de Game Pass y tu nota."
   ],
   [
+   "Fija arriba las cuentas que más usas",
+   "Las cuentas fijadas quedan arriba de la lista, incluso por encima de la vinculada a Game Pass, y llevan una pequeña chincheta. Lo fijado se guarda solo en este navegador."
+  ],
+  [
    "Temas claro y oscuro, nueve idiomas",
    "Coreano, inglés, japonés, chino (simplificado y tradicional), alemán, francés, español y portugués de Brasil."
   ]

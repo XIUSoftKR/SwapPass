@@ -376,5 +376,14 @@
   },
   "reviewLater": {
     "message": "Plus tard"
+  },
+  "pin": {
+    "message": "Épingler en haut"
+  },
+  "unpin": {
+    "message": "Désépingler"
+  },
+  "pinnedMark": {
+    "message": "Épinglé"
   }
 }

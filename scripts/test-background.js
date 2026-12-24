@@ -771,6 +771,28 @@ Object.assign(tests, {
     await b.send({ type: "review", answer: "later" });
     assert.strictEqual(JSON.stringify(b.local.review), '{"done":true}', "asked at most twice");
   },
+  async "a pinned account stays pinned through switching, check all and a new sign-in, until it is unpinned"() {
+    const b = browser({ sessions: { "a-1": A, "b-1": B, "b-2": B } });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "newLogin" });
+    b.signIn("b-1");
+    await b.settle();
+    const idA = b.local.accounts.find((a) => a.sub === "sub-a").id;
+    await b.send({ type: "pin", id: idA, on: true });
+    const pinned = () => b.local.accounts.filter((a) => a.pinned).map((a) => a.sub).join(" ");
+    assert.strictEqual(pinned(), "sub-a");
+    await b.send({ type: "switch", id: idA });
+    await b.send({ type: "scanAll" });
+    await b.send({ type: "newLogin" });
+    b.signIn("b-2");
+    await b.settle();
+    assert.strictEqual(pinned(), "sub-a");
+    assert.strictEqual((await b.send({ type: "status" })).accounts.find((a) => a.id === idA).pinned, true, "the popup sees it");
+    await b.send({ type: "pin", id: idA, on: false });
+    assert.strictEqual(pinned(), "");
+    assert.ok(!("pinned" in b.local.accounts.find((a) => a.id === idA)));
+  },
 });
 
 (async () => {
