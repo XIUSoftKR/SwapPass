@@ -4,15 +4,12 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
-### Added
-
-- Pin to top: each saved account has a pin button. Pinned accounts stay at the top of the list, above the others and
-  even above the Game Pass-linked one, and show a small pin. Pins are stored only in this browser, with the account.
-
 ## [1.0.8] - 2026-12-24
 
 ### Added
 
+- Pin to top: each saved account has a pin button. Pinned accounts stay at the top of the list, above the others and
+  even above the Game Pass-linked one, and show a small pin. Pins are stored only in this browser, with the account.
 - The toolbar icon shows the first letters of the signed-in account once more than one is saved, and a "!" when a saved
   sign-in has ended or ends within a day; its tooltip names the account and how many need a new sign-in. A switch in
   the popup turns the letters off.
