@@ -37,6 +37,8 @@ SwapPass ne modifie l’association que lorsque vous choisissez « Déplacer le 
 - **Enregistre les comptes à la connexion.** Un nouveau compte est enregistré automatiquement et une notification sur la page vous le dit. Désactivable.
 - **Aide à obtenir une connexion durable.** Riot ne vous garde connecté que si « Rester connecté » est coché. SwapPass montre la case sur la page de connexion et marque les comptes enregistrés depuis une connexion temporaire.
 - **Des résultats bien visibles.** Enregistré, changé, vérifié : le résultat s’affiche en haut de la page que vous regardez, pas dans la fenêtre.
+- **L’icône vous renseigne.** L’icône de la barre d’outils affiche les initiales du compte connecté, et un « ! » quand un compte enregistré doit se reconnecter. Désactivable.
+- **Raccourcis clavier.** Alt+Maj+S ouvre la fenêtre, Alt+Maj+Z revient au compte précédent. Les touches se changent sur la page des raccourcis du navigateur.
 - **Lisible même avec beaucoup de comptes.** Quand la liste ne tient plus, chaque compte occupe une ligne, et un champ de recherche apparaît à partir de 10 comptes. Riot ID, nom d’utilisateur, drapeau, état du Game Pass et votre note sont affichés.
 - **Thèmes clair et sombre, neuf langues.** Coréen, anglais, japonais, chinois (simplifié et traditionnel), allemand, français, espagnol et portugais du Brésil.
 

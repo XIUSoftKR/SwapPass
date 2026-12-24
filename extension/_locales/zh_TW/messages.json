@@ -349,5 +349,32 @@
   },
   "hintClose": {
     "message": "不再顯示"
+  },
+  "showCurrentLabel": {
+    "message": "在圖示上顯示目前帳號"
+  },
+  "iconAttention": {
+    "message": "$1 個帳號需要重新登入"
+  },
+  "cmdSwitchBack": {
+    "message": "切換回上一個帳號"
+  },
+  "msgNoPrevious": {
+    "message": "沒有可切換回的上一個帳號。"
+  },
+  "keysLink": {
+    "message": "快速鍵"
+  },
+  "keysTitle": {
+    "message": "Alt+Shift+S 開啟 · Alt+Shift+Z 上一個帳號（點擊修改）"
+  },
+  "reviewAsk": {
+    "message": "如果 SwapPass 幫上了忙，歡迎留下評價"
+  },
+  "reviewGo": {
+    "message": "寫評價"
+  },
+  "reviewLater": {
+    "message": "以後再說"
   }
 }

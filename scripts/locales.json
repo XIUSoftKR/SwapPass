@@ -1337,6 +1337,110 @@
           "Não mostrar novamente"
         ]
       }
+    },
+    {
+      "about": "toolbar icon, keyboard shortcuts and review request (1.0.8)",
+      "messages": {
+        "showCurrentLabel": [
+          "아이콘에 지금 계정 표시",
+          "Show the signed-in account on the icon",
+          "アイコンに現在のアカウントを表示",
+          "在图标上显示当前账号",
+          "在圖示上顯示目前帳號",
+          "Angemeldetes Konto am Symbol zeigen",
+          "Afficher le compte connecté sur l’icône",
+          "Mostrar la cuenta activa en el icono",
+          "Mostrar a conta conectada no ícone"
+        ],
+        "iconAttention": [
+          "다시 로그인할 계정 $1개",
+          "$1 accounts need a new sign-in",
+          "再ログインが必要なアカウント $1件",
+          "$1 个账号需要重新登录",
+          "$1 個帳號需要重新登入",
+          "$1 Konten brauchen eine neue Anmeldung",
+          "$1 comptes à reconnecter",
+          "$1 cuentas deben iniciar sesión de nuevo",
+          "$1 contas precisam entrar de novo"
+        ],
+        "cmdSwitchBack": [
+          "직전 계정으로 돌아가기",
+          "Switch back to the previous account",
+          "直前のアカウントに戻す",
+          "切换回上一个账号",
+          "切換回上一個帳號",
+          "Zum vorherigen Konto zurückwechseln",
+          "Revenir au compte précédent",
+          "Volver a la cuenta anterior",
+          "Voltar para a conta anterior"
+        ],
+        "msgNoPrevious": [
+          "돌아갈 직전 계정 없음",
+          "No previous account to switch back to.",
+          "戻る直前のアカウントがありません。",
+          "没有可切换回的上一个账号。",
+          "沒有可切換回的上一個帳號。",
+          "Kein vorheriges Konto zum Zurückwechseln.",
+          "Aucun compte précédent où revenir.",
+          "No hay una cuenta anterior a la que volver.",
+          "Não há conta anterior para voltar."
+        ],
+        "keysLink": [
+          "단축키",
+          "Shortcuts",
+          "ショートカット",
+          "快捷键",
+          "快速鍵",
+          "Tastenkürzel",
+          "Raccourcis",
+          "Atajos",
+          "Atalhos"
+        ],
+        "keysTitle": [
+          "Alt+Shift+S 열기 · Alt+Shift+Z 직전 계정 (바꾸려면 클릭)",
+          "Alt+Shift+S opens · Alt+Shift+Z previous account (click to change)",
+          "Alt+Shift+S で開く · Alt+Shift+Z で直前のアカウント（クリックで変更）",
+          "Alt+Shift+S 打开 · Alt+Shift+Z 上一个账号（点击修改）",
+          "Alt+Shift+S 開啟 · Alt+Shift+Z 上一個帳號（點擊修改）",
+          "Alt+Umschalt+S öffnet · Alt+Umschalt+Z vorheriges Konto (zum Ändern klicken)",
+          "Alt+Maj+S ouvre · Alt+Maj+Z compte précédent (cliquez pour modifier)",
+          "Alt+Mayús+S abre · Alt+Mayús+Z cuenta anterior (haz clic para cambiar)",
+          "Alt+Shift+S abre · Alt+Shift+Z conta anterior (clique para mudar)"
+        ],
+        "reviewAsk": [
+          "SwapPass가 도움이 됐다면 리뷰를 남겨 주세요",
+          "If SwapPass helps you, a review would help it too",
+          "SwapPass が役に立ったら、レビューをお願いします",
+          "如果 SwapPass 帮到了你，欢迎留下评价",
+          "如果 SwapPass 幫上了忙，歡迎留下評價",
+          "Hilft dir SwapPass? Eine Bewertung hilft uns auch",
+          "SwapPass vous aide ? Un avis nous aiderait aussi",
+          "¿SwapPass te ayuda? Una reseña también nos ayuda",
+          "O SwapPass ajuda você? Uma avaliação também nos ajuda"
+        ],
+        "reviewGo": [
+          "리뷰 쓰기",
+          "Write a review",
+          "レビューを書く",
+          "写评价",
+          "寫評價",
+          "Bewerten",
+          "Donner un avis",
+          "Escribir reseña",
+          "Avaliar"
+        ],
+        "reviewLater": [
+          "나중에",
+          "Later",
+          "あとで",
+          "以后再说",
+          "以後再說",
+          "Später",
+          "Plus tard",
+          "Más tarde",
+          "Depois"
+        ]
+      }
     }
   ]
 }

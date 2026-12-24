@@ -314,6 +314,9 @@ async function render() {
   document.body.classList.toggle("picking", picking);
   autoOn = st.autoSave !== false;
   $("#autoSave").checked = autoOn;
+  $("#showCurrent").checked = st.showCurrent !== false;
+  $("#showCurrent").closest("label").hidden = accounts.length < 2;   // one account needs no telling apart
+  showAsk(st.askReview && accounts.length > 0);
   if (st.busy) { setBusy(true); setTimeout(render, 700); }
 
   const current = accounts.find((a) => a.sub && a.sub === currentSub);
@@ -516,6 +519,23 @@ $("#saveBtn").onclick = () => saveCurrent($("#saveBtn"));
 const addAccount = (from) => run("newLogin", {}, undefined, from);
 $("#newBtn").onclick = () => addAccount($("#newBtn"));
 $("#autoSave").onchange = async (e) => { await send("setAutoSave", { on: e.target.checked }); render(); };
+$("#showCurrent").onchange = async (e) => { await send("setShowCurrent", { on: e.target.checked }); };
+// Keyboard shortcuts are set on the browser's own page; the link's tooltip says the default keys.
+$("#keysBtn").onclick = () => chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
+
+// ---------- Asking for a review ----------
+// background.js says when (status.askReview). Only an install from the Chrome Web Store is asked: the review page is
+// the store's, and Edge, where the same package can be installed, has a store of its own.
+const REVIEW_URL = `https://chromewebstore.google.com/detail/${chrome.runtime.id}/reviews`;
+const isEdge = () => !!navigator.userAgentData?.brands?.some((b) => /Edge/.test(b.brand));
+let fromStore = null;
+async function showAsk(due) {
+  if (!due) { $("#ask").hidden = true; return; }
+  if (fromStore === null) fromStore = (await chrome.management.getSelf().catch(() => null))?.installType === "normal" && !isEdge();
+  $("#ask").hidden = !fromStore;
+}
+$("#reviewGo").onclick = async () => { await send("review", { answer: "go" }); $("#ask").hidden = true; chrome.tabs.create({ url: REVIEW_URL }); };
+$("#reviewLater").onclick = async () => { await send("review", { answer: "later" }); $("#ask").hidden = true; };
 $("#scanBtn").onclick = () => run("scanAll", {}, "scanning");
 
 // ---------- Version and updates ----------

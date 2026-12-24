@@ -49,6 +49,8 @@ SwapPass changes the link only when you choose "Move the link". It sends the sam
 - **Results where you can see them.** Saved, switched, checked: the result appears at the top of the page you are looking at, not inside the popup.
 - **Clear even with many accounts.** When the list no longer fits, each account takes one line, and from 10 accounts there is a search field. Riot ID, username, flag, Game Pass status and your own note are shown.
 - **Shows expired sessions**, so you know which account needs a fresh sign-in.
+- **The icon tells you.** The toolbar icon shows the first letters of the signed-in account, and a "!" when a saved account needs a new sign-in. This can be turned off.
+- **Keyboard shortcuts.** Alt+Shift+S opens the popup and Alt+Shift+Z switches back to the previous account; change the keys on the browser's shortcuts page.
 - **Light and dark themes** that follow your system, and **nine languages**: Korean, English, Japanese, Simplified and Traditional Chinese, German, French, Spanish and Brazilian Portuguese.
 
 <div align="center">

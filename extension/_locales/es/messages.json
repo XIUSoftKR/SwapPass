@@ -349,5 +349,32 @@
   },
   "hintClose": {
     "message": "No volver a mostrar"
+  },
+  "showCurrentLabel": {
+    "message": "Mostrar la cuenta activa en el icono"
+  },
+  "iconAttention": {
+    "message": "$1 cuentas deben iniciar sesión de nuevo"
+  },
+  "cmdSwitchBack": {
+    "message": "Volver a la cuenta anterior"
+  },
+  "msgNoPrevious": {
+    "message": "No hay una cuenta anterior a la que volver."
+  },
+  "keysLink": {
+    "message": "Atajos"
+  },
+  "keysTitle": {
+    "message": "Alt+Mayús+S abre · Alt+Mayús+Z cuenta anterior (haz clic para cambiar)"
+  },
+  "reviewAsk": {
+    "message": "¿SwapPass te ayuda? Una reseña también nos ayuda"
+  },
+  "reviewGo": {
+    "message": "Escribir reseña"
+  },
+  "reviewLater": {
+    "message": "Más tarde"
   }
 }
