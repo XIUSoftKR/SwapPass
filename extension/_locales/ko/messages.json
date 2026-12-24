@@ -349,5 +349,32 @@
   },
   "hintClose": {
     "message": "이 안내 다시 보지 않기"
+  },
+  "showCurrentLabel": {
+    "message": "아이콘에 지금 계정 표시"
+  },
+  "iconAttention": {
+    "message": "다시 로그인할 계정 $1개"
+  },
+  "cmdSwitchBack": {
+    "message": "직전 계정으로 돌아가기"
+  },
+  "msgNoPrevious": {
+    "message": "돌아갈 직전 계정 없음"
+  },
+  "keysLink": {
+    "message": "단축키"
+  },
+  "keysTitle": {
+    "message": "Alt+Shift+S 열기 · Alt+Shift+Z 직전 계정 (바꾸려면 클릭)"
+  },
+  "reviewAsk": {
+    "message": "SwapPass가 도움이 됐다면 리뷰를 남겨 주세요"
+  },
+  "reviewGo": {
+    "message": "리뷰 쓰기"
+  },
+  "reviewLater": {
+    "message": "나중에"
   }
 }

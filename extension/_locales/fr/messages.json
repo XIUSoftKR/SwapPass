@@ -349,5 +349,32 @@
   },
   "hintClose": {
     "message": "Ne plus afficher"
+  },
+  "showCurrentLabel": {
+    "message": "Afficher le compte connecté sur l’icône"
+  },
+  "iconAttention": {
+    "message": "$1 comptes à reconnecter"
+  },
+  "cmdSwitchBack": {
+    "message": "Revenir au compte précédent"
+  },
+  "msgNoPrevious": {
+    "message": "Aucun compte précédent où revenir."
+  },
+  "keysLink": {
+    "message": "Raccourcis"
+  },
+  "keysTitle": {
+    "message": "Alt+Maj+S ouvre · Alt+Maj+Z compte précédent (cliquez pour modifier)"
+  },
+  "reviewAsk": {
+    "message": "SwapPass vous aide ? Un avis nous aiderait aussi"
+  },
+  "reviewGo": {
+    "message": "Donner un avis"
+  },
+  "reviewLater": {
+    "message": "Plus tard"
   }
 }

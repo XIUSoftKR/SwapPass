@@ -17,17 +17,23 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
   const listeners = { cookies: [], tabs: [], message: [] };
   const opened = [];
   const injected = [];                         // tabs that were given notice.js
-  const badge = { text: "" };
+  const badge = { text: "", title: "" };
+  const commands = [];
   let serial = 0;
   const key = (c) => `${c.domain}|${c.name}`;
   const put = (c, notify = true) => {
     jar.set(key(c), c);
     if (notify) listeners.cookies.forEach((f) => f({ cookie: c, removed: false }));
   };
-  const store = (bag) => ({
+  const changed = [];   // storage.onChanged listeners
+  const store = (bag, area) => ({
     get: async (k) => (typeof k === "string" ? { [k]: bag[k] } : Array.isArray(k) ? Object.fromEntries(k.filter((x) => x in bag).map((x) => [x, bag[x]])) : { ...bag }),
-    set: async (v) => Object.assign(bag, JSON.parse(JSON.stringify(v))),
-    remove: async (k) => { delete bag[k]; },
+    set: async (v) => {
+      Object.assign(bag, JSON.parse(JSON.stringify(v)));
+      const changes = Object.fromEntries(Object.keys(v).map((k) => [k, { newValue: bag[k] }]));
+      changed.forEach((f) => f(changes, area));
+    },
+    remove: async (k) => { for (const x of [k].flat()) delete bag[x]; },
   });
   const chrome = {
     cookies: {
@@ -38,7 +44,9 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
                               session: !d.expirationDate, expirationDate: d.expirationDate }),
       onChanged: { addListener: (f) => listeners.cookies.push(f) },
     },
-    storage: { local: store(local), session: store(session) },
+    storage: { local: store(local, "local"), session: store(session, "session"), onChanged: { addListener: (f) => changed.push(f) } },
+    commands: { onCommand: { addListener: (f) => commands.push(f) } },
+    i18n: { getMessage: (key, args = []) => [key, ...args].join(":") },
     tabs: {
       query: async (q) => (q?.active ? (activeTab ? [activeTab] : []) : tabs.map((t) => ({ ...t }))),
       create: (t) => { opened.push(t.url); },
@@ -55,6 +63,7 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
       openPopup: async () => { opened.push("popup"); },
       setBadgeText: async ({ text }) => { badge.text = text; },
       setBadgeBackgroundColor: async () => {},
+      setTitle: async ({ title }) => { badge.title = title; },
     },
     runtime: {
       getURL: (p) => `chrome-extension://test/${p}`,
@@ -101,6 +110,8 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
   // The browser is closed and opened again: cookies and storage.local stay, everything else starts anew.
   const restart = () => {
     for (const list of Object.values(listeners)) list.length = 0;
+    commands.length = 0;
+    changed.length = 0;
     for (const k of Object.keys(session)) delete session[k];
     context = start();
     vm.runInContext(SOURCE, context);
@@ -121,7 +132,9 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
   const device = () => [...jar.values()].find((c) => c.name === "tdid")?.value;
   const setLateWrite = (value) => { lateWrite = { ...[...jar.values()].find((c) => c.name === "ssid"), value }; };
   const alarm = () => context.keepFresh().then(settle);
-  return { local, session, badge, opened, injected, unlinks, fetches, tabs, alarm, restart, send, signOut, pageLoad, setLateWrite, setDevice, device, settle, signIn, ssid, sessions };
+  const press = async (name) => { commands.forEach((f) => f(name)); await settle(); await settle(); };
+  const setLocal = (v) => chrome.storage.local.set(v);
+  return { press, setLocal, local, session, badge, opened, injected, unlinks, fetches, tabs, alarm, restart, send, signOut, pageLoad, setLateWrite, setDevice, device, settle, signIn, ssid, sessions };
 }
 
 const A = { sub: "sub-a", username: "alpha", name: "Alpha", xbox: true, gamePass: "ACTIVE" };
@@ -694,6 +707,69 @@ Object.assign(tests, {
     await one.settle();
     await one.send({ type: "remove", id: one.local.accounts.find((x) => x.sub === "sub-a").id });
     assert.strictEqual(one.local.deleted, undefined, "an account the browser is not signed in to needs no remembering");
+  },
+  async "the icon shows the signed-in account once there are two, and a mark when a sign-in has ended"() {
+    const b = browser({ sessions: { "a-1": A, "b-1": B } });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "seenSaved" });
+    await b.settle();
+    assert.strictEqual(b.badge.text, "", "one account needs no telling apart");
+    await b.send({ type: "newLogin" });
+    b.signIn("b-1");
+    await b.settle();
+    assert.strictEqual(b.badge.text, "+1", "a new account comes first");
+    await b.send({ type: "seenSaved" });
+    await b.settle();
+    assert.strictEqual(b.badge.text, "Br");
+    assert.ok(b.badge.title.includes("currentIs:Bravo#T1"), b.badge.title);
+    await b.send({ type: "setShowCurrent", on: false });
+    await b.settle();
+    assert.strictEqual(b.badge.text, "");
+    await b.send({ type: "setShowCurrent", on: true });
+    const accounts = b.local.accounts;
+    accounts.find((a) => a.sub === "sub-a").info = { ok: false, error: "expired" };
+    await b.setLocal({ accounts });
+    await b.settle();
+    assert.strictEqual(b.badge.text, "!");
+    assert.ok(b.badge.title.includes("iconAttention:1"), b.badge.title);
+  },
+  async "the shortcut switches back to the account before the last switch"() {
+    const b = browser({ sessions: { "a-1": A, "b-1": B } });
+    await b.press("switch-back");
+    assert.deepStrictEqual(b.local.notice.msg, ["msgNoPrevious"]);
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "newLogin" });
+    b.signIn("b-1");
+    await b.settle();
+    const idA = b.local.accounts.find((a) => a.sub === "sub-a").id;
+    await b.send({ type: "switch", id: idA });
+    await b.settle();
+    assert.strictEqual(b.ssid(), "a-1");
+    await b.press("switch-back");
+    assert.strictEqual(b.ssid(), "b-1");
+    await b.press("switch-back");
+    assert.strictEqual(b.ssid(), "a-1", "pressing again goes back and forth");
+  },
+  async "a review is asked for after fifteen switches, again two weeks after later, then never"() {
+    const b = browser({ sessions: { "a-1": A, "b-1": B } });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "newLogin" });
+    b.signIn("b-1");
+    await b.settle();
+    const [x, y] = b.local.accounts;
+    for (let i = 0; i < 14; i++) await b.send({ type: "switch", id: i % 2 ? x.id : y.id });
+    assert.strictEqual((await b.send({ type: "status" })).askReview, false);
+    await b.send({ type: "switch", id: x.id });
+    assert.strictEqual((await b.send({ type: "status" })).askReview, true);
+    await b.send({ type: "review", answer: "later" });
+    assert.strictEqual((await b.send({ type: "status" })).askReview, false);
+    b.local.review.later -= 15 * 864e5;
+    assert.strictEqual((await b.send({ type: "status" })).askReview, true);
+    await b.send({ type: "review", answer: "later" });
+    assert.strictEqual(JSON.stringify(b.local.review), '{"done":true}', "asked at most twice");
   },
 });
 

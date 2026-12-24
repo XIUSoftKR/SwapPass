@@ -259,13 +259,13 @@ const handlers = {
     const deleted = await getDeleted();
     const currentDeleted = unsaved && deleted.length > 0 && (!currentSub || deleted.includes(currentSub));
     return { accounts, currentSub, loggedIn: isLoggedIn(cookies), busy: !!p, progress: p, autoSave: await autoSaveOn(), lastSaved,
-             currentDeleted, move: await getMove() };
+             currentDeleted, move: await getMove(), showCurrent: await showCurrentOn(), askReview: await reviewDue() };
   },
 
   // The popup has shown the account that was just saved.
   async seenSaved() {
-    await chrome.storage.session?.remove("lastSaved").catch(() => {});
-    try { await chrome.action.setBadgeText({ text: "" }); } catch {}
+    await chrome.storage.session?.remove(["lastSaved", "newSaved"]).catch(() => {});
+    await updateIcon();
     return {};
   },
 
@@ -273,6 +273,28 @@ const handlers = {
     await chrome.storage.local.set({ autoSave: !!on });
     if (on) scheduleCheck(0);
     return {};
+  },
+
+  async setShowCurrent({ on }) {
+    await chrome.storage.local.set({ showCurrent: !!on });
+    await updateIcon();
+    return {};
+  },
+
+  // Asking for a store review (see "Asking for a review"): the user's answer.
+  async review({ answer }) {
+    const { review = {} } = await chrome.storage.local.get("review");
+    // "Later" twice is taken as no: the question is asked at most twice.
+    await chrome.storage.local.set({ review: answer === "later" && !review.later ? { later: Date.now() } : { done: true } });
+    return {};
+  },
+
+  // The keyboard shortcut "switch back": the account the browser was on before the last switch.
+  async switchBack() {
+    const { prevAccount } = await chrome.storage.local.get("prevAccount");
+    const acc = prevAccount && (await getAccounts()).find((a) => a.id === prevAccount);
+    if (!acc) return { msg: ["msgNoPrevious"] };
+    return handlers.switch({ id: acc.id });
   },
 
   async save({ memo }) {
@@ -298,11 +320,13 @@ const handlers = {
     const accounts = await getAccounts();
     const target = accounts.find((a) => a.id === id);
     if (!target) return { msg: ["msgNotFound"] };
+    let from = null;   // the saved account the browser was on
     progress(["guideSwitching", labelOf(target)]);   // also shown on the switching page
     try {
       await parkRiotTabs();   // nothing of this session still on its way while it is saved and replaced
       await refreshCurrent(accounts);
       const before = pack(await getRiotCookies());
+      from = isLoggedIn(before) ? accounts.find((a) => a.cookies && ssidOf(a.cookies) === ssidOf(before)) : null;
       await probe(target); // switch + refresh details
       // A sign-in Riot refused leaves the browser where it was, not on a session that no longer works.
       if (!target.info?.ok) await loadSession(cookiesToReturnTo(accounts, before));
@@ -311,7 +335,12 @@ const handlers = {
     } finally {
       progress("");
     }
-    if (target.info?.ok && !again && !page) verifySwitch(target);   // not during a move: Riot's own pages take over
+    if (target.info?.ok && !again && !page) {   // not during a move: Riot's own pages take over
+      verifySwitch(target);
+      // The shortcut "switch back" goes to the account before this one; each switch counts toward asking for a review.
+      if (from && from.id !== target.id) await chrome.storage.local.set({ prevAccount: from.id });
+      await countUse("switches");
+    }
     // A plain switch to an account whose sign-in Riot no longer accepts goes straight to signing in to it again.
     if (!target.info?.ok && !page && !again && ["expired", "signedOut"].includes(target.info?.error)) return handlers.reloginStart({ id });
     const label = target.info?.riotId || target.name || { k: "accountFallback" };
@@ -473,7 +502,10 @@ const handlers = {
       if (move.to) { await startLink(move, move.to); return { move: await getMove() }; }
       await setMove({ ...move, step: "pick" });
     }
-    if (move.step === "link" && info.xbox) await setMove({ ...move, step: "done", label: info.riotId || move.label });
+    if (move.step === "link" && info.xbox) {
+      await setMove({ ...move, step: "done", label: info.riotId || move.label });
+      await countUse("moves");
+    }
     return { move: await getMove() };
   },
 
@@ -519,9 +551,10 @@ let queue = Promise.resolve();
 // Greater than zero while the extension itself is changing cookies (switch, check all, save). Cookie changes in that time are not treated as a sign-in.
 let working = 0;
 // Commands that put other cookies in the browser.
-const SESSION_CHANGES = new Set(["switch", "scanAll", "save", "moveStart", "movePick", "moveTo", "moveRetry"]);
+const SESSION_CHANGES = new Set(["switch", "switchBack", "scanAll", "save", "moveStart", "movePick", "moveTo", "moveRetry"]);
 const SIGNS_OUT = new Set(["newLogin", "reloginStart"]);   // leave the browser signed out for a sign-in
-chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
+// Runs one command from the popup, a page script or a keyboard shortcut.
+function dispatch(req) {
   const reads = req.type === "status" || req.type === "seenSaved";   // these never change cookies
   const run = async () => {
     if (!reads) { working++; lastSwitch = null; }
@@ -537,10 +570,17 @@ chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
     if (r?.msg) { r.kind = kindOf(r.msg); r.onPage = await notify(r.msg, r.kind, true); }
     return r;
   };
-  const p = reads ? run() : (queue = queue.then(run, run));
-  p.then(sendResponse);
+  return reads ? run() : (queue = queue.then(run, run));
+}
+chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
+  dispatch(req).then(sendResponse);
   return true;
 });
+
+// ---------- Keyboard shortcuts ----------
+// manifest.json "commands": one opens the popup (Chrome does that itself), "switch-back" goes back to the account
+// before the last switch. Pressing a shortcut lets the extension reach the active tab, so its result shows there.
+chrome.commands?.onCommand.addListener((name) => { if (name === "switch-back") dispatch({ type: "switchBack" }); });
 
 // ---------- Save automatically on sign-in ----------
 // When the browser becomes signed in to an account that is not saved yet, save it and say so with a notice on the
@@ -655,13 +695,8 @@ async function finishRelogin(acc) {
 // Tells the user that a sign-in was saved: a notice on the page they are on and a mark on the row the next time
 // the popup opens. A new account also gets a badge on the toolbar icon, which stays until the popup is opened.
 async function announce(acc, isNew = true) {
-  await chrome.storage.session?.set({ lastSaved: { id: acc.id, at: Date.now() } }).catch(() => {});
-  if (isNew) {
-    try {
-      await chrome.action.setBadgeBackgroundColor({ color: "#107c10" });
-      await chrome.action.setBadgeText({ text: "+1" });
-    } catch {}
-  }
+  await chrome.storage.session?.set({ lastSaved: { id: acc.id, at: Date.now() }, ...(isNew ? { newSaved: true } : {}) }).catch(() => {});
+  if (isNew) await updateIcon();
   const label = acc.info?.riotId || acc.name || { k: "accountFallback" };
   const saved = [isNew ? "msgSaved" : "msgSignInSaved", label];
   const temporary = acc.cookies.some((c) => c.name === "ssid" && (c.session || !c.expirationDate));
@@ -775,6 +810,73 @@ async function keepFresh() {
   }
 }
 
+// ---------- Toolbar icon ----------
+// The icon tells, without opening the popup, who is signed in and whether a saved account needs a new sign-in.
+// Its tooltip names the signed-in account and how many saved sign-ins have ended. Its badge shows one thing, the
+// first that applies:
+//   "+1"  an account was just saved by a sign-in (until the popup is opened, see announce and seenSaved),
+//   "!"   a saved sign-in has ended or ends within a day (keepFresh and "check all" find those),
+//   "Al"  the first letters of the signed-in account's Riot ID, when there is more than one saved account to tell
+//         apart (the popup switch turns this off: storage.local showCurrent, on by default).
+const showCurrentOn = async () => (await chrome.storage.local.get("showCurrent")).showCurrent !== false;
+const SOON_MS = 864e5;
+function needsAttention(a) {
+  if (a.info?.ok === false && ["expired", "signedOut"].includes(a.info.error)) return true;
+  const c = a.cookies?.find((x) => x.name === "ssid");
+  return !!c && !c.session && !!c.expirationDate && c.expirationDate * 1000 - Date.now() < SOON_MS;
+}
+// Two letters of a Latin name, one of any other (a Korean or Japanese character fills the badge alone).
+function initialsOf(a) {
+  const name = (a.info?.riotId || a.name || "").replace(/#.*$/, "").trim();
+  const chars = [...name];
+  if (!chars.length) return "";
+  return /^[\x20-\x7e]$/.test(chars[0]) ? chars.slice(0, 2).join("").replace(/^./, (c) => c.toUpperCase()) : chars[0];
+}
+const msgText = (key, ...args) => chrome.i18n?.getMessage(key, args.map(String)) || key;
+async function updateIcon() {
+  if (working) { scheduleIcon(1500); return; }   // the cookies change hands for moments then
+  const accounts = await getAccounts();
+  const cookies = await getRiotCookies();
+  const current = isLoggedIn(cookies) ? accounts.find((a) => a.cookies && ssidOf(a.cookies) === ssidOf(cookies)) : null;
+  const attention = accounts.filter(needsAttention).length;
+  const { newSaved } = (await chrome.storage.session?.get("newSaved").catch(() => null)) || {};
+  let text = "", color = "#5f6b76";
+  if (newSaved) { text = "+1"; color = "#107c10"; }
+  else if (attention) { text = "!"; color = "#c2410c"; }
+  else if (current && accounts.length > 1 && (await showCurrentOn())) text = initialsOf(current);
+  const lines = ["SwapPass", current ? msgText("currentIs", labelOf(current).k ? msgText("accountFallback") : labelOf(current)) : ""];
+  if (attention) lines.push(msgText("iconAttention", attention));
+  try {
+    await chrome.action.setBadgeBackgroundColor({ color });
+    await chrome.action.setBadgeText({ text });
+    await chrome.action.setTitle?.({ title: lines.filter(Boolean).join("\n") });
+  } catch {}
+}
+let iconTimer = null;
+function scheduleIcon(delay = 300) {
+  clearTimeout(iconTimer);
+  iconTimer = setTimeout(() => updateIcon().catch(() => {}), delay);
+}
+chrome.storage.onChanged?.addListener((changes, area) => {
+  if (area === "local" && (changes.accounts || changes.showCurrent)) scheduleIcon();
+});
+scheduleIcon(0);
+
+// ---------- Asking for a review ----------
+// Once SwapPass has been useful a few times (the link moved twice, or fifteen switches), the popup asks once for a
+// store review; "later" asks again after two weeks, and then never. Counts are storage.local "usage".
+const REVIEW_AFTER = { moves: 2, switches: 15 };
+const REVIEW_AGAIN_MS = 14 * 864e5;
+async function countUse(kind) {
+  const { usage = {} } = await chrome.storage.local.get("usage");
+  await chrome.storage.local.set({ usage: { ...usage, [kind]: (usage[kind] || 0) + 1 } });
+}
+async function reviewDue() {
+  const { usage = {}, review = {} } = await chrome.storage.local.get(["usage", "review"]);
+  if (review.done || (review.later && Date.now() - review.later < REVIEW_AGAIN_MS)) return false;
+  return (usage.moves || 0) >= REVIEW_AFTER.moves || (usage.switches || 0) >= REVIEW_AFTER.switches;
+}
+
 let checkTimer = null;
 function scheduleCheck(delay = 2000, attempt = 0) {
   clearTimeout(checkTimer);   // cookies change several times during sign-in, so look once after they settle
@@ -785,6 +887,7 @@ chrome.cookies.onChanged.addListener(({ cookie, removed }) => {
   if (removed || working || !cookie.domain.endsWith(DOMAIN)) return;
   if (cookie.name === "ssid" || cookie.name === "sub") scheduleCheck();
 });
+chrome.cookies.onChanged.addListener(({ cookie }) => { if (cookie.name === "ssid" && cookie.domain.endsWith(DOMAIN)) scheduleIcon(); });
 
 chrome.tabs.onUpdated.addListener((_id, change, tab) => {
   if (working || change.status !== "complete" || !tab.url) return;

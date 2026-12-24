@@ -349,5 +349,32 @@
   },
   "hintClose": {
     "message": "Do not show this again"
+  },
+  "showCurrentLabel": {
+    "message": "Show the signed-in account on the icon"
+  },
+  "iconAttention": {
+    "message": "$1 accounts need a new sign-in"
+  },
+  "cmdSwitchBack": {
+    "message": "Switch back to the previous account"
+  },
+  "msgNoPrevious": {
+    "message": "No previous account to switch back to."
+  },
+  "keysLink": {
+    "message": "Shortcuts"
+  },
+  "keysTitle": {
+    "message": "Alt+Shift+S opens · Alt+Shift+Z previous account (click to change)"
+  },
+  "reviewAsk": {
+    "message": "If SwapPass helps you, a review would help it too"
+  },
+  "reviewGo": {
+    "message": "Write a review"
+  },
+  "reviewLater": {
+    "message": "Later"
   }
 }

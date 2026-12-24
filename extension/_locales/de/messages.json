@@ -349,5 +349,32 @@
   },
   "hintClose": {
     "message": "Nicht mehr anzeigen"
+  },
+  "showCurrentLabel": {
+    "message": "Angemeldetes Konto am Symbol zeigen"
+  },
+  "iconAttention": {
+    "message": "$1 Konten brauchen eine neue Anmeldung"
+  },
+  "cmdSwitchBack": {
+    "message": "Zum vorherigen Konto zurückwechseln"
+  },
+  "msgNoPrevious": {
+    "message": "Kein vorheriges Konto zum Zurückwechseln."
+  },
+  "keysLink": {
+    "message": "Tastenkürzel"
+  },
+  "keysTitle": {
+    "message": "Alt+Umschalt+S öffnet · Alt+Umschalt+Z vorheriges Konto (zum Ändern klicken)"
+  },
+  "reviewAsk": {
+    "message": "Hilft dir SwapPass? Eine Bewertung hilft uns auch"
+  },
+  "reviewGo": {
+    "message": "Bewerten"
+  },
+  "reviewLater": {
+    "message": "Später"
   }
 }

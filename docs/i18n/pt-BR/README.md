@@ -37,6 +37,8 @@ O SwapPass só altera o vínculo quando você escolhe “Mover o vínculo”, en
 - **Salva contas ao entrar.** Uma conta nova é salva automaticamente e um aviso na página informa você. Pode ser desativado.
 - **Ajuda a ter um login que dura.** A Riot só mantém você conectado se “Manter-me conectado” estiver marcado. O SwapPass aponta a caixa na página de login e marca as contas salvas a partir de um login temporário.
 - **Resultados bem visíveis.** Salva, alternada, verificada: o resultado aparece no topo da página que você está vendo, não dentro da janela.
+- **O ícone avisa.** O ícone da barra de ferramentas mostra as iniciais da conta conectada e um "!" quando uma conta salva precisa entrar de novo. Pode ser desativado.
+- **Atalhos de teclado.** Alt+Shift+S abre a janela e Alt+Shift+Z volta para a conta anterior. As teclas podem ser alteradas na página de atalhos do navegador.
 - **Clara mesmo com muitas contas.** Quando a lista não cabe, cada conta ocupa uma linha, e a partir de 10 contas aparece um campo de busca. Mostra Riot ID, nome de usuário, bandeira, status do Game Pass e a sua nota.
 - **Temas claro e escuro, nove idiomas.** Coreano, inglês, japonês, chinês (simplificado e tradicional), alemão, francês, espanhol e português do Brasil.
 

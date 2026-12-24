@@ -37,6 +37,8 @@ SwapPass solo cambia la vinculación cuando eliges «Mover el vínculo», y env�
 - **Guarda las cuentas al iniciar sesión.** Una cuenta nueva se guarda automáticamente y un aviso en la página te lo dice. Se puede desactivar.
 - **Ayuda a conseguir una sesión que dure.** Riot solo mantiene la sesión si «Mantener sesión iniciada» está marcada. SwapPass señala la casilla en la página de inicio de sesión y marca las cuentas guardadas desde una sesión temporal.
 - **Resultados bien visibles.** Guardada, cambiada, comprobada: el resultado aparece en la parte superior de la página que estás viendo, no dentro de la ventana.
+- **El icono te lo dice.** El icono de la barra de herramientas muestra las iniciales de la cuenta activa y un «!» cuando una cuenta guardada necesita iniciar sesión de nuevo. Se puede desactivar.
+- **Atajos de teclado.** Alt+Mayús+S abre la ventana y Alt+Mayús+Z vuelve a la cuenta anterior. Las teclas se cambian en la página de atajos del navegador.
 - **Clara incluso con muchas cuentas.** Cuando la lista no cabe, cada cuenta ocupa una línea, y a partir de 10 cuentas aparece un campo de búsqueda. Se muestran Riot ID, nombre de usuario, bandera, estado de Game Pass y tu nota.
 - **Temas claro y oscuro, nueve idiomas.** Coreano, inglés, japonés, chino (simplificado y tradicional), alemán, francés, español y portugués de Brasil.
 

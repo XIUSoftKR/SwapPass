@@ -349,5 +349,32 @@
   },
   "hintClose": {
     "message": "今後表示しない"
+  },
+  "showCurrentLabel": {
+    "message": "アイコンに現在のアカウントを表示"
+  },
+  "iconAttention": {
+    "message": "再ログインが必要なアカウント $1件"
+  },
+  "cmdSwitchBack": {
+    "message": "直前のアカウントに戻す"
+  },
+  "msgNoPrevious": {
+    "message": "戻る直前のアカウントがありません。"
+  },
+  "keysLink": {
+    "message": "ショートカット"
+  },
+  "keysTitle": {
+    "message": "Alt+Shift+S で開く · Alt+Shift+Z で直前のアカウント（クリックで変更）"
+  },
+  "reviewAsk": {
+    "message": "SwapPass が役に立ったら、レビューをお願いします"
+  },
+  "reviewGo": {
+    "message": "レビューを書く"
+  },
+  "reviewLater": {
+    "message": "あとで"
   }
 }

@@ -6,6 +6,13 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ### Added
 
+- The toolbar icon shows the first letters of the signed-in account once more than one is saved, and a "!" when a saved
+  sign-in has ended or ends within a day; its tooltip names the account and how many need a new sign-in. A switch in
+  the popup turns the letters off.
+- Keyboard shortcuts: Alt+Shift+S opens the popup, Alt+Shift+Z switches back to the account before the last switch.
+  The "Shortcuts" link in the popup opens the browser's page to change them.
+- Once SwapPass has moved the link twice or switched fifteen times, the popup asks once for a Chrome Web Store review
+  ("Later" asks again after two weeks, then never).
 - The account list works with the keyboard: Tab or the arrow keys reach a row, Enter switches to it, edits its note or
   deletes it (deleting still asks first), and screen readers hear the action and the account.
 

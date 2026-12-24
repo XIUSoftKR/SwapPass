@@ -349,5 +349,32 @@
   },
   "hintClose": {
     "message": "不再显示"
+  },
+  "showCurrentLabel": {
+    "message": "在图标上显示当前账号"
+  },
+  "iconAttention": {
+    "message": "$1 个账号需要重新登录"
+  },
+  "cmdSwitchBack": {
+    "message": "切换回上一个账号"
+  },
+  "msgNoPrevious": {
+    "message": "没有可切换回的上一个账号。"
+  },
+  "keysLink": {
+    "message": "快捷键"
+  },
+  "keysTitle": {
+    "message": "Alt+Shift+S 打开 · Alt+Shift+Z 上一个账号（点击修改）"
+  },
+  "reviewAsk": {
+    "message": "如果 SwapPass 帮到了你，欢迎留下评价"
+  },
+  "reviewGo": {
+    "message": "写评价"
+  },
+  "reviewLater": {
+    "message": "以后再说"
   }
 }
