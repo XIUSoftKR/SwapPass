@@ -71,7 +71,7 @@ let failed = 0, passed = 0;
   // Where the focus is: "c.del" is the delete button of account c.
   const here = (p) => p.evaluate(() => {
     const el = document.activeElement, li = el.closest(".acc");
-    const what = ["go", "ren", "del", "ok", "no", "relogin", "pickbtn"].find((c) => el.classList.contains(c)) || el.tagName.toLowerCase();
+    const what = ["go", "pin", "ren", "del", "ok", "no", "relogin", "pickbtn"].find((c) => el.classList.contains(c)) || el.tagName.toLowerCase();
     return li ? `${li.dataset.id}.${what}` : el.id || (el === document.body ? "nothing" : what);
   });
   const at = async (p, want) => {
@@ -105,7 +105,7 @@ let failed = 0, passed = 0;
   }
 
   // ---------- Reaching and leaving ----------
-  const order = ["scanBtn", "heroMove", "a.go", "a.ren", "a.del", "b.go", "b.ren", "b.del", "c.go", "c.ren", "c.del", "d.relogin", "d.ren", "d.del", "e.go", "e.ren", "e.del", "newBtn", "autoSave"];
+  const order = ["scanBtn", "heroMove", ..."abcde".split("").flatMap((x) => [x === "d" ? "d.relogin" : `${x}.go`, `${x}.pin`, `${x}.ren`, `${x}.del`]), "newBtn", "autoSave"];
   await test("Tab goes through every row and on to the footer, Shift+Tab goes back", A(), async (p) => {
     const there = [], back = [];
     for (const _ of order) { await press(p, "Tab"); there.push(await here(p)); }
@@ -115,7 +115,7 @@ let failed = 0, passed = 0;
     assert.equal(await sent(p), "");
   });
   await test("every button in a row is visible with a focus ring that is not cut off", MANY(), async (p) => {
-    for (const x of MANY()) for (const b of [x.id === "d" ? "relogin" : "go", "ren", "del"]) {
+    for (const x of MANY()) for (const b of [x.id === "d" ? "relogin" : "go", "pin", "ren", "del"]) {
       await go(p, `${x.id}.${b}`);
       const s = await p.evaluate(() => {
         const el = document.activeElement, c = getComputedStyle(el), r = el.getBoundingClientRect(), list = document.querySelector("#list").getBoundingClientRect();
@@ -131,7 +131,8 @@ let failed = 0, passed = 0;
     await press(p, "ArrowDown", "ArrowDown"); await at(p, "c.go");
     await press(p, "ArrowDown"); await at(p, "d.relogin");
     await press(p, "ArrowDown", "ArrowDown"); await at(p, "e.go");
-    await press(p, "Tab", "Tab", "ArrowUp"); await at(p, "d.del");
+    await press(p, "Tab", "Tab", "Tab", "ArrowUp"); await at(p, "d.del");
+    await press(p, "Shift+Tab", "Shift+Tab", "ArrowUp"); await at(p, "c.pin");
     assert.equal(await sent(p), "");
   });
 
@@ -157,6 +158,49 @@ let failed = 0, passed = 0;
     await settle(p); await at(p, "d.relogin");
     assert.equal(await sent(p), "reloginStart d");
   }, { reloginStart: { msg: ["errFailed"], kind: "warn" } });
+
+  // ---------- Pinning ----------
+  const rowsOf = (p) => p.evaluate(() => [...document.querySelectorAll(".acc")].map((x) => x.dataset.id).join(""));
+  for (const key of ["Enter", "Space"]) await test(`pin: ${key} moves the row to the top and back, the focus stays on its pin button`, A(), async (p) => {
+    await go(p, "c.pin");
+    assert.equal(await p.getAttribute('[data-id="c"] .pin', "aria-pressed"), "false");
+    await press(p, key);
+    await p.waitForFunction(() => document.querySelector(".acc").dataset.id === "c"); await settle(p);
+    await at(p, "c.pin");
+    assert.equal(await rowsOf(p), "cabde");
+    assert.equal(await p.getAttribute('[data-id="c"] .pin', "aria-pressed"), "true");
+    assert.equal((await stored()).find((x) => x.id === "c").pinned, true);
+    assert.equal(await p.locator('[data-id="c"] .pinmark').count(), 1);
+    await press(p, "ArrowDown"); await at(p, "a.pin");   // the arrows go along the pin buttons in the new order
+    await press(p, "ArrowUp", key);
+    await p.waitForFunction(() => document.querySelector(".acc").dataset.id === "a"); await settle(p);
+    await at(p, "c.pin");
+    assert.equal(await rowsOf(p), "abcde");
+    assert.equal(await p.locator(".pinmark").count(), 0);
+    assert.equal(await sent(p), "pin c,pin c");
+  });
+  await test("pin: the mark is seen without the pointer, also in choose mode, where the pin button is not", A().map((x) => (x.id === "e" ? { ...x, pinned: true } : x)), async (p) => {
+    const seen = (sel) => p.evaluate((sel) => { const r = document.querySelector(sel)?.getBoundingClientRect(); return !!r && r.width > 8 && r.height > 8; }, sel);
+    await p.mouse.move(5, 5);
+    assert.equal(await rowsOf(p), "eabcd");
+    assert(await seen('[data-id="e"] .pinmark'));
+    await p.locator('[data-id="e"]').hover();
+    assert(!(await seen('[data-id="e"] .pinmark')) && await seen('[data-id="e"] .pin'));
+    await p.mouse.move(5, 5);
+    await go(p, "heroMove"); await press(p, "Enter"); await p.waitForSelector(".acc.pickable");
+    assert(await seen('[data-id="e"] .pinmark'));
+    assert.equal(await p.locator(".acc .acts .pin:visible").count(), 0);
+    await go(p, "e.pickbtn"); assert(await seen('[data-id="e"] .pinmark'));
+  });
+  await test("pin: the mark and the pinned button are named", A().map((x) => (x.id === "c" ? { ...x, pinned: true } : x)), async (p) => {
+    const t = (...a) => p.evaluate((a) => t(...a), a);
+    const pin = await spoken(p, '[data-id="c"] .pin');
+    assert.equal(pin.name, `${await t("pin")} TestCharlie#C3`);   // the same name; aria-pressed says it is on
+    assert.equal(await p.getAttribute('[data-id="c"] .pin', "aria-pressed"), "true");
+    assert.equal((await spoken(p, '[data-id="b"] .pin')).name, `${await t("pin")} TestBravo#B2`);
+    assert((await spoken(p, '[data-id="c"] .go')).description.endsWith(await t("pinnedMark")));
+    assert.notEqual(await t("pinnedMark"), "pinnedMark");
+  });
 
   // ---------- Editing a note ----------
   for (const key of ["Enter", "Space"]) await test(`note: ${key} opens it, Enter saves, the focus is back on the button`, A(), async (p) => {
@@ -188,7 +232,7 @@ let failed = 0, passed = 0;
     await go(p, "b.ren"); await press(p, "Enter"); await at(p, "b.input"); await p.keyboard.type("one");
     await press(p, "Tab", "Tab", "Tab"); await settle(p); await at(p, "c.go");
     assert.equal(await noteOf("b"), "one");
-    await press(p, "Tab", "Enter"); await at(p, "c.input"); await p.keyboard.type("two");
+    await press(p, "Tab", "Tab", "Enter"); await at(p, "c.input"); await p.keyboard.type("two");
     await press(p, "Shift+Tab"); await settle(p); await at(p, "b.del");
     assert.equal(await noteOf("c"), "two");
   });
@@ -261,7 +305,7 @@ let failed = 0, passed = 0;
   });
   await test("delete: the only match of a search leads back to the search field", MANY(), async (p) => {
     await go(p, "search"); await p.keyboard.type("testmore3"); await press(p, "Tab"); await at(p, "i.go");
-    await press(p, "Tab", "Tab", "Enter", "Enter"); await at(p, "search"); await settle(p); await at(p, "search");
+    await press(p, "Tab", "Tab", "Tab", "Enter", "Enter"); await at(p, "search"); await settle(p); await at(p, "search");
     assert.equal((await stored()).length, 11);
   });
 

@@ -55,6 +55,10 @@
    "Passt die Liste nicht mehr, nimmt jedes Konto eine Zeile ein, und ab 10 Konten gibt es ein Suchfeld. Angezeigt werden Riot-ID, Benutzername, Flagge, Game-Pass-Status und deine Notiz."
   ],
   [
+   "Heftet häufig genutzte Konten oben an",
+   "Angeheftete Konten stehen ganz oben in der Liste, sogar über dem mit Game Pass verknüpften Konto, und tragen eine kleine Stecknadel. Das Anheften wird nur in diesem Browser gespeichert."
+  ],
+  [
    "Helles und dunkles Design, neun Sprachen",
    "Koreanisch, Englisch, Japanisch, Chinesisch (vereinfacht und traditionell), Deutsch, Französisch, Spanisch und brasilianisches Portugiesisch."
   ]

@@ -4,6 +4,11 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+
+- Pin to top: each saved account has a pin button. Pinned accounts stay at the top of the list, above the others and
+  even above the Game Pass-linked one, and show a small pin. Pins are stored only in this browser, with the account.
+
 ## [1.0.8] - 2026-12-24
 
 ### Added

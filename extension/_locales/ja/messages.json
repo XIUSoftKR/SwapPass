@@ -376,5 +376,14 @@
   },
   "reviewLater": {
     "message": "あとで"
+  },
+  "pin": {
+    "message": "一番上に固定"
+  },
+  "unpin": {
+    "message": "固定を解除"
+  },
+  "pinnedMark": {
+    "message": "固定中"
   }
 }

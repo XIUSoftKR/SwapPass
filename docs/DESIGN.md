@@ -62,7 +62,7 @@ These were confirmed with 1.0.7 and win over the common components.
 ## Keyboard
 
 Every row of the account list has real buttons: the row itself (`.go`, or the button it shows instead, "Sign in" or
-"Move here"), edit and delete.
+"Move here"), pin, edit and delete.
 
 - **Reach**: Tab goes through them row by row, the up and down arrows go to the same button of the next row. Edit and
   delete appear while the pointer or the keyboard is on the row.

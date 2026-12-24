@@ -24,6 +24,7 @@ Xbox Game Pass benefits can be linked to only one Riot account. If you have seve
 Features
 • Finds the account linked to Game Pass and shows it at the top
 • Switch between saved accounts in one click
+• Pin to top: pinned accounts stay above all others, the Game Pass account included
 • Warns before the link moves and opens the old account's sign-in page afterwards
 • Saves an account automatically when you sign in to Riot (can be turned off)
 • Shows Riot ID, username and region flag
@@ -53,6 +54,7 @@ Xbox Game Pass 혜택은 Riot 계정 하나에만 연결됩니다. 계정이 여
 기능
 • Game Pass가 연결된 계정을 자동으로 찾아 맨 위에 표시
 • 저장한 계정 사이를 클릭 한 번으로 전환
+• 자주 쓰는 계정을 맨 위에 고정 (Game Pass 연결 계정보다도 위)
 • 연결을 옮기기 전에 알려 주고, 옮긴 뒤 이전 계정의 로그인 화면을 바로 열어 줌
 • Riot에 로그인하면 계정을 자동으로 저장 (끌 수 있음)
 • Riot ID, 계정 아이디, 지역 국기 표시
@@ -82,6 +84,7 @@ Xbox Game Pass の特典を連携できる Riot アカウントは 1 つだけ�
 機能
 • Game Pass に連携中のアカウントを自動で見つけて一番上に表示
 • 保存したアカウントをワンクリックで切り替え
+• よく使うアカウントを一番上に固定（Game Pass に連携中のアカウントよりも上）
 • 連携を移す前に知らせ、移した後は前のアカウントのログイン画面を開く
 • Riot にログインするとアカウントを自動保存（オフにできます）
 • Riot ID、ユーザー名、地域の国旗を表示
@@ -111,6 +114,7 @@ Xbox Game Pass 权益只能关联一个 Riot 账号。如果你有多个账号�
 功能
 • 自动找出已关联 Game Pass 的账号并显示在最上方
 • 一键切换已保存的账号
+• 常用账号可置顶，甚至排在已关联 Game Pass 的账号之上
 • 转移关联前先提醒，转移后打开原账号的登录页面
 • 登录 Riot 时自动保存账号（可关闭）
 • 显示 Riot ID、用户名和地区旗帜
@@ -140,6 +144,7 @@ Xbox Game Pass 權益只能連結一個 Riot 帳號。如果你有多個帳號�
 功能
 • 自動找出已連結 Game Pass 的帳號並顯示在最上方
 • 一鍵切換已儲存的帳號
+• 常用帳號可置頂，甚至排在已連結 Game Pass 的帳號之上
 • 轉移連結前先提醒，轉移後開啟原帳號的登入頁面
 • 登入 Riot 時自動儲存帳號（可關閉）
 • 顯示 Riot ID、使用者名稱和地區旗幟
@@ -169,6 +174,7 @@ Die Vorteile von Xbox Game Pass lassen sich nur mit einem Riot-Konto verknüpfen
 Funktionen
 • Findet das mit Game Pass verknüpfte Konto und zeigt es ganz oben an
 • Wechsel zwischen gespeicherten Konten mit einem Klick
+• Häufig genutzte Konten oben anheften, sogar über dem mit Game Pass verknüpften Konto
 • Warnt vor dem Verschieben der Verknüpfung und öffnet danach die Anmeldeseite des alten Kontos
 • Speichert ein Konto automatisch, wenn du dich bei Riot anmeldest (abschaltbar)
 • Zeigt Riot-ID, Benutzernamen und Regionsflagge
@@ -198,6 +204,7 @@ Les avantages du Xbox Game Pass ne peuvent être liés qu’à un seul compte Ri
 Fonctionnalités
 • Repère le compte lié au Game Pass et l’affiche en haut
 • Passage d’un compte enregistré à l’autre en un clic
+• Épinglage des comptes les plus utilisés en haut de la liste, même au-dessus du compte lié au Game Pass
 • Prévient avant de déplacer le lien et ouvre ensuite la page de connexion de l’ancien compte
 • Enregistre automatiquement un compte quand vous vous connectez à Riot (désactivable)
 • Affiche le Riot ID, le nom d’utilisateur et le drapeau de la région
@@ -227,6 +234,7 @@ Las ventajas de Xbox Game Pass solo se pueden vincular a una cuenta de Riot. Si 
 Funciones
 • Encuentra la cuenta vinculada a Game Pass y la muestra arriba
 • Cambio entre cuentas guardadas con un clic
+• Fija arriba las cuentas que más usas, incluso por encima de la vinculada a Game Pass
 • Avisa antes de mover el vínculo y luego abre la página de inicio de sesión de la cuenta anterior
 • Guarda una cuenta automáticamente al iniciar sesión en Riot (se puede desactivar)
 • Muestra el Riot ID, el nombre de usuario y la bandera de la región
@@ -256,6 +264,7 @@ Os benefícios do Xbox Game Pass só podem ser vinculados a uma conta Riot. Com 
 Recursos
 • Encontra a conta vinculada ao Game Pass e a mostra no topo
 • Troca entre contas salvas com um clique
+• Fixa no topo as contas que você mais usa, até acima da vinculada ao Game Pass
 • Avisa antes de mover o vínculo e depois abre a página de login da conta anterior
 • Salva uma conta automaticamente quando você entra na Riot (pode ser desativado)
 • Mostra o Riot ID, o nome de usuário e a bandeira da região

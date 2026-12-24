@@ -376,5 +376,14 @@
   },
   "reviewLater": {
     "message": "Depois"
+  },
+  "pin": {
+    "message": "Fixar no topo"
+  },
+  "unpin": {
+    "message": "Desafixar"
+  },
+  "pinnedMark": {
+    "message": "Fixado"
   }
 }
