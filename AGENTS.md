@@ -20,8 +20,10 @@ Shared XIUSoft rules: /Volumes/SSD/XIUSoft/dev-rules/AGENTS.md (on Windows C:\de
 
 ## Checks
 
-- There is no GitHub Actions CI. Run the full check locally before you push. Build the tools first (again after pulling
-  changes to `tools/`), and when you change `tools/` also run its tests:
+- There is no GitHub Actions CI. While adding a feature, run only the checks that build nothing (`cargo fmt`, `cargo check`,
+  `clippy`) before you push, and say "작성 끝, 빌드·테스트 전" in the PR. Run the full check below when xiu says to release,
+  for everything merged since the last release (shared rules, "Build, test and release in one go"). Build the tools first
+  (again after pulling changes to `tools/`), and when you change `tools/` also run its tests:
   - `dev-lock run build-light-mac -- cargo build --release -p tools`
   - `dev-lock run build-light-mac -- cargo test -p tools`
   - `target/release/tools check` and `target/release/tools package` (they take the `build-light-mac` slot themselves)
