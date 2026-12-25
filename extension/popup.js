@@ -643,11 +643,12 @@ function closeUndo() { clearTimeout(undoTimer); $("#undo").replaceChildren(); }
 function offerUndo(r, id) {
   clearTimeout(undoTimer);
   $("#undo").innerHTML = `<div class="undo"><span>${esc(tr(r.msg))}</span><button>${esc(t("undo"))}</button></div>`;
-  $("#undo button").onclick = async () => {
+  $("#undo button").onclick = async (e) => {
+    const byKey = e.detail === 0;
     closeUndo();
     const { ok } = (await send("undoRemove")) || {};
     if (!ok) { toast(t("undoLate"), "warn"); return; }
-    focusNext = { ids: [id], at: MAIN };
+    if (byKey) focusNext = { ids: [id], at: MAIN };
     render();
   };
   undoTimer = setTimeout(closeUndo, UNDO_MS);

@@ -543,6 +543,7 @@
   body.first #bottom { display:none; }
   /* The first-use guide: three steps, the one to do now marked. Only the guide is on the screen until it is done or skipped. */
   body.intro :is(#listhead, #list, #scanBtn, #settingsBtn) { display:none; }
+  body.intro #home { overflow-y:auto; scrollbar-width:thin; }   /* longer languages wrap: the buttons stay in reach */
   .todo { list-style:none; align-self:stretch; display:grid; gap:8px; margin:14px 0; text-align:left; }
   .todo li { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:16px; border:1px solid var(--border); background:var(--card); color:var(--text3); }
   .todo i { flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--raised2); color:var(--text2); font-style:normal; font-weight:700; }
