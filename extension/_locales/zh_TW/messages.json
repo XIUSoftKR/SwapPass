@@ -129,7 +129,7 @@
     "message": "連結 Xbox"
   },
   "guideStep": {
-    "message": "第 $1 步，共 2 步"
+    "message": "第 $1 步，共 3 步"
   },
   "guideUnlinkTitle": {
     "message": "解除 Xbox 連結"
@@ -152,9 +152,6 @@
   "guideSwitching": {
     "message": "正在切換到 $1…"
   },
-  "guideLinkTitle": {
-    "message": "使用 Xbox 登入以連結"
-  },
   "guideLinkBody": {
     "message": "正在連結到 $1。只要選擇 Microsoft 帳戶"
   },
@@ -164,14 +161,11 @@
   "guideDone": {
     "message": "連結完成。Game Pass 現在在 $1。"
   },
-  "moveConfirm": {
-    "message": "將 Game Pass 轉移到 $1？"
-  },
   "moveConfirmGo": {
     "message": "轉移"
   },
   "errSignedOut": {
-    "message": "因轉移 Game Pass 已登出"
+    "message": "使用時再重新登入"
   },
   "reloginBtn": {
     "message": "重新登入"
@@ -179,23 +173,14 @@
   "reloginHint": {
     "message": "以 $1 登入後會自動儲存"
   },
-  "guideDoneOut": {
-    "message": "Riot 已讓 $1 登出。$2 秒後開啟 $1 的登入頁。"
-  },
-  "reloginGo": {
-    "message": "重新登入 $1"
-  },
   "reloginPage": {
-    "message": "重新登入 $1。使用者名稱和「保持登入」已填好，只要輸入密碼"
+    "message": "重新登入 $1。如果密碼已填好，按一次 Enter 即可"
   },
   "msgReloginDone": {
     "message": "已重新儲存 $1，已切回 $2"
   },
   "reloginPagePick": {
     "message": "重新登入 $1。「保持登入」已勾選，在使用者名稱欄選擇 Chrome 儲存的帳號"
-  },
-  "moveWarn": {
-    "message": "轉移後 Riot 會讓 $1 在所有地方（包括遊戲用戶端）登出，之後需要再登入一次。"
   },
   "guideKeeping": {
     "message": "已解除 $1 的 Xbox 連結，正在前往下一個帳號…"
@@ -365,9 +350,6 @@
   "keysLink": {
     "message": "快速鍵"
   },
-  "keysTitle": {
-    "message": "Alt+Shift+S 開啟 · Alt+Shift+Z 上一個帳號（點擊修改）"
-  },
   "reviewAsk": {
     "message": "如果 SwapPass 幫上了忙，歡迎留下評價"
   },
@@ -385,5 +367,167 @@
   },
   "pinnedMark": {
     "message": "已置頂"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "back": {
+    "message": "返回"
+  },
+  "theme": {
+    "message": "主題"
+  },
+  "themeSystem": {
+    "message": "跟隨系統"
+  },
+  "themeLight": {
+    "message": "淺色"
+  },
+  "themeDark": {
+    "message": "深色"
+  },
+  "reloginAutoLabel": {
+    "message": "轉移後立即重新登入"
+  },
+  "reloginAutoHint": {
+    "message": "關閉時，在使用該帳號時再登入"
+  },
+  "labelBackup": {
+    "message": "紀錄與備份"
+  },
+  "labelAbout": {
+    "message": "關於"
+  },
+  "historyTitle": {
+    "message": "轉移紀錄"
+  },
+  "historyEmpty": {
+    "message": "還沒有轉移紀錄"
+  },
+  "historyFirst": {
+    "message": "首次連結"
+  },
+  "historyClear": {
+    "message": "清除紀錄"
+  },
+  "exportNotes": {
+    "message": "匯出備註和順序"
+  },
+  "exportNotesHint": {
+    "message": "不包含登入資訊"
+  },
+  "exportDone": {
+    "message": "已匯出為檔案"
+  },
+  "importNotes": {
+    "message": "匯入"
+  },
+  "importDone": {
+    "message": "已套用到 $1 個帳號"
+  },
+  "importSkipped": {
+    "message": "略過 $1 個未儲存的帳號"
+  },
+  "importBad": {
+    "message": "這不是從 SwapPass 匯出的檔案"
+  },
+  "keysNow": {
+    "message": "$1 開啟 · $2 上一個帳號"
+  },
+  "keysNone": {
+    "message": "（未設定）"
+  },
+  "versionIs": {
+    "message": "版本 $1"
+  },
+  "moveTitle": {
+    "message": "轉移 Game Pass"
+  },
+  "moveSignsOut": {
+    "message": "將被登出"
+  },
+  "moveQuitGame": {
+    "message": "如果正在用 $1 玩遊戲，請先關閉遊戲。"
+  },
+  "moveQuitWhy": {
+    "message": "Riot 會讓此帳號在所有地方登出，包括遊戲。"
+  },
+  "stepUnlink": {
+    "message": "解除連結"
+  },
+  "stepLink": {
+    "message": "連結新帳號"
+  },
+  "stepSignIn": {
+    "message": "重新登入"
+  },
+  "stepWait": {
+    "message": "請稍候。"
+  },
+  "stepLinking": {
+    "message": "正在連結到 $1…"
+  },
+  "stepLinkNote": {
+    "message": "只要選擇 Microsoft 帳戶。"
+  },
+  "stepAskSignIn": {
+    "message": "轉移完成！要重新登入 $1 嗎？"
+  },
+  "stepAutoSignIn": {
+    "message": "$1 秒後開啟登入頁面。"
+  },
+  "soonBanner": {
+    "message": "$1 個帳號的登入即將到期"
+  },
+  "renewAll": {
+    "message": "全部更新"
+  },
+  "msgRenewed": {
+    "message": "已更新 $1 個登入"
+  },
+  "undo": {
+    "message": "復原"
+  },
+  "undoLate": {
+    "message": "已超過可復原的時間"
+  },
+  "msgOtherFilled": {
+    "message": "填入的是另一個帳號。請在使用者名稱欄選擇 $1 的帳號。"
+  },
+  "introTitle1": {
+    "message": "先儲存一個 Riot 帳號"
+  },
+  "introBody1": {
+    "message": "登入一次就會自動儲存"
+  },
+  "introGo1": {
+    "message": "登入 Riot"
+  },
+  "introTitle2": {
+    "message": "再儲存一個帳號"
+  },
+  "introBody2": {
+    "message": "需要一個接收 Game Pass 的帳號"
+  },
+  "introTitle3": {
+    "message": "現在可以轉移了"
+  },
+  "introBody3": {
+    "message": "只要選擇接收的帳號"
+  },
+  "introStep1": {
+    "message": "儲存第一個帳號"
+  },
+  "introStep2": {
+    "message": "儲存第二個帳號"
+  },
+  "introNote2": {
+    "message": "第一個帳號不會登出"
+  },
+  "introGo3": {
+    "message": "選擇帳號"
+  },
+  "introSkip": {
+    "message": "略過"
   }
 }

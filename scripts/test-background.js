@@ -14,7 +14,7 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
   let lateWrite = null;   // a cookie that an old request writes back on the next account call (see setLateWrite)
   const jar = new Map();                       // "domain|name" -> cookie
   const local = {}, session = {};
-  const listeners = { cookies: [], tabs: [], message: [] };
+  const listeners = { cookies: [], tabs: [], message: [], installed: [] };
   const opened = [];
   const injected = [];                         // tabs that were given notice.js
   const badge = { text: "", title: "" };
@@ -77,7 +77,7 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
     runtime: {
       getURL: (p) => `chrome-extension://test/${p}`,
       onMessage: { addListener: (f) => listeners.message.push(f) },
-      onInstalled: { addListener: () => {} },
+      onInstalled: { addListener: (f) => listeners.installed.push(f) },
     },
   };
   // Riot: the ssid cookie decides who is signed in. With rotate, every answer issues a new ssid for that account.
@@ -150,8 +150,9 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
   const endUndo = async () => { undoEnd?.(); await settle(); };
   const clickMenu = async (id) => { menu.clicked.forEach((f) => f({ menuItemId: id })); await settle(); await settle(); };
   const rebuildMenu = (n) => { for (let i = 0; i < n; i++) { vm.runInContext("menuShown = null; updateMenu()", context); } return settle(); };
+  const install = async (reason) => { listeners.installed.forEach((f) => f({ reason })); await settle(); };
   const noSession = () => { delete chrome.storage.session; };
-  return { menu, endUndo, clickMenu, rebuildMenu, noSession, press, setLocal, local, session, badge, opened, injected, unlinks, fetches, tabs, alarm, restart, send, signOut, pageLoad, setLateWrite, setDevice, device, settle, signIn, ssid, sessions };
+  return { install, menu, endUndo, clickMenu, rebuildMenu, noSession, press, setLocal, local, session, badge, opened, injected, unlinks, fetches, tabs, alarm, restart, send, signOut, pageLoad, setLateWrite, setDevice, device, settle, signIn, ssid, sessions };
 }
 
 const A = { sub: "sub-a", username: "alpha", name: "Alpha", xbox: true, gamePass: "ACTIVE" };
@@ -580,15 +581,18 @@ const tests = {
     await b.settle();
     assert.deepStrictEqual(b.injected.at(-1), [7, "notice.js"], "the automatic save is announced on the active tab");
     const r = await b.send({ type: "remove", id: b.local.accounts[0].id, label: "Alpha#T1" });
-    assert.strictEqual(r.onPage, true);
+    assert.strictEqual(JSON.stringify(r.msg), JSON.stringify(["deleted", "Alpha#T1"]));
+    assert.strictEqual(b.local.notice.msg[0], "msgSaved", "a delete that can be undone is shown in the popup, with the button to undo it");
+    const saved = await b.send({ type: "save", memo: "" });
+    assert.strictEqual(saved.onPage, true);
     assert.strictEqual(b.local.notice.popup, true);
-    assert.strictEqual(JSON.stringify(b.local.notice.msg), JSON.stringify(["deleted", "Alpha#T1"]));
+    assert.strictEqual(JSON.stringify(b.local.notice.msg), JSON.stringify(saved.msg));
   },
   async "on a browser page that takes no script the popup shows the result"() {
     const b = browser({ sessions: { "a-1": A }, activeTab: { id: 7, url: "chrome://newtab/", restricted: true } });
     b.signIn("a-1");
     await b.settle();
-    const r = await b.send({ type: "remove", id: b.local.accounts[0].id, label: "Alpha#T1" });
+    const r = await b.send({ type: "save", memo: "" });
     assert.strictEqual(r.onPage, false);
   },
 };
@@ -943,6 +947,57 @@ Object.assign(tests, {
     assert.deepStrictEqual([st.theme, st.reloginAuto], ["dark", true]);
     assert.strictEqual(b.local.reloginAuto, true, "guide.js reads it from storage.local");
   },
+  async "the last step of a move signs in again once, whoever asks first; later leaves it, and so does going on"() {
+    const b = await two();
+    const [idA, idB] = [b.id("sub-a"), b.id("sub-b")];
+    const done = () => b.setLocal({ move: { step: "done", from: idA, fromLabel: "Alpha#T1", to: idB, label: "Bravo#T1", kept: false, at: Date.now() } });
+    await done();
+    assert.ok((await b.send({ type: "moveRelogin" })).msg[0].startsWith("reloginPage"));
+    assert.strictEqual(b.local.move, undefined);
+    assert.strictEqual(b.local.relogin.id, idA);
+    assert.strictEqual(b.local.relogin.back, idB);
+    assert.strictEqual(b.ssid(), undefined, "signed out for the sign-in");
+    b.signIn("b-1");
+    await b.settle();
+    assert.strictEqual((await b.send({ type: "moveRelogin" })).skipped, true, "a second tab does nothing");
+    assert.strictEqual(b.ssid(), "b-1");
+    await done();
+    const r = await b.send({ type: "switch", id: idA });
+    assert.strictEqual(b.local.move, undefined, "switching is an answer too");
+    assert.strictEqual(json(b.local.notice.msg), json(r.msg), "and its result is shown again");
+    await b.setLocal({ move: { step: "link", from: idA, to: idB, at: Date.now() } });
+    await b.send({ type: "moveRelogin" });
+    assert.strictEqual(b.local.move.step, "link", "not before the move is done");
+  },
+  async "the account Game Pass was moved away from is no alarm on the icon"() {
+    const b = await two();
+    await b.send({ type: "seenSaved" });
+    const accounts = b.local.accounts;
+    accounts[0].info = { ok: false, error: "signedOut" };
+    await b.setLocal({ accounts });
+    await b.settle();
+    assert.strictEqual(b.badge.text, "Br");
+  },
+  async "the first-use guide starts with a new install only, and ends when skipped or with the first move"() {
+    const b = browser({ sessions: { "b-1": { ...B } } });
+    const intro = async () => (await b.send({ type: "status" })).intro;
+    await b.install("update");
+    assert.strictEqual(await intro(), false);
+    await b.install("install");
+    assert.strictEqual(await intro(), true);
+    await b.send({ type: "introEnd" });
+    assert.strictEqual(await intro(), false);
+    await b.install("install");
+    b.signIn("b-1");
+    await b.settle();
+    assert.strictEqual(await intro(), true, "saving an account does not end it");
+    await b.send({ type: "moveTo", to: b.local.accounts[0].id });
+    b.sessions["b-1"].xbox = true;
+    await b.send({ type: "moveCheck" });
+    assert.strictEqual(await intro(), false);
+    await b.install("install");
+    assert.strictEqual(await intro(), false, "not with accounts already saved");
+  },
   async "notes go to a file without any sign-in and come back by Riot account id"() {
     const b = await two();
     const [idA, idB] = [b.id("sub-a"), b.id("sub-b")];
@@ -982,15 +1037,16 @@ Object.assign(tests, {
     ends("sub-a", 2); ends("sub-b", 4);
     assert.strictEqual(json((await b.send({ type: "status" })).expiring), json([b.id("sub-a")]));
     b.fetches.length = 0;
-    assert.strictEqual(json(await b.send({ type: "renewExpiring" })), '{"renewed":1,"failed":0}');
+    const renew = async () => { const { renewed, failed, msg } = await b.send({ type: "renewExpiring" }); return json([renewed, failed, msg]); };
+    assert.strictEqual(await renew(), '[1,0,[["msgRenewed",1]]]');
     assert.strictEqual(b.fetches.filter((u) => u.endsWith("/log-in")).length, 1);
     assert.strictEqual(b.sessions[b.ssid()].sub, "sub-b", "the browser is back on its account");
     assert.strictEqual(b.session.progress, "");
     ends("sub-a", 2);
     for (const [value, who] of Object.entries(b.sessions)) if (who.sub === "sub-a") delete b.sessions[value];
-    assert.strictEqual(json(await b.send({ type: "renewExpiring" })), '{"renewed":0,"failed":1}');
+    assert.strictEqual(await renew(), '[0,1,[["msgFailedCount",1]]]');
     assert.strictEqual((await b.send({ type: "status" })).expiring.length, 0, "an ended sign-in is not ending soon");
-    assert.strictEqual(json(await b.send({ type: "renewExpiring" })), '{"renewed":0,"failed":0}');
+    assert.strictEqual(await renew(), "[0,0,null]");
   },
   async "the toolbar menu offers the other accounts, last used first, and switches also after a worker start"() {
     const b = await two();

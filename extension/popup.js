@@ -62,7 +62,7 @@ const progress = (text) => { if (text) $("#current").textContent = text; };
 // While work runs, nothing else can be started. The button that started it (from) shows a spinner.
 function setBusy(b, from) {
   busy = b;
-  document.querySelectorAll("header button, footer button, footer input, #hero button, .pickbtn").forEach((x) => (x.disabled = b));
+  document.querySelectorAll("header button, footer button, #hero button, #soon button, .set button, .set input, .pickbtn").forEach((x) => (x.disabled = b));
   document.querySelectorAll(".go").forEach((x) => x.setAttribute("aria-disabled", b));   // not disabled: it keeps the focus
   if (from) from.setAttribute("aria-busy", "true");
   if (!b) document.querySelectorAll("button[aria-busy]").forEach((x) => x.removeAttribute("aria-busy"));
@@ -76,6 +76,37 @@ async function run(type, data, busyKey, from) {
   try { tell(await send(type, data)); }
   finally { setBusy(false); render(); }
 }
+
+// ---------- Pages over the home screen ----------
+// Settings, past moves and the question before a move each take the whole popup, with a back button and their own title.
+// The home screen stays drawn underneath. Escape goes back too, instead of closing the popup.
+const PAGES = {
+  settings: { title: "settings", back: () => closePage("#settingsBtn") },
+  history: { title: "historyTitle", back: () => { openPage("settings"); $("#historyBtn").focus(); } },
+  confirm: { title: "moveTitle", back: () => { closePage("#heroMove"); if (picking) focusRow({ ids: [asked.to], at: MAIN }); } },
+};
+let page = null;
+function openPage(name) {
+  page = name;
+  document.body.classList.add("on-page");
+  document.querySelectorAll(".pagebody").forEach((x) => (x.hidden = x.id !== `${name}Page`));
+  $("#pageFoot").hidden = name !== "confirm";
+  $("#pageTitle").textContent = t(PAGES[name].title);
+  $("#page").scrollTop = 0;
+  $("#pageTitle").focus();   // not a button, so that Enter held down does not press one
+}
+function closePage(focus) {
+  page = null;
+  document.body.classList.remove("on-page");
+  document.activeElement.blur();   // it was on the page that is gone
+  if (focus) $(focus)?.focus();
+}
+$("#pageBack").onclick = () => PAGES[page].back();
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !page || e.isComposing) return;
+  e.preventDefault();
+  if (!busy) PAGES[page].back();
+});
 
 // Phosphor Icons (Regular, MIT), 256 x 256 paths. pinned is the Fill weight of PushPin: a pinned account shows its pin
 // filled, so the state reads at a glance and the button that takes it back looks pressed.
@@ -160,25 +191,87 @@ function sublineHtml(a, isNow, note) {
 // From SEARCH_AT accounts the popup turns dense (one line per account, a tighter footer) and shows a search field.
 const SEARCH_AT = 10;
 
-let moving = null;    // a move of the Game Pass link under way (status.move)
+let moving = null;    // a move of the Game Pass link under way (status.move), or a finished one that still asks something
+let asked = null;     // the move the confirm page asks about: { to: account id }
 let picking = false;  // choose mode: the account list picks where the link goes
 // Where the link can go: every account but the one that has it, if its saved sign-in still works.
 const targetsOf = (accounts, linked) => accounts.filter((a) => a !== linked && a.info?.ok !== false);
 
+const linkedOf = (accounts) => accounts.find((a) => a.info?.ok !== false && a.info?.xbox);
+
 // The card has one button: it turns the account list into the picker ("Move to another account", or "Link Xbox"
-// when no account has it). A move already under way is brought back instead.
-function moveButtons(accounts, linked, size) {
-  const label = moving ? t("heroMoveGoing") : t(linked ? "heroMove" : "heroLinkXbox");
-  return `<button class="btn2 fill main" id="heroMove"><span>${esc(label)}</span>${icon("arrow", size)}</button>`;
-}
+// when no account has it).
+const moveButton = (linked, size) => `<button class="btn2 fill main" id="heroMove"><span>${esc(t(linked ? "heroMove" : "heroLinkXbox"))}</span>${icon("arrow", size)}</button>`;
 function wireMove(hero, accounts) {
   const mv = hero.querySelector("#heroMove");
-  if (mv) { mv.disabled = busy; mv.onclick = () => (moving ? go("moveStart", {}, mv) : choose(accounts, true)); }
+  if (mv) { mv.disabled = busy; mv.onclick = () => choose(accounts, true); }
 }
 function choose(accounts, on) {
   if (busy) return;
+  const linked = linkedOf(accounts), targets = targetsOf(accounts, linked);
+  if (on && linked && targets.length === 1) return askMove(linked, targets[0]);   // only one place it can go
   picking = on;
   render();
+}
+
+// Before the link leaves an account: which one Riot signs out, which one gets it, and whether to sign in again at once.
+function askMove(from, to) {
+  asked = { to: to.id };
+  const side = (a, cls, mark, text) => {
+    const { name, tag } = splitId(a);
+    return `<div class="${cls}"><span class="ft">${serverBadge(a)}</span><b>${esc(name)}</b>${tag ? `<small>${esc(tag)}</small>` : ""}<small class="${mark}">${esc(text)}</small></div>`;
+  };
+  $("#confirmPage").innerHTML = `
+    <div class="fromto">${side(from, "from", "warn", t("moveSignsOut"))}${icon("arrow", 22)}${side(to, "to", "good", t("labelGamePass"))}</div>
+    <div class="warnbox"><span><b>${esc(t("moveQuitGame", splitId(from).name))}</b><br>${esc(t("moveQuitWhy"))}</span></div>
+    <div class="set"><label><span>${esc(t("reloginAutoLabel"))}<small>${esc(t("reloginAutoHint"))}</small></span><input class="reloginAuto" type="checkbox"${reloginAuto ? " checked" : ""}></label></div>`;
+  $("#confirmPage .reloginAuto").onchange = setReloginAuto;
+  openPage("confirm");
+}
+$("#moveGo").onclick = (e) => {
+  if (!asked) return;
+  if (e.detail === 0) focusNext = { ids: [asked.to], at: MAIN };   // if it does not work, the list is back on this row
+  moveTo(asked.to, e.currentTarget);
+};
+$("#moveNo").onclick = () => { picking = false; closePage(); render().then(() => $("#heroMove")?.focus()); };
+
+// The three steps of a move, the same as on Riot's page (guide.js). at: the step under way.
+const STEPS = ["stepUnlink", "stepLink", "stepSignIn"];
+const stepsHtml = (at) => `<ol class="steps">${STEPS.map((k, i) => `<li class="${i < at ? "d" : i === at ? "on" : ""}"${i === at ? ' aria-current="step"' : ""}><i>${i < at ? "✓" : i + 1}</i>${esc(t(k))}</li>`).join("")}</ol>`;
+const labelText = (l) => (l && typeof l === "object" ? t(l.k) : l || t("accountFallback"));
+// A finished move is only shown while it still asks whether to sign in again to the account Riot signed out.
+const asksSignIn = (m) => m?.step === "done" && !!m.from && m.kept === false;
+function renderMoving(hero) {
+  const from = labelText(moving.fromLabel), to = labelText(moving.label), ask = asksSignIn(moving);
+  const [at, text] = ask ? [2, t("stepAskSignIn", from)]
+    : { unlinking: [0, t("guideUnlinking", from)], unlink: [0, t("guideUnlinkTitle")], keeping: [1, t("guideKeeping", from)],
+        pick: [1, t("guidePick")] }[moving.step] || [1, t("stepLinking", to)];
+  hero.className = "hero moving";
+  hero.innerHTML = `${moving.from ? stepsHtml(at) : ""}<div class="say" role="status">${esc(text)}</div>${ask
+    ? `<div class="two"><button class="line" id="moveLater">${esc(t("guideLater"))}</button><button class="solid" id="moveSignIn">${esc(t("reloginBtn"))}</button></div>`
+    : `<button class="line" id="heroMove">${esc(t("heroMoveGoing"))}</button>`}`;
+  hero.querySelectorAll("button").forEach((b) => { b.disabled = busy; });
+  if (ask) {
+    hero.querySelector("#moveLater").onclick = async () => { await send("moveStop"); render(); };
+    hero.querySelector("#moveSignIn").onclick = (e) => run("moveRelogin", {}, "switching", e.currentTarget);
+  } else hero.querySelector("#heroMove").onclick = (e) => go("moveStart", {}, e.currentTarget);   // brings the guide back
+}
+
+// The first-use guide (status.intro): save an account, save a second one, move Game Pass. The step to do now has the
+// button. With automatic saving off, a sign-in that is not saved yet is saved with the same button.
+function renderIntro(hero, accounts, canSave) {
+  const at = Math.min(accounts.length, 2);
+  const step = (i, title, detail) => `<li class="${i < at ? "d" : i === at ? "on" : ""}"${i === at ? ' aria-current="step"' : ""}><i>${i < at ? "✓" : i + 1}</i><span><b>${esc(title)}</b><small>${esc(detail)}</small></span></li>`;
+  const save = canSave && at < 2;
+  hero.className = "hero empty first";
+  hero.innerHTML = `<span class="halo"><img class="xiu" src="art/xiu-empty.webp" width="112" height="112" alt=""></span>
+    <h2 tabindex="-1">${esc(t(["introTitle1", "introTitle2", "introTitle3"][at]))}</h2><p>${esc(t(["introBody1", "introBody2", "introBody3"][at]))}</p>
+    <ol class="todo">${step(0, t("introStep1"), t("introGo1"))}${step(1, t("introStep2"), t("introNote2"))}${step(2, t("moveTitle"), t("stepLinkNote"))}</ol>
+    <button class="solid" id="introGo">${esc(t(save ? "saveCurrent" : ["introGo1", "addAccount", "introGo3"][at]))}</button>
+    <button class="skip" id="introSkip">${esc(t("introSkip"))}</button>`;
+  hero.querySelectorAll("button").forEach((b) => { b.disabled = busy; });
+  hero.querySelector("#introGo").onclick = (e) => (save ? saveCurrent(e.currentTarget) : at < 2 ? addAccount(e.currentTarget) : choose(accounts, true));
+  hero.querySelector("#introSkip").onclick = async () => { await send("introEnd"); render(); };
 }
 
 // Nothing saved yet: the ways to begin. They do what the footer's buttons do, which are hidden meanwhile.
@@ -195,27 +288,14 @@ function renderStart(hero, canSave) {
 
 function renderHero(accounts, dense, canSave) {
   const hero = $("#hero");
-  const linked = accounts.find((a) => a.info?.ok !== false && a.info?.xbox);
+  const linked = linkedOf(accounts);
+  if (moving) return renderMoving(hero);
   if (picking) {
-    const targets = targetsOf(accounts, linked);
-    if (linked && targets.length === 1) {
-      // Only one place it can go: ask once instead of showing a list to pick from.
-      const to = targets[0];
-      hero.className = "hero picking confirm";
-      hero.innerHTML = `
-        <div class="pick-k">${esc(t("moveConfirm", labelOf(to)))}</div>
-        <p class="pick-note">${esc(t("heroMoveNote"))}</p>
-        <p class="pick-warn">${icon("warn", 14)}<span>${esc(t("moveWarn", labelOf(linked)))}</span></p>
-        <div class="pick-acts"><button class="btn2 fill main" id="pickGo"><span>${esc(t("moveConfirmGo"))}</span>${icon("arrow", 15)}</button><button class="btn2 line" id="pickCancel">${esc(t("memoCancel"))}</button></div>`;
-      hero.querySelector("#pickGo").onclick = (e) => moveTo(to.id, e.currentTarget);
-      hero.querySelector("#pickCancel").onclick = () => choose(accounts, false);
-      return;
-    }
     // Choose mode: the card only says what to do; the rows below carry the buttons.
     hero.className = linked ? "hero picking" : "hero empty picking";
     hero.innerHTML = `
       <div class="pick-top"><div class="pick-k">${esc(t(linked ? "heroMovePick" : "heroLinkPick"))}</div><button class="btn2 line" id="pickCancel">${esc(t("memoCancel"))}</button></div>
-      <p class="pick-note">${esc(t("heroMoveNote"))}</p>${linked ? `<p class="pick-warn">${icon("warn", 14)}<span>${esc(t("moveWarn", labelOf(linked)))}</span></p>` : ""}`;
+      <p class="pick-note">${esc(t("heroMoveNote"))}</p>`;
     hero.querySelector("#pickCancel").onclick = () => choose(accounts, false);
     return;
   }
@@ -223,7 +303,7 @@ function renderHero(accounts, dense, canSave) {
     if (!accounts.length) return renderStart(hero, canSave);
     // Accounts but no link: a quiet notice.
     hero.className = "hero empty";
-    hero.innerHTML = `<b>${esc(t("heroNoneTitle"))}</b>${esc(t("heroNoneBody"))}${targetsOf(accounts, null).length ? `<div class="go-row">${moveButtons(accounts, null, 15)}</div>` : ""}`;
+    hero.innerHTML = `<b>${esc(t("heroNoneTitle"))}</b>${esc(t("heroNoneBody"))}${targetsOf(accounts, null).length ? `<div class="go-row">${moveButton(null, 15)}</div>` : ""}`;
     wireMove(hero, accounts);
     return;
   }
@@ -238,13 +318,13 @@ function renderHero(accounts, dense, canSave) {
       <div class="hero-k"><span class="dot" aria-hidden="true"></span>${esc(t("heroLinked"))}</div>
       <div class="hero-id" title="${esc(meta)}">${serverBadge(linked)}<div class="rid">${ridHtml(linked)}</div></div>
     </div>
-    ${moveButtons(accounts, linked, 14)}` : `
+    ${moveButton(linked, 14)}` : `
     <div>
       <div class="hero-k"><span class="dot" aria-hidden="true"></span>${esc(t("heroLinked"))}</div>
       <div class="hero-id">${serverBadge(linked)}<div class="rid">${ridHtml(linked)}</div></div>
       <div class="hero-meta">${esc(meta)}<span class="hint">${esc(t("heroMoveNote"))}</span></div>
     </div>
-    <div class="hero-acts">${moveButtons(accounts, linked, 15)}${manage}</div>`;
+    <div class="hero-acts">${moveButton(linked, 15)}${manage}</div>`;
   wireMove(hero, accounts);
 }
 
@@ -257,6 +337,7 @@ async function go(type, data, from) {
   progress(t("switching"));
   const r = await send(type, data);
   picking = false;
+  if (page) closePage();
   if (r?.msg) { tell(r); setBusy(false); render(); return; }
   window.close();
 }
@@ -308,16 +389,25 @@ $("#list").addEventListener("keydown", (e) => {
 }, true);
 
 let arriving = null;  // the account just switched to: its row plays the "arrived" mark once
-let autoOn = true;   // save automatically on sign-in (the switch in the footer)
+let autoOn = true;   // save automatically on sign-in (a switch in the settings)
+let reloginAuto = false;   // sign in again right after a move (a switch in the settings and on the confirm page)
+// Pinned accounts come first; within each group the one with the Game Pass link, then by Riot ID.
+const inListOrder = (accounts) => [...accounts].sort((x, y) =>
+  (y.pinned ? 1 : 0) - (x.pinned ? 1 : 0) ||
+  (y.info?.xbox ? 1 : 0) - (x.info?.xbox ? 1 : 0) ||
+  (x.info?.riotId || x.name || "").localeCompare(y.info?.riotId || y.name || ""));
 async function render() {
   const st = await send("status");
   const { accounts, currentSub } = st;
-  moving = st.move;
+  moving = st.move && (st.move.step !== "done" || asksSignIn(st.move)) ? st.move : null;
   if (moving || accounts.length < 2) picking = false;
   document.body.classList.toggle("picking", picking);
   autoOn = st.autoSave !== false;
   $("#autoSave").checked = autoOn;
   $("#showCurrent").checked = st.showCurrent !== false;
+  reloginAuto = st.reloginAuto === true;
+  document.querySelectorAll(".reloginAuto").forEach((x) => (x.checked = reloginAuto));
+  document.querySelectorAll("#theme button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.themeValue === (st.theme || "system")));
   $("#showCurrent").closest("label").hidden = accounts.length < 2;   // one account needs no telling apart
   showAsk(st.askReview && accounts.length > 0);
   if (st.busy) { setBusy(true); setTimeout(render, 700); }
@@ -327,6 +417,12 @@ async function render() {
   $("#count").textContent = t("savedCount", accounts.length);
   // With nothing saved the Game Pass card shows the first-run message, so the list and its label step aside.
   $("#listhead").hidden = $("#list").hidden = !accounts.length;
+  const intro = !!st.intro && !moving && !picking;
+  document.body.classList.toggle("intro", intro);
+  // Sign-ins that end within three days, renewed together
+  const ending = st.expiring?.length || 0;
+  $("#soon").hidden = !ending || !!moving || picking || intro;
+  $("#soonText").textContent = t("soonBanner", ending);
   document.body.classList.remove("dense");
   $("#search").hidden = accounts.length < SEARCH_AT;
   if ($("#search").hidden) $("#search").value = "";
@@ -335,18 +431,15 @@ async function render() {
   // "add account" button.
   const canSave = st.loggedIn && !current && (!autoOn || st.currentDeleted);
   $("#saveBtn").hidden = !canSave;
-  document.body.classList.toggle("first", !accounts.length);
+  document.body.classList.toggle("first", !accounts.length || intro);
 
   // An account was saved by a sign-in a moment ago: the page already said so, here its row is marked once.
   const fresh = st.lastSaved && Date.now() - st.lastSaved.at < 120000 ? accounts.find((a) => a.id === st.lastSaved.id) : null;
   if (st.lastSaved) send("seenSaved");
-  renderHero(accounts, true, canSave);
+  if (intro) renderIntro($("#hero"), accounts, canSave);
+  else renderHero(accounts, true, canSave);
 
-  // Pinned accounts come first; within each group the one with the Game Pass link, then by Riot ID.
-  const sorted = [...accounts].sort((x, y) =>
-    (y.pinned ? 1 : 0) - (x.pinned ? 1 : 0) ||
-    (y.info?.xbox ? 1 : 0) - (x.info?.xbox ? 1 : 0) ||
-    (x.info?.riotId || x.name || "").localeCompare(y.info?.riotId || y.name || ""));
+  const sorted = inListOrder(accounts);
 
   const ul = $("#list");
   const place = focusPlace();
@@ -355,7 +448,7 @@ async function render() {
   if (!sorted.length) { ul.innerHTML = `<div class="none">${esc(t("listEmpty"))}</div>`; }
 
   // Choose mode: rows that can take the link get a visible button and pick on click; the others are dimmed.
-  const linkedNow = accounts.find((x) => x.info?.ok !== false && x.info?.xbox);
+  const linkedNow = linkedOf(accounts);
   const targets = targetsOf(accounts, linkedNow);
 
   sorted.forEach((a, i) => {
@@ -391,7 +484,12 @@ async function render() {
     if (li.querySelector(".chip")) li.querySelector(".chip").id = `chip${i}`;
 
     if (picking) {
-      li.onclick = (e) => { if (pickable && !busy) { returnTo(e, li, MAIN); moveTo(a.id, li.querySelector(".pickbtn")); } };
+      li.onclick = (e) => {
+        if (!pickable || busy) return;
+        if (linkedNow) { askMove(linkedNow, a); return; }
+        returnTo(e, li, MAIN);   // a first link signs nobody out: nothing to ask
+        moveTo(a.id, li.querySelector(".pickbtn"));
+      };
       ul.appendChild(li);
       return;
     }
@@ -477,7 +575,8 @@ async function render() {
         returnTo(e, li, ".del");   // on the next row's delete button: pressing once more by mistake only asks
         del.disabled = true;
         del.setAttribute("aria-busy", "true");
-        tell(await send("remove", { id: a.id, label: labelOf(a) }));
+        const r = await send("remove", { id: a.id, label: labelOf(a) });
+        if (r?.undo) offerUndo(r, a.id); else tell(r);
         li.classList.remove("confirming");
         render();
         return;
@@ -510,9 +609,9 @@ async function render() {
   // rows turn to one line each (together with the search field).
   const dense = accounts.length >= SEARCH_AT;
   document.body.classList.toggle("dense", dense);
-  document.body.classList.toggle("dense", dense);
   filter();
-  if (place) focusRow(place);
+  $("#undo").style.setProperty("--undoAt", `${$("#bottom").offsetHeight + 10}px`);
+  if (place && !page) focusRow(place);
   if (!st.busy && busy) setBusy(false);
 }
 
@@ -534,10 +633,100 @@ $("#saveBtn").onclick = () => saveCurrent($("#saveBtn"));
 // Add an account: clear the session (without signing out) and open the Riot sign-in page.
 const addAccount = (from) => run("newLogin", {}, undefined, from);
 $("#newBtn").onclick = () => addAccount($("#newBtn"));
+$("#renewBtn").onclick = () => run("renewExpiring", {}, "scanning", $("#renewBtn"));
+
+// ---------- Undoing a delete ----------
+// background.js keeps the deleted account for ten seconds; the button is there for as long.
+const UNDO_MS = 10000;
+let undoTimer = null;
+function closeUndo() { clearTimeout(undoTimer); $("#undo").replaceChildren(); }
+function offerUndo(r, id) {
+  clearTimeout(undoTimer);
+  $("#undo").innerHTML = `<div class="undo"><span>${esc(tr(r.msg))}</span><button>${esc(t("undo"))}</button></div>`;
+  $("#undo button").onclick = async () => {
+    closeUndo();
+    const { ok } = (await send("undoRemove")) || {};
+    if (!ok) { toast(t("undoLate"), "warn"); return; }
+    focusNext = { ids: [id], at: MAIN };
+    render();
+  };
+  undoTimer = setTimeout(closeUndo, UNDO_MS);
+}
+
+// ---------- Settings ----------
+$("#settingsBtn").onclick = () => { openPage("settings"); showKeys(); };
+document.querySelectorAll("#theme button").forEach((b) => { b.onclick = async () => { await send("setTheme", { theme: b.dataset.themeValue }); render(); }; });
 $("#autoSave").onchange = async (e) => { await send("setAutoSave", { on: e.target.checked }); render(); };
 $("#showCurrent").onchange = async (e) => { await send("setShowCurrent", { on: e.target.checked }); };
-// Keyboard shortcuts are set on the browser's own page; the link's tooltip says the default keys.
+async function setReloginAuto(e) {
+  reloginAuto = e.target.checked;
+  await send("setReloginAuto", { on: reloginAuto });
+  document.querySelectorAll(".reloginAuto").forEach((x) => (x.checked = reloginAuto));
+}
+$("#settingsPage .reloginAuto").onchange = setReloginAuto;
+// Keyboard shortcuts are set on the browser's own page; the row says the keys as they are now.
 $("#keysBtn").onclick = () => chrome.tabs.create({ url: `${isEdge() ? "edge" : "chrome"}://extensions/shortcuts` });
+async function showKeys() {
+  const all = (await chrome.commands?.getAll?.().catch(() => null)) || [];
+  const key = (name) => all.find((c) => c.name === name)?.shortcut || t("keysNone");
+  $("#keysNow").textContent = t("keysNow", key("_execute_action"), key("switch-back"));
+}
+
+// Past moves, newest first: the day in words for today, the time only then.
+const lang = chrome.i18n.getUILanguage();
+function whenText(at) {
+  const d = new Date(at), now = new Date();
+  if (d.toDateString() === now.toDateString()) {
+    return `${new Intl.RelativeTimeFormat(lang, { numeric: "auto" }).format(0, "day")} ${d.toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" })}`;
+  }
+  return d.toLocaleDateString(lang, { month: "short", day: "numeric", ...(d.getFullYear() === now.getFullYear() ? {} : { year: "numeric" }) });
+}
+async function openHistory() {
+  const { items = [] } = (await send("history")) || {};
+  const nameHtml = (rid) => `<b title="${esc(rid)}">${esc(rid.replace(/#[^#]*$/, ""))}</b>`;
+  const el = $("#historyPage");
+  el.innerHTML = items.length
+    ? `<ol class="moves">${items.map((m) => `<li>${m.from ? nameHtml(m.from) : `<b class="none-from">${esc(t("historyFirst"))}</b>`}${icon("arrow", 14)}${nameHtml(m.to || t("accountFallback"))}<time datetime="${new Date(m.at).toISOString()}">${esc(whenText(m.at))}</time></li>`).join("")}</ol>
+      <button class="line" id="historyClear">${esc(t("historyClear"))}</button>`
+    : `<div class="none">${esc(t("historyEmpty"))}</div>`;
+  openPage("history");
+  const clear = $("#historyClear");
+  if (!clear) return;
+  const calm = () => { clear.classList.remove("danger"); clear.textContent = t("historyClear"); };
+  clear.onclick = async () => {   // asks once more, like deleting an account
+    if (!clear.classList.contains("danger")) { clear.classList.add("danger"); clear.textContent = t("deleteConfirm"); return; }
+    await send("historyClear");
+    openHistory();
+  };
+  clear.onkeydown = (e) => { if (e.key === "Enter" && e.repeat) e.preventDefault(); };
+  clear.addEventListener("focusout", calm);
+}
+$("#historyBtn").onclick = openHistory;
+
+// Notes, pins, looks and the order as a file (background.js "Notes as a file"). No sign-in is in it.
+$("#exportBtn").onclick = async () => {
+  const { data } = (await send("exportNotes")) || {};
+  if (!data) return;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `SwapPass-notes-${new Date(data.at).toISOString().slice(0, 10)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  toast(t("exportDone"));
+};
+$("#importBtn").onclick = () => $("#importFile").click();
+$("#importFile").onchange = async (e) => {
+  const file = e.target.files[0];
+  e.target.value = "";   // the same file can be chosen again
+  if (!file) return;
+  let data = null;
+  try { if (file.size < 1e6) data = JSON.parse(await file.text()); } catch {}
+  const r = await send("importNotes", { data });
+  if (!r || r.error || r.applied === undefined) { toast(t("importBad"), "warn"); return; }
+  toast([t("importDone", r.applied), r.skipped ? t("importSkipped", r.skipped) : ""].filter(Boolean).join(" · "), r.applied ? "ok" : "warn");
+  render();
+};
 
 // ---------- Asking for a review ----------
 // background.js says when (status.askReview). Only an install from the Chrome Web Store is asked: the review page is
@@ -559,7 +748,7 @@ $("#scanBtn").onclick = () => run("scanAll", {}, "scanning");
 // applies a waiting update. Installed from a GitHub release, nothing updates it, so the button asks GitHub for the
 // latest release (only when pressed) and links to it.
 const VERSION = chrome.runtime.getManifest().version;
-$("#version").textContent = `v${VERSION}`;
+$("#version").textContent = t("versionIs", VERSION);
 const newer = (a, b) => {   // is version a newer than b
   const x = a.split(".").map(Number), y = b.split(".").map(Number);
   for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
@@ -567,24 +756,25 @@ const newer = (a, b) => {   // is version a newer than b
 };
 $("#updBtn").onclick = async () => {
   const b = $("#updBtn");
+  const text = $("#updText");
   if (b.dataset.url) { chrome.tabs.create({ url: b.dataset.url }); return; }
   if (b.dataset.restart) { chrome.runtime.reload(); return; }
   b.disabled = true;
   b.setAttribute("aria-busy", "true");
-  b.textContent = t("updChecking");
-  const show = (key, arg) => { b.textContent = t(key, arg); b.disabled = false; b.removeAttribute("aria-busy"); };
+  text.textContent = t("updChecking");
+  const show = (key, arg) => { text.textContent = t(key, arg); b.disabled = false; b.removeAttribute("aria-busy"); };
   try {
     const self = await chrome.management.getSelf();
     if (self.installType === "normal") {
       const r = await chrome.runtime.requestUpdateCheck();
       const status = r?.status ?? r;
-      if (status === "update_available") { b.dataset.restart = "1"; b.classList.add("new"); return show("updRestart"); }
+      if (status === "update_available") { b.dataset.restart = "1"; text.classList.add("new"); return show("updRestart"); }
       return show("updLatest");
     }
     const res = await fetch("https://api.github.com/repos/XIUSoftKR/SwapPass/releases/latest", { cache: "no-store" });
     const rel = await res.json();
     const latest = String(rel.tag_name || "").replace(/^v/, "");
-    if (latest && newer(latest, VERSION)) { b.dataset.url = rel.html_url; b.classList.add("new"); return show("updGet", latest); }
+    if (latest && newer(latest, VERSION)) { b.dataset.url = rel.html_url; text.classList.add("new"); return show("updGet", latest); }
     show("updLatest");
   } catch { show("updFailed"); }
 };

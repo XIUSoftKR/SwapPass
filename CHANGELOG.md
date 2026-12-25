@@ -4,6 +4,29 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+
+- A question before a move: which account gives Game Pass away and is signed out, which one gets it, and a reminder to
+  close the game first.
+- The three steps of a move (unlink, link, sign in again) are shown the same way in the popup and on Riot's page.
+- Signing in again after a move can wait. The guide asks; a setting opens the sign-in page by itself, as before.
+- Signing in again to a saved account takes one Enter when Chrome has filled in the password it saved. If Chrome filled in
+  another account, nothing is sent and a notice says which one to choose. SwapPass never reads or stores the password.
+- A settings page (the gear in the header) with the theme, the switches, past moves, notes as a file, the shortcuts and
+  the update check.
+- Past moves: the last 50, only in this browser.
+- Notes, pins and order can be exported to a file and imported again. Sign-ins are never in the file.
+- Sign-ins that end within three days are named in the popup and renewed with one button.
+- A deleted account can be put back for ten seconds.
+- The menu of the toolbar icon (right click) switches to one of the last used accounts. This needs the new
+  `contextMenus` permission.
+- A new install starts with a guide of three steps, which can be skipped.
+
+### Changed
+
+- The account Game Pass was moved away from says "Sign in when you need it" and no longer puts a "!" on the icon.
+- The switches, the shortcuts, the update check and the maker credit moved from the footer to the settings.
+
 ## [1.0.8] - 2026-12-24
 
 ### Added

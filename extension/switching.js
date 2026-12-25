@@ -13,12 +13,13 @@ async function render() {
   const { move } = await chrome.storage.local.get("move");
   const { progress } = (await chrome.storage.session.get("progress").catch(() => ({}))) || {};
   let step = "", title = tr(progress) || t("switching");
-  // While the Game Pass link moves, say which of the two steps this is.
-  if (move?.step === "unlinking" || move?.step === "unlink") { step = t("guideStep", 1); title = t("guideUnlinking", label(move.label)); }
-  else if (move?.step === "link") { step = t("guideStep", 2); title = t("guideSwitching", label(move.label)); }
+  // While the Game Pass link moves, say which of the three steps this is (the same as in guide.js and the popup). A
+  // first link, with no account to take it from, has no steps.
+  if (move?.step === "unlinking" || move?.step === "unlink") { step = t("guideStep", 1); title = t("guideUnlinking", label(move.fromLabel || move.label)); }
+  else if (move?.step === "link") { step = move.from ? t("guideStep", 2) : ""; title = t("guideSwitching", label(move.label)); }
   $("step").textContent = step;
-  // Moving Game Pass: two dots for the two steps
-  const n = move?.step === "link" ? 2 : step ? 1 : 0;
+  // Moving Game Pass: a dot for each step
+  const n = !step ? 0 : move.step === "link" ? 2 : 1;
   $("dots").hidden = !n;
   [...$("dots").children].forEach((d, i) => d.classList.toggle("on", i < n));
   $("title").textContent = title;

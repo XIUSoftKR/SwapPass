@@ -129,7 +129,7 @@
     "message": "关联 Xbox"
   },
   "guideStep": {
-    "message": "第 $1 步，共 2 步"
+    "message": "第 $1 步，共 3 步"
   },
   "guideUnlinkTitle": {
     "message": "解除 Xbox 关联"
@@ -152,9 +152,6 @@
   "guideSwitching": {
     "message": "正在切换到 $1…"
   },
-  "guideLinkTitle": {
-    "message": "使用 Xbox 登录以关联"
-  },
   "guideLinkBody": {
     "message": "正在关联到 $1。只需选择 Microsoft 账户"
   },
@@ -164,14 +161,11 @@
   "guideDone": {
     "message": "关联完成。Game Pass 现在在 $1。"
   },
-  "moveConfirm": {
-    "message": "将 Game Pass 转移到 $1？"
-  },
   "moveConfirmGo": {
     "message": "转移"
   },
   "errSignedOut": {
-    "message": "因转移 Game Pass 已退出登录"
+    "message": "使用时再重新登录"
   },
   "reloginBtn": {
     "message": "重新登录"
@@ -179,23 +173,14 @@
   "reloginHint": {
     "message": "以 $1 登录后会自动保存"
   },
-  "guideDoneOut": {
-    "message": "Riot 已让 $1 退出登录。$2 秒后打开 $1 的登录页。"
-  },
-  "reloginGo": {
-    "message": "重新登录 $1"
-  },
   "reloginPage": {
-    "message": "重新登录 $1。用户名和“保持登录”已填好，只需输入密码"
+    "message": "重新登录 $1。如果密码已填好，按一次 Enter 即可"
   },
   "msgReloginDone": {
     "message": "已重新保存 $1，已切回 $2"
   },
   "reloginPagePick": {
     "message": "重新登录 $1。“保持登录”已勾选，在用户名栏选择 Chrome 保存的账号"
-  },
-  "moveWarn": {
-    "message": "转移后 Riot 会让 $1 在所有地方（包括游戏客户端）退出登录，之后需要再登录一次。"
   },
   "guideKeeping": {
     "message": "已解除 $1 的 Xbox 关联，正在前往下一个账号…"
@@ -365,9 +350,6 @@
   "keysLink": {
     "message": "快捷键"
   },
-  "keysTitle": {
-    "message": "Alt+Shift+S 打开 · Alt+Shift+Z 上一个账号（点击修改）"
-  },
   "reviewAsk": {
     "message": "如果 SwapPass 帮到了你，欢迎留下评价"
   },
@@ -385,5 +367,167 @@
   },
   "pinnedMark": {
     "message": "已置顶"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "back": {
+    "message": "返回"
+  },
+  "theme": {
+    "message": "主题"
+  },
+  "themeSystem": {
+    "message": "跟随系统"
+  },
+  "themeLight": {
+    "message": "浅色"
+  },
+  "themeDark": {
+    "message": "深色"
+  },
+  "reloginAutoLabel": {
+    "message": "转移后立即重新登录"
+  },
+  "reloginAutoHint": {
+    "message": "关闭时，在使用该账号时再登录"
+  },
+  "labelBackup": {
+    "message": "记录与备份"
+  },
+  "labelAbout": {
+    "message": "关于"
+  },
+  "historyTitle": {
+    "message": "转移记录"
+  },
+  "historyEmpty": {
+    "message": "还没有转移记录"
+  },
+  "historyFirst": {
+    "message": "首次关联"
+  },
+  "historyClear": {
+    "message": "清除记录"
+  },
+  "exportNotes": {
+    "message": "导出备注和顺序"
+  },
+  "exportNotesHint": {
+    "message": "不包含登录信息"
+  },
+  "exportDone": {
+    "message": "已导出为文件"
+  },
+  "importNotes": {
+    "message": "导入"
+  },
+  "importDone": {
+    "message": "已应用到 $1 个账号"
+  },
+  "importSkipped": {
+    "message": "跳过 $1 个未保存的账号"
+  },
+  "importBad": {
+    "message": "这不是从 SwapPass 导出的文件"
+  },
+  "keysNow": {
+    "message": "$1 打开 · $2 上一个账号"
+  },
+  "keysNone": {
+    "message": "（未设置）"
+  },
+  "versionIs": {
+    "message": "版本 $1"
+  },
+  "moveTitle": {
+    "message": "转移 Game Pass"
+  },
+  "moveSignsOut": {
+    "message": "将被退出登录"
+  },
+  "moveQuitGame": {
+    "message": "如果正在用 $1 玩游戏，请先关闭游戏。"
+  },
+  "moveQuitWhy": {
+    "message": "Riot 会让此账号在所有地方退出登录，包括游戏。"
+  },
+  "stepUnlink": {
+    "message": "解除关联"
+  },
+  "stepLink": {
+    "message": "关联新账号"
+  },
+  "stepSignIn": {
+    "message": "重新登录"
+  },
+  "stepWait": {
+    "message": "请稍候。"
+  },
+  "stepLinking": {
+    "message": "正在关联到 $1…"
+  },
+  "stepLinkNote": {
+    "message": "只需选择 Microsoft 账户。"
+  },
+  "stepAskSignIn": {
+    "message": "转移完成！要重新登录 $1 吗？"
+  },
+  "stepAutoSignIn": {
+    "message": "$1 秒后打开登录页面。"
+  },
+  "soonBanner": {
+    "message": "$1 个账号的登录即将过期"
+  },
+  "renewAll": {
+    "message": "全部续期"
+  },
+  "msgRenewed": {
+    "message": "已续期 $1 个登录"
+  },
+  "undo": {
+    "message": "撤销"
+  },
+  "undoLate": {
+    "message": "已超过可撤销的时间"
+  },
+  "msgOtherFilled": {
+    "message": "填入的是另一个账号。请在用户名栏选择 $1 的账号。"
+  },
+  "introTitle1": {
+    "message": "先保存一个 Riot 账号"
+  },
+  "introBody1": {
+    "message": "登录一次即可自动保存"
+  },
+  "introGo1": {
+    "message": "登录 Riot"
+  },
+  "introTitle2": {
+    "message": "再保存一个账号"
+  },
+  "introBody2": {
+    "message": "需要一个接收 Game Pass 的账号"
+  },
+  "introTitle3": {
+    "message": "现在可以转移了"
+  },
+  "introBody3": {
+    "message": "只需选择接收的账号"
+  },
+  "introStep1": {
+    "message": "保存第一个账号"
+  },
+  "introStep2": {
+    "message": "保存第二个账号"
+  },
+  "introNote2": {
+    "message": "第一个账号不会退出登录"
+  },
+  "introGo3": {
+    "message": "选择账号"
+  },
+  "introSkip": {
+    "message": "跳过"
   }
 }

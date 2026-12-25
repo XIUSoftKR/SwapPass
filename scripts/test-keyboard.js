@@ -37,11 +37,12 @@ let failed = 0, passed = 0;
 
   // Opens the popup page with these accounts. Messages to background.js are noted in window.sent; a type named in
   // `answer` gets that answer instead of the real one, and `null` never answers.
-  async function open(accounts, answer = {}) {
-    await sw.evaluate(async (accounts) => {
+  // `local` is put into storage.local as well.
+  async function open(accounts, answer = {}, local = {}) {
+    await sw.evaluate(async ([accounts, local]) => {
       await chrome.storage.local.clear(); await chrome.storage.session.clear(); await clearRiotCookies();
       await chrome.storage.session.set({ lastSub: accounts.find((a) => a.id === "b")?.sub || "" });
-      await chrome.storage.local.set({ accounts });
+      await chrome.storage.local.set({ accounts, ...local });
       const b = accounts.find((a) => a.id === "b");
       if (b) await restoreCookies(b.cookies);
       // A made-up Riot that knows these accounts by their session cookie, so that switching works without a network.
@@ -51,7 +52,7 @@ let failed = 0, passed = 0;
         const [game_name, tag_line] = a.info.riotId.split("#");
         return Response.json({ sub: a.sub, username: a.info.username, region: "KOR", alias: { game_name, tag_line }, federated_identities: a.info.xbox ? ["xbox"] : [] });
       };
-    }, accounts);
+    }, [accounts, local]);
     const p = await ctx.newPage();
     p.errors = [];
     p.setDefaultTimeout(10000);
@@ -93,10 +94,10 @@ let failed = 0, passed = 0;
     await cdp.detach();
     return { role: nodes[0].role?.value, name: nodes[0].name?.value, description: nodes[0].description?.value, ignored: nodes[0].ignored };
   }
-  async function test(name, accounts, f, answer) {
+  async function test(name, accounts, f, answer, local) {
     let p;
     try {
-      p = await open(accounts, answer);
+      p = await open(accounts, answer, local);
       await f(p);
       assert.deepEqual(p.errors, []);
       passed++; console.log("ok  ", name);
@@ -105,7 +106,7 @@ let failed = 0, passed = 0;
   }
 
   // ---------- Reaching and leaving ----------
-  const order = ["scanBtn", "heroMove", ..."abcde".split("").flatMap((x) => [x === "d" ? "d.relogin" : `${x}.go`, `${x}.pin`, `${x}.ren`, `${x}.del`]), "newBtn", "autoSave"];
+  const order = ["scanBtn", "settingsBtn", "heroMove", ..."abcde".split("").flatMap((x) => [x === "d" ? "d.relogin" : `${x}.go`, `${x}.pin`, `${x}.ren`, `${x}.del`]), "newBtn"];
   await test("Tab goes through every row and on to the footer, Shift+Tab goes back", A(), async (p) => {
     const there = [], back = [];
     for (const _ of order) { await press(p, "Tab"); there.push(await here(p)); }
@@ -324,10 +325,100 @@ let failed = 0, passed = 0;
   await test("choose mode: Tab and arrows reach only rows that can take the link, Enter picks one", A(), async (p) => {
     await go(p, "heroMove"); await press(p, "Enter"); await p.waitForSelector(".acc.pickable");
     await go(p, "b.pickbtn"); await press(p, "Tab"); await at(p, "c.pickbtn"); await press(p, "ArrowDown"); await at(p, "e.pickbtn");
-    await press(p, "ArrowUp"); await at(p, "c.pickbtn"); await press(p, "Enter");
+    await press(p, "ArrowUp"); await at(p, "c.pickbtn"); await hold(p, "Enter");
+    await at(p, "pageTitle");   // asked first; Enter held down does not answer
+    assert.equal(await sent(p), "");
+    await go(p, "moveGo"); await press(p, "Enter");
     await settle(p); await at(p, "c.go");   // it did not work: the list is back, on the same row
     assert.equal(await sent(p), "moveTo c");
   }, { moveTo: { msg: ["errFailed"], kind: "warn" } });
+
+  await test("the question before a move: Escape goes back to the row, Cancel to the start, and the switch is kept", A(), async (p) => {
+    await go(p, "heroMove"); await press(p, "Enter"); await p.waitForSelector(".acc.pickable");
+    await go(p, "c.pickbtn"); await press(p, "Enter"); await at(p, "pageTitle");
+    const text = await p.textContent("#confirmPage");
+    assert(text.includes("TestAlpha") && text.includes("TestCharlie"), text);
+    await press(p, "Escape"); await at(p, "c.pickbtn");
+    await press(p, "Enter"); await at(p, "pageTitle"); await press(p, "Tab", "Space"); await settle(p);
+    assert.equal(await sw.evaluate(async () => (await chrome.storage.local.get("reloginAuto")).reloginAuto), true);
+    await go(p, "moveNo"); await press(p, "Enter"); await at(p, "heroMove");
+    assert.equal(await p.locator(".acc.pickable").count(), 0);
+    assert.equal(await sent(p), "setReloginAuto");
+  });
+  await test("with one place to go the question comes at once", A().slice(0, 2), async (p) => {
+    await go(p, "heroMove"); await press(p, "Enter"); await at(p, "pageTitle"); await press(p, "Escape"); await at(p, "heroMove");
+    assert.equal(await sent(p), "");
+  });
+
+  // ---------- A move under way, undo, renewing ----------
+  const move = (step, more = {}) => ({ move: { step, from: "a", to: "b", fromLabel: "TestAlpha#A1", label: "TestBravo#B2", at: Date.now(), ...more } });
+  await test("a move under way shows its step instead of the Game Pass card", A(), async (p) => {
+    assert.equal(await p.textContent('.steps [aria-current="step"]'), `2${await p.evaluate(() => t("stepLink"))}`);
+    assert.equal(await p.locator(".steps .d").count(), 1);
+    await go(p, "heroMove");
+  }, {}, move("link"));
+  await test("a finished move asks whether to sign in again; Later ends it", A(), async (p) => {
+    await go(p, "moveLater"); await press(p, "Enter"); await p.waitForSelector(".steps", { state: "detached" });
+    assert.equal(await sent(p), "moveStop");
+    assert.equal(await sw.evaluate(async () => (await chrome.storage.local.get("move")).move), undefined);
+  }, {}, move("done", { kept: false }));
+  await test("a finished move that signed nobody out leaves the popup as it is", A(), async (p) => {
+    assert.equal(await p.locator(".steps").count(), 0); await go(p, "heroMove");
+  }, {}, move("done", { kept: true }));
+  await test("undo puts the deleted account back and the focus on its row", A(), async (p) => {
+    await go(p, "c.del"); await press(p, "Enter", "Enter"); await at(p, "d.del");
+    assert.equal(await idsOf(), "abde");
+    await p.focus("#undo button"); await press(p, "Enter"); await at(p, "c.go");
+    assert.equal(await idsOf(), "abcde");
+    assert.equal(await p.locator(".undo").count(), 0);
+    assert.equal(await sent(p), "remove c,undoRemove");
+  });
+  const ending = () => A().map((a) => (a.id === "c" ? { ...a, cookies: a.cookies.map((c) => ({ ...c, expirationDate: Date.now() / 1000 + 86400 * 2 })) } : a));
+  await test("sign-ins that end soon are named and renewed with one button", ending(), async (p) => {
+    assert.equal(await p.textContent("#soonText"), await p.evaluate(() => t("soonBanner", 1)));
+    await go(p, "renewBtn"); await press(p, "Enter"); await settle(p);
+    assert.equal(await sent(p), "renewExpiring");
+  }, { renewExpiring: { renewed: 1, failed: 0, msg: [["msgRenewed", 1]], kind: "ok" } });
+
+  // ---------- Settings, past moves, first use ----------
+  await test("settings: opened and left with the keyboard, switches and theme take effect", A(), async (p) => {
+    await go(p, "settingsBtn"); await hold(p, "Enter"); await at(p, "pageTitle");
+    await press(p, "Escape"); await at(p, "settingsBtn"); await press(p, "Enter"); await at(p, "pageTitle");
+    for (const [value, want] of [["light", "light"], ["dark", "dark"]]) {
+      await p.focus(`[data-theme-value="${value}"]`); await press(p, "Enter");
+      await p.waitForFunction((want) => document.documentElement.dataset.theme === want, want);
+      await p.waitForFunction((value) => document.querySelector(`[data-theme-value="${value}"]`).getAttribute("aria-pressed") === "true", value);
+    }
+    await go(p, "autoSave"); await press(p, "Space"); await settle(p);
+    assert.equal(await sw.evaluate(async () => (await chrome.storage.local.get("autoSave")).autoSave), false);
+    assert.equal(await sent(p), "setTheme,setTheme,setAutoSave");
+    await sw.evaluate(() => chrome.storage.local.set({ theme: "system" }));
+  });
+  await test("past moves: listed, cleared after a second press, and Escape goes back to the settings", A(), async (p) => {
+    await go(p, "settingsBtn"); await press(p, "Enter"); await go(p, "historyBtn"); await press(p, "Enter"); await at(p, "pageTitle");
+    assert.equal(await p.locator(".moves li").count(), 2);
+    await go(p, "historyClear"); await press(p, "Enter"); assert.equal(await p.locator(".moves li").count(), 2);
+    await press(p, "Enter"); await p.waitForSelector(".moves", { state: "detached" });
+    await press(p, "Escape"); await at(p, "historyBtn"); await press(p, "Escape"); await at(p, "settingsBtn");
+    assert.equal(await sent(p), "history,historyClear,history");
+  }, {}, { moves: [{ at: Date.now(), from: "TestAlpha#A1", to: "TestBravo#B2" }, { at: Date.now() - 864e5 * 40, from: null, to: "TestAlpha#A1" }] });
+  await test("notes: a file that is not from SwapPass is refused and changes nothing", A(), async (p) => {
+    const before = JSON.stringify(await stored());
+    await p.setInputFiles("#importFile", { name: "x.json", mimeType: "application/json", buffer: Buffer.from("{}") });
+    await p.waitForSelector(".toast.warn");
+    assert.equal(JSON.stringify(await stored()), before);
+  });
+  for (const [n, go1] of [[0, "newLogin"], [1, "newLogin"]]) await test(`first use with ${n} saved: only the guide, and its button adds an account`, A().slice(0, n), async (p) => {
+    assert.equal(await p.locator(".todo .d").count(), n);
+    assert.equal(await p.locator("#list:visible, #newBtn:visible, #settingsBtn:visible").count(), 0);
+    await go(p, "introGo"); await press(p, "Enter"); await settle(p);
+    assert.equal(await sent(p), go1);
+  }, { newLogin: {} }, { intro: true });
+  await test("first use with two saved leads to the question; skipping ends it for good", A().slice(0, 2), async (p) => {
+    await go(p, "introGo"); await press(p, "Enter"); await at(p, "pageTitle"); await press(p, "Escape");
+    await go(p, "introSkip"); await press(p, "Enter"); await p.waitForSelector("#list:visible");
+    assert.equal(await sw.evaluate(async () => (await chrome.storage.local.get("intro")).intro), undefined);
+  }, {}, { intro: true });
 
   // ---------- What a screen reader gets ----------
   await test("names say what happens and to which account", A(), async (p) => {

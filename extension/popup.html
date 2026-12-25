@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <link rel="stylesheet" href="fonts/pretendard.css">
+<script src="theme.js"></script>
 <style>
-  /* XIUSoft design tokens (v4). Dark by default, light when the system is light.
+  /* XIUSoft design tokens (v4). Dark by default; theme.js puts data-theme on the page, from the system or the settings.
      Depth comes from surface brightness (bg → surface → card → raised → raised2), not shadows.
      The brand gradient (--grad) is kept for the two things that matter most: the Game Pass account and the one
      main action (Add account). */
@@ -26,27 +27,28 @@
     --font:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", system-ui, sans-serif;
     color-scheme:dark;
   }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg:#f2f4f6; --surface:#fff; --card:#fff; --cardHover:#f2f4f6; --cardSelected:#edf6ed;
-      --raised:#f2f4f6; --raised2:#e5e8eb; --field:#fff; --fieldEdge:#7c808a; --onBg:#fff; --border:#e5e8eb; --divider:#e5e8eb; --switchOff:#c6c9d1;
-      --text:#191f28; --text2:#4e5968; --text3:#5e6875; --placeholder:#62666e; --iconButton:#4e5968;
-      --inverseBg:#191f28; --inverseText:#fff;
-      --primary:#107c10; --primaryText:#0b5e0b; --primaryTint:#e7f3e7;
-      --disabled:#e5e8eb; --onDisabled:#8b929c; --pressed:#d8dce1;
-      --ok:#007332; --okTint:#e0eee6; --halo:20%; --dotOk:#12a15e;
-      --warn:#945000; --warnTint:#f2eae0; --dotWarn:#c77a00;
-      --danger:#be222a;
-      --shadow-toast:0 6px 15px rgba(0,0,0,.14); --edge:transparent;
-      color-scheme:light;
-    }
+  :root[data-theme="light"] {
+    --bg:#f2f4f6; --surface:#fff; --card:#fff; --cardHover:#f2f4f6; --cardSelected:#edf6ed;
+    --raised:#f2f4f6; --raised2:#e5e8eb; --field:#fff; --fieldEdge:#7c808a; --onBg:#fff; --border:#e5e8eb; --divider:#e5e8eb; --switchOff:#c6c9d1;
+    --text:#191f28; --text2:#4e5968; --text3:#5e6875; --placeholder:#62666e; --iconButton:#4e5968;
+    --inverseBg:#191f28; --inverseText:#fff;
+    --primary:#107c10; --primaryText:#0b5e0b; --primaryTint:#e7f3e7;
+    --disabled:#e5e8eb; --onDisabled:#8b929c; --pressed:#d8dce1;
+    --ok:#007332; --okTint:#e0eee6; --halo:20%; --dotOk:#12a15e;
+    --warn:#945000; --warnTint:#f2eae0; --dotWarn:#c77a00;
+    --danger:#be222a;
+    --shadow-toast:0 6px 15px rgba(0,0,0,.14); --edge:transparent;
+    color-scheme:light;
+    --markFilter:invert(1);
   }
   * { box-sizing:border-box; margin:0; padding:0; }
   /* Chrome caps a popup at 600px tall. The header and footer always stay in view; when the accounts do not fit,
      only the list scrolls (never the whole popup). */
-  body { width:380px; max-height:600px; display:flex; flex-direction:column; overflow:hidden; background:var(--bg); color:var(--text);
+  [hidden] { display:none !important; }
+  body { position:relative; width:380px; max-height:600px; display:flex; flex-direction:column; overflow:hidden; background:var(--bg); color:var(--text);
          font:14px/1.45 var(--font); overflow-wrap:break-word; -webkit-font-smoothing:antialiased; }
   header, #progress, #toasts, #ask, footer { flex:none; }
+  body.on-page :is(#top, #home, #ask, #undo, #bottom), body:not(.on-page) :is(#pageTop, #page, #pageFoot) { display:none; }
   :lang(ko) { word-break:keep-all; }  /* Korean breaks between words; Japanese and Chinese keep breaking between characters */
   button { font:inherit; color:inherit; background:none; border:none; cursor:pointer; }
   button:disabled { cursor:default; }
@@ -199,16 +201,10 @@
   .dense .go { border-radius:8px; outline-offset:-2px; }
   .dense .acc.editing .info { display:block; padding:3px 0; }
   .dense main { gap:8px; padding-bottom:8px; }
-  /* The switch moves next to the button, so the footer is one row shorter */
-  .dense footer { display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:center; gap:8px 12px; padding:10px 16px; }
-  .dense .auto { max-width:150px; gap:8px; font-size:11.5px; line-height:1.3; }
-  .dense .foot { grid-column:1 / -1; }
-  .dense .auto.icon { grid-column:1 / -1; max-width:none; }
-  /* Two buttons ("Save current" as well): each as wide as its label needs, and a line of their own in the dense footer */
+  /* Two buttons ("Save current" as well): each as wide as its label needs */
   .row:not(:has(> [hidden])) .btn { flex:1 1 auto; }
-  .dense .row:not(:has(> [hidden])), .dense .row:not(:has(> [hidden])) + .auto { grid-column:1 / -1; max-width:none; }
+  .dense #bottom { padding:10px 16px; }
   .dense .btn { height:40px; border-radius:14px; }
-  .dense .foot { padding-top:8px; }
   /* Editing a note: the row gives its whole width to the field and its two buttons */
   .acc.editing { cursor:default; gap:8px; }
   .acc.editing .chip, .acc.editing .acts { display:none; }
@@ -230,31 +226,99 @@
   .btn.ghost { background:var(--raised); color:var(--text); }
   .btn.ghost:hover:not(:disabled) { background:var(--raised2); }
   .btn[hidden] { display:none; }
-  /* "Save automatically when I sign in" switch */
-  .auto { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:13px; line-height:1.45; color:var(--text2); cursor:pointer; }
-  .auto input { appearance:none; flex:none; width:36px; height:22px; border-radius:999px; background:var(--switchOff);
-                position:relative; cursor:pointer; transition:background-color .3s var(--ease); }
-  .auto input::after { content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff;
-                       transition:transform .3s var(--ease); }
-  .auto input:checked { background:var(--primary); }
-  .auto input:checked::after { transform:translateX(14px); }
-  .foot { display:flex; align-items:center; justify-content:center; gap:10px; padding-top:10px; border-top:1px solid var(--divider); }
+  /* Settings: rows in cards. A row is a switch (label) or goes somewhere (button) */
+  .set { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; }
+  .set > * { display:flex; align-items:center; gap:12px; width:100%; min-height:50px; padding:8px 14px; text-align:left; font-size:14px; line-height:1.4; cursor:pointer; }
+  .set > * + * { border-top:1px solid var(--divider); }
+  .set > :is(button, label):hover { background:var(--cardHover); }
+  .set > button:active:not(:disabled) { background:var(--pressed); }
+  .set > :focus-visible { outline-offset:-3px; border-radius:14px; }
+  .set span { flex:1; min-width:0; }
+  .set small { display:block; font-size:12.5px; color:var(--text3); }
+  .set > button > svg { color:var(--text3); }
+  .set > button:disabled:not([aria-busy]) { color:var(--onDisabled); }
+  .set .new { color:var(--primaryText); font-weight:700; }
+  .set input { appearance:none; flex:none; width:36px; height:22px; border-radius:999px; background:var(--switchOff);
+               position:relative; cursor:pointer; transition:background-color .3s var(--ease); }
+  .set input::after { content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff;
+                      transition:transform .32s cubic-bezier(.3,1.5,.6,1); box-shadow:0 1px 3px rgba(0,0,0,.3); }
+  .set input:checked { background:var(--grad); }
+  .set input:checked::after { transform:translateX(14px); }
+  .seg { display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; padding:4px; border-radius:14px; background:var(--raised); }
+  [data-theme="light"] .seg { background:var(--raised2); }
+  .seg button { min-height:36px; padding:0 6px; border-radius:10px; font-size:13px; font-weight:600; color:var(--text2); }
+  .seg button:hover { color:var(--text); }
+  .seg button[aria-pressed="true"] { background:var(--grad); color:var(--onGrad); }
   /* Maker credit: a small version of the XIUSoft site logo and name */
-  .maker { flex:none; display:flex; align-items:center; gap:6px; padding:4px 6px; margin:-4px -6px; border-radius:8px;
+  .maker { align-self:center; display:flex; align-items:center; gap:6px; padding:4px 6px; border-radius:8px;
            color:var(--text3); font-size:11.5px; font-weight:700; text-decoration:none; transition:color .2s var(--ease); }
   .maker img { width:16px; height:16px; border-radius:4px; display:block; }
   .maker:hover { color:var(--text); }
-  /* Version and update check, beside the credit */
-  .ver { font-size:11.5px; color:var(--text3); }
-  .upd { font-size:11.5px; font-weight:700; color:var(--primaryText); padding:4px 6px; margin:-4px -6px; border-radius:8px; }
-  .upd:hover:not(:disabled) { background:var(--raised); }
-  .upd.new { color:var(--onGrad); background:var(--grad); margin:0; padding:4px 10px; }
-  .upd.keys { color:var(--text3); }
-  .upd.keys:hover { color:var(--text); }
+
+  /* A page over the home screen (settings, past moves, the question before a move): its own title with a back button,
+     its own scroll, and for the question its own buttons at the bottom. The popup takes its full height for it. */
+  body.on-page { height:600px; }
+  #pageTop h1 { flex:1; min-width:0; font-size:17px; font-weight:700; line-height:1.3; letter-spacing:-.2px; outline:none; }
+  #page { overflow-y:auto; gap:12px; scrollbar-width:thin; scrollbar-color:var(--raised2) transparent; }
+  .pagebody { display:flex; flex-direction:column; gap:12px; }
+  .pagebody > * { flex:none; }
+  #page .label { margin-bottom:-4px; }
+  #page .label ~ .label { margin-top:4px; }
+  .line { min-height:40px; padding:6px 14px; border:1px solid var(--fieldEdge); border-radius:12px; font-size:13px; font-weight:600; color:var(--text2); }
+  .line:hover:not(:disabled) { background:var(--raised); }
+  .line.danger { background:var(--dangerFill); border-color:transparent; color:var(--onDanger); }
+  .line:disabled { background:var(--disabled); color:var(--onDisabled); border-color:transparent; }
+  .solid { min-height:40px; padding:6px 14px; border-radius:12px; display:flex; align-items:center; justify-content:center; gap:6px;
+           font-size:13px; font-weight:700; line-height:1.3; background:var(--grad); color:var(--onGrad); }
+  .solid:hover:not(:disabled) { filter:brightness(1.08); }
+  .solid:active:not(:disabled) { filter:brightness(.86); }
+  .solid:disabled:not([aria-busy]) { background:var(--disabled); color:var(--onDisabled); }
+  .two { display:grid; grid-template-columns:1fr 1.6fr; gap:8px; }
+  #pageFoot { display:grid; }
+  #pageFoot button { min-height:44px; font-size:14px; }
+  /* The question before a move: from, to, and what happens to the account it leaves */
+  .fromto { display:grid; grid-template-columns:minmax(0, 1fr) 24px minmax(0, 1fr); align-items:center; gap:6px; text-align:center; }
+  .fromto > div { align-self:stretch; display:grid; justify-items:center; align-content:start; gap:4px; padding:16px 8px; border-radius:16px; background:var(--card); border:1px solid var(--border); }
+  .fromto > .to { border-color:#1f9a2f; background:var(--cardSelected); }
+  .fromto > svg { color:var(--text2); }
+  .fromto b { max-width:100%; font-size:15px; line-height:1.35; overflow-wrap:anywhere; }
+  .fromto small { max-width:100%; font-size:12.5px; line-height:1.35; color:var(--text3); overflow-wrap:anywhere; }
+  .fromto .ft { margin-bottom:4px; }
+  .fromto .warn { color:var(--warn); }
+  .fromto .good { color:var(--primaryText); }
+  .warnbox { display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:14px; background:var(--warnTint); color:var(--warn); font-size:13.5px; line-height:1.45; }
+  .warnbox span { flex:1; min-width:0; }
+  /* Past moves */
+  .moves { list-style:none; background:var(--card); border:1px solid var(--border); border-radius:16px; }
+  .moves li { display:flex; align-items:center; gap:8px; padding:11px 14px; font-size:14px; }
+  .moves li + li { border-top:1px solid var(--divider); }
+  .moves b { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .moves .none-from { color:var(--text3); font-weight:500; }
+  .moves svg { color:var(--primaryText); }
+  .moves time { flex:none; margin-left:auto; font-size:12.5px; color:var(--text3); }
+  /* A move under way: the same three steps the guide shows on Riot's page (guide.js) */
+  .hero.moving { gap:12px; padding:14px; }
+  .steps { list-style:none; display:grid; grid-template-columns:repeat(3, 1fr); text-align:center; font-size:12.5px; line-height:1.35; color:var(--text3); }
+  .steps li { position:relative; display:grid; justify-items:center; align-content:start; gap:6px; padding:0 4px; }
+  .steps i { z-index:1; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--raised2); color:var(--text2); font-style:normal; font-weight:700; }
+  .steps li + li::before { content:""; position:absolute; top:13px; right:50%; width:100%; height:3px; background:var(--raised2); }
+  .steps .d { color:var(--primaryText); }
+  .steps .d i, .steps .d + li::before { background:#168516; color:#fff; }
+  .steps .on { color:var(--text); font-weight:700; }
+  .steps .on i { background:var(--card); box-shadow:inset 0 0 0 3px #22a52f; color:var(--text); }
+  .hero.moving .say { font-size:15px; font-weight:700; line-height:1.4; }
+  /* Undoing a delete: above the footer for as long as background.js can still put the account back */
+  #undo { position:absolute; z-index:4; left:16px; right:16px; bottom:var(--undoAt, 10px); }
+  body:has(#undo:not(:empty)) #home { padding-bottom:68px; }   /* room for it, so that it covers no account */
+  .undo { display:flex; align-items:center; gap:8px; min-height:48px; padding:6px 6px 6px 14px; border-radius:14px; background:var(--raised2); color:var(--text);
+          box-shadow:0 8px 24px rgba(0,0,0,.4); font-size:13.5px; line-height:1.4; animation:lift .3s var(--ease-out); }
+  @keyframes lift { from { opacity:0; transform:translateY(8px); } }
+  .undo span { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .undo button { flex:none; min-height:36px; padding:0 12px; border-radius:9px; font-weight:700; color:var(--primaryText); }
+  .undo button:hover { background:color-mix(in srgb, var(--text) 10%, transparent); }
   /* Asking for a review, once SwapPass has been useful a few times: a quiet band above the footer */
   .ask { display:flex; align-items:center; gap:10px; margin:0 16px 10px; padding:8px 10px; border-radius:14px; background:var(--raised);
          font-size:12.5px; line-height:1.35; color:var(--text2); }
-  .ask[hidden], .auto[hidden] { display:none; }
   .ask img { flex:none; width:36px; height:36px; }
   .ask span { flex:1; min-width:0; }
   .ask .btn2 { flex:none; height:30px; padding:0 10px; font-size:12px; }
@@ -299,7 +363,7 @@
   .hero-id .rid { text-shadow:0 1px 12px rgba(0,0,0,.18); }
 
   /* Pressable things give a little under the finger */
-  .btn, .btn2, .pickbtn, .iconbtn, .act, .mini, .upd { transition:transform .16s var(--ease-out), background-color .2s var(--ease), filter .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
+  .btn, .btn2, .pickbtn, .iconbtn, .act, .mini, .solid, .line, .seg button, .undo button { transition:transform .16s var(--ease-out), background-color .2s var(--ease), filter .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
   .acc { transition:background-color .2s var(--ease), transform .16s var(--ease-out); }
   .acc:active:not(.nopick):not(.editing) { transform:scale(.985); }
 
@@ -355,28 +419,12 @@
   @keyframes morph { from { opacity:.4; transform:scale(.98); } }
   .acc.pickable .pickbtn { animation:slide-in .3s var(--ease-out) both; animation-delay:calc(var(--i, 0) * 30ms); }
   @keyframes slide-in { from { opacity:0; transform:translateX(10px); } }
-  .pick-warn { display:flex; gap:6px; align-items:flex-start; padding:8px 10px; border-radius:10px; font-size:12px; line-height:1.45; font-weight:600;
-               background:rgba(0,0,0,.18); box-shadow:inset 0 0 0 1px rgba(255,255,255,.16); }
-  .pick-warn svg { margin-top:1px; flex:none; }
-  .hero.empty .pick-warn { background:var(--warnTint); color:var(--warn); box-shadow:none; }
-  .hero.confirm { gap:10px; }
-  .hero.confirm::before { opacity:.08; }
-  .hero.confirm ~ #list .pickbtn { display:none; }   /* the card asks; the row does not ask again */
-  .hero.confirm .pick-k { font-size:17px; line-height:1.35; letter-spacing:-.2px; }
-  .pick-acts { display:flex; gap:8px; }
-  .pick-acts .btn2.main { flex:1; }
-  .pick-acts .btn2.main svg { animation:nudge 1.4s var(--ease-io) infinite; }
-  @keyframes nudge { 50% { transform:translateX(3px); } }
   .dense .ft { background:none; box-shadow:none; }
   .dense .acc.now .ft { box-shadow:none; }
   .pickbtn.relogin { background:var(--warnTint); color:var(--warn); box-shadow:none; }
 
   /* The progress bar */
   #progress.on::after { background:linear-gradient(90deg, #7fe07f, var(--primary)); }
-
-  /* The switch gives a little spring */
-  .auto input::after { transition:transform .32s cubic-bezier(.3,1.5,.6,1); box-shadow:0 1px 3px rgba(0,0,0,.3); }
-  .auto input:checked { background:var(--grad); }
 
   /* ---------- Quieter surfaces (v3) ----------
      Solid green fills were too loud. The Game Pass card is now a dark (or light) surface with a thin green edge and a
@@ -399,11 +447,9 @@
   .hero .btn2.fill:hover:not(:disabled) { background:var(--grad); filter:brightness(1.08); }
   .hero .btn2.line { border-color:var(--raised2); color:var(--text2); }
   .hero .btn2.line:hover { background:var(--cardHover); }
-  .pick-warn { background:var(--warnTint); color:var(--warn); box-shadow:none; }
   .btn.primary { background:rgba(31,160,31,.14); color:var(--primaryText); box-shadow:inset 0 0 0 1px rgba(31,160,31,.40); }
   .btn.primary:hover:not(:disabled) { background:rgba(31,160,31,.22); filter:none; }
   .btn.primary::after { background:linear-gradient(105deg, transparent 35%, rgba(61,220,132,.18) 50%, transparent 65%); }
-  @media (prefers-color-scheme: light) { :root { --markFilter:invert(1); } }
 
   /* ---------- Common XIUSoft components (docs/DESIGN.md) ----------
      Button A states. Pressed: .97 and one step darker. Disabled: a grey surface with faint text, not transparency.
@@ -411,20 +457,19 @@
   .btn:active:not(:disabled), .btn2:active:not(:disabled), .pickbtn:active:not(:disabled), .iconbtn:active:not(:disabled),
   .act:active:not(:disabled), .mini:active { transform:scale(.97); }
   .hero .btn2.fill:active:not(:disabled), .go-row .btn2.main:active:not(:disabled), .pickbtn:active:not(:disabled), .mini.ok:active,
-  .act.danger:active:not(:disabled), .upd.new:active { filter:brightness(.86); }
+  .act.danger:active:not(:disabled) { filter:brightness(.86); }
   .btn.primary:active:not(:disabled) { background:rgba(31,160,31,.34); }
   .btn.ghost:active:not(:disabled), .iconbtn:active:not(:disabled), .act:active:not(.danger), .mini.no:active, .hero .btn2.line:active,
-  .upd:active:not(.new):not(:disabled) { background:var(--pressed); }
+  .line:active:not(.danger):not(:disabled) { background:var(--pressed); }
   .btn:disabled:not([aria-busy]), .hero .btn2:disabled:not([aria-busy]), .pickbtn:disabled:not([aria-busy]), .iconbtn:disabled {
     background:var(--disabled); color:var(--onDisabled); border-color:transparent; box-shadow:none; }
   .btn:disabled::after { display:none; }
   .iconbtn.spin:disabled { color:var(--primaryText); }
-  .upd:disabled { color:var(--text3); }
   [aria-busy="true"] > svg { display:none; }
   [aria-busy="true"]::before { content:""; flex:none; width:14px; height:14px; border-radius:50%; border:2.2px solid currentColor; border-right-color:transparent;
                                animation:spin .8s linear infinite; }
-  .act[aria-busy="true"], .upd[aria-busy="true"] { display:flex; align-items:center; gap:6px; }
-  .act[aria-busy="true"]::before, .upd[aria-busy="true"]::before { width:11px; height:11px; border-width:1.8px; }
+  .act[aria-busy="true"] { display:flex; align-items:center; gap:6px; }
+  .act[aria-busy="true"]::before { width:11px; height:11px; border-width:1.8px; }
 
   /* Input A1: one edge all round; focus is a 2px edge in the accent text colour with a soft 4px ring, and the label or
      the leading icon takes that colour. Compact heights, because the popup is 380px wide and 600px tall at most. */
@@ -495,11 +540,24 @@
   .way[aria-busy="true"]::before { content:none; }
   .way[aria-busy="true"] .tile svg { display:none; }
   .way[aria-busy="true"] .tile::before { content:""; width:18px; height:18px; border-radius:50%; border:2.4px solid currentColor; border-right-color:transparent; animation:spin .8s linear infinite; }
-  body.first footer .row { display:none; }
+  body.first #bottom { display:none; }
+  /* The first-use guide: three steps, the one to do now marked. Only the guide is on the screen until it is done or skipped. */
+  body.intro :is(#listhead, #list, #scanBtn, #settingsBtn) { display:none; }
+  .todo { list-style:none; align-self:stretch; display:grid; gap:8px; margin:14px 0; text-align:left; }
+  .todo li { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:16px; border:1px solid var(--border); background:var(--card); color:var(--text3); }
+  .todo i { flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--raised2); color:var(--text2); font-style:normal; font-weight:700; }
+  .todo .on { color:var(--text); border-color:#1f9a2f; }
+  .todo :is(.on, .d) i { background:#168516; color:#fff; }
+  .todo span { flex:1; min-width:0; }
+  .todo b { display:block; font-size:14px; }
+  .todo small { display:block; font-size:12.5px; line-height:1.4; color:var(--text3); }
+  .hero.first .solid { align-self:stretch; min-height:46px; font-size:15px; }
+  .hero.first .skip { min-height:40px; padding:0 14px; margin-top:4px; border-radius:12px; font-size:13px; font-weight:600; color:var(--text2); }
+  .hero.first .skip:hover { background:var(--raised); }
 
   @media (prefers-reduced-motion: reduce) {
-    .opening .hero, .opening .listhead, .opening #list, .opening footer, .opening .acc, .hero.picking, .acc.pickable .pickbtn, #toasts .toast, .way { animation:fade .2s ease both; }
-    .opening .hero:not(.empty)::after, .acc.switching::after, .acc.arrived .ft, .pick-acts .btn2.main svg, .hero .dot, .chip .dot { animation:none; }
+    .opening .hero, .opening .listhead, .opening #list, .opening footer, .opening .acc, .hero.picking, .acc.pickable .pickbtn, #toasts .toast, .undo, .way { animation:fade .2s ease both; }
+    .opening .hero:not(.empty)::after, .acc.switching::after, .acc.arrived .ft, .hero .dot, .chip .dot { animation:none; }
     .acc.switching .ft::after { animation:none; }
     @keyframes fade { from { opacity:0; } }
   }
@@ -513,21 +571,61 @@
 </style>
 </head>
 <body>
-  <header>
+  <header id="top">
     <img class="logo" src="icons/icon128.png" alt="">
     <div class="brand"><b>SwapPass</b><span id="current" data-i18n="loading"></span></div>
     <button id="scanBtn" class="iconbtn" data-i18n-title="scanTitle">
       <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z"/></svg>
     </button>
+    <button id="settingsBtn" class="iconbtn" data-i18n-title="settings">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+  </header>
+  <header id="pageTop">
+    <button id="pageBack" class="iconbtn" data-i18n-title="back">
+      <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg>
+    </button>
+    <h1 id="pageTitle" tabindex="-1"></h1>
   </header>
   <div id="progress"></div>
   <div id="toasts" role="status"></div>
   <div id="say" class="sr" role="status"></div>
 
-  <main>
+  <main id="home">
     <section id="hero" class="hero" data-i18n-aria="labelGamePass"></section>
+    <div id="soon" class="warnbox" hidden><span><b id="soonText"></b></span><button class="solid" id="renewBtn" data-i18n="renewAll"></button></div>
     <div class="listhead" id="listhead"><div class="label" id="count"></div><label class="field search"><svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input id="search" type="search" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchPlaceholder" hidden></label></div>
     <ul id="list" aria-labelledby="count"></ul>
+  </main>
+
+  <main id="page">
+    <section id="settingsPage" class="pagebody" hidden>
+      <div class="label" id="themeLabel" data-i18n="theme"></div>
+      <div class="seg" id="theme" role="group" aria-labelledby="themeLabel">
+        <button data-theme-value="system" data-i18n="themeSystem"></button><button data-theme-value="light" data-i18n="themeLight"></button><button data-theme-value="dark" data-i18n="themeDark"></button>
+      </div>
+      <div class="label" data-i18n="labelAccounts"></div>
+      <div class="set">
+        <label><span data-i18n="autoSaveLabel"></span><input id="autoSave" type="checkbox" checked></label>
+        <label><span data-i18n="showCurrentLabel"></span><input id="showCurrent" type="checkbox" checked></label>
+        <label><span><span data-i18n="reloginAutoLabel"></span><small data-i18n="reloginAutoHint"></small></span><input class="reloginAuto" type="checkbox"></label>
+      </div>
+      <div class="label" data-i18n="labelBackup"></div>
+      <div class="set">
+        <button id="historyBtn"><span data-i18n="historyTitle"></span><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>
+        <button id="exportBtn"><span><span data-i18n="exportNotes"></span><small data-i18n="exportNotesHint"></small></span><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>
+        <button id="importBtn"><span data-i18n="importNotes"></span><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>
+      </div>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+      <div class="label" data-i18n="labelAbout"></div>
+      <div class="set">
+        <button id="keysBtn"><span><span data-i18n="keysLink"></span><small id="keysNow"></small></span><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>
+        <button id="updBtn"><span><span id="updText" role="status" data-i18n="updCheck"></span><small id="version"></small></span><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>
+      </div>
+      <a class="maker" href="https://xiu.kr" target="_blank" rel="noopener" title="xiu.kr"><img src="icons/xiusoft.png" alt=""><span>XIUSoft</span></a>
+    </section>
+    <section id="historyPage" class="pagebody" hidden></section>
+    <section id="confirmPage" class="pagebody" hidden></section>
   </main>
   <div id="ask" class="ask" role="region" data-i18n-aria="reviewAsk" hidden>
     <img src="art/xiu-empty.webp" width="36" height="36" alt="">
@@ -536,7 +634,8 @@
     <button class="btn2 line" id="reviewLater" data-i18n="reviewLater"></button>
   </div>
 
-  <footer>
+  <div id="undo" role="status"></div>
+  <footer id="bottom">
     <div class="row">
       <button id="saveBtn" class="btn ghost" data-i18n="saveCurrent" hidden></button>
       <button id="newBtn" class="btn primary">
@@ -544,16 +643,10 @@
         <span data-i18n="addAccount"></span>
       </button>
     </div>
-    <label class="auto"><span data-i18n="autoSaveLabel"></span><input id="autoSave" type="checkbox" checked></label>
-    <label class="auto icon"><span data-i18n="showCurrentLabel"></span><input id="showCurrent" type="checkbox" checked></label>
-    <div class="foot">
-      <a class="maker" href="https://xiu.kr" target="_blank" rel="noopener" title="xiu.kr">
-        <img src="icons/xiusoft.png" alt=""><span>XIUSoft</span>
-      </a>
-      <span class="ver" id="version"></span>
-      <button class="upd" id="updBtn" data-i18n="updCheck"></button>
-      <button class="upd keys" id="keysBtn" data-i18n="keysLink" data-i18n-title="keysTitle"></button>
-    </div>
+  </footer>
+  <footer id="pageFoot" class="two" hidden>
+    <button class="line" id="moveNo" data-i18n="memoCancel"></button>
+    <button class="solid" id="moveGo" data-i18n="moveConfirmGo"></button>
   </footer>
   <script src="countries.js"></script>
   <script src="popup.js"></script>

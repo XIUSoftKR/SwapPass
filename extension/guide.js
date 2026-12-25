@@ -1,6 +1,7 @@
 // SwapPass guide for moving the Game Pass link, on Riot's account site (account.riotgames.com).
 // It runs only while a move started from the popup is under way (storage.local "move", see background.js).
-// It shows where the move is with a card at the top of the page. In the unlink step it sends the one request Riot's
+// It shows where the move is with a card at the top of the page: three steps (unlink, link, sign in again to the account
+// Riot signed out), the same the popup shows. The third can be left for later; the move is finished without it. In the unlink step it sends the one request Riot's
 // own (-) button sends (DELETE /api/links/v1/federated-identities/xbox with the csrf token the page carries), because
 // Riot accepts it only from its own page. If Riot refuses it, the script points at the (-) button instead (a ring
 // around it and a pointer next to it) for the user to press. It never clicks Riot's buttons, never reads form fields
@@ -21,6 +22,7 @@
   const MARKED = (step) => location.hostname === "account.riotgames.com" && START === step;
 
   let host = null, root = null, ring = null, move = null, target = null, scrolled = null, poll = null, busy = false;
+  let turn = 0;   // counts what show() has drawn, so that a countdown of an earlier step ends itself
 
   // ---------- Finding Riot's button ----------
   // Riot labels its page in the user's language, but the Xbox entry always says "Xbox" (text, image alt or label).
@@ -73,12 +75,21 @@
         @keyframes swap { from { opacity:.2; transform:translate(-50%, 6px); filter:blur(3px); } }
         .top { display:flex; align-items:center; gap:10px; }
         .top img { width:22px; height:22px; border-radius:6px; flex:none; }
-        .step { flex:1; font-size:12px; font-weight:700; color:#8fe3b4; }
+        .name { flex:1; font-size:12px; font-weight:700; color:#8fe3b4; }
+        .steps { list-style:none; display:grid; grid-template-columns:repeat(3, 1fr); margin:12px 0 4px; padding:0; text-align:center; font-size:12.5px; line-height:1.35; color:#a7afba; }
+        .steps li { position:relative; display:grid; justify-items:center; align-content:start; gap:6px; padding:0 4px; }
+        .steps i { z-index:1; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:#3a3d45; color:#f2f3f5; font-style:normal; font-weight:700; }
+        .steps li + li::before { content:""; position:absolute; top:13px; right:50%; width:100%; height:3px; background:#3a3d45; }
+        .steps .d { color:#8fe3b4; } .steps .d i, .steps .d + li::before { background:#168516; color:#fff; }
+        .steps .on { color:#f2f3f5; font-weight:700; } .steps .on i { background:#14161a; box-shadow:inset 0 0 0 3px #22a52f; }
         .x { width:28px; height:28px; border:0; border-radius:8px; background:none; color:inherit; cursor:pointer; opacity:.8; display:grid; place-items:center; }
         .x:hover { opacity:1; background:rgba(255,255,255,.12); }
         h2 { margin:8px 0 2px; font-size:18px; line-height:1.35; font-weight:700; }
         p { margin:0; }
         .list { display:grid; gap:6px; margin-top:12px; }
+        .list:empty { display:none; }
+        .list.two { grid-template-columns:1fr 1.6fr; gap:8px; }
+        .list.two .pick { justify-content:center; text-align:center; }
         .pick { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; min-height:44px; padding:8px 14px; border:0; border-radius:12px;
                 background:linear-gradient(135deg, #0a560a, #168516); color:#fff; font:700 15px/1.3 inherit; font-family:inherit; text-align:left; cursor:pointer; }
         .pick:hover { filter:brightness(1.1); }
@@ -105,7 +116,13 @@
   const X = '<svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>';
   const MARK = '<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7 12.4l3.4 3.4L17 8.8"/></svg>';
 
-  function card({ step, title, body, ok = false }) {
+  // at: the step under way (0, 1 or 2; 3 when all are done). A first link has no account to take it from, so no steps.
+  const STEPS = ["stepUnlink", "stepLink", "stepSignIn"];
+  function stepsHtml(at) {
+    if (at === undefined || !move?.from) return "";
+    return `<ol class="steps">${STEPS.map((_, i) => `<li class="${i < at ? "d" : i === at ? "on" : ""}"${i === at ? ' aria-current="step"' : ""}><i>${i < at ? "✓" : i + 1}</i><span></span></li>`).join("")}</ol>`;
+  }
+  function card({ at, title, body, ok = false }) {
     ensureHost();
     const c = root.querySelector(".card");
     // The first card springs in; a later step cross-fades in the same place instead of jumping.
@@ -113,14 +130,19 @@
     c.className = "card" + (ok ? " ok" : "");
     if (shownBefore) { void c.offsetWidth; c.classList.add("swap"); }
     c.dataset.shown = "1";
-    c.innerHTML = `<div class="top">${ok ? MARK : `<img src="${ICON}" alt="">`}<span class="step"></span><button class="x" type="button">${X}</button></div><h2></h2><p></p><div class="list"></div>`;
-    c.querySelector(".step").textContent = step ? `SwapPass · ${t("guideStep", step)}` : "SwapPass";
+    c.innerHTML = `<div class="top">${ok ? MARK : `<img src="${ICON}" alt="">`}<span class="name">SwapPass</span><button class="x" type="button">${X}</button></div>${stepsHtml(at)}<h2></h2><p></p><div class="list"></div>`;
+    c.querySelectorAll(".steps span").forEach((el, i) => { el.textContent = t(STEPS[i]); });
     c.querySelector("h2").textContent = title;
     c.querySelector("p").textContent = body || "";
     const x = c.querySelector(".x");
     x.title = t("guideStop"); x.setAttribute("aria-label", x.title);
     x.onclick = () => { send("moveStop"); remove(); };
     return c;
+  }
+  function button(text, later, onclick) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = later ? "pick later" : "pick"; b.textContent = text; b.onclick = onclick;
+    return b;
   }
 
   // The ring and the pointer follow the button while the page scrolls or redraws.
@@ -172,19 +194,20 @@
   // ---------- Steps ----------
   let pointText = "";
   async function show() {
+    const now = ++turn;
     if (!move) return remove();
     const name = label(move.label);
     if (move.step === "unlinking") {
       target = null;
-      card({ step: 1, title: t("guideUnlinking", label(move.fromLabel)) });
+      card({ at: 0, title: t("guideUnlinking", label(move.fromLabel)), body: t("stepWait") });
       unlink();
     } else if (move.step === "unlink") {
       target = findButton(UNLINK);
-      card({ step: 1, title: t("guideUnlinkTitle"), body: target ? t("guideUnlinkHere", name) : t("guideUnlinkFind") });
+      card({ at: 0, title: t("guideUnlinkTitle"), body: target ? t("guideUnlinkHere", name) : t("guideUnlinkFind") });
       pointText = t("guideUnlinkTitle");
     } else if (move.step === "keeping") {
       target = null;
-      card({ step: 1, title: t("guideKeeping", label(move.fromLabel)) });
+      card({ at: 1, title: t("guideKeeping", label(move.fromLabel || move.label)), body: t("stepWait") });
     } else if (move.step === "link") {
       target = null;
       // Riot comes back here from Microsoft with ?result=…&method=xbox. Anything but success: offer to try again.
@@ -194,20 +217,17 @@
       // Back from Microsoft with success: Riot shows its own window ("Checking…", then "Success"), so the guide stays
       // out of its way and only keeps asking whether the link is there.
       const c = back && !failed ? (remove(), null)
-        : card({ step: 2, title: failed ? t("guideLinkFailed") : t("guideLinkTitle"), body: t("guideLinkBody", name) });
+        : card({ at: 1, title: failed ? t("guideLinkFailed") : t("stepLinking", name), body: failed ? t("guideLinkBody", name) : t("stepLinkNote") });
       // Riot's own "connect" button opens the link address from this page; so does the guide, once.
       if (!failed && MARKED("link")) {
         send("moveOpenLink").then((r) => { if (r?.go) location.assign(r.url); });
       }
       if (failed && c) {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "pick"; b.textContent = t("guideRetry");
-        b.onclick = () => { b.disabled = true; send("moveRetry"); };
-        c.querySelector(".list").append(b);
+        c.querySelector(".list").append(button(t("guideRetry"), false, (e) => { e.currentTarget.disabled = true; send("moveRetry"); }));
       }
     } else if (move.step === "pick") {
       target = null;
-      const c = card({ step: 2, title: move.from ? t("guideUnlinked") : t("guidePick"), body: move.from ? t("guidePick") : "" });
+      const c = card({ at: 1, title: move.from ? t("guideUnlinked") : t("guidePick"), body: move.from ? t("guidePick") : "" });
       const { targets = [] } = (await send("moveTargets")) || {};
       const list = c.querySelector(".list");
       if (!targets.length) { list.textContent = t("guidePickNone"); }
@@ -229,33 +249,40 @@
     } else if (move.step === "done") {
       target = null;
       remove();
-      // Riot says "Success" in its own window first; the guide's word comes after that window is closed, together
-      // with what happened to the account the link left (Riot signed it out).
-      const from = move.kept === false && move.fromLabel ? t("guideDoneOut", label(move.fromLabel)) : "";
+      // Riot says "Success" in its own window first; the guide's word comes after that window is closed.
+      const { reloginAuto } = await chrome.storage.local.get("reloginAuto");
       const since = Date.now();
       const wait = setInterval(() => {
+        if (now !== turn) { clearInterval(wait); return; }   // answered in the popup or another tab
         if (riotWindowOpen() && Date.now() - since < 30000) return;
         clearInterval(wait);
-        const c = card({ title: t("guideDone", name), body: "", ok: true });
-        if (from && move.from) {
-          // Riot signed the old account out: its sign-in page opens by itself after a short countdown (the username
-          // filled in, "Stay signed in" ticked), or at once with the button. "Later" leaves it for the popup's row.
-          const old = label(move.fromLabel);
-          const p = c.querySelector("p");
-          const go = document.createElement("button");
-          go.type = "button"; go.className = "pick"; go.textContent = t("reloginGo", old);
-          const later = document.createElement("button");
-          later.type = "button"; later.className = "pick later"; later.textContent = t("guideLater");
-          c.querySelector(".list").append(go, later);
-          let left = 5, done = false;
-          const open = () => { if (done) return; done = true; clearInterval(tick); go.disabled = later.disabled = true; send("moveStop"); send("reloginStart", { id: move.from }); };
-          const tick = setInterval(() => { left--; if (left <= 0) open(); else p.textContent = t("guideDoneOut", old, left); }, 1000);
-          p.textContent = t("guideDoneOut", old, left);
-          go.onclick = open;
-          later.onclick = () => { done = true; clearInterval(tick); send("moveStop"); remove(); };
-        } else {
-          setTimeout(() => { send("moveStop"); remove(); }, 8000);
+        if (!move.from || move.kept !== false) {
+          card({ at: 3, title: t("guideDone", name), ok: true });
+          setTimeout(() => { if (now === turn) { send("moveStop"); remove(); } }, 8000);
+          return;
         }
+        // Riot signed the old account out. Signing in to it again can wait until it is needed, so the card asks and
+        // stays until it is answered. With the popup's setting "sign in again right after a move" its sign-in page
+        // opens by itself after a short countdown.
+        const old = label(move.fromLabel);
+        const c = card({ at: 2, title: t("stepAskSignIn", old), ok: true });
+        const list = c.querySelector(".list"), p = c.querySelector("p");
+        let tick = null;
+        const answer = (type) => {
+          clearInterval(tick);
+          list.querySelectorAll("button").forEach((b) => (b.disabled = true));
+          send(type);
+          if (type === "moveStop") remove();
+        };
+        list.classList.add("two");
+        list.append(button(t("guideLater"), true, () => answer("moveStop")), button(t("reloginBtn"), false, () => answer("moveRelogin")));
+        if (reloginAuto !== true) return;
+        let left = 5;
+        p.textContent = t("stepAutoSignIn", left);
+        tick = setInterval(() => {
+          if (now !== turn) { clearInterval(tick); return; }
+          if (--left <= 0) answer("moveRelogin"); else p.textContent = t("stepAutoSignIn", left);
+        }, 1000);
       }, 400);
       return;
     }

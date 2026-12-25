@@ -25,12 +25,16 @@ Features
 • Finds the account linked to Game Pass and shows it at the top
 • Switch between saved accounts in one click
 • Pin to top: pinned accounts stay above all others, the Game Pass account included
-• Warns before the link moves and opens the old account's sign-in page afterwards
+• Shows what a move changes before it starts, then each of its three steps; signing in again to the old account can wait
 • Saves an account automatically when you sign in to Riot (can be turned off)
 • Shows Riot ID, username and region flag
 • Marks accounts whose sign-in has expired; notes for each account
 • The toolbar icon shows the signed-in account and marks an account that needs a new sign-in
 • Keyboard shortcuts: Alt+Shift+S opens SwapPass, Alt+Shift+Z switches back to the previous account
+• Renews sign-ins that end soon with one button
+• Undo for a deleted account; a history of past moves
+• Notes and order can be saved to a file (sign-ins are never in it)
+• Right-click the toolbar icon to switch accounts
 • Light and dark themes, 9 languages
 
 Privacy
@@ -39,7 +43,7 @@ Privacy
 • No ads, no analytics.
 
 Good to know
-• When the link moves, Riot signs the old account out everywhere, the game client included. This is Riot's rule; SwapPass opens that account's sign-in page right after so you can sign in again.
+• When the link moves, Riot signs the old account out everywhere, the game client included. This is Riot's rule; SwapPass helps you sign in to it again, right away or when you need it.
 • Signing out on the Riot website invalidates the saved copy of that account. Use SwapPass to change accounts.
 • This is an unofficial tool. It is not affiliated with Riot Games or Microsoft.
 ```
@@ -55,12 +59,16 @@ Xbox Game Pass 혜택은 Riot 계정 하나에만 연결됩니다. 계정이 여
 • Game Pass가 연결된 계정을 자동으로 찾아 맨 위에 표시
 • 저장한 계정 사이를 클릭 한 번으로 전환
 • 자주 쓰는 계정을 맨 위에 고정 (Game Pass 연결 계정보다도 위)
-• 연결을 옮기기 전에 알려 주고, 옮긴 뒤 이전 계정의 로그인 화면을 바로 열어 줌
+• 옮기기 전에 무엇이 바뀌는지 보여 주고 3단계로 진행 표시. 이전 계정의 다시 로그인은 나중에 해도 됨
 • Riot에 로그인하면 계정을 자동으로 저장 (끌 수 있음)
 • Riot ID, 계정 아이디, 지역 국기 표시
 • 로그인이 만료된 계정 표시, 계정별 메모
 • 툴바 아이콘에 지금 로그인한 계정을 표시하고, 다시 로그인해야 하는 계정이 생기면 알림
 • 단축키: Alt+Shift+S로 열기, Alt+Shift+Z로 직전 계정으로 돌아가기
+• 곧 끝나는 로그인을 버튼 하나로 한 번에 갱신
+• 지운 계정 되돌리기, Game Pass를 옮긴 기록
+• 메모와 순서를 파일로 내보내고 불러오기 (로그인 정보는 넣지 않음)
+• 툴바 아이콘을 오른쪽 클릭해 계정 전환
 • 라이트·다크 테마, 9개 언어
 
 개인정보
@@ -69,7 +77,7 @@ Xbox Game Pass 혜택은 Riot 계정 하나에만 연결됩니다. 계정이 여
 • 광고와 분석 도구가 없습니다.
 
 알아 둘 점
-• 연결을 옮기면 Riot이 이전 계정을 게임 클라이언트를 포함한 모든 곳에서 로그아웃시킵니다. Riot의 규칙이며, SwapPass는 옮긴 직후 그 계정의 로그인 화면을 열어 다시 로그인할 수 있게 합니다.
+• 연결을 옮기면 Riot이 이전 계정을 게임 클라이언트를 포함한 모든 곳에서 로그아웃시킵니다. Riot의 규칙이며, SwapPass는 바로 또는 필요할 때 그 계정에 다시 로그인하도록 돕습니다.
 • Riot 사이트에서 직접 로그아웃하면 그 계정의 저장본은 쓸 수 없게 됩니다. 계정을 바꿀 때는 SwapPass를 쓰십시오.
 • 비공식 도구입니다. Riot Games, Microsoft와 관련이 없습니다.
 ```
@@ -85,12 +93,16 @@ Xbox Game Pass の特典を連携できる Riot アカウントは 1 つだけ�
 • Game Pass に連携中のアカウントを自動で見つけて一番上に表示
 • 保存したアカウントをワンクリックで切り替え
 • よく使うアカウントを一番上に固定（Game Pass に連携中のアカウントよりも上）
-• 連携を移す前に知らせ、移した後は前のアカウントのログイン画面を開く
+• 移す前に変わる内容を表示し、3 つのステップで進み具合を案内。前のアカウントの再ログインは後でも可能
 • Riot にログインするとアカウントを自動保存（オフにできます）
 • Riot ID、ユーザー名、地域の国旗を表示
 • ログインが切れたアカウントの表示、アカウントごとのメモ
 • ツールバーのアイコンにログイン中のアカウントを表示し、再ログインが必要なアカウントを知らせる
 • ショートカット：Alt+Shift+S で開く、Alt+Shift+Z で直前のアカウントに戻る
+• まもなく切れるログインをボタン 1 つでまとめて更新
+• 削除したアカウントを元に戻す、Game Pass を移した履歴
+• メモと順番をファイルに書き出し・読み込み（ログイン情報は含みません）
+• ツールバーのアイコンを右クリックしてアカウントを切り替え
 • ライト／ダークテーマ、9 言語
 
 プライバシー
@@ -99,7 +111,7 @@ Xbox Game Pass の特典を連携できる Riot アカウントは 1 つだけ�
 • 広告も解析ツールもありません。
 
 ご注意
-• 連携を移すと、Riot はゲームクライアントを含むすべての場所で前のアカウントをログアウトさせます。これは Riot の仕様です。SwapPass は移した直後にそのアカウントのログイン画面を開くので、すぐに再ログインできます。
+• 連携を移すと、Riot はゲームクライアントを含むすべての場所で前のアカウントをログアウトさせます。これは Riot の仕様です。SwapPass は、すぐにでも必要なときにでも、そのアカウントへの再ログインを手助けします。
 • Riot のサイトで直接ログアウトすると、そのアカウントの保存データは使えなくなります。アカウントの切り替えには SwapPass を使ってください。
 • 非公式ツールです。Riot Games および Microsoft とは関係ありません。
 ```
@@ -115,12 +127,16 @@ Xbox Game Pass 权益只能关联一个 Riot 账号。如果你有多个账号�
 • 自动找出已关联 Game Pass 的账号并显示在最上方
 • 一键切换已保存的账号
 • 常用账号可置顶，甚至排在已关联 Game Pass 的账号之上
-• 转移关联前先提醒，转移后打开原账号的登录页面
+• 转移前显示会发生什么变化，并分三步显示进度；原账号可以稍后再重新登录
 • 登录 Riot 时自动保存账号（可关闭）
 • 显示 Riot ID、用户名和地区旗帜
 • 标出登录已过期的账号，可为每个账号添加备注
 • 工具栏图标显示当前登录的账号，并提示需要重新登录的账号
 • 快捷键：Alt+Shift+S 打开，Alt+Shift+Z 切换回上一个账号
+• 一键续期即将过期的登录
+• 可撤销删除账号，可查看转移记录
+• 备注和顺序可导出为文件再导入（不含登录信息）
+• 右键点击工具栏图标即可切换账号
 • 浅色与深色主题，9 种语言
 
 隐私
@@ -129,7 +145,7 @@ Xbox Game Pass 权益只能关联一个 Riot 账号。如果你有多个账号�
 • 无广告，无统计分析。
 
 注意事项
-• 转移关联后，Riot 会让原账号在所有地方退出登录，包括游戏客户端。这是 Riot 的规则；SwapPass 会在转移后立即打开该账号的登录页面，方便你重新登录。
+• 转移关联后，Riot 会让原账号在所有地方退出登录，包括游戏客户端。这是 Riot 的规则；SwapPass 会帮你重新登录该账号，可以立即登录，也可以等需要时再登录。
 • 在 Riot 网站上直接退出登录后，该账号的保存记录将失效。切换账号请使用 SwapPass。
 • 本工具为非官方工具，与 Riot Games 和 Microsoft 无关。
 ```
@@ -145,12 +161,16 @@ Xbox Game Pass 權益只能連結一個 Riot 帳號。如果你有多個帳號�
 • 自動找出已連結 Game Pass 的帳號並顯示在最上方
 • 一鍵切換已儲存的帳號
 • 常用帳號可置頂，甚至排在已連結 Game Pass 的帳號之上
-• 轉移連結前先提醒，轉移後開啟原帳號的登入頁面
+• 轉移前顯示會有什麼變化，並分三步顯示進度；原帳號可以稍後再重新登入
 • 登入 Riot 時自動儲存帳號（可關閉）
 • 顯示 Riot ID、使用者名稱和地區旗幟
 • 標示登入已過期的帳號，可為每個帳號加上備註
 • 工具列圖示顯示目前登入的帳號，並提示需要重新登入的帳號
 • 快速鍵：Alt+Shift+S 開啟，Alt+Shift+Z 切換回上一個帳號
+• 一鍵更新即將到期的登入
+• 可復原刪除的帳號，可查看轉移紀錄
+• 備註和順序可匯出為檔案再匯入（不含登入資訊）
+• 在工具列圖示上按右鍵即可切換帳號
 • 淺色與深色主題，9 種語言
 
 隱私
@@ -159,7 +179,7 @@ Xbox Game Pass 權益只能連結一個 Riot 帳號。如果你有多個帳號�
 • 沒有廣告，沒有分析工具。
 
 注意事項
-• 轉移連結後，Riot 會讓原帳號在所有地方登出，包括遊戲用戶端。這是 Riot 的規則；SwapPass 會在轉移後立即開啟該帳號的登入頁面，方便你重新登入。
+• 轉移連結後，Riot 會讓原帳號在所有地方登出，包括遊戲用戶端。這是 Riot 的規則；SwapPass 會協助你重新登入該帳號，可以立即登入，也可以等需要時再登入。
 • 在 Riot 網站上直接登出後，該帳號的儲存記錄將失效。切換帳號請使用 SwapPass。
 • 本工具為非官方工具，與 Riot Games 和 Microsoft 無關。
 ```
@@ -175,12 +195,16 @@ Funktionen
 • Findet das mit Game Pass verknüpfte Konto und zeigt es ganz oben an
 • Wechsel zwischen gespeicherten Konten mit einem Klick
 • Häufig genutzte Konten oben anheften, sogar über dem mit Game Pass verknüpften Konto
-• Warnt vor dem Verschieben der Verknüpfung und öffnet danach die Anmeldeseite des alten Kontos
+• Zeigt vor dem Verschieben, was sich ändert, und dann jeden der drei Schritte; das alte Konto kannst du später wieder anmelden
 • Speichert ein Konto automatisch, wenn du dich bei Riot anmeldest (abschaltbar)
 • Zeigt Riot-ID, Benutzernamen und Regionsflagge
 • Markiert Konten mit abgelaufener Anmeldung; Notizen pro Konto
 • Das Symbol in der Symbolleiste zeigt das angemeldete Konto und markiert Konten, die neu angemeldet werden müssen
 • Tastenkürzel: Alt+Umschalt+S öffnet SwapPass, Alt+Umschalt+Z wechselt zum vorherigen Konto zurück
+• Erneuert bald ablaufende Anmeldungen mit einem Knopf
+• Gelöschte Konten zurückholen; Verlauf bisheriger Wechsel
+• Notizen und Reihenfolge als Datei sichern (nie mit Anmeldedaten)
+• Rechtsklick auf das Symbol wechselt das Konto
 • Helles und dunkles Design, 9 Sprachen
 
 Datenschutz
@@ -189,7 +213,7 @@ Datenschutz
 • Keine Werbung, keine Analyse-Tools.
 
 Gut zu wissen
-• Wenn die Verknüpfung umzieht, meldet Riot das alte Konto überall ab, auch im Spielclient. Das ist Riots Regel; SwapPass öffnet direkt danach die Anmeldeseite dieses Kontos, damit du dich wieder anmelden kannst.
+• Wenn die Verknüpfung umzieht, meldet Riot das alte Konto überall ab, auch im Spielclient. Das ist Riots Regel; SwapPass hilft dir, dich dort wieder anzumelden, sofort oder erst bei Bedarf.
 • Wenn du dich auf der Riot-Website abmeldest, wird die gespeicherte Kopie dieses Kontos ungültig. Wechsle Konten mit SwapPass.
 • Dies ist ein inoffizielles Tool. Es besteht keine Verbindung zu Riot Games oder Microsoft.
 ```
@@ -205,12 +229,16 @@ Fonctionnalités
 • Repère le compte lié au Game Pass et l’affiche en haut
 • Passage d’un compte enregistré à l’autre en un clic
 • Épinglage des comptes les plus utilisés en haut de la liste, même au-dessus du compte lié au Game Pass
-• Prévient avant de déplacer le lien et ouvre ensuite la page de connexion de l’ancien compte
+• Montre ce qui change avant le déplacement, puis chacune des trois étapes ; l’ancien compte peut être reconnecté plus tard
 • Enregistre automatiquement un compte quand vous vous connectez à Riot (désactivable)
 • Affiche le Riot ID, le nom d’utilisateur et le drapeau de la région
 • Signale les comptes dont la session a expiré ; note pour chaque compte
 • L’icône de la barre d’outils indique le compte connecté et signale un compte à reconnecter
 • Raccourcis : Alt+Maj+S ouvre SwapPass, Alt+Maj+Z revient au compte précédent
+• Renouvelle en un bouton les connexions bientôt expirées
+• Annulation d’une suppression ; historique des déplacements
+• Notes et ordre exportables dans un fichier (jamais les connexions)
+• Clic droit sur l’icône pour changer de compte
 • Thèmes clair et sombre, 9 langues
 
 Confidentialité
@@ -219,7 +247,7 @@ Confidentialité
 • Ni publicité ni outil d’analyse.
 
 Bon à savoir
-• Quand le lien est déplacé, Riot déconnecte l’ancien compte partout, client de jeu compris. C’est une règle de Riot ; SwapPass ouvre ensuite la page de connexion de ce compte pour que vous puissiez vous reconnecter.
+• Quand le lien est déplacé, Riot déconnecte l’ancien compte partout, client de jeu compris. C’est une règle de Riot ; SwapPass vous aide à vous y reconnecter, tout de suite ou au besoin.
 • Si vous vous déconnectez sur le site de Riot, la copie enregistrée de ce compte devient inutilisable. Changez de compte avec SwapPass.
 • Outil non officiel, sans lien avec Riot Games ni Microsoft.
 ```
@@ -235,12 +263,16 @@ Funciones
 • Encuentra la cuenta vinculada a Game Pass y la muestra arriba
 • Cambio entre cuentas guardadas con un clic
 • Fija arriba las cuentas que más usas, incluso por encima de la vinculada a Game Pass
-• Avisa antes de mover el vínculo y luego abre la página de inicio de sesión de la cuenta anterior
+• Muestra qué cambia antes de mover el vínculo y luego cada uno de los tres pasos; puedes volver a entrar en la cuenta anterior más tarde
 • Guarda una cuenta automáticamente al iniciar sesión en Riot (se puede desactivar)
 • Muestra el Riot ID, el nombre de usuario y la bandera de la región
 • Señala las cuentas con la sesión caducada; notas para cada cuenta
 • El icono de la barra de herramientas muestra la cuenta activa y avisa de las cuentas que deben iniciar sesión de nuevo
 • Atajos: Alt+Mayús+S abre SwapPass, Alt+Mayús+Z vuelve a la cuenta anterior
+• Renueva con un botón las sesiones a punto de caducar
+• Deshacer al eliminar una cuenta; historial de movimientos
+• Notas y orden se pueden guardar en un archivo (nunca los inicios de sesión)
+• Clic derecho en el icono para cambiar de cuenta
 • Temas claro y oscuro, 9 idiomas
 
 Privacidad
@@ -249,7 +281,7 @@ Privacidad
 • Sin anuncios ni herramientas de análisis.
 
 Ten en cuenta
-• Al mover el vínculo, Riot cierra la sesión de la cuenta anterior en todas partes, incluido el cliente del juego. Es una norma de Riot; SwapPass abre justo después la página de inicio de sesión de esa cuenta para que vuelvas a entrar.
+• Al mover el vínculo, Riot cierra la sesión de la cuenta anterior en todas partes, incluido el cliente del juego. Es una norma de Riot; SwapPass te ayuda a volver a entrar en ella, en ese momento o cuando la necesites.
 • Si cierras sesión en el sitio de Riot, la copia guardada de esa cuenta deja de funcionar. Cambia de cuenta con SwapPass.
 • Es una herramienta no oficial. No tiene relación con Riot Games ni con Microsoft.
 ```
@@ -265,12 +297,16 @@ Recursos
 • Encontra a conta vinculada ao Game Pass e a mostra no topo
 • Troca entre contas salvas com um clique
 • Fixa no topo as contas que você mais usa, até acima da vinculada ao Game Pass
-• Avisa antes de mover o vínculo e depois abre a página de login da conta anterior
+• Mostra o que muda antes de mover o vínculo e depois cada uma das três etapas; você pode entrar de novo na conta anterior mais tarde
 • Salva uma conta automaticamente quando você entra na Riot (pode ser desativado)
 • Mostra o Riot ID, o nome de usuário e a bandeira da região
 • Indica as contas com a sessão expirada; notas para cada conta
 • O ícone da barra de ferramentas mostra a conta conectada e avisa quando uma conta precisa entrar de novo
 • Atalhos: Alt+Shift+S abre o SwapPass, Alt+Shift+Z volta para a conta anterior
+• Renova com um botão os logins prestes a expirar
+• Desfazer a exclusão de uma conta; histórico de movimentações
+• Notas e ordem podem ser salvas em um arquivo (nunca os logins)
+• Clique com o botão direito no ícone para trocar de conta
 • Temas claro e escuro, 9 idiomas
 
 Privacidade
@@ -279,7 +315,7 @@ Privacidade
 • Sem anúncios e sem ferramentas de análise.
 
 Bom saber
-• Ao mover o vínculo, a Riot desconecta a conta anterior em todos os lugares, inclusive no cliente do jogo. É uma regra da Riot; o SwapPass abre logo depois a página de login dessa conta para você entrar de novo.
+• Ao mover o vínculo, a Riot desconecta a conta anterior em todos os lugares, inclusive no cliente do jogo. É uma regra da Riot; o SwapPass ajuda você a entrar nela de novo, na hora ou quando precisar.
 • Se você sair da conta no site da Riot, a cópia salva dessa conta deixa de funcionar. Troque de conta pelo SwapPass.
 • Esta é uma ferramenta não oficial. Não tem vínculo com a Riot Games nem com a Microsoft.
 ```
@@ -291,7 +327,7 @@ These are written in English, the language reviewers read.
 **Single purpose**
 
 ```
-Manage which Riot Games account the user's Xbox Game Pass is linked to: show the linked account, and save and switch Riot account sign-in sessions in one click so the link can be moved, and open the old account's sign-in page after a move (Riot signs that account out when its Xbox link is removed).
+Manage which Riot Games account the user's Xbox Game Pass is linked to: show the linked account, and save and switch Riot account sign-in sessions in one click so the link can be moved, and help the user sign in again to the old account after a move (Riot signs that account out when its Xbox link is removed).
 ```
 
 **cookies**
@@ -303,7 +339,7 @@ Reads the user's riotgames.com session cookies to save an account, and writes th
 **storage**
 
 ```
-Stores the saved accounts (session cookies, Riot ID, note) locally with chrome.storage.local, and the progress of a running check with chrome.storage.session.
+Stores the saved accounts (session cookies, Riot ID, note), the settings and the names and dates of past moves locally with chrome.storage.local. chrome.storage.session holds the progress of a running check and, for ten seconds, an account the user just deleted, so that it can be undone.
 ```
 
 **tabs**
@@ -324,10 +360,16 @@ Shows the result of an action (for example "switched to account X") as a small n
 Inserts the extension's own bundled notice.js into that tab to draw the notice. The script only draws SwapPass's bubble; it does not read or change page content. No remote code is used.
 ```
 
+**contextMenus**
+
+```
+Adds up to five of the user's own saved accounts to the menu shown when the user right-clicks the SwapPass toolbar icon, so an account can be switched to without opening the popup. The items appear only on the extension's own icon, never on web pages, and the extension receives no page content from them.
+```
+
 **Host permission (*.riotgames.com)**
 
 ```
-Needed to read and restore cookies for riotgames.com, to request the signed-in user's own account details (Riot ID, linked Xbox status) from account.riotgames.com, and to show a hint next to the "Stay signed in" checkbox on the Riot sign-in page and SwapPass's own result notices (for example "account saved") on Riot pages (the content scripts only draw these bubbles and do not read form input or page content). When the user chooses "Move the link", a content script on account.riotgames.com sends the same unlink request as Riot's own button on that page and opens Riot's Xbox link page. The host permission covers no other site.
+Needed to read and restore cookies for riotgames.com, to request the signed-in user's own account details (Riot ID, linked Xbox status) from account.riotgames.com, and to show a hint next to the "Stay signed in" checkbox on the Riot sign-in page and SwapPass's own result notices (for example "account saved") on Riot pages. When the user asks to sign in again to a saved account, the sign-in page script fills in that account's username, ticks "Stay signed in", and, when Chrome has already filled in the saved password and the user presses Enter, presses Riot's sign-in button once. It keeps the username of a sign-in on the device; it never reads, fills or stores the password. When the user chooses "Move the link", a content script on account.riotgames.com sends the same unlink request as Riot's own button on that page and opens Riot's Xbox link page. The host permission covers no other site.
 ```
 
 **Remote code**: No, the extension does not use remote code.

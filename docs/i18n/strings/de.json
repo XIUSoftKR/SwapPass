@@ -13,7 +13,7 @@
  "steps": [
   "Es zeigt, welches deiner gespeicherten Konten gerade mit Game Pass verknüpft ist.",
   "Du wählst das Konto, das Game Pass bekommen soll (ein Klick; das Konto, von dem du zuletzt umgezogen bist, steht direkt in der Karte).",
-  "SwapPass löst die Verknüpfung beim alten Konto und öffnet Riots Xbox-Verknüpfungsseite als neues Konto. Fragt Microsoft, wählst du einmal dein Microsoft-Konto. Riot meldet das alte Konto dabei überall ab, auch im Spielclient; SwapPass warnt vorher und öffnet direkt danach die Anmeldeseite dieses Kontos."
+  "SwapPass löst die Verknüpfung beim alten Konto und öffnet Riots Xbox-Verknüpfungsseite als neues Konto. Fragt Microsoft, wählst du einmal dein Microsoft-Konto. Riot meldet das alte Konto dabei überall ab, auch im Spielclient; SwapPass warnt vorher und hilft dir danach, dich dort wieder anzumelden, sofort oder erst bei Bedarf."
  ],
  "why_end": "SwapPass ändert die Verknüpfung nur, wenn du „Verknüpfung verschieben“ wählst, und sendet dabei von [account.riotgames.com](https://account.riotgames.com/) aus dieselben Anfragen wie Riots eigene Schaltflächen.",
  "feat_h": "Funktionen",
@@ -59,6 +59,18 @@
    "Angeheftete Konten stehen ganz oben in der Liste, sogar über dem mit Game Pass verknüpften Konto, und tragen eine kleine Stecknadel. Das Anheften wird nur in diesem Browser gespeichert."
   ],
   [
+   "In drei Schritten verschieben, einfach wieder anmelden",
+   "Vor dem Verschieben siehst du, welches Konto abgemeldet wird; Popup und Riot-Seite zeigen dieselben drei Schritte. Das abgemeldete Konto meldest du sofort oder später wieder an. Hat Chrome das gespeicherte Passwort ausgefüllt, genügt einmal Enter."
+  ],
+  [
+   "Erneuern vor dem Ablauf, Löschen rückgängig machen",
+   "Anmeldungen, die in drei Tagen enden, erneuerst du mit einem Knopf; ein gelöschtes Konto holst du innerhalb von zehn Sekunden zurück."
+  ],
+  [
+   "Einstellungen, Verlauf und Sicherung",
+   "Wähle das Design, sieh dir bisherige Wechsel an und sichere Notizen und Reihenfolge als Datei (nie mit Anmeldedaten). Ein Rechtsklick auf das Symbol wechselt zu einem zuletzt genutzten Konto."
+  ],
+  [
    "Helles und dunkles Design, neun Sprachen",
    "Koreanisch, Englisch, Japanisch, Chinesisch (vereinfacht und traditionell), Deutsch, Französisch, Spanisch und brasilianisches Portugiesisch."
   ]
@@ -77,7 +89,7 @@
  "priv": [
   "Anmelde-Cookies und Kontodaten werden **nur in deinem Browser** gespeichert (`chrome.storage.local`). Nichts wird an XIUSoft oder andere gesendet.",
   "Die Erweiterung kommuniziert **nur mit `*.riotgames.com`**. Keine Werbung, keine Analyse, kein Remote-Code.",
-  "Auf der Anmeldeseite von Riot zeigt die Erweiterung nur einen Hinweis neben „Angemeldet bleiben“. Sie **liest und ändert nicht**, was du eingibst, und setzt das Häkchen nicht für dich.",
+  "Auf der Anmeldeseite von Riot zeigt die Erweiterung einen Hinweis neben „Angemeldet bleiben“. Nur wenn du ein gespeichertes Konto wieder anmeldest, trägt sie dessen Benutzernamen ein und setzt das Häkchen; hat Chrome das Passwort ausgefüllt und du drückst Enter, betätigt sie einmal den Anmeldeknopf. Dafür speichert sie den Benutzernamen einer Anmeldung in diesem Browser. Das **Passwort liest und speichert sie nie**.",
   "Ergebnismeldungen werden auf der Seite gezeichnet, die du ansiehst: auf Riot-Seiten und auf anderen Websites nur, nachdem du dort das Popup geöffnet hast. Das Skript zeichnet nur die Meldung und **liest die Seite nicht**.",
   "Gespeicherte Sitzungen sind **nicht verschlüsselt**. Wer dein Browserprofil nutzen kann, kann sie verwenden. Nutze SwapPass daher nicht auf einem gemeinsam genutzten Computer.",
   "Wenn du dich auf der Riot-Website abmeldest, wird die gespeicherte Kopie dieses Kontos ungültig. Wechsle Konten stattdessen mit SwapPass."

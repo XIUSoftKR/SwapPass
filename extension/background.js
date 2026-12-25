@@ -256,13 +256,19 @@ const handlers = {
     if (unsaved && !p) scheduleCheck(0);
     await forgetDeletedIfSignedOut();
     await dropOldUndo();
-    const { theme = "system", reloginAuto = false } = await chrome.storage.local.get(["theme", "reloginAuto"]);
+    const { theme = "system", reloginAuto = false, intro = false } = await chrome.storage.local.get(["theme", "reloginAuto", "intro"]);
     // Signed in to an account the user deleted: it is not saved by itself, so the popup offers to (see "Deleted accounts").
     const deleted = await getDeleted();
     const currentDeleted = unsaved && deleted.length > 0 && (!currentSub || deleted.includes(currentSub));
     return { accounts, currentSub, loggedIn: isLoggedIn(cookies), busy: !!p, progress: p, autoSave: await autoSaveOn(), lastSaved,
              currentDeleted, move: await getMove(), showCurrent: await showCurrentOn(), askReview: await reviewDue(),
-             expiring: accounts.filter(isExpiring).map((a) => a.id), theme, reloginAuto: reloginAuto === true };
+             expiring: accounts.filter(isExpiring).map((a) => a.id), theme, reloginAuto: reloginAuto === true, intro: intro === true };
+  },
+
+  // The first-use guide in the popup was skipped (see "First use").
+  async introEnd() {
+    await endIntro();
+    return {};
   },
 
   // The popup has shown the account that was just saved.
@@ -387,8 +393,9 @@ const handlers = {
     if (!due.length) return { renewed: 0, failed: 0 };
     await renewWithProgress(accounts, due);
     await saveAccounts(accounts);
-    const renewed = due.filter((a) => a.info?.ok).length;
-    return { renewed, failed: due.length - renewed };
+    const renewed = due.filter((a) => a.info?.ok).length, failed = due.length - renewed;
+    const msg = [...(renewed ? [["msgRenewed", renewed]] : []), ...(failed ? [["msgFailedCount", failed]] : [])];
+    return { renewed, failed, msg };
   },
 
   // Sign in again to a saved account Riot signed out: the sign-in page opens with its username filled in (hint.js),
@@ -399,7 +406,7 @@ const handlers = {
     if (!acc) return { msg: ["msgNotFound"] };
     const cookies = await getRiotCookies();
     const cur = isLoggedIn(cookies) ? accounts.find((a) => a.cookies && ssidOf(a.cookies) === ssidOf(cookies)) : null;
-    await chrome.storage.local.set({ relogin: { id, username: acc.loginName || "", back: cur && cur.id !== id ? cur.id : null, at: Date.now() } });
+    await chrome.storage.local.set({ relogin: { id, label: labelOf(acc), username: acc.loginName || "", back: cur && cur.id !== id ? cur.id : null, at: Date.now() } });
     await parkRiotTabs();
     await refreshCurrent(accounts);
     await saveAccounts(accounts);
@@ -476,7 +483,7 @@ const handlers = {
       await reloadRiotTabs();
       return {};
     }
-    await setMove({ step: "unlink", from: linked.id, label: labelOf(linked) });
+    await setMove({ step: "unlink", from: linked.id, fromLabel: labelOf(linked), label: labelOf(linked) });
     const r = await handlers.switch({ id: linked.id });
     if (r.msg[0] !== "msgSwitched") { await setMove(null); return r; }
     return {};
@@ -524,6 +531,7 @@ const handlers = {
     }
     if (move.step === "link" && info.xbox) {
       await setMove({ ...move, step: "done", label: info.riotId || move.label });
+      await endIntro();
       await countUse("moves");
       await recordMove(accounts.find((a) => a.id === move.from), move, info);
     }
@@ -533,6 +541,15 @@ const handlers = {
   async moveStop() {
     await setMove(null);
     return {};
+  },
+
+  // The last step of a move: sign in again to the account Riot signed out. The guide may be open in several Riot tabs
+  // and the popup asks too, so only the first answer opens the sign-in page.
+  async moveRelogin() {
+    const move = await getMove();
+    if (move?.step !== "done" || !move.from) return { skipped: true };
+    await setMove(null);
+    return handlers.reloginStart({ id: move.from });
   },
 
   // Pinned accounts stay at the top of the popup's list (account.pinned, kept with the account like its note).
@@ -659,7 +676,13 @@ let queue = Promise.resolve();
 let working = 0;
 // Commands that put other cookies in the browser.
 const SESSION_CHANGES = new Set(["switch", "switchBack", "scanAll", "renewExpiring", "save", "moveStart", "movePick", "moveTo", "moveRetry"]);
-const SIGNS_OUT = new Set(["newLogin", "reloginStart"]);   // leave the browser signed out for a sign-in
+const SIGNS_OUT = new Set(["newLogin", "reloginStart", "moveRelogin"]);   // leave the browser signed out for a sign-in
+// The last card of a finished move waits for an answer, and results are not shown while a move is there (notify). Going
+// on with one of these is an answer too: later.
+const LEAVES_MOVE = new Set(["switch", "switchBack", "scanAll", "renewExpiring", "save", "newLogin", "reloginStart"]);
+async function leaveDoneMove() {
+  if ((await getMove())?.step === "done") await setMove(null);
+}
 const READS = new Set(["status", "seenSaved", "history", "exportNotes"]);   // never change cookies, so they do not wait
 // Runs one command from the popup, a page script, a keyboard shortcut or the toolbar menu.
 function dispatch(req) {
@@ -667,15 +690,19 @@ function dispatch(req) {
   const run = async () => {
     if (!reads) { working++; lastSwitch = null; }
     let r;
-    try { r = await handlers[req.type](req); }
+    try {
+      if (LEAVES_MOVE.has(req.type)) await leaveDoneMove();
+      r = await handlers[req.type](req);
+    }
     catch (e) { r = { msg: ["msgError", e.message] }; }
     finally { if (!reads) working--; }
     // SwapPass changed the session itself: the next look must not take that for a sign-in. "Add account" leaves the
     // browser signed out, so the sign-in that follows is a fresh one.
-    if (SIGNS_OUT.has(req.type)) { await setLastSub(""); await forgetDeletedIfSignedOut(); }
+    if (SIGNS_OUT.has(req.type) && !r?.skipped) { await setLastSub(""); await forgetDeletedIfSignedOut(); }
     else if (SESSION_CHANGES.has(req.type)) await forgetLastSub();
-    // A result goes to the page the user is on. onPage tells the popup whether that worked; if not, it shows the text itself.
-    if (r?.msg) { r.kind = kindOf(r.msg); r.onPage = await notify(r.msg, r.kind, true); }
+    // A result goes to the page the user is on. onPage tells the popup whether that worked; if not, it shows the text
+    // itself. A delete that can be undone is always shown in the popup, where the button to undo it is.
+    if (r?.msg && !r.undo) { r.kind = kindOf(r.msg); r.onPage = await notify(r.msg, r.kind, true); }
     return r;
   };
   return reads ? run() : (queue = queue.then(run, run));
@@ -763,6 +790,14 @@ async function keepUndo(undo) {
   return true;
 }
 getUndo().then((undo) => (undo ? scheduleUndoEnd(Math.max(0, undo.at + UNDO_MS - Date.now())) : dropUndo()));
+
+// ---------- First use ----------
+// A new install starts with a guide in the popup: save an account, save a second one, move Game Pass. It is there while
+// storage.local "intro" is true, and ends with the first finished move or when it is skipped. An update never starts it.
+const endIntro = () => chrome.storage.local.remove("intro");
+chrome.runtime.onInstalled?.addListener(async ({ reason }) => {
+  if (reason === "install" && !(await getAccounts()).length) await chrome.storage.local.set({ intro: true });
+});
 
 // ---------- Order and look of the accounts ----------
 // `first` in its order (without gaps and repeats), then the others in the order they had.
@@ -938,7 +973,7 @@ async function recordMove(from, move, info) {
 // page. Riot pages have that script already. On any other site it is put into the active tab, which the browser
 // allows after the user has opened the popup there (activeTab). Browser pages such as the new tab page take no
 // script: then notify() answers false and the popup shows the text itself. Text is [key, ...args] as above.
-const WARN = new Set(["msgError", "msgNotLoggedIn", "msgNotFound", "msgSwitchFailed"]);
+const WARN = new Set(["msgError", "msgNotLoggedIn", "msgNotFound", "msgSwitchFailed", "msgFailedCount"]);
 const kindOf = (msg) => (WARN.has(Array.isArray(msg[0]) ? msg[0][0] : msg[0]) ? "warn" : "ok");
 async function notify(msg, kind = "ok", popup = false) {
   // While the Game Pass link moves, the guide on Riot's page is the one voice: no bubble on top of it.
@@ -1015,12 +1050,13 @@ async function keepFresh() {
 // Its tooltip names the signed-in account and how many saved sign-ins have ended. Its badge shows one thing, the
 // first that applies:
 //   "+1"  an account was just saved by a sign-in (until the popup is opened, see announce and seenSaved),
-//   "!"   a saved sign-in has ended or ends within a day (keepFresh and "check all" find those),
+//   "!"   a saved sign-in has ended or ends within a day (keepFresh and "check all" find those). Not for the account
+//         Game Pass was moved away from: that one is expected, and is signed in to again when it is needed,
 //   "Al"  the first letters of the signed-in account's Riot ID, when there is more than one saved account to tell
 //         apart (the popup switch turns this off: storage.local showCurrent, on by default).
 const showCurrentOn = async () => (await chrome.storage.local.get("showCurrent")).showCurrent !== false;
 const SOON_MS = 864e5;
-const needsAttention = (a) => hasEnded(a) || endsWithin(a, SOON_MS);
+const needsAttention = (a) => (hasEnded(a) ? a.info.error !== "signedOut" : endsWithin(a, SOON_MS));
 // Two letters of a Latin name, one of any other (a Korean or Japanese character fills the badge alone).
 function initialsOf(a) {
   const name = (a.info?.riotId || a.name || "").replace(/#.*$/, "").trim();

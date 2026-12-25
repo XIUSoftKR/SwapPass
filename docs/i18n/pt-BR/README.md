@@ -25,7 +25,7 @@ Os benefícios do Xbox Game Pass só podem ser vinculados a uma conta Riot. Se v
 
 1. Mostra qual das suas contas salvas está com o Game Pass vinculado agora.
 2. Você escolhe a conta que deve recebê-lo (um clique; a conta de onde você o moveu por último aparece no cartão).
-3. O SwapPass desvincula a conta antiga e abre a página de vinculação do Xbox da Riot com a nova. Se a Microsoft pedir, você escolhe sua conta Microsoft uma vez. A Riot então desconecta a conta antiga em todos os lugares, inclusive no cliente do jogo; o SwapPass avisa antes e abre logo depois a página de login dessa conta.
+3. O SwapPass desvincula a conta antiga e abre a página de vinculação do Xbox da Riot com a nova. Se a Microsoft pedir, você escolhe sua conta Microsoft uma vez. A Riot então desconecta a conta antiga em todos os lugares, inclusive no cliente do jogo; o SwapPass avisa antes e depois ajuda você a entrar nela de novo, na hora ou quando precisar.
 
 O SwapPass só altera o vínculo quando você escolhe “Mover o vínculo”, enviando a partir de [account.riotgames.com](https://account.riotgames.com/) as mesmas solicitações que os botões da Riot.
 
@@ -41,6 +41,9 @@ O SwapPass só altera o vínculo quando você escolhe “Mover o vínculo”, en
 - **Atalhos de teclado.** Alt+Shift+S abre a janela e Alt+Shift+Z volta para a conta anterior. As teclas podem ser alteradas na página de atalhos do navegador.
 - **Clara mesmo com muitas contas.** Quando a lista não cabe, cada conta ocupa uma linha, e a partir de 10 contas aparece um campo de busca. Mostra Riot ID, nome de usuário, bandeira, status do Game Pass e a sua nota.
 - **Fixa no topo as contas que você mais usa.** As contas fixadas ficam no topo da lista, até acima da vinculada ao Game Pass, e ganham um pequeno alfinete. A fixação fica salva apenas neste navegador.
+- **Mover em três etapas e entrar de novo com facilidade.** Antes de mover, o SwapPass mostra qual conta será desconectada; o popup e a página da Riot mostram as mesmas três etapas. Você entra de novo nessa conta na hora ou mais tarde. Se o Chrome preencheu a senha salva, basta pressionar Enter uma vez.
+- **Renovar a tempo, desfazer a exclusão.** Um botão renova os logins que expiram em três dias; uma conta excluída pode ser recuperada por dez segundos.
+- **Configurações, histórico e backup.** Escolha o tema, veja as movimentações anteriores e salve notas e ordem em um arquivo (nunca os logins). Clique com o botão direito no ícone para trocar para uma conta recente.
 - **Temas claro e escuro, nove idiomas.** Coreano, inglês, japonês, chinês (simplificado e tradicional), alemão, francês, espanhol e português do Brasil.
 
 ## Instalação
@@ -61,7 +64,7 @@ Uma instalação desse tipo e uma feita pela Chrome Web Store são extensões se
 
 - Os cookies de login e os dados da conta ficam **somente no seu navegador** (`chrome.storage.local`). Nada é enviado à XIUSoft nem a ninguém.
 - A extensão se comunica **somente com `*.riotgames.com`**. Sem anúncios, sem análise, sem código remoto.
-- Na página de login da Riot, a extensão apenas mostra uma dica ao lado de “Manter-me conectado”. Ela **não lê nem altera** o que você digita e não marca a caixa por você.
+- Na página de login da Riot, a extensão mostra uma dica ao lado de “Manter-me conectado”. Somente quando você entra de novo em uma conta salva, ela preenche o nome de usuário e marca a caixa; se o Chrome preencheu a senha e você pressiona Enter, ela aciona o botão de login uma vez. Para isso, guarda neste navegador o nome de usuário de um login. Ela **nunca lê nem salva a senha**.
 - Os avisos de resultado são desenhados na página que você está vendo: nas páginas da Riot e, em outro site, somente depois de você abrir a janela ali. O script desenha o aviso e **não lê a página**.
 - As sessões salvas **não são criptografadas**. Qualquer pessoa que possa usar o seu perfil do navegador pode usá-las; por isso, não use o SwapPass em um computador compartilhado.
 - Sair no site da Riot invalida a cópia salva dessa conta. Troque de conta pelo SwapPass.

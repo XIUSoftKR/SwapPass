@@ -25,7 +25,7 @@ Las ventajas de Xbox Game Pass solo se pueden vincular a una cuenta de Riot. Si 
 
 1. Muestra cuál de tus cuentas guardadas tiene Game Pass vinculado ahora.
 2. Eliges la cuenta que debe recibirlo (un clic; la cuenta desde la que lo moviste la última vez aparece en la tarjeta).
-3. SwapPass desvincula la cuenta anterior y abre la página de vinculación de Xbox de Riot con la nueva. Si Microsoft lo pide, eliges tu cuenta de Microsoft una vez. Riot cierra entonces la sesión de la cuenta anterior en todas partes, incluido el cliente del juego; SwapPass te avisa antes y abre justo después la página de inicio de sesión de esa cuenta.
+3. SwapPass desvincula la cuenta anterior y abre la página de vinculación de Xbox de Riot con la nueva. Si Microsoft lo pide, eliges tu cuenta de Microsoft una vez. Riot cierra entonces la sesión de la cuenta anterior en todas partes, incluido el cliente del juego; SwapPass te avisa antes y después te ayuda a volver a entrar en ella, en ese momento o cuando la necesites.
 
 SwapPass solo cambia la vinculación cuando eliges «Mover el vínculo», y envía desde [account.riotgames.com](https://account.riotgames.com/) las mismas solicitudes que los botones de Riot.
 
@@ -41,6 +41,9 @@ SwapPass solo cambia la vinculación cuando eliges «Mover el vínculo», y env�
 - **Atajos de teclado.** Alt+Mayús+S abre la ventana y Alt+Mayús+Z vuelve a la cuenta anterior. Las teclas se cambian en la página de atajos del navegador.
 - **Clara incluso con muchas cuentas.** Cuando la lista no cabe, cada cuenta ocupa una línea, y a partir de 10 cuentas aparece un campo de búsqueda. Se muestran Riot ID, nombre de usuario, bandera, estado de Game Pass y tu nota.
 - **Fija arriba las cuentas que más usas.** Las cuentas fijadas quedan arriba de la lista, incluso por encima de la vinculada a Game Pass, y llevan una pequeña chincheta. Lo fijado se guarda solo en este navegador.
+- **Mover en tres pasos y volver a entrar fácilmente.** Antes de mover, SwapPass muestra qué cuenta se cerrará; la ventana y la página de Riot muestran los mismos tres pasos. Puedes volver a entrar en esa cuenta en el momento o más tarde. Si Chrome ha rellenado la contraseña guardada, basta con pulsar Intro una vez.
+- **Renovar a tiempo, deshacer al eliminar.** Un botón renueva las sesiones que caducan en tres días; una cuenta eliminada se recupera durante diez segundos.
+- **Ajustes, historial y copia.** Elige el tema, consulta los movimientos anteriores y guarda notas y orden en un archivo (nunca los inicios de sesión). Con clic derecho en el icono cambias a una cuenta reciente.
 - **Temas claro y oscuro, nueve idiomas.** Coreano, inglés, japonés, chino (simplificado y tradicional), alemán, francés, español y portugués de Brasil.
 
 ## Instalación
@@ -61,7 +64,7 @@ Una instalación de este tipo y una desde Chrome Web Store son extensiones disti
 
 - Las cookies de inicio de sesión y los datos de la cuenta se guardan **solo en tu navegador** (`chrome.storage.local`). No se envía nada a XIUSoft ni a nadie más.
 - La extensión se comunica **solo con `*.riotgames.com`**. Sin anuncios, sin analítica, sin código remoto.
-- En la página de inicio de sesión de Riot, la extensión solo muestra una ayuda junto a «Mantener sesión iniciada». **No lee ni cambia** lo que escribes y no marca la casilla por ti.
+- En la página de inicio de sesión de Riot, la extensión muestra una ayuda junto a «Mantener sesión iniciada». Solo cuando vuelves a entrar en una cuenta guardada rellena su nombre de usuario y marca la casilla; si Chrome ha rellenado la contraseña y pulsas Intro, acciona una vez el botón de inicio de sesión. Para ello guarda en este navegador el nombre de usuario de un inicio de sesión. **Nunca lee ni guarda la contraseña**.
 - Los avisos de resultado se dibujan en la página que estás viendo: en las páginas de Riot, y en otro sitio solo después de abrir allí la ventana. El script dibuja el aviso y **no lee la página**.
 - Las sesiones guardadas **no están cifradas**. Cualquiera que pueda usar tu perfil del navegador puede usarlas, así que no uses SwapPass en un ordenador compartido.
 - Cerrar sesión en el sitio de Riot invalida la copia guardada de esa cuenta. Cambia de cuenta con SwapPass.

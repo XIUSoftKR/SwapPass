@@ -129,7 +129,7 @@
     "message": "Xbox 연결하기"
   },
   "guideStep": {
-    "message": "$1/2 단계"
+    "message": "$1/3 단계"
   },
   "guideUnlinkTitle": {
     "message": "Xbox 연결 해제"
@@ -152,9 +152,6 @@
   "guideSwitching": {
     "message": "$1 계정으로 전환 중"
   },
-  "guideLinkTitle": {
-    "message": "Xbox로 로그인해 연결"
-  },
   "guideLinkBody": {
     "message": "$1에 연결 · Microsoft 계정만 고르면 끝"
   },
@@ -164,14 +161,11 @@
   "guideDone": {
     "message": "연결 완료 · Game Pass는 이제 $1"
   },
-  "moveConfirm": {
-    "message": "$1(으)로 Game Pass 옮기기"
-  },
   "moveConfirmGo": {
     "message": "옮기기"
   },
   "errSignedOut": {
-    "message": "Game Pass 이동으로 로그아웃됨"
+    "message": "쓸 때 다시 로그인"
   },
   "reloginBtn": {
     "message": "다시 로그인"
@@ -179,23 +173,14 @@
   "reloginHint": {
     "message": "$1(으)로 로그인하면 자동 저장"
   },
-  "guideDoneOut": {
-    "message": "$1은(는) Riot이 로그아웃시켰어요. $2초 뒤 $1 로그인 화면을 열어요."
-  },
-  "reloginGo": {
-    "message": "$1 다시 로그인"
-  },
   "reloginPage": {
-    "message": "$1 다시 로그인 · 아이디와 로그인 상태 유지는 채워 둠, 비밀번호만 입력"
+    "message": "$1 다시 로그인 · 비밀번호가 채워져 있으면 Enter 한 번이면 끝"
   },
   "msgReloginDone": {
     "message": "$1 다시 저장 · $2(으)로 돌아옴"
   },
   "reloginPagePick": {
     "message": "$1 다시 로그인 · 로그인 상태 유지는 체크해 둠, 아이디 칸에서 Chrome에 저장된 계정 선택"
-  },
-  "moveWarn": {
-    "message": "옮기면 Riot이 $1을(를) 게임 클라이언트까지 모든 곳에서 로그아웃시켜요. 옮긴 뒤 한 번 다시 로그인해야 해요."
   },
   "guideKeeping": {
     "message": "$1의 Xbox 연결을 해제했어요 · 다음 계정으로 넘어가는 중"
@@ -216,7 +201,7 @@
     "message": "해제 후 연결까지 자동 진행 · Microsoft 계정만 고르면 끝"
   },
   "guideUnlinking": {
-    "message": "$1의 Xbox 연결 해제 중"
+    "message": "$1의 연결을 끊는 중"
   },
   "guideLinkFailed": {
     "message": "Xbox 연결이 끝나지 않음"
@@ -315,7 +300,7 @@
     "message": "오류: $1"
   },
   "autoSaveLabel": {
-    "message": "로그인 시 자동 저장"
+    "message": "로그인하면 자동 저장"
   },
   "heroEmptyBodyAuto": {
     "message": "[계정 추가]로 Riot에 로그인하면 자동 저장"
@@ -365,9 +350,6 @@
   "keysLink": {
     "message": "단축키"
   },
-  "keysTitle": {
-    "message": "Alt+Shift+S 열기 · Alt+Shift+Z 직전 계정 (바꾸려면 클릭)"
-  },
   "reviewAsk": {
     "message": "SwapPass가 도움이 됐다면 리뷰를 남겨 주세요"
   },
@@ -385,5 +367,167 @@
   },
   "pinnedMark": {
     "message": "고정됨"
+  },
+  "settings": {
+    "message": "설정"
+  },
+  "back": {
+    "message": "뒤로"
+  },
+  "theme": {
+    "message": "테마"
+  },
+  "themeSystem": {
+    "message": "시스템"
+  },
+  "themeLight": {
+    "message": "라이트"
+  },
+  "themeDark": {
+    "message": "다크"
+  },
+  "reloginAutoLabel": {
+    "message": "옮긴 뒤 바로 다시 로그인"
+  },
+  "reloginAutoHint": {
+    "message": "끄면 그 계정을 쓸 때 로그인해요"
+  },
+  "labelBackup": {
+    "message": "기록과 백업"
+  },
+  "labelAbout": {
+    "message": "정보"
+  },
+  "historyTitle": {
+    "message": "옮긴 기록"
+  },
+  "historyEmpty": {
+    "message": "아직 옮긴 기록이 없어요"
+  },
+  "historyFirst": {
+    "message": "첫 연결"
+  },
+  "historyClear": {
+    "message": "기록 지우기"
+  },
+  "exportNotes": {
+    "message": "메모와 순서 내보내기"
+  },
+  "exportNotesHint": {
+    "message": "로그인 정보는 들어가지 않아요"
+  },
+  "exportDone": {
+    "message": "파일로 내보냈어요"
+  },
+  "importNotes": {
+    "message": "불러오기"
+  },
+  "importDone": {
+    "message": "계정 $1개에 적용했어요"
+  },
+  "importSkipped": {
+    "message": "저장하지 않은 계정 $1개는 건너뛰었어요"
+  },
+  "importBad": {
+    "message": "SwapPass에서 내보낸 파일이 아니에요"
+  },
+  "keysNow": {
+    "message": "$1 열기 · $2 직전 계정"
+  },
+  "keysNone": {
+    "message": "(없음)"
+  },
+  "versionIs": {
+    "message": "버전 $1"
+  },
+  "moveTitle": {
+    "message": "Game Pass 옮기기"
+  },
+  "moveSignsOut": {
+    "message": "로그아웃돼요"
+  },
+  "moveQuitGame": {
+    "message": "$1(으)로 게임 중이면 먼저 끄세요."
+  },
+  "moveQuitWhy": {
+    "message": "Riot이 이 계정을 게임까지 모두 로그아웃시켜요."
+  },
+  "stepUnlink": {
+    "message": "연결 해제"
+  },
+  "stepLink": {
+    "message": "새 계정 연결"
+  },
+  "stepSignIn": {
+    "message": "다시 로그인"
+  },
+  "stepWait": {
+    "message": "잠시만 기다려 주세요."
+  },
+  "stepLinking": {
+    "message": "$1에 연결하는 중"
+  },
+  "stepLinkNote": {
+    "message": "Microsoft 계정만 고르면 끝나요."
+  },
+  "stepAskSignIn": {
+    "message": "옮기기 완료! $1에 다시 로그인할까요?"
+  },
+  "stepAutoSignIn": {
+    "message": "$1초 뒤 로그인 화면을 열어요."
+  },
+  "soonBanner": {
+    "message": "$1개 계정의 로그인이 곧 끝나요"
+  },
+  "renewAll": {
+    "message": "한 번에 갱신"
+  },
+  "msgRenewed": {
+    "message": "로그인 $1개 갱신 완료"
+  },
+  "undo": {
+    "message": "되돌리기"
+  },
+  "undoLate": {
+    "message": "되돌릴 수 있는 시간이 지났어요"
+  },
+  "msgOtherFilled": {
+    "message": "다른 계정이 채워져 있어요 · 아이디 칸에서 $1 계정을 골라 주세요"
+  },
+  "introTitle1": {
+    "message": "Riot 계정부터 저장해요"
+  },
+  "introBody1": {
+    "message": "한 번 로그인하면 자동으로 저장돼요"
+  },
+  "introGo1": {
+    "message": "Riot에 로그인"
+  },
+  "introTitle2": {
+    "message": "계정을 하나 더 저장해요"
+  },
+  "introBody2": {
+    "message": "옮겨 받을 계정이 필요해요"
+  },
+  "introTitle3": {
+    "message": "이제 옮길 수 있어요"
+  },
+  "introBody3": {
+    "message": "받을 계정만 고르면 돼요"
+  },
+  "introStep1": {
+    "message": "첫 계정 저장"
+  },
+  "introStep2": {
+    "message": "두 번째 계정 저장"
+  },
+  "introNote2": {
+    "message": "첫 계정은 로그아웃되지 않아요"
+  },
+  "introGo3": {
+    "message": "옮길 계정 고르기"
+  },
+  "introSkip": {
+    "message": "건너뛰기"
   }
 }

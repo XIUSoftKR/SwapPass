@@ -498,15 +498,15 @@
           "Vincular Xbox"
         ],
         "guideStep": [
-          "$1/2 단계",
-          "Step $1 of 2",
-          "ステップ $1/2",
-          "第 $1 步，共 2 步",
-          "第 $1 步，共 2 步",
-          "Schritt $1 von 2",
-          "Étape $1 sur 2",
-          "Paso $1 de 2",
-          "Etapa $1 de 2"
+          "$1/3 단계",
+          "Step $1 of 3",
+          "ステップ $1/3",
+          "第 $1 步，共 3 步",
+          "第 $1 步，共 3 步",
+          "Schritt $1 von 3",
+          "Étape $1 sur 3",
+          "Paso $1 de 3",
+          "Etapa $1 de 3"
         ],
         "guideUnlinkTitle": [
           "Xbox 연결 해제",
@@ -585,17 +585,6 @@
           "Cambiando a $1…",
           "Alternando para $1…"
         ],
-        "guideLinkTitle": [
-          "Xbox로 로그인해 연결",
-          "Sign in with Xbox to link",
-          "Xbox でサインインしてリンク",
-          "使用 Xbox 登录以关联",
-          "使用 Xbox 登入以連結",
-          "Mit Xbox anmelden und verknüpfen",
-          "Se connecter avec Xbox pour lier",
-          "Inicia sesión con Xbox para vincular",
-          "Entre com o Xbox para vincular"
-        ],
         "guideLinkBody": [
           "$1에 연결 · Microsoft 계정만 고르면 끝",
           "Linking to $1. Just pick your Microsoft account.",
@@ -629,17 +618,6 @@
           "Vinculado. Game Pass ahora está en $1.",
           "Vinculado. O Game Pass agora está em $1."
         ],
-        "moveConfirm": [
-          "$1(으)로 Game Pass 옮기기",
-          "Move Game Pass to $1?",
-          "Game Pass を $1 に移しますか？",
-          "将 Game Pass 转移到 $1？",
-          "將 Game Pass 轉移到 $1？",
-          "Game Pass zu $1 verschieben?",
-          "Déplacer Game Pass vers $1 ?",
-          "¿Mover Game Pass a $1?",
-          "Mover o Game Pass para $1?"
-        ],
         "moveConfirmGo": [
           "옮기기",
           "Move",
@@ -652,15 +630,15 @@
           "Mover"
         ],
         "errSignedOut": [
-          "Game Pass 이동으로 로그아웃됨",
-          "Signed out by Riot when Game Pass moved",
-          "Game Pass の移動でログアウトされました",
-          "因转移 Game Pass 已退出登录",
-          "因轉移 Game Pass 已登出",
-          "Beim Verschieben von Game Pass abgemeldet",
-          "Déconnecté lors du déplacement de Game Pass",
-          "Sesión cerrada al mover Game Pass",
-          "Desconectada ao mover o Game Pass"
+          "쓸 때 다시 로그인",
+          "Sign in when you need it",
+          "使うときに再ログイン",
+          "使用时再重新登录",
+          "使用時再重新登入",
+          "Bei Bedarf wieder anmelden",
+          "Reconnectez-vous au besoin",
+          "Inicia sesión cuando la uses",
+          "Entre de novo quando usar"
         ],
         "reloginBtn": [
           "다시 로그인",
@@ -684,38 +662,16 @@
           "Inicia sesión con $1 y se guardará de nuevo",
           "Entre com $1 e ela será salva de novo"
         ],
-        "guideDoneOut": [
-          "$1은(는) Riot이 로그아웃시켰어요. $2초 뒤 $1 로그인 화면을 열어요.",
-          "Riot signed $1 out. Its sign-in page opens in $2 s.",
-          "$1 は Riot によりログアウトされました。$2 秒後に $1 のログイン画面を開きます。",
-          "Riot 已让 $1 退出登录。$2 秒后打开 $1 的登录页。",
-          "Riot 已讓 $1 登出。$2 秒後開啟 $1 的登入頁。",
-          "Riot hat $1 abgemeldet. Die Anmeldeseite öffnet sich in $2 s.",
-          "Riot a déconnecté $1. Sa page de connexion s’ouvre dans $2 s.",
-          "Riot cerró la sesión de $1. Su página de inicio de sesión se abre en $2 s.",
-          "A Riot desconectou $1. A página de login abre em $2 s."
-        ],
-        "reloginGo": [
-          "$1 다시 로그인",
-          "Sign in to $1 again",
-          "$1 に再ログイン",
-          "重新登录 $1",
-          "重新登入 $1",
-          "Wieder bei $1 anmelden",
-          "Se reconnecter à $1",
-          "Volver a entrar en $1",
-          "Entrar de novo em $1"
-        ],
         "reloginPage": [
-          "$1 다시 로그인 · 아이디와 로그인 상태 유지는 채워 둠, 비밀번호만 입력",
-          "Signing in to $1 again. Username and \"Stay signed in\" are filled in; just enter the password.",
-          "$1 に再ログイン。ユーザー名と「ログイン状態を保持」は入力済み、パスワードだけ入力してください",
-          "重新登录 $1。用户名和“保持登录”已填好，只需输入密码",
-          "重新登入 $1。使用者名稱和「保持登入」已填好，只要輸入密碼",
-          "Neu anmelden bei $1. Benutzername und „Angemeldet bleiben“ sind ausgefüllt, nur noch das Passwort.",
-          "Reconnexion à $1. Nom d'utilisateur et « Rester connecté » sont remplis : saisissez le mot de passe.",
-          "Volviendo a entrar en $1. Usuario y \"Mantener sesión\" ya están; solo escribe la contraseña.",
-          "Entrando de novo em $1. Usuário e \"Manter conectado\" já preenchidos; digite só a senha."
+          "$1 다시 로그인 · 비밀번호가 채워져 있으면 Enter 한 번이면 끝",
+          "Signing in to $1 again. If the password is filled in, press Enter once and you are done.",
+          "$1 に再ログイン。パスワードが入力済みなら Enter を 1 回押すだけです",
+          "重新登录 $1。如果密码已填好，按一次 Enter 即可",
+          "重新登入 $1。如果密碼已填好，按一次 Enter 即可",
+          "Neu anmelden bei $1. Ist das Passwort ausgefüllt, genügt einmal Enter.",
+          "Reconnexion à $1. Si le mot de passe est rempli, appuyez une fois sur Entrée.",
+          "Volviendo a entrar en $1. Si la contraseña ya está, pulsa Intro una vez.",
+          "Entrando de novo em $1. Se a senha já estiver preenchida, pressione Enter uma vez."
         ],
         "msgReloginDone": [
           "$1 다시 저장 · $2(으)로 돌아옴",
@@ -738,17 +694,6 @@
           "Reconnexion à $1. « Rester connecté » est coché ; choisissez le compte enregistré par Chrome dans le champ du nom d'utilisateur.",
           "Volviendo a entrar en $1. \"Mantener sesión\" está marcado; elige en el campo de usuario la cuenta que guardó Chrome.",
           "Entrando de novo em $1. \"Manter conectado\" está marcado; escolha no campo de usuário a conta salva no Chrome."
-        ],
-        "moveWarn": [
-          "옮기면 Riot이 $1을(를) 게임 클라이언트까지 모든 곳에서 로그아웃시켜요. 옮긴 뒤 한 번 다시 로그인해야 해요.",
-          "Riot signs $1 out everywhere when the link moves, the game client included. You sign in to it once more afterwards.",
-          "移すと Riot が $1 をゲームクライアントを含むすべての場所でログアウトさせます。移した後に一度ログインし直す必要があります。",
-          "转移后 Riot 会让 $1 在所有地方（包括游戏客户端）退出登录，之后需要再登录一次。",
-          "轉移後 Riot 會讓 $1 在所有地方（包括遊戲用戶端）登出，之後需要再登入一次。",
-          "Beim Verschieben meldet Riot $1 überall ab, auch im Spielclient. Danach meldest du dich einmal neu an.",
-          "Riot déconnecte $1 partout quand le lien change de compte, client de jeu compris. Reconnectez-vous ensuite une fois.",
-          "Al moverlo, Riot cierra la sesión de $1 en todas partes, también en el cliente del juego. Después vuelves a entrar una vez.",
-          "Ao mover, a Riot desconecta $1 em todo lugar, inclusive no cliente do jogo. Depois você entra de novo uma vez."
         ],
         "guideKeeping": [
           "$1의 Xbox 연결을 해제했어요 · 다음 계정으로 넘어가는 중",
@@ -817,7 +762,7 @@
           "Desvincula e vincula para você. Você só escolhe sua conta Microsoft."
         ],
         "guideUnlinking": [
-          "$1의 Xbox 연결 해제 중",
+          "$1의 연결을 끊는 중",
           "Unlinking Xbox from $1…",
           "$1 の Xbox リンクを解除しています…",
           "正在解除 $1 的 Xbox 关联…",
@@ -1195,7 +1140,7 @@
       "about": "save on sign-in, confirmation page (saved.html)",
       "messages": {
         "autoSaveLabel": [
-          "로그인 시 자동 저장",
+          "로그인하면 자동 저장",
           "Save automatically when I sign in",
           "ログインしたら自動で保存",
           "登录后自动保存",
@@ -1396,17 +1341,6 @@
           "Atajos",
           "Atalhos"
         ],
-        "keysTitle": [
-          "Alt+Shift+S 열기 · Alt+Shift+Z 직전 계정 (바꾸려면 클릭)",
-          "Alt+Shift+S opens · Alt+Shift+Z previous account (click to change)",
-          "Alt+Shift+S で開く · Alt+Shift+Z で直前のアカウント（クリックで変更）",
-          "Alt+Shift+S 打开 · Alt+Shift+Z 上一个账号（点击修改）",
-          "Alt+Shift+S 開啟 · Alt+Shift+Z 上一個帳號（點擊修改）",
-          "Alt+Umschalt+S öffnet · Alt+Umschalt+Z vorheriges Konto (zum Ändern klicken)",
-          "Alt+Maj+S ouvre · Alt+Maj+Z compte précédent (cliquez pour modifier)",
-          "Alt+Mayús+S abre · Alt+Mayús+Z cuenta anterior (haz clic para cambiar)",
-          "Alt+Shift+S abre · Alt+Shift+Z conta anterior (clique para mudar)"
-        ],
         "reviewAsk": [
           "SwapPass가 도움이 됐다면 리뷰를 남겨 주세요",
           "If SwapPass helps you, a review would help it too",
@@ -1477,6 +1411,605 @@
           "Épinglé",
           "Fijado",
           "Fixado"
+        ]
+      }
+    },
+    {
+      "about": "settings, moving in three steps, undo, renewing and first use (1.0.9)",
+      "messages": {
+        "settings": [
+          "설정",
+          "Settings",
+          "設定",
+          "设置",
+          "設定",
+          "Einstellungen",
+          "Paramètres",
+          "Ajustes",
+          "Configurações"
+        ],
+        "back": [
+          "뒤로",
+          "Back",
+          "戻る",
+          "返回",
+          "返回",
+          "Zurück",
+          "Retour",
+          "Atrás",
+          "Voltar"
+        ],
+        "theme": [
+          "테마",
+          "Theme",
+          "テーマ",
+          "主题",
+          "主題",
+          "Design",
+          "Thème",
+          "Tema",
+          "Tema"
+        ],
+        "themeSystem": [
+          "시스템",
+          "System",
+          "システム",
+          "跟随系统",
+          "跟隨系統",
+          "System",
+          "Système",
+          "Sistema",
+          "Sistema"
+        ],
+        "themeLight": [
+          "라이트",
+          "Light",
+          "ライト",
+          "浅色",
+          "淺色",
+          "Hell",
+          "Clair",
+          "Claro",
+          "Claro"
+        ],
+        "themeDark": [
+          "다크",
+          "Dark",
+          "ダーク",
+          "深色",
+          "深色",
+          "Dunkel",
+          "Sombre",
+          "Oscuro",
+          "Escuro"
+        ],
+        "reloginAutoLabel": [
+          "옮긴 뒤 바로 다시 로그인",
+          "Sign in again right after a move",
+          "移した直後に再ログイン",
+          "转移后立即重新登录",
+          "轉移後立即重新登入",
+          "Nach dem Verschieben gleich wieder anmelden",
+          "Se reconnecter juste après le déplacement",
+          "Volver a iniciar sesión justo al mover",
+          "Entrar de novo logo após mover"
+        ],
+        "reloginAutoHint": [
+          "끄면 그 계정을 쓸 때 로그인해요",
+          "When off, you sign in to that account when you use it",
+          "オフの場合は、そのアカウントを使うときにログインします",
+          "关闭时，在使用该账号时再登录",
+          "關閉時，在使用該帳號時再登入",
+          "Wenn aus, meldest du dich an, sobald du das Konto nutzt",
+          "Sinon, vous vous connectez quand vous utilisez ce compte",
+          "Si está desactivado, inicias sesión cuando uses esa cuenta",
+          "Desativado, você entra quando for usar essa conta"
+        ],
+        "labelBackup": [
+          "기록과 백업",
+          "History and backup",
+          "履歴とバックアップ",
+          "记录与备份",
+          "紀錄與備份",
+          "Verlauf und Sicherung",
+          "Historique et sauvegarde",
+          "Historial y copia",
+          "Histórico e backup"
+        ],
+        "labelAbout": [
+          "정보",
+          "About",
+          "情報",
+          "关于",
+          "關於",
+          "Info",
+          "À propos",
+          "Información",
+          "Sobre"
+        ],
+        "historyTitle": [
+          "옮긴 기록",
+          "Past moves",
+          "移した履歴",
+          "转移记录",
+          "轉移紀錄",
+          "Bisherige Wechsel",
+          "Déplacements passés",
+          "Movimientos anteriores",
+          "Movimentações anteriores"
+        ],
+        "historyEmpty": [
+          "아직 옮긴 기록이 없어요",
+          "No moves yet",
+          "移した履歴はまだありません",
+          "还没有转移记录",
+          "還沒有轉移紀錄",
+          "Noch keine Wechsel",
+          "Aucun déplacement pour le moment",
+          "Aún no hay movimientos",
+          "Nenhuma movimentação ainda"
+        ],
+        "historyFirst": [
+          "첫 연결",
+          "First link",
+          "初回リンク",
+          "首次关联",
+          "首次連結",
+          "Erste Verknüpfung",
+          "Premier lien",
+          "Primer vínculo",
+          "Primeiro vínculo"
+        ],
+        "historyClear": [
+          "기록 지우기",
+          "Clear history",
+          "履歴を消去",
+          "清除记录",
+          "清除紀錄",
+          "Verlauf löschen",
+          "Effacer l'historique",
+          "Borrar historial",
+          "Limpar histórico"
+        ],
+        "exportNotes": [
+          "메모와 순서 내보내기",
+          "Export notes and order",
+          "メモと順番を書き出す",
+          "导出备注和顺序",
+          "匯出備註和順序",
+          "Notizen und Reihenfolge exportieren",
+          "Exporter les notes et l'ordre",
+          "Exportar notas y orden",
+          "Exportar notas e ordem"
+        ],
+        "exportNotesHint": [
+          "로그인 정보는 들어가지 않아요",
+          "Sign-ins are not included",
+          "ログイン情報は含まれません",
+          "不包含登录信息",
+          "不包含登入資訊",
+          "Anmeldedaten sind nicht enthalten",
+          "Les connexions ne sont pas incluses",
+          "No incluye los inicios de sesión",
+          "Os logins não são incluídos"
+        ],
+        "exportDone": [
+          "파일로 내보냈어요",
+          "Exported to a file",
+          "ファイルに書き出しました",
+          "已导出为文件",
+          "已匯出為檔案",
+          "In eine Datei exportiert",
+          "Exporté dans un fichier",
+          "Exportado a un archivo",
+          "Exportado para um arquivo"
+        ],
+        "importNotes": [
+          "불러오기",
+          "Import",
+          "読み込む",
+          "导入",
+          "匯入",
+          "Importieren",
+          "Importer",
+          "Importar",
+          "Importar"
+        ],
+        "importDone": [
+          "계정 $1개에 적용했어요",
+          "Applied to accounts: $1",
+          "適用したアカウント：$1 件",
+          "已应用到 $1 个账号",
+          "已套用到 $1 個帳號",
+          "Übernommen für Konten: $1",
+          "Comptes mis à jour : $1",
+          "Cuentas actualizadas: $1",
+          "Contas atualizadas: $1"
+        ],
+        "importSkipped": [
+          "저장하지 않은 계정 $1개는 건너뛰었어요",
+          "Skipped, not saved here: $1",
+          "未保存のためスキップ：$1 件",
+          "跳过 $1 个未保存的账号",
+          "略過 $1 個未儲存的帳號",
+          "Übersprungen, hier nicht gespeichert: $1",
+          "Ignorés, non enregistrés ici : $1",
+          "Omitidas, no guardadas aquí: $1",
+          "Ignoradas, não salvas aqui: $1"
+        ],
+        "importBad": [
+          "SwapPass에서 내보낸 파일이 아니에요",
+          "This is not a file exported from SwapPass",
+          "SwapPass から書き出したファイルではありません",
+          "这不是从 SwapPass 导出的文件",
+          "這不是從 SwapPass 匯出的檔案",
+          "Diese Datei wurde nicht aus SwapPass exportiert",
+          "Ce fichier n'a pas été exporté depuis SwapPass",
+          "Este archivo no se exportó desde SwapPass",
+          "Este arquivo não foi exportado do SwapPass"
+        ],
+        "keysNow": [
+          "$1 열기 · $2 직전 계정",
+          "$1 opens · $2 previous account",
+          "$1 で開く · $2 で直前のアカウント",
+          "$1 打开 · $2 上一个账号",
+          "$1 開啟 · $2 上一個帳號",
+          "$1 öffnet · $2 vorheriges Konto",
+          "$1 ouvre · $2 compte précédent",
+          "$1 abre · $2 cuenta anterior",
+          "$1 abre · $2 conta anterior"
+        ],
+        "keysNone": [
+          "(없음)",
+          "(not set)",
+          "（未設定）",
+          "（未设置）",
+          "（未設定）",
+          "(nicht belegt)",
+          "(non défini)",
+          "(sin asignar)",
+          "(não definido)"
+        ],
+        "versionIs": [
+          "버전 $1",
+          "Version $1",
+          "バージョン $1",
+          "版本 $1",
+          "版本 $1",
+          "Version $1",
+          "Version $1",
+          "Versión $1",
+          "Versão $1"
+        ],
+        "moveTitle": [
+          "Game Pass 옮기기",
+          "Move Game Pass",
+          "Game Pass を移す",
+          "转移 Game Pass",
+          "轉移 Game Pass",
+          "Game Pass verschieben",
+          "Déplacer le Game Pass",
+          "Mover Game Pass",
+          "Mover o Game Pass"
+        ],
+        "moveSignsOut": [
+          "로그아웃돼요",
+          "Gets signed out",
+          "ログアウトされます",
+          "将被退出登录",
+          "將被登出",
+          "Wird abgemeldet",
+          "Sera déconnecté",
+          "Se cerrará la sesión",
+          "Será desconectada"
+        ],
+        "moveQuitGame": [
+          "$1(으)로 게임 중이면 먼저 끄세요.",
+          "Playing on $1? Close the game first.",
+          "$1 でプレイ中なら、先にゲームを終了してください。",
+          "如果正在用 $1 玩游戏，请先关闭游戏。",
+          "如果正在用 $1 玩遊戲，請先關閉遊戲。",
+          "Spielst du gerade mit $1? Beende zuerst das Spiel.",
+          "Vous jouez avec $1 ? Fermez d’abord le jeu.",
+          "¿Estás jugando con $1? Cierra antes el juego.",
+          "Está jogando com $1? Feche o jogo antes."
+        ],
+        "moveQuitWhy": [
+          "Riot이 이 계정을 게임까지 모두 로그아웃시켜요.",
+          "Riot signs this account out everywhere, the game included.",
+          "Riot はこのアカウントをゲームも含めてすべてログアウトさせます。",
+          "Riot 会让此账号在所有地方退出登录，包括游戏。",
+          "Riot 會讓此帳號在所有地方登出，包括遊戲。",
+          "Riot meldet dieses Konto überall ab, auch im Spiel.",
+          "Riot déconnecte ce compte partout, y compris dans le jeu.",
+          "Riot cierra la sesión de esta cuenta en todas partes, incluido el juego.",
+          "A Riot desconecta esta conta em todos os lugares, inclusive no jogo."
+        ],
+        "stepUnlink": [
+          "연결 해제",
+          "Unlink",
+          "リンク解除",
+          "解除关联",
+          "解除連結",
+          "Trennen",
+          "Dissocier",
+          "Desvincular",
+          "Desvincular"
+        ],
+        "stepLink": [
+          "새 계정 연결",
+          "Link new account",
+          "新しいアカウントにリンク",
+          "关联新账号",
+          "連結新帳號",
+          "Neues Konto verknüpfen",
+          "Lier le nouveau compte",
+          "Vincular la nueva",
+          "Vincular a nova"
+        ],
+        "stepSignIn": [
+          "다시 로그인",
+          "Sign in again",
+          "再ログイン",
+          "重新登录",
+          "重新登入",
+          "Wieder anmelden",
+          "Se reconnecter",
+          "Volver a entrar",
+          "Entrar de novo"
+        ],
+        "stepWait": [
+          "잠시만 기다려 주세요.",
+          "One moment, please.",
+          "少しお待ちください。",
+          "请稍候。",
+          "請稍候。",
+          "Einen Moment bitte.",
+          "Un instant, s’il vous plaît.",
+          "Un momento, por favor.",
+          "Um momento, por favor."
+        ],
+        "stepLinking": [
+          "$1에 연결하는 중",
+          "Linking to $1…",
+          "$1 にリンクしています…",
+          "正在关联到 $1…",
+          "正在連結到 $1…",
+          "Wird mit $1 verknüpft …",
+          "Liaison à $1…",
+          "Vinculando con $1…",
+          "Vinculando a $1…"
+        ],
+        "stepLinkNote": [
+          "Microsoft 계정만 고르면 끝나요.",
+          "Just pick your Microsoft account.",
+          "Microsoft アカウントを選ぶだけです。",
+          "只需选择 Microsoft 账户。",
+          "只要選擇 Microsoft 帳戶。",
+          "Wähle nur noch dein Microsoft-Konto.",
+          "Choisissez simplement votre compte Microsoft.",
+          "Solo elige tu cuenta de Microsoft.",
+          "É só escolher sua conta Microsoft."
+        ],
+        "stepAskSignIn": [
+          "옮기기 완료! $1에 다시 로그인할까요?",
+          "Moved! Sign in to $1 again?",
+          "移動完了！$1 に再ログインしますか？",
+          "转移完成！要重新登录 $1 吗？",
+          "轉移完成！要重新登入 $1 嗎？",
+          "Verschoben! Bei $1 wieder anmelden?",
+          "Déplacé ! Se reconnecter à $1 ?",
+          "¡Listo! ¿Volver a entrar en $1?",
+          "Pronto! Entrar de novo em $1?"
+        ],
+        "stepAutoSignIn": [
+          "$1초 뒤 로그인 화면을 열어요.",
+          "The sign-in page opens in $1 s.",
+          "$1 秒後にログイン画面を開きます。",
+          "$1 秒后打开登录页面。",
+          "$1 秒後開啟登入頁面。",
+          "Die Anmeldeseite öffnet sich in $1 s.",
+          "La page de connexion s’ouvre dans $1 s.",
+          "La página de inicio de sesión se abre en $1 s.",
+          "A página de login abre em $1 s."
+        ],
+        "soonBanner": [
+          "$1개 계정의 로그인이 곧 끝나요",
+          "Sign-ins ending soon: $1",
+          "まもなく切れるログイン：$1 件",
+          "$1 个账号的登录即将过期",
+          "$1 個帳號的登入即將到期",
+          "Bald ablaufende Anmeldungen: $1",
+          "Connexions bientôt expirées : $1",
+          "Sesiones a punto de caducar: $1",
+          "Logins prestes a expirar: $1"
+        ],
+        "renewAll": [
+          "한 번에 갱신",
+          "Renew all",
+          "まとめて更新",
+          "全部续期",
+          "全部更新",
+          "Alle erneuern",
+          "Tout renouveler",
+          "Renovar todas",
+          "Renovar todos"
+        ],
+        "msgRenewed": [
+          "로그인 $1개 갱신 완료",
+          "Sign-ins renewed: $1",
+          "ログインを更新しました：$1 件",
+          "已续期 $1 个登录",
+          "已更新 $1 個登入",
+          "Anmeldungen erneuert: $1",
+          "Connexions renouvelées : $1",
+          "Sesiones renovadas: $1",
+          "Logins renovados: $1"
+        ],
+        "undo": [
+          "되돌리기",
+          "Undo",
+          "元に戻す",
+          "撤销",
+          "復原",
+          "Rückgängig",
+          "Annuler",
+          "Deshacer",
+          "Desfazer"
+        ],
+        "undoLate": [
+          "되돌릴 수 있는 시간이 지났어요",
+          "It is too late to undo this",
+          "元に戻せる時間を過ぎました",
+          "已超过可撤销的时间",
+          "已超過可復原的時間",
+          "Zum Rückgängigmachen ist es zu spät",
+          "Il est trop tard pour annuler",
+          "Ya es tarde para deshacerlo",
+          "Já passou o tempo para desfazer"
+        ],
+        "msgOtherFilled": [
+          "다른 계정이 채워져 있어요 · 아이디 칸에서 $1 계정을 골라 주세요",
+          "Another account was filled in. Choose the one for $1 in the username field.",
+          "別のアカウントが入力されています。ユーザー名欄で $1 のアカウントを選んでください。",
+          "填入的是另一个账号。请在用户名栏选择 $1 的账号。",
+          "填入的是另一個帳號。請在使用者名稱欄選擇 $1 的帳號。",
+          "Ein anderes Konto wurde ausgefüllt. Wähle im Benutzernamenfeld das für $1.",
+          "Un autre compte a été rempli. Choisissez celui de $1 dans le champ du nom d’utilisateur.",
+          "Se ha rellenado otra cuenta. Elige la de $1 en el campo de usuario.",
+          "Outra conta foi preenchida. Escolha a de $1 no campo de usuário."
+        ],
+        "introTitle1": [
+          "Riot 계정부터 저장해요",
+          "Start by saving a Riot account",
+          "まず Riot アカウントを保存",
+          "先保存一个 Riot 账号",
+          "先儲存一個 Riot 帳號",
+          "Speichere zuerst ein Riot-Konto",
+          "Enregistrez d’abord un compte Riot",
+          "Empieza guardando una cuenta de Riot",
+          "Comece salvando uma conta Riot"
+        ],
+        "introBody1": [
+          "한 번 로그인하면 자동으로 저장돼요",
+          "Sign in once and it is saved by itself",
+          "一度ログインすると自動で保存されます",
+          "登录一次即可自动保存",
+          "登入一次就會自動儲存",
+          "Einmal anmelden, dann wird es automatisch gespeichert",
+          "Connectez-vous une fois, il est enregistré tout seul",
+          "Inicia sesión una vez y se guarda sola",
+          "Entre uma vez e ela é salva sozinha"
+        ],
+        "introGo1": [
+          "Riot에 로그인",
+          "Sign in to Riot",
+          "Riot にログイン",
+          "登录 Riot",
+          "登入 Riot",
+          "Bei Riot anmelden",
+          "Se connecter à Riot",
+          "Iniciar sesión en Riot",
+          "Entrar na Riot"
+        ],
+        "introTitle2": [
+          "계정을 하나 더 저장해요",
+          "Save one more account",
+          "もう 1 つ保存",
+          "再保存一个账号",
+          "再儲存一個帳號",
+          "Speichere ein weiteres Konto",
+          "Enregistrez un autre compte",
+          "Guarda otra cuenta",
+          "Salve mais uma conta"
+        ],
+        "introBody2": [
+          "옮겨 받을 계정이 필요해요",
+          "You need an account to move Game Pass to",
+          "移す先のアカウントが必要です",
+          "需要一个接收 Game Pass 的账号",
+          "需要一個接收 Game Pass 的帳號",
+          "Du brauchst ein Konto, das Game Pass bekommt",
+          "Il faut un compte pour recevoir le Game Pass",
+          "Hace falta una cuenta que reciba Game Pass",
+          "É preciso uma conta para receber o Game Pass"
+        ],
+        "introTitle3": [
+          "이제 옮길 수 있어요",
+          "Ready to move",
+          "移す準備ができました",
+          "现在可以转移了",
+          "現在可以轉移了",
+          "Jetzt kannst du verschieben",
+          "Prêt à déplacer",
+          "Ya puedes moverlo",
+          "Pronto para mover"
+        ],
+        "introBody3": [
+          "받을 계정만 고르면 돼요",
+          "Just pick the account that gets it",
+          "移す先を選ぶだけです",
+          "只需选择接收的账号",
+          "只要選擇接收的帳號",
+          "Wähle nur das Konto, das es bekommt",
+          "Choisissez simplement le compte qui le reçoit",
+          "Solo elige la cuenta que lo recibe",
+          "É só escolher a conta que vai receber"
+        ],
+        "introStep1": [
+          "첫 계정 저장",
+          "Save the first account",
+          "最初のアカウントを保存",
+          "保存第一个账号",
+          "儲存第一個帳號",
+          "Erstes Konto speichern",
+          "Enregistrer le premier compte",
+          "Guardar la primera cuenta",
+          "Salvar a primeira conta"
+        ],
+        "introStep2": [
+          "두 번째 계정 저장",
+          "Save the second account",
+          "2 つ目のアカウントを保存",
+          "保存第二个账号",
+          "儲存第二個帳號",
+          "Zweites Konto speichern",
+          "Enregistrer le deuxième compte",
+          "Guardar la segunda cuenta",
+          "Salvar a segunda conta"
+        ],
+        "introNote2": [
+          "첫 계정은 로그아웃되지 않아요",
+          "The first one stays signed in",
+          "最初のアカウントはログアウトされません",
+          "第一个账号不会退出登录",
+          "第一個帳號不會登出",
+          "Das erste bleibt angemeldet",
+          "Le premier reste connecté",
+          "La primera sigue con la sesión iniciada",
+          "A primeira continua conectada"
+        ],
+        "introGo3": [
+          "옮길 계정 고르기",
+          "Choose the account",
+          "移す先を選ぶ",
+          "选择账号",
+          "選擇帳號",
+          "Konto auswählen",
+          "Choisir le compte",
+          "Elegir la cuenta",
+          "Escolher a conta"
+        ],
+        "introSkip": [
+          "건너뛰기",
+          "Skip",
+          "スキップ",
+          "跳过",
+          "略過",
+          "Überspringen",
+          "Passer",
+          "Omitir",
+          "Pular"
         ]
       }
     }

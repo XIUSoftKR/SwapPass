@@ -20,7 +20,8 @@ SwapPass green. Confirmed on 2026-12-18.
 White on the lightest gradient stop, `#168516`, is 4.77:1. The earlier end, `#178A17`, was 4.48:1, below the 4.5:1 that
 text needs. Neutral and status colours are the design system's and are not changed here.
 
-The pages carry their own copy of the tokens: `extension/popup.html` and `extension/switching.html`. Change both. The move
+The pages carry their own copy of the tokens: `extension/popup.html` and `extension/switching.html`. Change both.
+`extension/theme.js` puts `data-theme="light"` or `"dark"` on them; the light values hang on that, not on a media query. The move
 guide on Riot's pages (`extension/guide.js`) has no tokens: its buttons run from `#0A560A` to `#168516`, and the ring
 around Riot's button is `#168516`.
 
@@ -28,7 +29,7 @@ around Riot's button is `#168516`.
 
 | Component | Where | Notes |
 |---|---|---|
-| Button A | `.btn`, `.btn2`, `.pickbtn`, `.iconbtn`, `.act`, `.mini`, `.upd` in `popup.html` | Pressed: 0.97 and one step darker. Disabled: grey surface and faint text, no transparency. Busy: `aria-busy="true"` on the button that started the work; a spinner takes the place of its icon and the label stays. Keyboard focus: a 2px outline. A long label wraps; it is not cut. |
+| Button A | `.btn`, `.btn2`, `.pickbtn`, `.iconbtn`, `.act`, `.mini`, `.solid`, `.line` in `popup.html` | Pressed: 0.97 and one step darker. Disabled: grey surface and faint text, no transparency. Busy: `aria-busy="true"` on the button that started the work; a spinner takes the place of its icon and the label stays. Keyboard focus: a 2px outline. A long label wraps; it is not cut. |
 | Input A1 | `.field` | Edge 1px; focus 2px in `--primaryText` with a soft 4px ring. The note field has the floating label. The search field has the leading icon and no floating label, as the search form on the sample page. |
 | Toast A2 | `#toasts`, `.toast`; `toast()` in `popup.js` | Only for browser pages that take no script; everywhere else the result is a notice on the page. One line of success is on the gradient, the rest on the card surface. Newest in front, one older seen behind. Each stays 8 s and can be closed. |
 | Getting started A2 | `.hero.first`, `.way`; `renderStart()` in `popup.js` | No account saved yet. The rows do what the footer's buttons do, so those are hidden meanwhile. The first row is the recommended one. The picture is SwapPass's own XIU with an empty safe, without a border. |
@@ -44,9 +45,9 @@ with them.
 These common components have no matching situation in SwapPass. Add one only together with the feature that needs it.
 
 - **Status card**: the Game Pass card is SwapPass's own (below).
-- **Popup and sheet**: the question before a move is asked inside the Game Pass card, and deleting asks in the row.
-- **Step progress**: "Check all accounts" has as many steps as there are accounts and shows `1/5` in the header. The move
-  has its own guide.
+- **Popup and sheet**: the question before a move is a page of its own, and deleting asks in the row.
+- **Step progress**: "Check all accounts" has as many steps as there are accounts and shows `1/5` in the header. A move
+  has its own three steps (below).
 - **Connection checklist**: there is no screen that only says "could not connect".
 
 ## SwapPass's own
@@ -57,6 +58,16 @@ These were confirmed with 1.0.7 and win over the common components.
   card holds the main action, "Add account" in the footer is a tonal button while accounts are saved.
 - **Dark glass on Riot's pages**: notices (`notice.js`), the sign-in hint (`hint.js`) and the move guide (`guide.js`) sit
   on someone else's page, so they look the same in both themes and do not use the popup's tokens.
+- **Pages over the home screen** (confirmed for 1.0.9): settings, past moves and the question before a move take the whole
+  popup at 600px, with a back button and a title (`PAGES` in `popup.js`). Settings are rows in cards (`.set`): a row is a
+  switch or goes somewhere.
+- **The three steps of a move** (`.steps`; `renderMoving()` in `popup.js`, `stepsHtml()` in `guide.js`): the popup and the
+  guide show the same step with the same words. A step done is green with a check, the one under way has a green ring. A
+  first link has no steps, because no account is unlinked.
+- **Undoing a delete** (`#undo`): above the footer for ten seconds, always in the popup and not on the page behind it.
+  The home screen makes room for it, so it covers no account.
+- **The band for sign-ins that end soon** (`#soon`): in the warning tint, between the Game Pass card and the list.
+- **The first-use guide** (`renderIntro()`): alone on the screen after a new install, three steps, always with "Skip".
 - **The account list**: rows in one card; from 10 accounts one line each, with the search field.
 
 ## Keyboard
@@ -74,12 +85,14 @@ Every row of the account list has real buttons: the row itself (`.go`, or the bu
   note is edited or a delete is asked.
 - **Focus after an action**: on the button it started from. After a delete it is on the delete button of the next row, or
   the row above, so that one press too many only asks. With no row left it is on the title of the first-run message.
+- **Pages**: opening one puts the focus on its title, so that Enter held down presses nothing. Escape and the back button
+  go back and return the focus to where the page was opened from; Escape does not close the popup there.
 - **Names**: the action and the account ("Delete XIU#KR1"); the second line and "Game Pass" are the description. The
   question before a delete, and results shown on the page behind the popup, are also said through `#say`.
 - **The mouse** meets the row as before: `.go` takes no pointer events, and the focus is only moved after a key press.
 
 ## Themes, motion, languages
 
-- Dark is the default and light follows the system. Check both.
+- Dark is the default and light follows the system, unless the settings say always light or always dark. Check both.
 - With reduced motion, movement stops and colours stay: spinners stand still and pressed buttons do not shrink.
 - Nine languages. Check German and French at 380px; text wraps, only Riot IDs and notes may end in "…".

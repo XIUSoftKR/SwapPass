@@ -3,9 +3,10 @@
 // This script only looks for that checkbox and shows a bubble next to it, and sends nothing anywhere. Once the user
 // ticks the box, the bubble confirms it with a check mark and goes away.
 // One exception: when the user asked SwapPass to sign in again to a saved account (storage.local "relogin", set by
-// background.js), it fills in that account's username and ticks the box, so only the password is left. For that it
-// keeps the username a sign-in was sent with (storage.local "typedName", this device only), because Riot shows a
-// saved account's username only in part. It never reads or fills the password.
+// background.js), it fills in that account's username and ticks the box, so only the password is left. When Chrome has
+// filled in the password it saved, one Enter signs in (see "One Enter"). For that it keeps the username a sign-in was
+// sent with (storage.local "typedName", this device only), because Riot shows a saved account's username only in part.
+// It never reads, fills or keeps the password: it only looks at whether Chrome marks the field as filled in.
 (() => {
   const t = (key) => chrome.i18n.getMessage(key) || key;
   let host = null;     // the bubble's own element
@@ -178,11 +179,53 @@
       if (!user) return;
       const stay = findBox();
       if (stay && !stay.checked) stay.click();
-      // Without a known username, the field gets the focus, where Chrome offers the sign-ins it has saved.
-      if (relogin.username && !user.value) setValue(user, relogin.username);
-      (relogin.username ? document.querySelector('input[type="password"]') : user)?.focus();
+      // Without a known username, the field gets the focus, where Chrome offers the sign-ins it has saved. A username
+      // Chrome has filled in is left alone: until a key is pressed the page sees it as empty.
+      if (relogin.username && !user.value && !filled(user)) setValue(user, relogin.username);
+      (relogin.username ? passwordField() : user)?.focus();
+      if (relogin.username) oneEnter(relogin);
     }, 250);
   });
+
+  // ---------- One Enter ----------
+  // Chrome shows a saved username and password as soon as the page opens, but hands them to the page only after the
+  // first key or click, so Riot's button is still off when Enter arrives and that Enter would do nothing. Here the
+  // Enter waits until the username can be read and the button is on, and then presses the button, once. If Chrome
+  // filled in another account's username, nothing is sent: a notice says which one to choose.
+  const passwordField = () => document.querySelector('input[type="password"]');
+  function filled(el) { try { return !!el?.matches(":autofill"); } catch { return false; } }
+  function oneEnter(relogin) {
+    let working = false, warned = false;
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" || !e.isTrusted || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+      const user = userField(), password = passwordField(), form = password?.closest("form");
+      if (!user || !form || ![user, password, document.body].includes(e.target) || !filled(password)) return;   // typed by hand: Riot's own Enter
+      if (working || e.repeat) { e.preventDefault(); return; }
+      const byChrome = filled(user);
+      if (warned && byChrome) return;   // chosen on purpose after the notice
+      e.preventDefault();
+      e.stopPropagation();
+      working = true;
+      let tries = 0;
+      const timer = setInterval(() => {
+        const name = user.value.trim();
+        const go = form.querySelector('button[type="submit"], [data-testid="btn-signin-submit"]');
+        const ready = name && go && !go.disabled && go.getAttribute("aria-disabled") !== "true";
+        if (!ready && ++tries < 40 && form.isConnected) return;
+        clearInterval(timer);
+        working = false;
+        if (!ready) return;   // Riot's button stayed off: the page is as it was, for the user to go on
+        if (byChrome && name.toLowerCase() !== relogin.username.toLowerCase()) {
+          warned = true;
+          user.focus();
+          user.select();
+          chrome.storage.local.set({ notice: { msg: ["msgOtherFilled", relogin.label || relogin.username], kind: "warn", at: Date.now(), n: crypto.randomUUID() } });
+          return;
+        }
+        go.click();
+      }, 50);
+    }, true);
+  }
 
   chrome.storage.local.get("hideLoginHint").then(({ hideLoginHint }) => {
     if (hideLoginHint) return;

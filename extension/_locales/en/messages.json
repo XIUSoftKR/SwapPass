@@ -129,7 +129,7 @@
     "message": "Link Xbox"
   },
   "guideStep": {
-    "message": "Step $1 of 2"
+    "message": "Step $1 of 3"
   },
   "guideUnlinkTitle": {
     "message": "Unlink Xbox"
@@ -152,9 +152,6 @@
   "guideSwitching": {
     "message": "Switching to $1…"
   },
-  "guideLinkTitle": {
-    "message": "Sign in with Xbox to link"
-  },
   "guideLinkBody": {
     "message": "Linking to $1. Just pick your Microsoft account."
   },
@@ -164,14 +161,11 @@
   "guideDone": {
     "message": "Linked. Game Pass is now on $1."
   },
-  "moveConfirm": {
-    "message": "Move Game Pass to $1?"
-  },
   "moveConfirmGo": {
     "message": "Move"
   },
   "errSignedOut": {
-    "message": "Signed out by Riot when Game Pass moved"
+    "message": "Sign in when you need it"
   },
   "reloginBtn": {
     "message": "Sign in"
@@ -179,23 +173,14 @@
   "reloginHint": {
     "message": "Sign in as $1 and it is saved again"
   },
-  "guideDoneOut": {
-    "message": "Riot signed $1 out. Its sign-in page opens in $2 s."
-  },
-  "reloginGo": {
-    "message": "Sign in to $1 again"
-  },
   "reloginPage": {
-    "message": "Signing in to $1 again. Username and \"Stay signed in\" are filled in; just enter the password."
+    "message": "Signing in to $1 again. If the password is filled in, press Enter once and you are done."
   },
   "msgReloginDone": {
     "message": "$1 is saved again. Back on $2."
   },
   "reloginPagePick": {
     "message": "Signing in to $1 again. \"Stay signed in\" is ticked; pick the account Chrome saved in the username field."
-  },
-  "moveWarn": {
-    "message": "Riot signs $1 out everywhere when the link moves, the game client included. You sign in to it once more afterwards."
   },
   "guideKeeping": {
     "message": "Xbox unlinked from $1. Moving on to the next account…"
@@ -365,9 +350,6 @@
   "keysLink": {
     "message": "Shortcuts"
   },
-  "keysTitle": {
-    "message": "Alt+Shift+S opens · Alt+Shift+Z previous account (click to change)"
-  },
   "reviewAsk": {
     "message": "If SwapPass helps you, a review would help it too"
   },
@@ -385,5 +367,167 @@
   },
   "pinnedMark": {
     "message": "Pinned"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "theme": {
+    "message": "Theme"
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "reloginAutoLabel": {
+    "message": "Sign in again right after a move"
+  },
+  "reloginAutoHint": {
+    "message": "When off, you sign in to that account when you use it"
+  },
+  "labelBackup": {
+    "message": "History and backup"
+  },
+  "labelAbout": {
+    "message": "About"
+  },
+  "historyTitle": {
+    "message": "Past moves"
+  },
+  "historyEmpty": {
+    "message": "No moves yet"
+  },
+  "historyFirst": {
+    "message": "First link"
+  },
+  "historyClear": {
+    "message": "Clear history"
+  },
+  "exportNotes": {
+    "message": "Export notes and order"
+  },
+  "exportNotesHint": {
+    "message": "Sign-ins are not included"
+  },
+  "exportDone": {
+    "message": "Exported to a file"
+  },
+  "importNotes": {
+    "message": "Import"
+  },
+  "importDone": {
+    "message": "Applied to accounts: $1"
+  },
+  "importSkipped": {
+    "message": "Skipped, not saved here: $1"
+  },
+  "importBad": {
+    "message": "This is not a file exported from SwapPass"
+  },
+  "keysNow": {
+    "message": "$1 opens · $2 previous account"
+  },
+  "keysNone": {
+    "message": "(not set)"
+  },
+  "versionIs": {
+    "message": "Version $1"
+  },
+  "moveTitle": {
+    "message": "Move Game Pass"
+  },
+  "moveSignsOut": {
+    "message": "Gets signed out"
+  },
+  "moveQuitGame": {
+    "message": "Playing on $1? Close the game first."
+  },
+  "moveQuitWhy": {
+    "message": "Riot signs this account out everywhere, the game included."
+  },
+  "stepUnlink": {
+    "message": "Unlink"
+  },
+  "stepLink": {
+    "message": "Link new account"
+  },
+  "stepSignIn": {
+    "message": "Sign in again"
+  },
+  "stepWait": {
+    "message": "One moment, please."
+  },
+  "stepLinking": {
+    "message": "Linking to $1…"
+  },
+  "stepLinkNote": {
+    "message": "Just pick your Microsoft account."
+  },
+  "stepAskSignIn": {
+    "message": "Moved! Sign in to $1 again?"
+  },
+  "stepAutoSignIn": {
+    "message": "The sign-in page opens in $1 s."
+  },
+  "soonBanner": {
+    "message": "Sign-ins ending soon: $1"
+  },
+  "renewAll": {
+    "message": "Renew all"
+  },
+  "msgRenewed": {
+    "message": "Sign-ins renewed: $1"
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "undoLate": {
+    "message": "It is too late to undo this"
+  },
+  "msgOtherFilled": {
+    "message": "Another account was filled in. Choose the one for $1 in the username field."
+  },
+  "introTitle1": {
+    "message": "Start by saving a Riot account"
+  },
+  "introBody1": {
+    "message": "Sign in once and it is saved by itself"
+  },
+  "introGo1": {
+    "message": "Sign in to Riot"
+  },
+  "introTitle2": {
+    "message": "Save one more account"
+  },
+  "introBody2": {
+    "message": "You need an account to move Game Pass to"
+  },
+  "introTitle3": {
+    "message": "Ready to move"
+  },
+  "introBody3": {
+    "message": "Just pick the account that gets it"
+  },
+  "introStep1": {
+    "message": "Save the first account"
+  },
+  "introStep2": {
+    "message": "Save the second account"
+  },
+  "introNote2": {
+    "message": "The first one stays signed in"
+  },
+  "introGo3": {
+    "message": "Choose the account"
+  },
+  "introSkip": {
+    "message": "Skip"
   }
 }

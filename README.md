@@ -34,7 +34,7 @@ other account and linking. SwapPass does all of that for you:
 2. You pick the account that should get it (one click; the card offers the account you last moved it from).
 3. SwapPass unlinks Xbox from the old account and opens Riot's Xbox link page as the new one. If Microsoft asks,
    you pick your Microsoft account once. Riot then signs the old account out everywhere, the game client included;
-   SwapPass warns you before the move and opens that account's sign-in page right after.
+   SwapPass warns you before the move and helps you sign in to it again, right away or when you need it.
 
 SwapPass changes the link only when you choose "Move the link". It sends the same requests as Riot's own buttons on
 [account.riotgames.com](https://account.riotgames.com/), from that page.
@@ -43,16 +43,20 @@ SwapPass changes the link only when you choose "Move the link". It sends the sam
 
 - **Finds the linked account.** Checks every saved account and shows the one with Game Pass at the top.
 - **Moves the Game Pass link in one click.** Unlinks the old account and links the new one; you only confirm your Microsoft account if Microsoft asks.
+- **Three clear steps, and an easy way back in.** Before a move you see which account gets signed out; the popup and Riot's page then show the same three steps. You sign in to that account again right away or later. If Chrome has filled in the password it saved, one Enter is enough.
 - **One-click switching.** No sign-out, no sign-in. Open Riot tabs reload on the new account.
 - **Saves accounts when you sign in.** A new account is saved automatically and a notice on the page tells you. This can be turned off.
 - **Helps you get a sign-in that lasts.** Riot keeps you signed in only if "Stay signed in" is ticked. SwapPass points at the checkbox on Riot's page and marks accounts that were saved from a temporary sign-in.
 - **Results where you can see them.** Saved, switched, checked: the result appears at the top of the page you are looking at, not inside the popup.
 - **Clear even with many accounts.** When the list no longer fits, each account takes one line, and from 10 accounts there is a search field. Riot ID, username, flag, Game Pass status and your own note are shown.
 - **Pin the accounts you use most.** A pinned account stays at the top of the list, above the others and even above the Game Pass-linked one, and shows a small pin. Pins are stored only in this browser.
-- **Shows expired sessions**, so you know which account needs a fresh sign-in.
+- **Shows expired sessions**, so you know which account needs a fresh sign-in, and renews the ones that end within three days with one button.
+- **Undo.** A deleted account can be put back for ten seconds.
+- **Settings, history and backup.** Choose the theme, see when Game Pass moved and where, and save notes and order to a file or read them back. Sign-ins are never in that file.
+- **Right-click to switch.** The toolbar icon's menu offers the accounts you used last.
 - **The icon tells you.** The toolbar icon shows the first letters of the signed-in account, and a "!" when a saved account needs a new sign-in. This can be turned off.
 - **Keyboard shortcuts.** Alt+Shift+S opens the popup and Alt+Shift+Z switches back to the previous account; change the keys on the browser's shortcuts page.
-- **Light and dark themes** that follow your system, and **nine languages**: Korean, English, Japanese, Simplified and Traditional Chinese, German, French, Spanish and Brazilian Portuguese.
+- **Light and dark themes** that follow your system or your choice, and **nine languages**: Korean, English, Japanese, Simplified and Traditional Chinese, German, French, Spanish and Brazilian Portuguese.
 
 <div align="center">
 <img src="docs/images/popup-light.png" width="270" alt="Popup in the light theme">
@@ -82,7 +86,7 @@ SwapPass is a Manifest V3 extension with no server and no dependencies.
 |---|---|---|
 | Service worker | [`extension/background.js`](extension/background.js) | Saves and restores `riotgames.com` cookies, reads account details, runs "check all", saves on sign-in |
 | Popup | [`extension/popup.html`](extension/popup.html), [`popup.js`](extension/popup.js) | The account list and its actions |
-| Sign-in hint | [`extension/hint.js`](extension/hint.js) | Content script on Riot's sign-in page: a bubble next to "Stay signed in" |
+| Sign-in hint | [`extension/hint.js`](extension/hint.js) | Content script on Riot's sign-in page: a bubble next to "Stay signed in", and signing in again with one Enter |
 | Move guide | [`extension/guide.js`](extension/guide.js) | Content script on Riot's account page: sends Riot's unlink request and opens Riot's Xbox link page when you move the link, and shows each step |
 | Notices | [`extension/notice.js`](extension/notice.js) | Shows what SwapPass just did (saved, switched, checked) as a bubble at the top of the page you are on |
 | Text | [`scripts/locales.json`](scripts/locales.json) | One table for all nine languages, generates `extension/_locales/` |
@@ -94,7 +98,7 @@ putting the saved set back. The extension never signs you out on Riot's side, wh
 
 - Sign-in cookies and account details are stored **only in your browser** (`chrome.storage.local`). Nothing is sent to XIUSoft or anyone else.
 - The extension can access **`*.riotgames.com` only**. The one other request it makes is when you press "Check for updates" in a copy installed from GitHub: it asks GitHub's public API for the latest release. No ads, no analytics, no remote code.
-- On Riot's sign-in page the extension only shows a hint next to the "Stay signed in" checkbox. It does **not read or change** what you type, and it does not tick the box for you.
+- On Riot's sign-in page the extension shows a hint next to the "Stay signed in" checkbox. Only when you sign in again to a saved account does it fill in that account's username and tick the box, and, if Chrome has filled in the password and you press Enter, press the sign-in button once. For that it keeps the username of a sign-in in this browser. It **never reads or stores the password**.
 - Results (for example "account saved") are shown as a bubble on the page you are looking at: on Riot pages, and on another site only after you open the popup there. The script draws that bubble and does **not read the page**.
 - Saved sessions are **not encrypted**. Anyone who can use your browser profile can use them, so do not use SwapPass on a shared computer.
 - Signing out on the Riot website invalidates the saved copy of that account. Change accounts with SwapPass instead.
@@ -106,6 +110,7 @@ The full policy is at [swappass.xiu.kr/privacy](https://swappass.xiu.kr/en/priva
 | `cookies` + `*.riotgames.com` | Read and restore the Riot session cookies, request your own account details, show the hint on the sign-in page and SwapPass notices on Riot pages |
 | `storage` | Keep the saved accounts on this device |
 | `tabs` | Reload open Riot tabs after a switch |
+| `contextMenus` | List your recent accounts in the menu of the SwapPass toolbar icon. Nothing is added to web pages |
 | `activeTab` + `scripting` | Draw the result notice on the tab where you opened the popup. No access to a site until you click the SwapPass icon there |
 
 ## Development
