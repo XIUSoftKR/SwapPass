@@ -255,11 +255,14 @@ const handlers = {
     const unsaved = isLoggedIn(cookies) && !accounts.some((a) => a.sub && a.sub === currentSub);
     if (unsaved && !p) scheduleCheck(0);
     await forgetDeletedIfSignedOut();
+    await dropOldUndo();
+    const { theme = "system", reloginAuto = false } = await chrome.storage.local.get(["theme", "reloginAuto"]);
     // Signed in to an account the user deleted: it is not saved by itself, so the popup offers to (see "Deleted accounts").
     const deleted = await getDeleted();
     const currentDeleted = unsaved && deleted.length > 0 && (!currentSub || deleted.includes(currentSub));
     return { accounts, currentSub, loggedIn: isLoggedIn(cookies), busy: !!p, progress: p, autoSave: await autoSaveOn(), lastSaved,
-             currentDeleted, move: await getMove(), showCurrent: await showCurrentOn(), askReview: await reviewDue() };
+             currentDeleted, move: await getMove(), showCurrent: await showCurrentOn(), askReview: await reviewDue(),
+             expiring: accounts.filter(isExpiring).map((a) => a.id), theme, reloginAuto: reloginAuto === true };
   },
 
   // The popup has shown the account that was just saved.
@@ -278,6 +281,19 @@ const handlers = {
   async setShowCurrent({ on }) {
     await chrome.storage.local.set({ showCurrent: !!on });
     await updateIcon();
+    return {};
+  },
+
+  // The popup's colors: as the system, or always light or dark.
+  async setTheme({ theme }) {
+    if (["system", "light", "dark"].includes(theme)) await chrome.storage.local.set({ theme });
+    return {};
+  },
+
+  // Whether the guide opens the old account's sign-in page by itself after a move (guide.js reads storage.local
+  // reloginAuto). Off by default: the account is signed in to again when it is needed.
+  async setReloginAuto({ on }) {
+    await chrome.storage.local.set({ reloginAuto: !!on });
     return {};
   },
 
@@ -330,6 +346,11 @@ const handlers = {
       await probe(target); // switch + refresh details
       // A sign-in Riot refused leaves the browser where it was, not on a session that no longer works.
       if (!target.info?.ok) await loadSession(cookiesToReturnTo(accounts, before));
+      else {   // for the order of the toolbar menu: the account just left comes first there
+        const now = Date.now();
+        if (from && from !== target) from.lastUsed = now - 1;
+        target.lastUsed = now;
+      }
       await saveAccounts(accounts);
       await reloadRiotTabs(page);
     } finally {
@@ -350,25 +371,24 @@ const handlers = {
 
   async scanAll() {
     const accounts = await getAccounts();
-    await parkRiotTabs();
-    await refreshCurrent(accounts);
-    const original = pack(await getRiotCookies());
-    try {
-      for (let i = 0; i < accounts.length; i++) {
-        progress(["progressScan", i + 1, accounts.length]);
-        await probe(accounts[i], { renew: true });
-      }
-    } finally {
-      await loadSession(cookiesToReturnTo(accounts, original));
-      progress("");
-      await returnRiotTabs();
-    }
+    await renewWithProgress(accounts, accounts);
     await saveAccounts(accounts);
     const linked = accounts.filter((a) => a.info?.ok && a.info.xbox);
     const failed = accounts.filter((a) => a.info && !a.info.ok).length;
     const msg = [linked.length ? ["msgXboxLinked", linked.map((a) => a.info.riotId).join(", ")] : ["msgNoXbox"]];
     if (failed) msg.push(["msgFailedCount", failed]);
     return { msg }; // the popup joins several messages with " · "
+  },
+
+  // Renews only the saved sign-ins that end soon (status "expiring").
+  async renewExpiring() {
+    const accounts = await getAccounts();
+    const due = accounts.filter(isExpiring);
+    if (!due.length) return { renewed: 0, failed: 0 };
+    await renewWithProgress(accounts, due);
+    await saveAccounts(accounts);
+    const renewed = due.filter((a) => a.info?.ok).length;
+    return { renewed, failed: due.length - renewed };
   },
 
   // Sign in again to a saved account Riot signed out: the sign-in page opens with its username filled in (hint.js),
@@ -505,6 +525,7 @@ const handlers = {
     if (move.step === "link" && info.xbox) {
       await setMove({ ...move, step: "done", label: info.riotId || move.label });
       await countUse("moves");
+      await recordMove(accounts.find((a) => a.id === move.from), move, info);
     }
     return { move: await getMove() };
   },
@@ -525,6 +546,58 @@ const handlers = {
     return {};
   },
 
+  // The order the user put the accounts in. Accounts the list does not name keep their order after it.
+  async reorder({ ids }) {
+    if (!Array.isArray(ids)) return {};
+    const accounts = await getAccounts();
+    await saveAccounts(inOrder(accounts, ids.map((id) => accounts.find((a) => a.id === id))));
+    return {};
+  },
+
+  // A color and an emoji to tell an account by (account.look). null clears one; anything invalid is left out.
+  async setLook({ id, color, icon }) {
+    const accounts = await getAccounts();
+    const acc = accounts.find((a) => a.id === id);
+    if (!acc) return {};
+    const look = { ...acc.look };
+    if (color === null) delete look.color; else if (isColor(color)) look.color = color;
+    if (icon === null) delete look.icon; else if (isIcon(icon)) look.icon = icon;
+    setLookOf(acc, look);
+    await saveAccounts(accounts);
+    return {};
+  },
+
+  // ---- Past moves of the link (see "Past moves") ----
+  async history() {
+    return { items: await getMoves() };
+  },
+  async historyClear() {
+    await chrome.storage.local.remove("moves");
+    return {};
+  },
+
+  // ---- Notes as a file (see "Notes as a file") ----
+  async exportNotes() {
+    const accounts = (await getAccounts()).filter((a) => a.sub).map((a) =>
+      ({ sub: a.sub, name: a.name || "", pinned: !!a.pinned, look: a.look || null, riotId: a.info?.riotId || null }));
+    return { data: { app: "SwapPass", kind: "notes", version: 1, at: Date.now(), accounts } };
+  },
+  async importNotes({ data }) {
+    if (!isNotes(data)) return { error: "format" };
+    const accounts = await getAccounts();
+    const found = [];
+    for (const n of data.accounts) {
+      const acc = accounts.find((a) => a.sub === n.sub);
+      if (!acc) continue;
+      acc.name = n.name;
+      if (n.pinned) acc.pinned = true; else delete acc.pinned;
+      setLookOf(acc, n.look || {});
+      found.push(acc);
+    }
+    if (found.length) await saveAccounts(inOrder(accounts, found));
+    return { applied: found.length, skipped: data.accounts.length - found.length };
+  },
+
   async rename({ id, memo }) {
     const accounts = await getAccounts();
     const acc = accounts.find((a) => a.id === id);
@@ -534,10 +607,33 @@ const handlers = {
 
   async remove({ id, label }) {
     const all = await getAccounts();
+    const index = all.findIndex((a) => a.id === id);
     const accounts = all.filter((a) => a.id !== id);
-    await rememberDeleted(all.find((a) => a.id === id), accounts);
+    const sub = await rememberDeleted(all[index], accounts);
     await saveAccounts(accounts);
-    return { msg: ["deleted", label || { k: "accountFallback" }] };
+    const undo = index >= 0 && await keepUndo({ acc: all[index], index, sub });
+    return { msg: ["deleted", label || { k: "accountFallback" }], ...(undo ? { undo } : {}) };
+  },
+
+  // Puts the account that was just deleted back where it was (see "Undoing a delete").
+  async undoRemove() {
+    const undo = await getUndo();
+    await dropUndo();
+    if (!undo) return { ok: false };
+    const { acc, index, sub } = undo;
+    let accounts = await getAccounts();
+    // Saved again meanwhile: the newer sign-in goes with the note, pin and place it had.
+    const newer = accounts.find((a) => a.id === acc.id || (acc.sub && a.sub === acc.sub));
+    if (newer) {
+      Object.assign(acc, { cookies: newer.cookies, prev: newer.prev, info: newer.info, updated: newer.updated });
+      accounts = accounts.filter((a) => a !== newer);
+    }
+    accounts.splice(index, 0, acc);
+    await saveAccounts(accounts);
+    const deleted = await getDeleted();
+    const left = deleted.filter((x) => x !== sub && x !== acc.sub);
+    if (left.length) await chrome.storage.local.set({ deleted: left }); else if (deleted.length) await forgetDeleted();
+    return { ok: true };
   },
 };
 
@@ -562,11 +658,12 @@ let queue = Promise.resolve();
 // Greater than zero while the extension itself is changing cookies (switch, check all, save). Cookie changes in that time are not treated as a sign-in.
 let working = 0;
 // Commands that put other cookies in the browser.
-const SESSION_CHANGES = new Set(["switch", "switchBack", "scanAll", "save", "moveStart", "movePick", "moveTo", "moveRetry"]);
+const SESSION_CHANGES = new Set(["switch", "switchBack", "scanAll", "renewExpiring", "save", "moveStart", "movePick", "moveTo", "moveRetry"]);
 const SIGNS_OUT = new Set(["newLogin", "reloginStart"]);   // leave the browser signed out for a sign-in
-// Runs one command from the popup, a page script or a keyboard shortcut.
+const READS = new Set(["status", "seenSaved", "history", "exportNotes"]);   // never change cookies, so they do not wait
+// Runs one command from the popup, a page script, a keyboard shortcut or the toolbar menu.
 function dispatch(req) {
-  const reads = req.type === "status" || req.type === "seenSaved";   // these never change cookies
+  const reads = READS.has(req.type);
   const run = async () => {
     if (!reads) { working++; lastSwitch = null; }
     let r;
@@ -629,6 +726,7 @@ async function forgetDeletedIfSignedOut() {
   if (!isLoggedIn(await getRiotCookies()) && !working) await forgetDeleted();
 }
 // left: the accounts that stay saved. If the session is one of theirs, the browser is not on the deleted account.
+// Returns the id that is remembered.
 async function rememberDeleted(acc, left) {
   const ssid = ssidOf(await getRiotCookies());
   if (!acc || !ssid || left.some((a) => a.cookies && ssidOf(a.cookies) === ssid)) return;
@@ -636,6 +734,60 @@ async function rememberDeleted(acc, left) {
   const sub = acc.sub || (acc.cookies && ssidOf(acc.cookies) === ssid && (await fetchInfo().catch(() => null))?.sub);
   const deleted = await getDeleted();
   if (sub && !deleted.includes(sub)) await chrome.storage.local.set({ deleted: [...deleted, sub] });
+  return sub || undefined;
+}
+
+// ---------- Undoing a delete ----------
+// The account deleted last is kept whole for ten seconds, in storage.session "undo" (memory only, so its cookies never
+// stay on the disk), and undoRemove puts it back. It is dropped when the time is up; if the browser stopped this
+// worker before that, at its next start or when the popup opens.
+const UNDO_MS = 10000;
+async function getUndo() {
+  const { undo } = (await chrome.storage.session?.get("undo").catch(() => null)) || {};
+  return undo && Date.now() - undo.at < UNDO_MS ? undo : null;
+}
+const dropUndo = async () => { await chrome.storage.session?.remove("undo").catch(() => {}); };
+async function dropOldUndo() {
+  if (!(await getUndo())) await dropUndo();
+}
+let undoTimer = null;
+function scheduleUndoEnd(delay) {
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(dropUndo, delay);
+}
+// Returns false when it cannot be kept (then the popup offers no undo).
+async function keepUndo(undo) {
+  if (!chrome.storage.session) return false;
+  try { await chrome.storage.session.set({ undo: { ...undo, at: Date.now() } }); } catch { return false; }
+  scheduleUndoEnd(UNDO_MS);
+  return true;
+}
+getUndo().then((undo) => (undo ? scheduleUndoEnd(Math.max(0, undo.at + UNDO_MS - Date.now())) : dropUndo()));
+
+// ---------- Order and look of the accounts ----------
+// `first` in its order (without gaps and repeats), then the others in the order they had.
+function inOrder(accounts, first) {
+  const named = [...new Set(first.filter(Boolean))];
+  return [...named, ...accounts.filter((a) => !named.includes(a))];
+}
+const COLORS = ["green", "blue", "violet", "pink", "orange", "yellow", "teal", "gray"];
+const isColor = (v) => COLORS.includes(v);
+const isIcon = (v) => typeof v === "string" && v.length <= 8 && /^[\p{Extended_Pictographic}\p{Emoji_Component}]+$/u.test(v) && /[\p{Extended_Pictographic}\p{Regional_Indicator}\u20e3]/u.test(v);
+function setLookOf(acc, { color, icon }) {
+  if (color || icon) acc.look = { ...(color ? { color } : {}), ...(icon ? { icon } : {}) }; else delete acc.look;
+}
+
+// ---------- Notes as a file ----------
+// Notes, pins, looks and the order can be saved to a file and read back, for example on another computer. The file
+// never has a sign-in in it, so it only fits accounts that are saved here already, told by their Riot account id.
+// A file that is not exactly of this form is refused as a whole.
+function isNotes(d) {
+  if (!d || d.app !== "SwapPass" || d.kind !== "notes" || d.version !== 1 || !Array.isArray(d.accounts)) return false;
+  const isLook = (l) => l === null || (typeof l === "object" && !Array.isArray(l)
+    && (l.color === undefined || isColor(l.color)) && (l.icon === undefined || isIcon(l.icon)));
+  return d.accounts.every((n) => n && typeof n === "object" && typeof n.sub === "string" && n.sub
+      && typeof n.name === "string" && n.name.length <= 500 && typeof n.pinned === "boolean" && isLook(n.look))
+    && new Set(d.accounts.map((n) => n.sub)).size === d.accounts.length;
 }
 
 async function checkLogin(attempt = 0) {
@@ -770,6 +922,17 @@ async function getMove() {
 }
 const setMove = (move) => (move ? chrome.storage.local.set({ move: { ...move, at: Date.now() } }) : chrome.storage.local.remove("move"));
 
+// ---------- Past moves ----------
+// Each finished move is kept in storage.local "moves", newest first: { at, from, to } with the names as they were
+// then (from is null when no account had the link).
+const MOVES_KEPT = 50;
+const getMoves = async () => (await chrome.storage.local.get("moves")).moves || [];
+const nameOf = (label) => (label?.k ? msgText(label.k) : label) || null;
+async function recordMove(from, move, info) {
+  const item = { at: Date.now(), from: nameOf(from ? labelOf(from) : move.fromLabel), to: nameOf(info.riotId || move.label) };
+  await chrome.storage.local.set({ moves: [item, ...(await getMoves())].slice(0, MOVES_KEPT) });
+}
+
 // ---------- Notices ----------
 // A result worth telling the user is stored as storage.local "notice", and notice.js shows it as a bubble on the
 // page. Riot pages have that script already. On any other site it is put into the active tab, which the browser
@@ -793,6 +956,40 @@ async function notify(msg, kind = "ok", popup = false) {
 // Riot ends a sign-in that is not used for a while, and every saved account other than the one in use sits unused.
 // So every few hours, while no Riot page is open, SwapPass renews each saved account that has not been renewed for
 // that long (as "check all" does, without a notice) and then puts the browser back on the account it was on.
+// Accounts whose sign-in ends within three days are also listed in the popup, which renews just those on request.
+const hasEnded = (a) => a.info?.ok === false && ["expired", "signedOut"].includes(a.info.error);
+function endsWithin(a, ms) {
+  const c = a.cookies?.find((x) => x.name === "ssid");
+  return !!c && !c.session && !!c.expirationDate && c.expirationDate * 1000 - Date.now() < ms;
+}
+const EXPIRING_MS = 3 * 864e5;
+const isExpiring = (a) => !hasEnded(a) && endsWithin(a, EXPIRING_MS);
+
+// Goes through `due` (some of `accounts`) renewing each, then puts the browser back on the account it was on.
+// before(i) runs ahead of each account and can answer false to stop there.
+async function renewEach(accounts, due, before) {
+  await refreshCurrent(accounts);
+  const original = pack(await getRiotCookies());
+  try {
+    for (let i = 0; i < due.length; i++) {
+      if ((await before(i)) === false) break;
+      await probe(due[i], { renew: true });
+    }
+  } finally {
+    await loadSession(cookiesToReturnTo(accounts, original));
+  }
+}
+// The same on the user's request: open Riot tabs wait on the switching page and the popup shows how far it is.
+async function renewWithProgress(accounts, due) {
+  await parkRiotTabs();
+  try {
+    await renewEach(accounts, due, (i) => progress(["progressScan", i + 1, due.length]));
+  } finally {
+    progress("");
+    await returnRiotTabs();
+  }
+}
+
 const FRESH_ALARM = "keepFresh";
 const FRESH_MS = 6 * 3600 * 1000;
 chrome.alarms?.get(FRESH_ALARM).then((a) => { if (!a) chrome.alarms.create(FRESH_ALARM, { delayInMinutes: 5, periodInMinutes: FRESH_MS / 60000 }); }).catch(() => {});
@@ -801,20 +998,12 @@ chrome.alarms?.onAlarm.addListener((a) => { if (a.name === FRESH_ALARM) queue = 
 async function keepFresh() {
   if (working || (await getMove())) return;
   const accounts = await getAccounts();
-  const due = accounts.filter((a) => a.cookies && !["expired", "signedOut"].includes(a.info?.error) && Date.now() - (a.updated || 0) > FRESH_MS - 600000);
+  const due = accounts.filter((a) => a.cookies && !hasEnded(a) && Date.now() - (a.updated || 0) > FRESH_MS - 600000);
   if (!due.length || (await riotTabs({ withParked: true })).length) return;   // not while the user is on a Riot page
   working++;
   try {
-    await refreshCurrent(accounts);
-    const original = pack(await getRiotCookies());
-    try {
-      for (const acc of due) {
-        if ((await riotTabs()).length) break;   // a Riot page was opened meanwhile: stop and give it its account back
-        await probe(acc, { renew: true });
-      }
-    } finally {
-      await loadSession(cookiesToReturnTo(accounts, original));
-    }
+    // A Riot page was opened meanwhile: stop and give it its account back
+    await renewEach(accounts, due, async () => !(await riotTabs()).length);
     await saveAccounts(accounts);
   } finally {
     working--;
@@ -831,11 +1020,7 @@ async function keepFresh() {
 //         apart (the popup switch turns this off: storage.local showCurrent, on by default).
 const showCurrentOn = async () => (await chrome.storage.local.get("showCurrent")).showCurrent !== false;
 const SOON_MS = 864e5;
-function needsAttention(a) {
-  if (a.info?.ok === false && ["expired", "signedOut"].includes(a.info.error)) return true;
-  const c = a.cookies?.find((x) => x.name === "ssid");
-  return !!c && !c.session && !!c.expirationDate && c.expirationDate * 1000 - Date.now() < SOON_MS;
-}
+const needsAttention = (a) => hasEnded(a) || endsWithin(a, SOON_MS);
 // Two letters of a Latin name, one of any other (a Korean or Japanese character fills the badge alone).
 function initialsOf(a) {
   const name = (a.info?.riotId || a.name || "").replace(/#.*$/, "").trim();
@@ -866,12 +1051,39 @@ async function updateIcon() {
 let iconTimer = null;
 function scheduleIcon(delay = 300) {
   clearTimeout(iconTimer);
-  iconTimer = setTimeout(() => updateIcon().catch(() => {}), delay);
+  iconTimer = setTimeout(() => { updateIcon().catch(() => {}); updateMenu(); }, delay);
 }
 chrome.storage.onChanged?.addListener((changes, area) => {
   if (area === "local" && (changes.accounts || changes.showCurrent)) scheduleIcon();
 });
 scheduleIcon(0);
+
+// ---------- Toolbar menu ----------
+// A right click on the icon offers up to five other saved accounts to switch to, the last used first (account
+// lastUsed). It is made again whenever the icon is, one after the other, so two rebuilds never add an item twice.
+// An item's id carries the account's id, so a click works after the browser has stopped and started this worker.
+const MENU_MAX = 5, MENU_ID = "switch:";
+let menuQueue = Promise.resolve(), menuShown = null;
+function updateMenu() {
+  return (menuQueue = menuQueue.then(buildMenu).catch(() => { menuShown = null; }));
+}
+async function buildMenu() {
+  if (!chrome.contextMenus || working) return;   // the icon comes back to it when the work is done
+  const accounts = await getAccounts();
+  const ssid = ssidOf(await getRiotCookies());
+  const items = accounts.filter((a) => a.cookies && !hasEnded(a) && !(ssid && ssidOf(a.cookies) === ssid))
+    .sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0)).slice(0, MENU_MAX)
+    .map((a) => ({ id: MENU_ID + a.id, title: msgText("rowSwitch", nameOf(labelOf(a))).replace(/&/g, "&&"), contexts: ["action"] }));
+  const key = JSON.stringify(items);
+  if (key === menuShown) return;
+  await chrome.contextMenus.removeAll();
+  for (const item of items) await new Promise((done) => chrome.contextMenus.create(item, () => { void chrome.runtime.lastError; done(); }));
+  menuShown = key;
+}
+chrome.contextMenus?.onClicked.addListener(({ menuItemId }) => {
+  const id = String(menuItemId);
+  if (id.startsWith(MENU_ID)) dispatch({ type: "switch", id: id.slice(MENU_ID.length) });
+});
 
 // ---------- Asking for a review ----------
 // Once SwapPass has been useful a few times (the link moved twice, or fifteen switches), the popup asks once for a

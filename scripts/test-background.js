@@ -26,6 +26,7 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
     if (notify) listeners.cookies.forEach((f) => f({ cookie: c, removed: false }));
   };
   const changed = [];   // storage.onChanged listeners
+  const menu = { items: [], duplicates: 0, clicked: [] };   // the toolbar menu; it outlives the worker
   const store = (bag, area) => ({
     get: async (k) => (typeof k === "string" ? { [k]: bag[k] } : Array.isArray(k) ? Object.fromEntries(k.filter((x) => x in bag).map((x) => [x, bag[x]])) : { ...bag }),
     set: async (v) => {
@@ -45,6 +46,14 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
       onChanged: { addListener: (f) => listeners.cookies.push(f) },
     },
     storage: { local: store(local, "local"), session: store(session, "session"), onChanged: { addListener: (f) => changed.push(f) } },
+    contextMenus: {
+      removeAll: async () => { await null; menu.items.length = 0; },
+      create: (item, done) => {
+        if (menu.items.some((x) => x.id === item.id)) menu.duplicates++; else menu.items.push(item);
+        setImmediate(done);
+      },
+      onClicked: { addListener: (f) => menu.clicked.push(f) },
+    },
     commands: { onCommand: { addListener: (f) => commands.push(f) } },
     i18n: { getMessage: (key, args = []) => [key, ...args].join(":") },
     tabs: {
@@ -98,21 +107,25 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
     return { ok: true, status: 200, json: async () => ({ sub: who.sub, username: who.username, alias: { game_name: who.name, tag_line: "T1" },
                                                            region: "KOR", federated_identities: who.xbox ? ["xbox"] : [] }) };
   };
-  // Timers run at once: the delays in background.js only wait for cookies to settle.
+  // Timers run at once: the delays in background.js only wait for cookies to settle. Only the end of the time to
+  // undo a delete waits for endUndo().
   const timers = [];
+  let undoEnd = null;
   const start = () => vm.createContext({
     chrome, fetch, console, URL, crypto: { randomUUID: () => `id-${++serial}` },
-    setTimeout: (f) => { const t = setImmediate(f); timers.push(t); return t; },
+    setTimeout: (f, ms) => { if (ms > 9000) { undoEnd = f; return null; } const t = setImmediate(f); timers.push(t); return t; },
     clearTimeout: (t) => clearImmediate(t),
   });
   let context = start();
   vm.runInContext(SOURCE, context);
   // The browser is closed and opened again: cookies and storage.local stay, everything else starts anew.
-  const restart = () => {
+  // With keepSession only the worker stopped, not the browser.
+  const restart = ({ keepSession = false } = {}) => {
     for (const list of Object.values(listeners)) list.length = 0;
     commands.length = 0;
+    menu.clicked.length = 0;
     changed.length = 0;
-    for (const k of Object.keys(session)) delete session[k];
+    if (!keepSession) for (const k of Object.keys(session)) delete session[k];
     context = start();
     vm.runInContext(SOURCE, context);
   };
@@ -134,7 +147,11 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
   const alarm = () => context.keepFresh().then(settle);
   const press = async (name) => { commands.forEach((f) => f(name)); await settle(); await settle(); };
   const setLocal = (v) => chrome.storage.local.set(v);
-  return { press, setLocal, local, session, badge, opened, injected, unlinks, fetches, tabs, alarm, restart, send, signOut, pageLoad, setLateWrite, setDevice, device, settle, signIn, ssid, sessions };
+  const endUndo = async () => { undoEnd?.(); await settle(); };
+  const clickMenu = async (id) => { menu.clicked.forEach((f) => f({ menuItemId: id })); await settle(); await settle(); };
+  const rebuildMenu = (n) => { for (let i = 0; i < n; i++) { vm.runInContext("menuShown = null; updateMenu()", context); } return settle(); };
+  const noSession = () => { delete chrome.storage.session; };
+  return { menu, endUndo, clickMenu, rebuildMenu, noSession, press, setLocal, local, session, badge, opened, injected, unlinks, fetches, tabs, alarm, restart, send, signOut, pageLoad, setLateWrite, setDevice, device, settle, signIn, ssid, sessions };
 }
 
 const A = { sub: "sub-a", username: "alpha", name: "Alpha", xbox: true, gamePass: "ACTIVE" };
@@ -792,6 +809,213 @@ Object.assign(tests, {
     await b.send({ type: "pin", id: idA, on: false });
     assert.strictEqual(pinned(), "");
     assert.ok(!("pinned" in b.local.accounts.find((a) => a.id === idA)));
+  },
+});
+
+// ---------- 1.0.9 ----------
+const json = (v) => JSON.stringify(v);
+const order = (b) => b.local.accounts.map((a) => a.sub.slice(4)).join(" ");
+// A and B saved, the browser on B.
+async function two(options = {}) {
+  const b = browser({ sessions: { "a-1": { ...A }, "b-1": { ...B } }, ...options });
+  b.signIn("a-1");
+  await b.settle();
+  await b.send({ type: "newLogin" });
+  b.signIn("b-1");
+  await b.settle();
+  b.id = (sub) => b.local.accounts.find((a) => a.sub === sub)?.id;
+  return b;
+}
+Object.assign(tests, {
+  async "a deleted account can be put back where it was, and is no longer remembered as deleted"() {
+    const b = await two();
+    const [idA, idB] = [b.id("sub-a"), b.id("sub-b")];
+    await b.send({ type: "rename", id: idA, memo: "main" });
+    assert.strictEqual((await b.send({ type: "remove", id: idA })).undo, true);
+    assert.strictEqual(order(b), "b");
+    await b.send({ type: "status" });   // the popup draws the list without it
+    assert.strictEqual((await b.send({ type: "undoRemove" })).ok, true);
+    assert.strictEqual(order(b), "a b");
+    assert.strictEqual(b.local.accounts[0].name, "main");
+    assert.strictEqual(b.session.undo, undefined);
+    await b.send({ type: "remove", id: idB });   // the one the browser is on
+    assert.strictEqual(json(b.local.deleted), '["sub-b"]');
+    await b.send({ type: "undoRemove" });
+    assert.strictEqual(b.local.deleted, undefined);
+    assert.strictEqual(order(b), "a b");
+    assert.strictEqual((await b.send({ type: "undoRemove" })).ok, false, "only once");
+  },
+  async "after the time to undo, the deleted account's cookies are gone"() {
+    for (const how of ["timer", "status", "worker start", "undoRemove"]) {
+      const b = await two();
+      await b.send({ type: "remove", id: b.id("sub-a") });
+      assert.ok(b.session.undo.acc.cookies.length);
+      if (how !== "timer") b.session.undo.at -= 11000;
+      if (how === "timer") await b.endUndo();
+      if (how === "status") await b.send({ type: "status" });
+      if (how === "worker start") { b.restart({ keepSession: true }); await b.settle(); }
+      if (how === "undoRemove") assert.strictEqual((await b.send({ type: "undoRemove" })).ok, false);
+      assert.strictEqual(b.session.undo, undefined, how);
+      assert.strictEqual(order(b), "b");
+    }
+  },
+  async "a worker that starts again within the time still undoes; without session storage there is no undo"() {
+    const b = await two();
+    await b.send({ type: "remove", id: b.id("sub-a") });
+    b.restart({ keepSession: true });
+    await b.settle();
+    assert.strictEqual((await b.send({ type: "undoRemove" })).ok, true);
+    const none = await two();
+    none.noSession();
+    assert.strictEqual((await none.send({ type: "remove", id: none.id("sub-a") })).undo, undefined);
+    assert.strictEqual((await none.send({ type: "undoRemove" })).ok, false);
+  },
+  async "undoing after the account was saved again does not save it twice"() {
+    const b = await two();
+    const idB = b.id("sub-b");
+    await b.send({ type: "rename", id: idB, memo: "note" });
+    await b.send({ type: "remove", id: idB });
+    await b.send({ type: "save", memo: "" });
+    await b.send({ type: "undoRemove" });
+    assert.strictEqual(order(b), "a b");
+    assert.strictEqual(b.local.accounts[1].name, "note");
+  },
+  async "the order is kept as given; unknown ids are ignored and the others follow"() {
+    const b = await two();
+    const third = { id: "c", sub: "sub-c", name: "", cookies: [] };
+    await b.setLocal({ accounts: [...b.local.accounts, third] });
+    await b.send({ type: "reorder", ids: ["c", "nobody", "c"] });
+    assert.strictEqual(order(b), "c a b");
+    await b.send({ type: "reorder", ids: [b.id("sub-b"), "c", b.id("sub-a")] });
+    assert.strictEqual(order(b), "b c a");
+    await b.send({ type: "reorder" });
+    assert.strictEqual(order(b), "b c a");
+  },
+  async "a finished move is recorded with both names, a first link without the old one"() {
+    const b = await two();
+    await b.send({ type: "moveTo", to: b.id("sub-b") });
+    await b.send({ type: "moveClaim" });
+    b.sessions["a-1"].xbox = false;
+    await b.send({ type: "moveCheck" });
+    assert.strictEqual((await b.send({ type: "history" })).items.length, 0, "not before it is done");
+    b.sessions["b-1"].xbox = true;
+    await b.send({ type: "moveCheck" });
+    await b.send({ type: "moveCheck" });
+    let { items } = await b.send({ type: "history" });
+    assert.strictEqual(items.length, 1, "once");
+    assert.deepStrictEqual([items[0].from, items[0].to], ["Alpha#T1", "Bravo#T1"]);
+    assert.ok(items[0].at > 0);
+    await b.send({ type: "historyClear" });
+    assert.strictEqual((await b.send({ type: "history" })).items.length, 0);
+
+    const first = browser({ sessions: { "b-1": { ...B } } });
+    first.signIn("b-1");
+    await first.settle();
+    await first.setLocal({ moves: Array.from({ length: 50 }, (_, i) => ({ at: i, from: null, to: "x" })) });
+    await first.send({ type: "moveTo", to: first.local.accounts[0].id });
+    first.sessions["b-1"].xbox = true;
+    await first.send({ type: "moveCheck" });
+    ({ items } = await first.send({ type: "history" }));
+    assert.strictEqual(items.length, 50);
+    assert.deepStrictEqual([items[0].from, items[0].to], [null, "Bravo#T1"]);
+  },
+  async "an account's color and emoji are kept, null clears them and anything else is ignored"() {
+    const b = await two();
+    const id = b.id("sub-a");
+    const look = () => json(b.local.accounts[0].look);
+    await b.send({ type: "setLook", id, color: "teal", icon: "🎮" });
+    assert.strictEqual(look(), '{"color":"teal","icon":"🎮"}');
+    for (const [color, icon] of [["red", "<b>"], [7, "ab"], ["url(x)", "1"], [undefined, "🎮🎮🎮🎮🎮"]]) await b.send({ type: "setLook", id, color, icon });
+    assert.strictEqual(look(), '{"color":"teal","icon":"🎮"}');
+    await b.send({ type: "setLook", id, color: null, icon: "❤️" });
+    assert.strictEqual(look(), '{"icon":"❤️"}');
+    await b.send({ type: "setLook", id, icon: null });
+    assert.strictEqual(look(), undefined);
+  },
+  async "theme and signing in again by itself are settings the popup reads back"() {
+    const b = await two();
+    let st = await b.send({ type: "status" });
+    assert.deepStrictEqual([st.theme, st.reloginAuto], ["system", false]);
+    await b.send({ type: "setTheme", theme: "dark" });
+    await b.send({ type: "setTheme", theme: "pink" });
+    await b.send({ type: "setReloginAuto", on: true });
+    st = await b.send({ type: "status" });
+    assert.deepStrictEqual([st.theme, st.reloginAuto], ["dark", true]);
+    assert.strictEqual(b.local.reloginAuto, true, "guide.js reads it from storage.local");
+  },
+  async "notes go to a file without any sign-in and come back by Riot account id"() {
+    const b = await two();
+    const [idA, idB] = [b.id("sub-a"), b.id("sub-b")];
+    b.local.accounts[0].loginName = "secret-name";
+    await b.send({ type: "rename", id: idA, memo: "main" });
+    await b.send({ type: "pin", id: idA, on: true });
+    await b.send({ type: "setLook", id: idB, color: "pink", icon: null });
+    await b.send({ type: "reorder", ids: [idB, idA] });
+    const { data } = await b.send({ type: "exportNotes" });
+    assert.ok(!/cookies|ssid|a-1|b-1|secret-name/.test(json(data)), json(data));
+    assert.strictEqual(data.accounts.map((a) => a.sub).join(" "), "sub-b sub-a");
+
+    const other = await two();
+    data.accounts.push({ sub: "sub-z", name: "", pinned: false, look: null, riotId: null });
+    const file = JSON.parse(json(data));
+    assert.strictEqual(json(await other.send({ type: "importNotes", data: file })), '{"applied":2,"skipped":1}');
+    assert.strictEqual(order(other), "b a");
+    const [x, y] = other.local.accounts;
+    assert.deepStrictEqual([x.look.color, y.name, y.pinned], ["pink", "main", true]);
+    assert.ok(x.cookies.length && y.cookies.length, "sign-ins are untouched");
+  },
+  async "a file that is not exactly of the right form changes nothing"() {
+    const b = await two();
+    const row = { sub: "sub-a", name: "x", pinned: true, look: null };
+    const good = { app: "SwapPass", kind: "notes", version: 1, at: 1, accounts: [row] };
+    const before = json(b.local.accounts);
+    const bad = [undefined, null, "text", [], { ...good, app: "Other" }, { ...good, version: 2 }, { ...good, accounts: {} },
+      ...[{ sub: "" }, { sub: 5 }, { name: null }, { pinned: "yes" }, { look: { color: "red" } }, { look: { icon: "<b>" } }, { look: "teal" }]
+        .map((change) => ({ ...good, accounts: [row, { ...row, sub: "sub-b", ...change }] })),
+      { ...good, accounts: [row, row] }, { ...good, accounts: [null] }];
+    for (const data of bad) assert.strictEqual(json(await b.send({ type: "importNotes", data })), '{"error":"format"}', json(data));
+    assert.strictEqual(json(b.local.accounts), before);
+  },
+  async "sign-ins that end within three days are listed and only those are renewed"() {
+    const b = await two({ rotate: true });
+    const ends = (sub, days) => { b.local.accounts.find((a) => a.sub === sub).cookies.find((c) => c.name === "ssid").expirationDate = Date.now() / 1000 + days * 86400; };
+    ends("sub-a", 2); ends("sub-b", 4);
+    assert.strictEqual(json((await b.send({ type: "status" })).expiring), json([b.id("sub-a")]));
+    b.fetches.length = 0;
+    assert.strictEqual(json(await b.send({ type: "renewExpiring" })), '{"renewed":1,"failed":0}');
+    assert.strictEqual(b.fetches.filter((u) => u.endsWith("/log-in")).length, 1);
+    assert.strictEqual(b.sessions[b.ssid()].sub, "sub-b", "the browser is back on its account");
+    assert.strictEqual(b.session.progress, "");
+    ends("sub-a", 2);
+    for (const [value, who] of Object.entries(b.sessions)) if (who.sub === "sub-a") delete b.sessions[value];
+    assert.strictEqual(json(await b.send({ type: "renewExpiring" })), '{"renewed":0,"failed":1}');
+    assert.strictEqual((await b.send({ type: "status" })).expiring.length, 0, "an ended sign-in is not ending soon");
+    assert.strictEqual(json(await b.send({ type: "renewExpiring" })), '{"renewed":0,"failed":0}');
+  },
+  async "the toolbar menu offers the other accounts, last used first, and switches also after a worker start"() {
+    const b = await two();
+    const menu = () => b.menu.items.map((x) => x.id.replace("switch:", ""));
+    await b.settle();
+    const [idA, idB] = [b.id("sub-a"), b.id("sub-b")];
+    assert.deepStrictEqual(menu(), [idA], "not the one the browser is on");
+    assert.strictEqual(b.menu.items[0].title, "rowSwitch:Alpha#T1");
+    b.restart({ keepSession: true });
+    await b.clickMenu(b.menu.items[0].id);
+    assert.strictEqual(b.ssid(), "a-1");
+    assert.deepStrictEqual(menu(), [idB]);
+    const cookies = (n) => [{ name: "ssid", value: `x-${n}`, session: true }];
+    const more = Array.from({ length: 7 }, (_, i) => ({ id: `m${i}`, sub: `sub-m${i}`, name: `R&D ${i}`, lastUsed: i, cookies: cookies(i) }));
+    more[6].info = { ok: false, error: "expired" };
+    await b.setLocal({ accounts: [...b.local.accounts, ...more] });
+    await b.settle();
+    assert.deepStrictEqual(menu(), [idB, "m5", "m4", "m3", "m2"]);
+    assert.strictEqual(b.menu.items[1].title, "rowSwitch:R&&D 5");
+  },
+  async "menu rebuilds that come together never add an account twice"() {
+    const b = await two();
+    await b.rebuildMenu(5);
+    assert.strictEqual(b.menu.duplicates, 0);
+    assert.strictEqual(b.menu.items.length, 1);
   },
 });
 
