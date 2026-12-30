@@ -244,6 +244,17 @@
           "Haz clic para cambiar",
           "Clique para alternar"
         ],
+        "rowSwap": [
+          "전환",
+          "Switch",
+          "切り替え",
+          "切换",
+          "切換",
+          "Wechseln",
+          "Changer",
+          "Cambiar",
+          "Alternar"
+        ],
         "rowSwitch": [
           "$1(으)로 전환",
           "Switch to $1",
@@ -496,6 +507,28 @@
           "Mover a otra cuenta",
           "Mover para outra conta"
         ],
+        "backFrom": [
+          "직전 계정 $1",
+          "Previously $1",
+          "直前：$1",
+          "上一个：$1",
+          "上一個：$1",
+          "Zuvor: $1",
+          "Avant : $1",
+          "Antes: $1",
+          "Antes: $1"
+        ],
+        "backGo": [
+          "여기로 되돌리기",
+          "Move back",
+          "ここに戻す",
+          "移回",
+          "移回",
+          "Zurückverschieben",
+          "Y revenir",
+          "Devolver aquí",
+          "Mover de volta"
+        ],
         "heroMoveGoing": [
           "옮기는 중 · 이어서",
           "Moving · continue",
@@ -667,6 +700,17 @@
           "ログイン",
           "重新登录",
           "重新登入",
+          "Anmelden",
+          "Se connecter",
+          "Iniciar sesión",
+          "Entrar"
+        ],
+        "rowSignIn": [
+          "로그인",
+          "Sign in",
+          "ログイン",
+          "登录",
+          "登入",
           "Anmelden",
           "Se connecter",
           "Iniciar sesión",
@@ -1443,6 +1487,28 @@
           "Más",
           "Mais"
         ],
+        "copyId": [
+          "Riot ID 복사",
+          "Copy Riot ID",
+          "Riot ID をコピー",
+          "复制 Riot ID",
+          "複製 Riot ID",
+          "Riot ID kopieren",
+          "Copier le Riot ID",
+          "Copiar Riot ID",
+          "Copiar Riot ID"
+        ],
+        "copied": [
+          "Riot ID를 복사했어요",
+          "Riot ID copied",
+          "Riot ID をコピーしました",
+          "已复制 Riot ID",
+          "已複製 Riot ID",
+          "Riot ID kopiert",
+          "Riot ID copié",
+          "Riot ID copiado",
+          "Riot ID copiado"
+        ],
         "moveUp": [
           "위로 이동",
           "Move up",
@@ -1877,16 +1943,38 @@
           "Sesiones a punto de caducar: $1",
           "Logins prestes a expirar: $1"
         ],
-        "renewAll": [
-          "한 번에 갱신",
-          "Renew all",
-          "まとめて更新",
-          "全部续期",
-          "全部更新",
-          "Alle erneuern",
-          "Tout renouveler",
-          "Renovar todas",
-          "Renovar todos"
+        "soonOne": [
+          "$1 로그인이 $2일 뒤 끝나요",
+          "$1: sign-in ends in $2 d",
+          "$1：あと$2日でログインが切れます",
+          "$1：登录 $2 天后过期",
+          "$1：登入 $2 天後到期",
+          "$1: Anmeldung endet in $2 T.",
+          "$1 : connexion expirée dans $2 j",
+          "$1: la sesión caduca en $2 d",
+          "$1: login expira em $2 d"
+        ],
+        "soonOneToday": [
+          "$1 로그인이 오늘 끝나요",
+          "$1: sign-in ends today",
+          "$1：今日ログインが切れます",
+          "$1：登录今天过期",
+          "$1：登入今天到期",
+          "$1: Anmeldung endet heute",
+          "$1 : connexion expirée aujourd’hui",
+          "$1: la sesión caduca hoy",
+          "$1: login expira hoje"
+        ],
+        "renew": [
+          "갱신",
+          "Renew",
+          "更新",
+          "续期",
+          "更新",
+          "Erneuern",
+          "Renouveler",
+          "Renovar",
+          "Renovar"
         ],
         "msgRenewed": [
           "로그인 $1개 갱신 완료",

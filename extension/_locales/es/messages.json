@@ -59,6 +59,9 @@
   "rowTitle": {
     "message": "Haz clic para cambiar"
   },
+  "rowSwap": {
+    "message": "Cambiar"
+  },
   "rowSwitch": {
     "message": "Cambiar a $1"
   },
@@ -125,6 +128,12 @@
   "heroMove": {
     "message": "Mover a otra cuenta"
   },
+  "backFrom": {
+    "message": "Antes: $1"
+  },
+  "backGo": {
+    "message": "Devolver aquí"
+  },
   "heroMoveGoing": {
     "message": "Moviendo · continuar"
   },
@@ -171,6 +180,9 @@
     "message": "Inicia sesión cuando la uses"
   },
   "reloginBtn": {
+    "message": "Iniciar sesión"
+  },
+  "rowSignIn": {
     "message": "Iniciar sesión"
   },
   "reloginHint": {
@@ -374,6 +386,12 @@
   "more": {
     "message": "Más"
   },
+  "copyId": {
+    "message": "Copiar Riot ID"
+  },
+  "copied": {
+    "message": "Riot ID copiado"
+  },
   "moveUp": {
     "message": "Subir"
   },
@@ -491,8 +509,14 @@
   "soonBanner": {
     "message": "Sesiones a punto de caducar: $1"
   },
-  "renewAll": {
-    "message": "Renovar todas"
+  "soonOne": {
+    "message": "$1: la sesión caduca en $2 d"
+  },
+  "soonOneToday": {
+    "message": "$1: la sesión caduca hoy"
+  },
+  "renew": {
+    "message": "Renovar"
   },
   "msgRenewed": {
     "message": "Sesiones renovadas: $1"

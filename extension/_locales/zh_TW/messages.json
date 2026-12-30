@@ -59,6 +59,9 @@
   "rowTitle": {
     "message": "點擊切換"
   },
+  "rowSwap": {
+    "message": "切換"
+  },
   "rowSwitch": {
     "message": "切換到 $1"
   },
@@ -125,6 +128,12 @@
   "heroMove": {
     "message": "轉移到其他帳號"
   },
+  "backFrom": {
+    "message": "上一個：$1"
+  },
+  "backGo": {
+    "message": "移回"
+  },
   "heroMoveGoing": {
     "message": "轉移中 · 繼續"
   },
@@ -172,6 +181,9 @@
   },
   "reloginBtn": {
     "message": "重新登入"
+  },
+  "rowSignIn": {
+    "message": "登入"
   },
   "reloginHint": {
     "message": "以 $1 登入後會自動儲存"
@@ -374,6 +386,12 @@
   "more": {
     "message": "更多"
   },
+  "copyId": {
+    "message": "複製 Riot ID"
+  },
+  "copied": {
+    "message": "已複製 Riot ID"
+  },
   "moveUp": {
     "message": "上移"
   },
@@ -491,8 +509,14 @@
   "soonBanner": {
     "message": "$1 個帳號的登入即將到期"
   },
-  "renewAll": {
-    "message": "全部更新"
+  "soonOne": {
+    "message": "$1：登入 $2 天後到期"
+  },
+  "soonOneToday": {
+    "message": "$1：登入今天到期"
+  },
+  "renew": {
+    "message": "更新"
   },
   "msgRenewed": {
     "message": "已更新 $1 個登入"

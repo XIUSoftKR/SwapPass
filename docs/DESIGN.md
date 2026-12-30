@@ -66,11 +66,14 @@ These were confirmed with 1.0.7 and win over the common components.
   first link has no steps, because no account is unlinked.
 - **Undoing a delete** (`#undo`): above the footer for ten seconds, always in the popup and not on the page behind it.
   The home screen makes room for it, so it covers no account.
-- **The band for sign-ins that end soon** (`#soon`): in the warning tint, between the Game Pass card and the list.
+- **The band for sign-ins that end soon** (`#soon`): one line in the warning tint, between the Game Pass card and the list.
+  A single account is named. Its button is plain text, so that the green button of the card stays the only one.
+- **Moving back** (`.backline`): a second line in the Game Pass card with the account the link was on before.
 - **The first-use guide** (`renderIntro()`): alone on the screen after a new install, three steps, always with "Skip".
 - **The account list**: rows in one card; from 10 accounts one line each, with the search field. Every row ends in a ⋯
-  button that is always seen (`.more`; `openMenu()` in `popup.js`): pin, edit note, move up, move down, and delete below a
-  line. An entry that does nothing here (the first row's "Move up") is grey.
+  button that is always seen (`.more`; `openMenu()` in `popup.js`), also opened with the right mouse button: pin, edit
+  note, copy Riot ID, move up, move down, and delete below a line, each with an icon. A row can also be dragged.
+  The tag of a Riot ID is never cut, the name is. Under the mouse a row says "Switch" (`.swap`). An entry that does nothing here (the first row's "Move up") is grey.
 
 ## Keyboard
 
@@ -97,5 +100,9 @@ Every row of the account list has two real buttons: the row itself (`.go`, or th
 ## Themes, motion, languages
 
 - Dark is the default and light follows the system, unless the settings say always light or always dark. Check both.
+- **Movement tells what went where**, and nothing moves for decoration. Opening the popup is a fade of 0.12 s. Rows go to
+  their new place in 0.24 s, the signed-in mark in 0.28 s (`moveRows()`), pages come in from the side in 0.2 s (deeper
+  from the right, back from the left), "Game Pass" goes over to the other account in 0.42 s before a move starts
+  (`showMove()`), a finished step fills its line in 0.32 s (popup and guide). Transform and opacity only.
 - With reduced motion, movement stops and colours stay: spinners stand still and pressed buttons do not shrink.
 - Nine languages. Check German and French at 380px; text wraps, only Riot IDs and notes may end in "…".

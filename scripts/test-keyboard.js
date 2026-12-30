@@ -72,7 +72,7 @@ let failed = 0, passed = 0;
   // Where the focus is: "c.more" is the menu button of account c, "menu.del" is Delete in the open menu.
   const here = (p) => p.evaluate(() => {
     const el = document.activeElement, li = el.closest(".acc");
-    const what = ["go", "more", "ok", "no", "relogin", "pickbtn", "pin", "ren", "up", "down", "del"].find((c) => el.classList.contains(c)) || el.tagName.toLowerCase();
+    const what = ["go", "more", "ok", "no", "relogin", "pickbtn", "pin", "ren", "copy", "up", "down", "del"].find((c) => el.classList.contains(c)) || el.tagName.toLowerCase();
     if (el.closest(".menu")) return `menu.${what}`;
     return li ? `${li.dataset.id}.${what}` : el.id || (el === document.body ? "nothing" : what);
   });
@@ -85,7 +85,7 @@ let failed = 0, passed = 0;
   // Goes to a button of a row the way a person does: with Tab from the start of the popup.
   const go = async (p, want) => { for (let i = 0; i < 60; i++) { if (await here(p) === want) return; await press(p, "Tab"); } assert.fail(`Tab does not reach ${want}`); };
   // Opens the menu of a row and presses one of its entries.
-  const ENTRIES = ["pin", "ren", "up", "down", "del"];
+  const ENTRIES = ["pin", "ren", "copy", "up", "down", "del"];
   const pick = async (p, x, entry, key = "Enter") => {
     await go(p, `${x}.more`); await press(p, key); await at(p, "menu.pin");
     for (let i = 0; i < ENTRIES.indexOf(entry); i++) await press(p, "ArrowDown");
@@ -250,6 +250,52 @@ let failed = 0, passed = 0;
     await pick(p, "f", "down"); await rowsAre(p, "abcdegfhijkl");
   });
 
+  await test("menu: the Riot ID is copied, and the row says so for a moment", A(), async (p) => {
+    await p.evaluate(() => { navigator.clipboard.writeText = async (x) => { window.copied = x; }; });
+    await pick(p, "c", "copy"); await at(p, "c.more");
+    const sub = () => p.textContent('[data-id="c"] .sub');
+    assert.equal(await p.evaluate(() => window.copied), "TestCharlie#C3"); assert.equal(await sub(), await p.evaluate(() => t("copied")));
+    await p.waitForTimeout(1800); assert.equal(await sub(), "note c"); assert.equal(await sent(p), "");
+  });
+
+  // ---------- Dragging ----------
+  // From the middle of one row to the middle of another, as a hand does it.
+  async function dragRow(p, from, to, drop = true) {
+    const mid = async (x) => { const r = await p.locator(`[data-id="${x}"]`).boundingBox(); return r.y + r.height / 2; };
+    const [y0, y1] = [await mid(from), await mid(to)];
+    await p.mouse.move(120, y0); await p.mouse.down(); await p.mouse.move(120, y1 + Math.sign(y1 - y0) * 4, { steps: 12 });
+    if (drop) await p.mouse.up();
+  }
+  await test("drag: a row goes where it is dropped, and dropping does not switch to it", A(), async (p) => {
+    await dragRow(p, "e", "b"); await rowsAre(p, "aebcd"); assert.equal(await idsOf(), "aebcd");
+    await dragRow(p, "a", "d"); await rowsAre(p, "ebcda");
+    await dragRow(p, "e", "a"); await rowsAre(p, "bcdae");   // to the very end, and back to the top
+    await dragRow(p, "e", "b"); await rowsAre(p, "ebcda");
+    assert.equal(await sent(p), "reorder,reorder,reorder,reorder");
+    await p.locator('[data-id="c"]').click({ position: { x: 100, y: 20 } }); await settle(p);
+    assert.equal(await sent(p), "reorder,reorder,reorder,reorder,switch c", "a click still switches");
+  });
+  await test("drag: pinned rows and the others do not mix; a small movement is a click", A().map((x) => (x.id === "c" ? { ...x, pinned: true } : x)), async (p) => {
+    assert.equal(await rowsOf(p), "cabde");
+    await dragRow(p, "e", "c"); await rowsAre(p, "ceabd");
+    await dragRow(p, "c", "b"); await settle(p); assert.equal(await rowsOf(p), "ceabd"); assert.equal(await sent(p), "reorder");
+    const r = await p.locator('[data-id="a"]').boundingBox();
+    await p.mouse.move(120, r.y + 20); await p.mouse.down(); await p.mouse.move(121, r.y + 22); await p.mouse.up(); await settle(p);
+    assert.equal(await sent(p), "reorder,switch a");
+  });
+  await test("drag: a change from elsewhere does not redraw under the row, and a search leaves the order alone", MANY(), async (p) => {
+    await dragRow(p, "c", "e", false);
+    await sw.evaluate(async () => { const { accounts } = await chrome.storage.local.get("accounts"); accounts[4].name = "from elsewhere"; await chrome.storage.local.set({ accounts }); });
+    await settle(p); assert.equal(await p.locator(".acc.dragging").count(), 1);
+    await p.mouse.up(); await rowsAre(p, "abdecfghijkl"); assert((await p.textContent('[data-id="e"] .sub')).includes("from elsewhere"));
+    await go(p, "search"); await p.keyboard.type("testmore"); await p.waitForFunction(() => document.querySelector('[data-id="a"]').hidden);
+    await dragRow(p, "g", "i", false); assert.equal(await p.locator(".acc.dragging").count(), 0);
+  });
+  await test("the right mouse button opens the menu of the row", A(), async (p) => {
+    await p.locator('[data-id="c"]').click({ button: "right", position: { x: 100, y: 20 } });
+    assert.equal(await p.getAttribute('[data-id="c"] .more', "aria-expanded"), "true"); assert.equal(await sent(p), "");
+  });
+
   // ---------- Editing a note ----------
   for (const key of ["Enter", "Space"]) await test(`note: ${key} opens it, Enter saves, the focus is back on the button`, A(), async (p) => {
     await pick(p, "c", "ren", key); await at(p, "c.input");
@@ -365,6 +411,15 @@ let failed = 0, passed = 0;
     assert.equal(await sent(p), "");
   });
 
+  const past = [{ at: 1, from: "TestCharlie#C3", to: "TestAlpha#A1" }];
+  await test("the account the link was on before: one press to the question, Escape goes back to the button", A(), async (p) => {
+    assert.equal(await p.textContent(".backline span"), await p.evaluate(() => t("backFrom", "TestCharlie")));
+    await go(p, "moveBack"); await press(p, "Enter"); await at(p, "pageTitle");
+    assert((await p.textContent("#confirmPage .to")).includes("TestCharlie"));
+    await press(p, "Escape"); await at(p, "moveBack"); await press(p, "Enter"); await go(p, "moveGo"); await press(p, "Enter");
+    await at(p, "c.go"); assert.equal(await sent(p), "moveTo c");
+  }, { moveTo: { msg: ["errFailed"], kind: "warn" } }, { moves: past });
+
   // ---------- A move under way, undo, renewing ----------
   const move = (step, more = {}) => ({ move: { step, from: "a", to: "b", fromLabel: "TestAlpha#A1", label: "TestBravo#B2", at: Date.now(), ...more } });
   await test("a move under way shows its step instead of the Game Pass card", A(), async (p) => {
@@ -390,7 +445,7 @@ let failed = 0, passed = 0;
   });
   const ending = () => A().map((a) => (a.id === "c" ? { ...a, cookies: a.cookies.map((c) => ({ ...c, expirationDate: Date.now() / 1000 + 86400 * 2 })) } : a));
   await test("sign-ins that end soon are named and renewed with one button", ending(), async (p) => {
-    assert.equal(await p.textContent("#soonText"), await p.evaluate(() => t("soonBanner", 1)));
+    assert.equal(await p.textContent("#soonText"), await p.evaluate(() => t("soonOne", "TestCharlie", 1)));
     await go(p, "renewBtn"); await press(p, "Enter"); await settle(p);
     assert.equal(await sent(p), "renewExpiring");
   }, { renewExpiring: { renewed: 1, failed: 0, msg: [["msgRenewed", 1]], kind: "ok" } });
@@ -435,6 +490,13 @@ let failed = 0, passed = 0;
     assert.equal(await sw.evaluate(async () => (await chrome.storage.local.get("intro")).intro), undefined);
   }, {}, { intro: true });
 
+  await test("the button after a move is white on green in both themes", A(), async (p) => {
+    for (const theme of ["dark", "light"]) {
+      await p.evaluate((theme) => { document.documentElement.dataset.theme = theme; }, theme);
+      assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector("#moveSignIn")).color), "rgb(255, 255, 255)", theme);
+    }
+  }, {}, move("done", { kept: false }));
+
   // ---------- What a screen reader gets ----------
   await test("names say what happens and to which account", A(), async (p) => {
     const t = (...a) => p.evaluate((a) => t(...a), a);
@@ -446,7 +508,7 @@ let failed = 0, passed = 0;
     await is('[data-id="a"] .go', await t("rowSwitch", "TestAlpha#A1"), "main Game Pass");
     await is('[data-id="b"] .go', await t("rowSwitch", "TestBravo#B2"), `practice · ${await t("subNow")}`);
     await is('[data-id="c"] .more', `${await t("more")} TestCharlie#C3`);
-    await is('[data-id="d"] .relogin', `${await t("reloginBtn")} TestDelta#D4`, await t("reloginHint", "TestDelta#D4"));
+    await is('[data-id="d"] .relogin', `${await t("rowSignIn")} TestDelta#D4`, await t("reloginHint", "TestDelta#D4"));
     assert.notEqual(await t("rowSwitch", "x"), "rowSwitch");
     await go(p, "c.more"); await press(p, "Enter"); await at(p, "menu.pin");
     const box = await spoken(p, ".menu"), entry = await spoken(p, ".menu .del");
@@ -454,6 +516,11 @@ let failed = 0, passed = 0;
     await press(p, "ArrowDown", "Enter"); await at(p, "c.input");
     const field = await spoken(p, ".memo-edit input");
     assert.equal(field.name, await t("memoEditPlaceholder")); assert.equal(field.description, "TestCharlie#C3");
+  });
+
+  await test("the tag of a Riot ID is never cut, the name is", A().map((a) => ({ ...a, info: { ...a.info, riotId: `AVeryLongRiotNameIndeedYes#${a.id}9999` } })), async (p) => {
+    const cut = await p.evaluate(() => [...document.querySelectorAll(".rid")].map((x) => { const tag = x.querySelector(".tag").getBoundingClientRect(), box = x.getBoundingClientRect(); return tag.right <= box.right + 0.5 && x.querySelector(".tag").scrollWidth <= Math.ceil(tag.width); }));
+    assert(cut.length > 5 && cut.every(Boolean), String(cut));
   });
 
   // ---------- Redraws, and the mouse as before ----------

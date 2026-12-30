@@ -59,6 +59,9 @@
   "rowTitle": {
     "message": "Klicken zum Wechseln"
   },
+  "rowSwap": {
+    "message": "Wechseln"
+  },
   "rowSwitch": {
     "message": "Zu $1 wechseln"
   },
@@ -125,6 +128,12 @@
   "heroMove": {
     "message": "Zu einem anderen Konto verschieben"
   },
+  "backFrom": {
+    "message": "Zuvor: $1"
+  },
+  "backGo": {
+    "message": "Zurückverschieben"
+  },
   "heroMoveGoing": {
     "message": "Wird verschoben · weiter"
   },
@@ -171,6 +180,9 @@
     "message": "Bei Bedarf wieder anmelden"
   },
   "reloginBtn": {
+    "message": "Anmelden"
+  },
+  "rowSignIn": {
     "message": "Anmelden"
   },
   "reloginHint": {
@@ -374,6 +386,12 @@
   "more": {
     "message": "Mehr"
   },
+  "copyId": {
+    "message": "Riot ID kopieren"
+  },
+  "copied": {
+    "message": "Riot ID kopiert"
+  },
   "moveUp": {
     "message": "Nach oben"
   },
@@ -491,8 +509,14 @@
   "soonBanner": {
     "message": "Bald ablaufende Anmeldungen: $1"
   },
-  "renewAll": {
-    "message": "Alle erneuern"
+  "soonOne": {
+    "message": "$1: Anmeldung endet in $2 T."
+  },
+  "soonOneToday": {
+    "message": "$1: Anmeldung endet heute"
+  },
+  "renew": {
+    "message": "Erneuern"
   },
   "msgRenewed": {
     "message": "Anmeldungen erneuert: $1"

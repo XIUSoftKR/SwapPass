@@ -81,6 +81,11 @@
         .steps i { z-index:1; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:#3a3d45; color:#f2f3f5; font-style:normal; font-weight:700; }
         .steps li + li::before { content:""; position:absolute; top:13px; right:50%; width:100%; height:3px; background:#3a3d45; }
         .steps .d { color:#8fe3b4; } .steps .d i, .steps .d + li::before { background:#168516; color:#fff; }
+        .steps.go li.d:has(+ .on) i, .steps.go li.d:last-child i { animation:tick .32s cubic-bezier(.23,1,.32,1); }
+        .steps.go li.on::before { transform-origin:left; animation:fill .32s cubic-bezier(.77,0,.175,1); }
+        @keyframes tick { from { transform:scale(.7); } 60% { transform:scale(1.12); } }
+        @keyframes fill { from { transform:scaleX(0); } }
+        @media (prefers-reduced-motion: reduce) { .steps.go * , .steps.go li::before { animation:none !important; } }
         .steps .on { color:#f2f3f5; font-weight:700; } .steps .on i { background:#14161a; box-shadow:inset 0 0 0 3px #22a52f; }
         .x { width:28px; height:28px; border:0; border-radius:8px; background:none; color:inherit; cursor:pointer; opacity:.8; display:grid; place-items:center; }
         .x:hover { opacity:1; background:rgba(255,255,255,.12); }
@@ -122,6 +127,7 @@
     if (at === undefined || !move?.from) return "";
     return `<ol class="steps">${STEPS.map((_, i) => `<li class="${i < at ? "d" : i === at ? "on" : ""}"${i === at ? ' aria-current="step"' : ""}><i>${i < at ? "✓" : i + 1}</i><span></span></li>`).join("")}</ol>`;
   }
+  let stepShown = 0;   // the step drawn last; a new one is drawn as progress, once
   function card({ at, title, body, ok = false }) {
     ensureHost();
     const c = root.querySelector(".card");
@@ -132,6 +138,8 @@
     c.dataset.shown = "1";
     c.innerHTML = `<div class="top">${ok ? MARK : `<img src="${ICON}" alt="">`}<span class="name">SwapPass</span><button class="x" type="button">${X}</button></div>${stepsHtml(at)}<h2></h2><p></p><div class="list"></div>`;
     c.querySelectorAll(".steps span").forEach((el, i) => { el.textContent = t(STEPS[i]); });
+    if (at > stepShown) c.querySelector(".steps")?.classList.add("go");
+    if (at !== undefined) stepShown = at;
     c.querySelector("h2").textContent = title;
     c.querySelector("p").textContent = body || "";
     const x = c.querySelector(".x");

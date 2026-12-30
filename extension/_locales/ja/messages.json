@@ -59,6 +59,9 @@
   "rowTitle": {
     "message": "クリックして切り替え"
   },
+  "rowSwap": {
+    "message": "切り替え"
+  },
   "rowSwitch": {
     "message": "$1 に切り替え"
   },
@@ -125,6 +128,12 @@
   "heroMove": {
     "message": "別のアカウントに移す"
   },
+  "backFrom": {
+    "message": "直前：$1"
+  },
+  "backGo": {
+    "message": "ここに戻す"
+  },
   "heroMoveGoing": {
     "message": "移行中・続ける"
   },
@@ -171,6 +180,9 @@
     "message": "使うときに再ログイン"
   },
   "reloginBtn": {
+    "message": "ログイン"
+  },
+  "rowSignIn": {
     "message": "ログイン"
   },
   "reloginHint": {
@@ -374,6 +386,12 @@
   "more": {
     "message": "その他"
   },
+  "copyId": {
+    "message": "Riot ID をコピー"
+  },
+  "copied": {
+    "message": "Riot ID をコピーしました"
+  },
   "moveUp": {
     "message": "上へ移動"
   },
@@ -491,8 +509,14 @@
   "soonBanner": {
     "message": "まもなく切れるログイン：$1 件"
   },
-  "renewAll": {
-    "message": "まとめて更新"
+  "soonOne": {
+    "message": "$1：あと$2日でログインが切れます"
+  },
+  "soonOneToday": {
+    "message": "$1：今日ログインが切れます"
+  },
+  "renew": {
+    "message": "更新"
   },
   "msgRenewed": {
     "message": "ログインを更新しました：$1 件"

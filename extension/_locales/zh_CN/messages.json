@@ -59,6 +59,9 @@
   "rowTitle": {
     "message": "点击切换"
   },
+  "rowSwap": {
+    "message": "切换"
+  },
   "rowSwitch": {
     "message": "切换到 $1"
   },
@@ -125,6 +128,12 @@
   "heroMove": {
     "message": "转移到其他账号"
   },
+  "backFrom": {
+    "message": "上一个：$1"
+  },
+  "backGo": {
+    "message": "移回"
+  },
   "heroMoveGoing": {
     "message": "转移中 · 继续"
   },
@@ -172,6 +181,9 @@
   },
   "reloginBtn": {
     "message": "重新登录"
+  },
+  "rowSignIn": {
+    "message": "登录"
   },
   "reloginHint": {
     "message": "以 $1 登录后会自动保存"
@@ -374,6 +386,12 @@
   "more": {
     "message": "更多"
   },
+  "copyId": {
+    "message": "复制 Riot ID"
+  },
+  "copied": {
+    "message": "已复制 Riot ID"
+  },
   "moveUp": {
     "message": "上移"
   },
@@ -491,8 +509,14 @@
   "soonBanner": {
     "message": "$1 个账号的登录即将过期"
   },
-  "renewAll": {
-    "message": "全部续期"
+  "soonOne": {
+    "message": "$1：登录 $2 天后过期"
+  },
+  "soonOneToday": {
+    "message": "$1：登录今天过期"
+  },
+  "renew": {
+    "message": "续期"
   },
   "msgRenewed": {
     "message": "已续期 $1 个登录"

@@ -270,7 +270,7 @@ const handlers = {
     return { accounts, currentSub, loggedIn: isLoggedIn(cookies), busy: !!p, progress: p, autoSave: await autoSaveOn(), lastSaved,
              currentDeleted, move: await getMove(), showCurrent: await showCurrentOn(), askReview: await reviewDue(),
              expiring: accounts.filter(isExpiring).map((a) => a.id), theme, reloginAuto: reloginAuto === true, intro: intro === true,
-             ordered: await isOrdered() };
+             ordered: await isOrdered(), back: moveBackTo(accounts, await getMoves()) };
   },
 
   // The first-use guide in the popup was skipped (see "First use").
@@ -1030,6 +1030,13 @@ const nameOf = (label) => (label?.k ? msgText(label.k) : label) || null;
 async function recordMove(from, move, info) {
   const item = { at: Date.now(), from: nameOf(from ? labelOf(from) : move.fromLabel), to: nameOf(info.riotId || move.label) };
   await chrome.storage.local.set({ moves: [item, ...(await getMoves())].slice(0, MOVES_KEPT) });
+}
+// The account the link was on before the one that has it now, so that the popup can offer to move it back: its id, or null
+// if the last move is not the one that led here, or that account is gone or needs a new sign-in first.
+function moveBackTo(accounts, [last]) {
+  const linked = accounts.find((a) => a.info?.ok !== false && a.info?.xbox);
+  if (!last?.from || !linked || nameOf(labelOf(linked)) !== last.to) return null;
+  return accounts.find((a) => a !== linked && a.info?.ok && nameOf(labelOf(a)) === last.from)?.id || null;
 }
 
 // ---------- Notices ----------

@@ -59,6 +59,9 @@
   "rowTitle": {
     "message": "클릭해서 전환"
   },
+  "rowSwap": {
+    "message": "전환"
+  },
   "rowSwitch": {
     "message": "$1(으)로 전환"
   },
@@ -125,6 +128,12 @@
   "heroMove": {
     "message": "다른 계정으로 옮기기"
   },
+  "backFrom": {
+    "message": "직전 계정 $1"
+  },
+  "backGo": {
+    "message": "여기로 되돌리기"
+  },
   "heroMoveGoing": {
     "message": "옮기는 중 · 이어서"
   },
@@ -172,6 +181,9 @@
   },
   "reloginBtn": {
     "message": "다시 로그인"
+  },
+  "rowSignIn": {
+    "message": "로그인"
   },
   "reloginHint": {
     "message": "$1(으)로 로그인하면 자동 저장"
@@ -374,6 +386,12 @@
   "more": {
     "message": "더 보기"
   },
+  "copyId": {
+    "message": "Riot ID 복사"
+  },
+  "copied": {
+    "message": "Riot ID를 복사했어요"
+  },
   "moveUp": {
     "message": "위로 이동"
   },
@@ -491,8 +509,14 @@
   "soonBanner": {
     "message": "$1개 계정의 로그인이 곧 끝나요"
   },
-  "renewAll": {
-    "message": "한 번에 갱신"
+  "soonOne": {
+    "message": "$1 로그인이 $2일 뒤 끝나요"
+  },
+  "soonOneToday": {
+    "message": "$1 로그인이 오늘 끝나요"
+  },
+  "renew": {
+    "message": "갱신"
   },
   "msgRenewed": {
     "message": "로그인 $1개 갱신 완료"

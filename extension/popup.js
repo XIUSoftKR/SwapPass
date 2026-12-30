@@ -18,6 +18,13 @@ document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => (el.placeho
 document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
 document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t(el.dataset.i18nTitle); el.setAttribute("aria-label", el.title); });
 
+// ---------- Motion ----------
+// Changes in the list, between pages and in a move are shown as movement, so that it is seen what went where. With reduced
+// motion nothing moves.
+const OUT = "cubic-bezier(.23,1,.32,1)", BOTH = "cubic-bezier(.77,0,.175,1)";
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const play = (el, frames, ms, easing = OUT, more = {}) => (el && !calm.matches ? el.animate(frames, { duration: ms, easing, ...more }) : null);
+
 let busy = false;
 // Results are shown on the page behind the popup (notice.js), where they are easy to see. The toasts here are only
 // the fallback for browser pages that take no script, such as the new tab page. The newest is in front; one that came
@@ -80,24 +87,29 @@ async function run(type, data, busyKey, from) {
 // ---------- Pages over the home screen ----------
 // Settings, past moves and the question before a move each take the whole popup, with a back button and their own title.
 // The home screen stays drawn underneath. Escape goes back too, instead of closing the popup.
+// depth: a deeper page comes in from the right, going back from the left.
 const PAGES = {
-  settings: { title: "settings", back: () => closePage("#settingsBtn") },
-  history: { title: "historyTitle", back: () => { openPage("settings"); $("#historyBtn").focus(); } },
-  confirm: { title: "moveTitle", back: () => { closePage("#heroMove"); if (picking) focusRow({ ids: [asked.to], at: MAIN }); } },
+  settings: { depth: 1, title: "settings", back: () => closePage("#settingsBtn") },
+  history: { depth: 2, title: "historyTitle", back: () => { openPage("settings"); $("#historyBtn").focus(); } },
+  confirm: { depth: 1, title: "moveTitle", back: () => { closePage(asked.by); if (picking) focusRow({ ids: [asked.to], at: MAIN }); } },
 };
 let page = null;
+const slideIn = (el, from) => play(el, [{ opacity: 0, transform: `translateX(${from}px)` }, { opacity: 1, transform: "none" }], 200);
 function openPage(name) {
+  const step = PAGES[name].depth - (page ? PAGES[page].depth : 0);
   page = name;
   document.body.classList.add("on-page");
   document.querySelectorAll(".pagebody").forEach((x) => (x.hidden = x.id !== `${name}Page`));
   $("#pageFoot").hidden = name !== "confirm";
   $("#pageTitle").textContent = t(PAGES[name].title);
   $("#page").scrollTop = 0;
+  if (step) { slideIn($("#page"), step > 0 ? 20 : -20); slideIn($("#pageTitle"), step > 0 ? 20 : -20); }
   $("#pageTitle").focus();   // not a button, so that Enter held down does not press one
 }
 function closePage(focus) {
   page = null;
   document.body.classList.remove("on-page");
+  slideIn($("#home"), -20);
   document.activeElement.blur();   // it was on the page that is gone
   if (focus) $(focus)?.focus();
 }
@@ -120,6 +132,16 @@ const ICONS = {
   next: "M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z",
   x: "M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z",
 };
+// The entries of a row's menu, 24 x 24 lines (Lucide, ISC) like the gear in the header.
+const LINES = {
+  pin: '<path d="M12 17v5M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.7l-1.8-.9A2 2 0 0 1 15 10.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',
+  ren: '<path d="M21.2 6.8a2.8 2.8 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8L2 21.4a.5.5 0 0 0 .6.6L7 20.7a2 2 0 0 0 .8-.5z"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/>',
+  up: '<path d="m5 12 7-7 7 7M12 19V5"/>',
+  down: '<path d="M12 5v14M19 12l-7 7-7-7"/>',
+  del: '<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/>',
+};
+const lineIcon = (n) => `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LINES[n]}</svg>`;
 const DOTS = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
 const icon = (n, size = 16) => `<svg width="${size}" height="${size}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
 
@@ -131,7 +153,8 @@ function splitId(a) {
   const i = rid.lastIndexOf("#");
   return { name: rid.slice(0, i), tag: rid.slice(i) };
 }
-const ridHtml = (a) => { const { name, tag } = splitId(a); return `${esc(name)}<span class="tag">${esc(tag)}</span>`; };
+// When there is not enough room the name is cut, never the tag: accounts of one person often differ only in it.
+const ridHtml = (a) => { const { name, tag } = splitId(a); return `<span class="nm">${esc(name)}</span><span class="tag">${esc(tag)}</span>`; };
 const labelOf = (a) => a.info?.riotId || a.name || t("accountFallback");
 
 // Flag icon. Riot gives two values: the country the account is registered in, and a region that for some
@@ -190,7 +213,7 @@ function sublineHtml(a, isNow, note) {
 const SEARCH_AT = 10;
 
 let moving = null;    // a move of the Game Pass link under way (status.move), or a finished one that still asks something
-let asked = null;     // the move the confirm page asks about: { to: account id }
+let asked = null;     // the move the confirm page asks about: { to: account id, by: the button that led there }
 let picking = false;  // choose mode: the account list picks where the link goes
 // Where the link can go: every account but the one that has it, if its saved sign-in still works.
 const targetsOf = (accounts, linked) => accounts.filter((a) => a !== linked && a.info?.ok !== false);
@@ -213,8 +236,8 @@ function choose(accounts, on) {
 }
 
 // Before the link leaves an account: which one Riot signs out, which one gets it, and whether to sign in again at once.
-function askMove(from, to) {
-  asked = { to: to.id };
+function askMove(from, to, by = "#heroMove") {
+  asked = { to: to.id, by };
   const side = (a, cls, mark, text) => {
     const { name, tag } = splitId(a);
     return `<div class="${cls}"><span class="ft">${serverBadge(a)}</span><b>${esc(name)}</b>${tag ? `<small>${esc(tag)}</small>` : ""}<small class="${mark}">${esc(text)}</small></div>`;
@@ -226,12 +249,31 @@ function askMove(from, to) {
   $("#confirmPage .reloginAuto").onchange = setReloginAuto;
   openPage("confirm");
 }
-$("#moveGo").onclick = (e) => {
-  if (!asked) return;
-  if (e.detail === 0) focusNext = { ids: [asked.to], at: MAIN };   // if it does not work, the list is back on this row
-  moveTo(asked.to, e.currentTarget);
+$("#moveGo").onclick = async (e) => {
+  if (!asked || busy) return;
+  const b = e.currentTarget, { to } = asked;
+  if (e.detail === 0) focusNext = { ids: [to], at: MAIN };   // if it does not work, the list is back on this row
+  setBusy(true, b);
+  await showMove();
+  busy = false;   // moveTo sets it again
+  moveTo(to, b);
 };
-$("#moveNo").onclick = () => { picking = false; closePage(); render().then(() => $("#heroMove")?.focus()); };
+// "Game Pass" goes over from one account to the other. The popup closes when Riot's page opens, so the move starts after it.
+async function showMove() {
+  const from = $(".fromto .from"), to = $(".fromto .to");
+  if (calm.matches || !from || !to) return;
+  const chip = document.createElement("span");
+  chip.className = "chip fly";
+  chip.setAttribute("aria-hidden", "true");
+  chip.innerHTML = '<span class="dot"></span>Game Pass';
+  document.body.append(chip);
+  const over = (el) => { const r = el.getBoundingClientRect(); return `translate(${r.left + r.width / 2 - chip.offsetWidth / 2}px, ${r.top - 12}px)`; };
+  const way = play(chip, [{ transform: over(from), opacity: 0 }, { transform: over(from), opacity: 1, offset: 0.2 }, { transform: over(to), opacity: 1 }], 420, BOTH, { fill: "forwards" });
+  await way.finished.catch(() => {});
+  play(to, [{ transform: "none" }, { transform: "scale(1.03)" }, { transform: "none" }], 220);
+  setTimeout(() => chip.remove(), 240);
+}
+$("#moveNo").onclick = () => { picking = false; closePage(); render().then(() => $(asked.by)?.focus()); };
 
 // The three steps of a move, the same as on Riot's page (guide.js). at: the step under way.
 const STEPS = ["stepUnlink", "stepLink", "stepSignIn"];
@@ -239,6 +281,15 @@ const stepsHtml = (at) => `<ol class="steps">${STEPS.map((k, i) => `<li class="$
 const labelText = (l) => (l && typeof l === "object" ? t(l.k) : l || t("accountFallback"));
 // A finished move is only shown while it still asks whether to sign in again to the account Riot signed out.
 const asksSignIn = (m) => m?.step === "done" && !!m.from && m.kept === false;
+let stepSeen = -1;   // the step shown last: a new one is drawn as progress, once
+function playStep(hero, at) {
+  const li = hero.querySelectorAll(".steps li"), was = stepSeen;
+  stepSeen = at;
+  if (!li.length || at < 1 || at === was) return;
+  play(li[at], [{ transform: "scaleX(0)", transformOrigin: "left" }, { transform: "none", transformOrigin: "left" }], 320, BOTH, { pseudoElement: "::before" });
+  play(li[at - 1].querySelector("i"), [{ transform: "scale(.7)" }, { transform: "scale(1.12)", offset: 0.6 }, { transform: "none" }], 320);
+  play(li[at].querySelector("i"), [{ opacity: 0.3 }, { opacity: 1 }], 240, OUT, { delay: 200, fill: "backwards" });
+}
 function renderMoving(hero) {
   const from = labelText(moving.fromLabel), to = labelText(moving.label), ask = asksSignIn(moving);
   const [at, text] = ask ? [2, t("stepAskSignIn", from)]
@@ -248,6 +299,7 @@ function renderMoving(hero) {
   hero.innerHTML = `${moving.from ? stepsHtml(at) : ""}<div class="say" role="status">${esc(text)}</div>${ask
     ? `<div class="two"><button class="line" id="moveLater">${esc(t("guideLater"))}</button><button class="solid" id="moveSignIn">${esc(t("reloginBtn"))}</button></div>`
     : `<button class="line" id="heroMove">${esc(t("heroMoveGoing"))}</button>`}`;
+  playStep(hero, at);
   hero.querySelectorAll("button").forEach((b) => { b.disabled = busy; });
   if (ask) {
     hero.querySelector("#moveLater").onclick = async () => { await send("moveStop"); render(); };
@@ -284,10 +336,11 @@ function renderStart(hero, canSave) {
   if (canSave) hero.querySelector("#waySave").onclick = (e) => saveCurrent(e.currentTarget);
 }
 
-function renderHero(accounts, dense, canSave) {
+function renderHero(accounts, dense, canSave, back) {
   const hero = $("#hero");
   const linked = linkedOf(accounts);
   if (moving) return renderMoving(hero);
+  stepSeen = -1;
   if (picking) {
     // Choose mode: the card only says what to do; the rows below carry the buttons.
     hero.className = linked ? "hero picking" : "hero empty picking";
@@ -316,7 +369,8 @@ function renderHero(accounts, dense, canSave) {
       <div class="hero-k"><span class="dot" aria-hidden="true"></span>${esc(t("heroLinked"))}</div>
       <div class="hero-id" title="${esc(meta)}">${serverBadge(linked)}<div class="rid">${ridHtml(linked)}</div></div>
     </div>
-    ${moveButton(linked, 14)}` : `
+    ${moveButton(linked, 14)}
+    ${back ? `<div class="backline"><span>${esc(t("backFrom", splitId(back).name))}</span><button id="moveBack" title="${esc(labelOf(back))}">${esc(t("backGo"))}</button></div>` : ""}` : `
     <div>
       <div class="hero-k"><span class="dot" aria-hidden="true"></span>${esc(t("heroLinked"))}</div>
       <div class="hero-id">${serverBadge(linked)}<div class="rid">${ridHtml(linked)}</div></div>
@@ -324,6 +378,8 @@ function renderHero(accounts, dense, canSave) {
     </div>
     <div class="hero-acts">${moveButton(linked, 15)}${manage}</div>`;
   wireMove(hero, accounts);
+  const mb = hero.querySelector("#moveBack");
+  if (mb) { mb.disabled = busy; mb.onclick = () => { if (!busy) askMove(linked, back, "#moveBack"); }; }
 }
 
 // Unlinking and linking then run in the background and on Riot's page, where the guide shows each step, so the
@@ -398,6 +454,7 @@ const inListOrder = (accounts, ordered) => [...accounts].sort((x, y) =>
 async function render() {
   const st = await send("status");
   closeMenu();   // its row is about to be drawn anew
+  const was = rowPlaces();
   const { accounts, currentSub } = st;
   moving = st.move && (st.move.step !== "done" || asksSignIn(st.move)) ? st.move : null;
   if (moving || accounts.length < 2) picking = false;
@@ -422,7 +479,7 @@ async function render() {
   // Sign-ins that end within three days, renewed together
   const ending = st.expiring?.length || 0;
   $("#soon").hidden = !ending || !!moving || picking || intro;
-  $("#soonText").textContent = t("soonBanner", ending);
+  $("#soonText").textContent = soonText(accounts.filter((a) => st.expiring?.includes(a.id)));
   document.body.classList.remove("dense");
   $("#search").hidden = accounts.length < SEARCH_AT;
   if ($("#search").hidden) $("#search").value = "";
@@ -437,7 +494,7 @@ async function render() {
   const fresh = st.lastSaved && Date.now() - st.lastSaved.at < 120000 ? accounts.find((a) => a.id === st.lastSaved.id) : null;
   if (st.lastSaved) send("seenSaved");
   if (intro) renderIntro($("#hero"), accounts, canSave);
-  else renderHero(accounts, true, canSave);
+  else renderHero(accounts, true, canSave, accounts.find((a) => a.id === st.back));
 
   const sorted = inListOrder(accounts, st.ordered);
 
@@ -467,13 +524,15 @@ async function render() {
     const named = (id) => `id="${id}${i}" aria-labelledby="${id}${i} rid${i}"`;
     const relogin = !picking && needsSignIn(a);
     const pinned = !!a.pinned;
+    li.classList.toggle("pinned", pinned);
     li.innerHTML = `
       ${picking || relogin ? "" : `<button class="go" aria-label="${esc(t("rowSwitch", labelOf(a)))}" aria-describedby="sub${i} chip${i} pinm${i}" aria-disabled="${busy}"${isNow ? ' aria-current="true"' : ""}></button>`}
       <span class="ft">${serverBadge(a)}</span>
-      <div class="info"><div class="rid" id="rid${i}">${ridHtml(a)}</div>${sublineHtml(a, isNow, note)}</div>
+      <div class="info"><div class="rid" id="rid${i}" aria-label="${esc(labelOf(a))}">${ridHtml(a)}</div>${sublineHtml(a, isNow, note)}</div>
       ${pinned ? `<span class="pinmark" id="pinm${i}" role="img" aria-label="${esc(t("pinnedMark"))}" title="${esc(t("pinnedMark"))}">${icon("pinned", 14)}</span>` : ""}
       ${gpChip(a)}
-      ${relogin ? `<button class="pickbtn relogin" ${named("main")} title="${esc(t("reloginHint", labelOf(a)))}">${esc(t("reloginBtn"))}${icon("arrow", 13)}</button>` : ""}
+      ${relogin ? `<button class="pickbtn relogin" ${named("main")} title="${esc(t("reloginHint", labelOf(a)))}">${esc(t("rowSignIn"))}</button>` : ""}
+      ${picking || relogin || isNow ? "" : `<span class="swap" aria-hidden="true">${esc(t("rowSwap"))}${icon("arrow", 13)}</span>`}
       ${pickable ? `<button class="pickbtn" ${named("main")}>${esc(t(linkedNow ? "rowMoveHere" : "rowLinkHere"))}${icon("arrow", 13)}</button>` : ""}
       ${picking ? "" : `<button class="more" ${named("more")} aria-haspopup="menu" aria-expanded="false" title="${esc(t("more"))}" aria-label="${esc(t("more"))}">${DOTS}</button>`}`;
     li.querySelector(".sub").id = `sub${i}`;
@@ -521,11 +580,27 @@ async function render() {
       openMenu(e.currentTarget, [
         ["pin", pinned ? "unpin" : "pin", (e) => change(e, "pin", { id: a.id, on: !pinned })],
         ["ren", "editMemo", editNote],
+        ["copy", "copyId", inf.riotId ? copyId : null],
         ["up", "moveUp", move(-1)],
         ["down", "moveDown", move(1)],
         ["del", "delete", removeIt],
       ]);
     };
+
+    // The right mouse button opens the same menu.
+    li.oncontextmenu = (e) => {
+      if (li.classList.contains("editing")) return;
+      e.preventDefault();
+      li.querySelector(".more").click();
+    };
+
+    async function copyId() {
+      try { await navigator.clipboard.writeText(inf.riotId); } catch { return; }
+      const s = li.querySelector(".sub > span:last-child"), text = s.innerHTML;
+      s.textContent = t("copied");
+      say(t("copied"));
+      setTimeout(() => { s.innerHTML = text; say(""); }, 1600);
+    }
 
     // Edit the note in place: the second line turns into a field with save and cancel buttons.
     function editNote() {
@@ -584,10 +659,104 @@ async function render() {
   const dense = accounts.length >= SEARCH_AT;
   document.body.classList.toggle("dense", dense);
   filter();
+  ul.scrollTop = was.top;
+  moveRows(was);
   $("#undo").style.setProperty("--undoAt", `${$("#bottom").offsetHeight + 10}px`);
   if (place && !page) focusRow(place);
   if (!st.busy && busy) setBusy(false);
 }
+
+// "1 account" says nothing about which one, so a single account is named, with the day.
+function soonText(list) {
+  if (list.length !== 1) return t("soonBanner", list.length);
+  const days = Math.floor((sessionCookie(list[0])?.expirationDate * 1000 - Date.now()) / 864e5), { name } = splitId(list[0]);
+  return days > 0 ? t("soonOne", name, days) : t("soonOneToday", name);
+}
+
+// ---------- The rows move to their new place ----------
+// Where each row is before the list is drawn anew, measured inside the list. Rows that are hidden, by a search, do not move.
+const list = $("#list");
+const inList = (li) => li.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
+const rowPlaces = () => ({ at: new Map(shownRows().map((li) => [li.dataset.id, inList(li)])), now: $("#list .acc.now")?.dataset.id, top: list.scrollTop,
+  form: rowForm() });
+const rowForm = () => ["picking", "dense"].filter((x) => document.body.classList.contains(x)).join(" ");
+function moveRows(was) {
+  // The first time, and when the rows change their form, there is nothing to follow.
+  if (calm.matches || !was.at.size || was.form !== rowForm()) return;
+  for (const li of shownRows()) {
+    const before = was.at.get(li.dataset.id);
+    if (before === undefined) play(li, [{ opacity: 0, transform: "scale(.97)" }, { opacity: 1, transform: "none" }], 220);
+    else if (Math.abs(before - inList(li)) > 1) play(li, [{ transform: `translateY(${before - inList(li)}px)` }, { transform: "none" }], 240);
+  }
+  // The mark of the signed-in account goes over from the old row to the new one.
+  const li = $("#list .acc.now"), from = was.at.get(was.now);
+  if (!li || li.hidden || from === undefined || was.now === li.dataset.id) return;
+  const bar = document.createElement("i");
+  bar.className = "glide";
+  bar.style.cssText = `top:${li.offsetTop + 9}px; height:${li.offsetHeight - 18}px`;
+  li.classList.add("gliding");
+  list.append(bar);
+  play(bar, [{ transform: `translateY(${from - li.offsetTop}px)` }, { transform: "none" }], 280, BOTH).onfinish = () => { bar.remove(); li.classList.remove("gliding"); };
+}
+
+// ---------- Dragging a row to another place ----------
+// With the mouse; the keyboard has "Move up" and "Move down" in the menu. A row stays among the pinned accounts or among
+// the others, and nothing is dragged while a search hides rows. Near the edge the list scrolls along.
+let drag = null;   // { li, y, id }, and from the first real movement on: now, rows, places, i (its place), to, top (scroll at the start)
+let dropped = false;
+list.addEventListener("pointerdown", (e) => {
+  const li = e.target.closest(".acc");
+  if (!li || e.button || e.pointerType === "touch" || busy || picking || $("#search").value || li.classList.contains("editing") || e.target.closest("button")) return;
+  drag = { li, y: e.clientY, id: e.pointerId };
+});
+list.addEventListener("pointermove", (e) => {
+  if (!drag) return;
+  drag.now = e.clientY;
+  if (drag.rows) { dragTo(); return; }
+  if (Math.abs(e.clientY - drag.y) < 5) return;
+  drag.rows = shownRows().filter((x) => x.classList.contains("pinned") === drag.li.classList.contains("pinned"));
+  drag.places = drag.rows.map((x) => [x.offsetTop, x.offsetHeight]);
+  drag.i = drag.to = drag.rows.indexOf(drag.li);
+  drag.top = list.scrollTop;
+  list.setPointerCapture(drag.id);
+  drag.li.classList.add("dragging");
+  list.classList.add("sorting");
+  dragTo();
+  scrollAlong();
+});
+function dragTo() {
+  const { li, rows, places, i } = drag, [top, height] = places[i], [end, last] = places[places.length - 1];
+  const by = Math.max(places[0][0] - top, Math.min(drag.now - drag.y + list.scrollTop - drag.top, end + last - height - top));
+  // Past a row once the leading edge is over its middle; so the first and the last place can be reached as well.
+  const over = (y, h, j) => (j > i ? top + by + height > y + h / 2 : j < i && top + by >= y + h / 2);
+  drag.to = places.filter(([y, h], j) => over(y, h, j)).length;
+  li.style.transform = `translateY(${by}px)`;
+  rows.forEach((x, j) => { if (j !== i) x.style.transform = j > i && j <= drag.to ? `translateY(${-height}px)` : j < i && j >= drag.to ? `translateY(${height}px)` : ""; });
+}
+function scrollAlong() {
+  if (!drag) return;
+  const r = list.getBoundingClientRect(), step = drag.now < r.top + 20 ? -5 : drag.now > r.bottom - 20 ? 5 : 0, before = list.scrollTop;
+  if (step) { list.scrollTop += step; if (list.scrollTop !== before) dragTo(); }
+  requestAnimationFrame(scrollAlong);
+}
+async function endDrag(keep) {
+  const d = drag;
+  drag = null;
+  if (!d?.rows) return;
+  dropped = true;   // the click that follows belongs to the drag
+  setTimeout(() => { dropped = false; }, 0);
+  list.classList.remove("sorting");
+  if (keep && d.to !== d.i) {
+    const ids = shownRows().map((x) => x.dataset.id), group = d.rows.map((x) => x.dataset.id), start = ids.indexOf(group[0]);
+    group.splice(d.to, 0, ...group.splice(d.i, 1));
+    ids.splice(start, group.length, ...group);
+    await send("reorder", { ids });
+  }
+  render();
+}
+list.addEventListener("click", (e) => { if (dropped) { e.stopPropagation(); e.preventDefault(); } }, true);
+list.addEventListener("pointerup", () => endDrag(true));
+list.addEventListener("pointercancel", () => endDrag(false));
 
 // ---------- The menu of a row ----------
 // One at a time, above everything else in the popup. Behind it lies a sheet that takes the click next to the menu, so
@@ -598,7 +767,7 @@ function openMenu(from, items) {
   const back = document.createElement("div");
   back.className = "menuback";
   back.innerHTML = `<div class="menu" role="menu" aria-labelledby="${from.getAttribute("aria-labelledby")}">${items.map(([cls, key, act]) =>
-    `${cls === "del" ? '<hr role="separator">' : ""}<button role="menuitem" class="${cls}" tabindex="-1"${act ? "" : ' aria-disabled="true"'}>${esc(t(key))}</button>`).join("")}</div>`;
+    `${cls === "del" ? '<hr role="separator">' : ""}<button role="menuitem" class="${cls}" tabindex="-1"${act ? "" : ' aria-disabled="true"'}>${lineIcon(cls)}${esc(t(key))}</button>`).join("")}</div>`;
   const box = back.firstChild, buttons = [...box.querySelectorAll("button")];
   buttons.forEach((b, i) => { b.onclick = (e) => { const act = items[i][2]; if (!act) return; closeMenu(); act(e); }; });
   back.onclick = (e) => { if (e.target === back) closeMenu(true); };
@@ -801,12 +970,12 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local" || !(changes.accounts || changes.move)) return;
   clearTimeout(renderTimer);
   renderTimer = setTimeout(() => {
-    if (busy || menu || document.querySelector(".acc.editing")) { pendingRender = true; return; }
+    if (busy || menu || drag || document.querySelector(".acc.editing")) { pendingRender = true; return; }
     pendingRender = false;
     render();
   }, 150);
 });
-// Opening the popup: the card and the rows come up one after another, once.
+// Opening the popup: everything is there at once, only its first appearance is softened.
 document.body.classList.add("opening");
-setTimeout(() => document.body.classList.remove("opening"), 900);
+setTimeout(() => document.body.classList.remove("opening"), 200);
 render();

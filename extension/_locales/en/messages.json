@@ -59,6 +59,9 @@
   "rowTitle": {
     "message": "Click to switch"
   },
+  "rowSwap": {
+    "message": "Switch"
+  },
   "rowSwitch": {
     "message": "Switch to $1"
   },
@@ -125,6 +128,12 @@
   "heroMove": {
     "message": "Move to another account"
   },
+  "backFrom": {
+    "message": "Previously $1"
+  },
+  "backGo": {
+    "message": "Move back"
+  },
   "heroMoveGoing": {
     "message": "Moving · continue"
   },
@@ -171,6 +180,9 @@
     "message": "Sign in when you need it"
   },
   "reloginBtn": {
+    "message": "Sign in"
+  },
+  "rowSignIn": {
     "message": "Sign in"
   },
   "reloginHint": {
@@ -374,6 +386,12 @@
   "more": {
     "message": "More"
   },
+  "copyId": {
+    "message": "Copy Riot ID"
+  },
+  "copied": {
+    "message": "Riot ID copied"
+  },
   "moveUp": {
     "message": "Move up"
   },
@@ -491,8 +509,14 @@
   "soonBanner": {
     "message": "Sign-ins ending soon: $1"
   },
-  "renewAll": {
-    "message": "Renew all"
+  "soonOne": {
+    "message": "$1: sign-in ends in $2 d"
+  },
+  "soonOneToday": {
+    "message": "$1: sign-in ends today"
+  },
+  "renew": {
+    "message": "Renew"
   },
   "msgRenewed": {
     "message": "Sign-ins renewed: $1"

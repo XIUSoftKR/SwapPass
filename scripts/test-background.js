@@ -996,6 +996,23 @@ Object.assign(tests, {
     assert.strictEqual(items.length, 50);
     assert.deepStrictEqual([items[0].from, items[0].to], [null, "Bravo#T1"]);
   },
+  async "the popup is told which account the link was on before, as long as it can go back there"() {
+    const b = await two();
+    const back = async () => (await b.send({ type: "status" })).back;
+    const [a, c] = b.local.accounts;
+    const idOf = (sub) => b.id(sub);
+    assert.strictEqual(await back(), null, "no move yet");
+    await b.setLocal({ accounts: [{ ...a, info: { ...a.info, ok: true, riotId: "Alpha#T1", xbox: true } }, { ...c, info: { ...c.info, ok: true, riotId: "Bravo#T1", xbox: false } }] });
+    await b.setLocal({ moves: [{ at: 1, from: "Bravo#T1", to: "Alpha#T1" }] });
+    assert.strictEqual(await back(), idOf("sub-b"));
+    for (const moves of [[{ at: 1, from: null, to: "Alpha#T1" }], [{ at: 1, from: "Bravo#T1", to: "Other#T1" }], [{ at: 1, from: "Gone#T1", to: "Alpha#T1" }]]) {
+      await b.setLocal({ moves });
+      assert.strictEqual(await back(), null, json(moves));
+    }
+    await b.setLocal({ moves: [{ at: 1, from: "Bravo#T1", to: "Alpha#T1" }] });
+    await b.setLocal({ accounts: b.local.accounts.map((x) => (x.sub === "sub-b" ? { ...x, info: { ...x.info, ok: false, error: "signedOut" } } : x)) });
+    assert.strictEqual(await back(), null, "it needs a new sign-in first");
+  },
   async "theme and signing in again by itself are settings the popup reads back"() {
     const b = await two();
     let st = await b.send({ type: "status" });
