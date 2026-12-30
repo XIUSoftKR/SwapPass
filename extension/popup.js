@@ -718,7 +718,7 @@ async function openHistory() {
 $("#historyBtn").onclick = openHistory;
 $("#checkAllBtn").onclick = () => { closePage("#settingsBtn"); run("scanAll", {}, "scanning"); };
 
-// Notes, pins, looks and the order as a file (background.js "Notes as a file"). No sign-in is in it.
+// Notes, pins and the order as a file (background.js "Notes as a file"). No sign-in is in it.
 $("#exportBtn").onclick = async () => {
   const { data } = (await send("exportNotes")) || {};
   if (!data) return;

@@ -607,19 +607,6 @@ const handlers = {
     return {};
   },
 
-  // A color and an emoji to tell an account by (account.look). null clears one; anything invalid is left out.
-  async setLook({ id, color, icon }) {
-    const accounts = await getAccounts();
-    const acc = accounts.find((a) => a.id === id);
-    if (!acc) return {};
-    const look = { ...acc.look };
-    if (color === null) delete look.color; else if (isColor(color)) look.color = color;
-    if (icon === null) delete look.icon; else if (isIcon(icon)) look.icon = icon;
-    setLookOf(acc, look);
-    await saveAccounts(accounts);
-    return {};
-  },
-
   // ---- Past moves of the link (see "Past moves") ----
   async history() {
     return { items: await getMoves() };
@@ -632,7 +619,7 @@ const handlers = {
   // ---- Notes as a file (see "Notes as a file") ----
   async exportNotes() {
     const accounts = (await getAccounts()).filter((a) => a.sub).map((a) =>
-      ({ sub: a.sub, name: a.name || "", pinned: !!a.pinned, look: a.look || null, riotId: a.info?.riotId || null }));
+      ({ sub: a.sub, name: a.name || "", pinned: !!a.pinned, riotId: a.info?.riotId || null }));
     return { data: { app: "SwapPass", kind: "notes", version: 1, at: Date.now(), ordered: await isOrdered(), accounts } };
   },
   async importNotes({ data }) {
@@ -644,7 +631,6 @@ const handlers = {
       if (!acc) continue;
       acc.name = n.name;
       if (n.pinned) acc.pinned = true; else delete acc.pinned;
-      setLookOf(acc, n.look || {});
       found.push(acc);
     }
     if (found.length && data.ordered === true) await chrome.storage.local.set({ ordered: true });
@@ -836,30 +822,22 @@ chrome.runtime.onInstalled?.addListener(async ({ reason }) => {
   if (reason === "install" && !(await getAccounts()).length) await chrome.storage.local.set({ intro: true });
 });
 
-// ---------- Order and look of the accounts ----------
+// ---------- Order of the accounts ----------
 // `first` in its order (without gaps and repeats), then the others in the order they had.
 function inOrder(accounts, first) {
   const named = [...new Set(first.filter(Boolean))];
   return [...named, ...accounts.filter((a) => !named.includes(a))];
 }
 const isOrdered = async () => (await chrome.storage.local.get("ordered")).ordered === true;
-const COLORS = ["green", "blue", "violet", "pink", "orange", "yellow", "teal", "gray"];
-const isColor = (v) => COLORS.includes(v);
-const isIcon = (v) => typeof v === "string" && v.length <= 8 && /^[\p{Extended_Pictographic}\p{Emoji_Component}]+$/u.test(v) && /[\p{Extended_Pictographic}\p{Regional_Indicator}\u20e3]/u.test(v);
-function setLookOf(acc, { color, icon }) {
-  if (color || icon) acc.look = { ...(color ? { color } : {}), ...(icon ? { icon } : {}) }; else delete acc.look;
-}
 
 // ---------- Notes as a file ----------
-// Notes, pins, looks and the order can be saved to a file and read back, for example on another computer. The file
+// Notes, pins and the order can be saved to a file and read back, for example on another computer. The file
 // never has a sign-in in it, so it only fits accounts that are saved here already, told by their Riot account id.
 // A file that is not exactly of this form is refused as a whole.
 function isNotes(d) {
   if (!d || d.app !== "SwapPass" || d.kind !== "notes" || d.version !== 1 || !Array.isArray(d.accounts)) return false;
-  const isLook = (l) => l === null || (typeof l === "object" && !Array.isArray(l)
-    && (l.color === undefined || isColor(l.color)) && (l.icon === undefined || isIcon(l.icon)));
   return d.accounts.every((n) => n && typeof n === "object" && typeof n.sub === "string" && n.sub
-      && typeof n.name === "string" && n.name.length <= 500 && typeof n.pinned === "boolean" && isLook(n.look))
+      && typeof n.name === "string" && n.name.length <= 500 && typeof n.pinned === "boolean")
     && new Set(d.accounts.map((n) => n.sub)).size === d.accounts.length;
 }
 

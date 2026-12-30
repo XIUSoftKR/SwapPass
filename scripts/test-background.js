@@ -996,19 +996,6 @@ Object.assign(tests, {
     assert.strictEqual(items.length, 50);
     assert.deepStrictEqual([items[0].from, items[0].to], [null, "Bravo#T1"]);
   },
-  async "an account's color and emoji are kept, null clears them and anything else is ignored"() {
-    const b = await two();
-    const id = b.id("sub-a");
-    const look = () => json(b.local.accounts[0].look);
-    await b.send({ type: "setLook", id, color: "teal", icon: "🎮" });
-    assert.strictEqual(look(), '{"color":"teal","icon":"🎮"}');
-    for (const [color, icon] of [["red", "<b>"], [7, "ab"], ["url(x)", "1"], [undefined, "🎮🎮🎮🎮🎮"]]) await b.send({ type: "setLook", id, color, icon });
-    assert.strictEqual(look(), '{"color":"teal","icon":"🎮"}');
-    await b.send({ type: "setLook", id, color: null, icon: "❤️" });
-    assert.strictEqual(look(), '{"icon":"❤️"}');
-    await b.send({ type: "setLook", id, icon: null });
-    assert.strictEqual(look(), undefined);
-  },
   async "theme and signing in again by itself are settings the popup reads back"() {
     const b = await two();
     let st = await b.send({ type: "status" });
@@ -1077,7 +1064,6 @@ Object.assign(tests, {
     b.local.accounts[0].loginName = "secret-name";
     await b.send({ type: "rename", id: idA, memo: "main" });
     await b.send({ type: "pin", id: idA, on: true });
-    await b.send({ type: "setLook", id: idB, color: "pink", icon: null });
     await b.send({ type: "reorder", ids: [idB, idA] });
     const { data } = await b.send({ type: "exportNotes" });
     assert.ok(!/cookies|ssid|a-1|b-1|secret-name/.test(json(data)), json(data));
@@ -1085,22 +1071,22 @@ Object.assign(tests, {
     assert.strictEqual(data.ordered, true);
 
     const other = await two();
-    data.accounts.push({ sub: "sub-z", name: "", pinned: false, look: null, riotId: null });
+    data.accounts.push({ sub: "sub-z", name: "", pinned: false, riotId: null });
     const file = JSON.parse(json(data));
     assert.strictEqual(json(await other.send({ type: "importNotes", data: file })), '{"applied":2,"skipped":1}');
     assert.strictEqual(order(other), "b a");
     assert.strictEqual((await other.send({ type: "status" })).ordered, true, "the order goes along");
     const [x, y] = other.local.accounts;
-    assert.deepStrictEqual([x.look.color, y.name, y.pinned], ["pink", "main", true]);
+    assert.deepStrictEqual([y.name, y.pinned], ["main", true]);
     assert.ok(x.cookies.length && y.cookies.length, "sign-ins are untouched");
   },
   async "a file that is not exactly of the right form changes nothing"() {
     const b = await two();
-    const row = { sub: "sub-a", name: "x", pinned: true, look: null };
+    const row = { sub: "sub-a", name: "x", pinned: true };
     const good = { app: "SwapPass", kind: "notes", version: 1, at: 1, accounts: [row] };
     const before = json(b.local.accounts);
     const bad = [undefined, null, "text", [], { ...good, app: "Other" }, { ...good, version: 2 }, { ...good, accounts: {} },
-      ...[{ sub: "" }, { sub: 5 }, { name: null }, { pinned: "yes" }, { look: { color: "red" } }, { look: { icon: "<b>" } }, { look: "teal" }]
+      ...[{ sub: "" }, { sub: 5 }, { name: null }, { pinned: "yes" }]
         .map((change) => ({ ...good, accounts: [row, { ...row, sub: "sub-b", ...change }] })),
       { ...good, accounts: [row, row] }, { ...good, accounts: [null] }];
     for (const data of bad) assert.strictEqual(json(await b.send({ type: "importNotes", data })), '{"error":"format"}', json(data));
