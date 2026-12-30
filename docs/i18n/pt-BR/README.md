@@ -35,7 +35,7 @@ O SwapPass só altera o vínculo quando você escolhe “Mover o vínculo”, en
 - **Encontra a conta vinculada.** Verifica todas as contas salvas e mostra no topo a que tem o Game Pass.
 - **Troca com um clique.** Sem sair e sem entrar de novo. As abas da Riot abertas recarregam com a nova conta.
 - **Salva contas ao entrar.** Uma conta nova é salva automaticamente e um aviso na página informa você. Pode ser desativado.
-- **Ajuda a ter um login que dura.** A Riot só mantém você conectado se “Manter-me conectado” estiver marcado. O SwapPass aponta a caixa na página de login e marca as contas salvas a partir de um login temporário.
+- **Ajuda a ter um login que dura.** A Riot só mantém o login se “Manter-me conectado” estiver marcado. O SwapPass marca essa caixa e a de lembrar o dispositivo por 30 dias na página do código, e indica as contas salvas a partir de um login temporário.
 - **Resultados bem visíveis.** Salva, alternada, verificada: o resultado aparece no topo da página que você está vendo, não dentro da janela.
 - **O ícone avisa.** O ícone da barra de ferramentas mostra as iniciais da conta conectada e um "!" quando uma conta salva precisa entrar de novo. Pode ser desativado.
 - **Atalhos de teclado.** Alt+Shift+S abre a janela e Alt+Shift+Z volta para a conta anterior. As teclas podem ser alteradas na página de atalhos do navegador.
@@ -64,7 +64,7 @@ Uma instalação desse tipo e uma feita pela Chrome Web Store são extensões se
 
 - Os cookies de login e os dados da conta ficam **somente no seu navegador** (`chrome.storage.local`). Nada é enviado à XIUSoft nem a ninguém.
 - A extensão se comunica **somente com `*.riotgames.com`**. Sem anúncios, sem análise, sem código remoto.
-- Na página de login da Riot, a extensão mostra uma dica ao lado de “Manter-me conectado”. Somente quando você entra de novo em uma conta salva, ela preenche o nome de usuário e marca a caixa; se o Chrome preencheu a senha e você pressiona Enter, ela aciona o botão de login uma vez. Para isso, guarda neste navegador o nome de usuário de um login. Ela **nunca lê nem salva a senha**.
+- Nas páginas de login da Riot, a extensão marca “Manter-me conectado” e lembrar o dispositivo por 30 dias, e preenche o nome de usuário da conta que estava conectada ou em que você vai entrar de novo. Quando você começa a entrar de novo ou a procurar a conta vinculada, ela aciona uma vez o botão do Google, Xbox ou outro da Riot; se o Chrome preencheu a senha e você pressiona Enter, ela aciona o botão de login uma vez. Para isso, guarda neste navegador o nome de usuário de um login. Ela **nunca lê nem salva a senha**.
 - Os avisos de resultado são desenhados na página que você está vendo: nas páginas da Riot e, em outro site, somente depois de você abrir a janela ali. O script desenha o aviso e **não lê a página**.
 - As sessões salvas **não são criptografadas**. Qualquer pessoa que possa usar o seu perfil do navegador pode usá-las; por isso, não use o SwapPass em um computador compartilhado.
 - Sair no site da Riot invalida a cópia salva dessa conta. Troque de conta pelo SwapPass.

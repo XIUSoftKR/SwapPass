@@ -36,7 +36,7 @@
   ],
   [
    "Ajuda a ter um login que dura",
-   "A Riot só mantém você conectado se “Manter-me conectado” estiver marcado. O SwapPass aponta a caixa na página de login e marca as contas salvas a partir de um login temporário."
+   "A Riot só mantém o login se “Manter-me conectado” estiver marcado. O SwapPass marca essa caixa e a de lembrar o dispositivo por 30 dias na página do código, e indica as contas salvas a partir de um login temporário."
   ],
   [
    "Resultados bem visíveis",
@@ -89,7 +89,7 @@
  "priv": [
   "Os cookies de login e os dados da conta ficam **somente no seu navegador** (`chrome.storage.local`). Nada é enviado à XIUSoft nem a ninguém.",
   "A extensão se comunica **somente com `*.riotgames.com`**. Sem anúncios, sem análise, sem código remoto.",
-  "Na página de login da Riot, a extensão mostra uma dica ao lado de “Manter-me conectado”. Somente quando você entra de novo em uma conta salva, ela preenche o nome de usuário e marca a caixa; se o Chrome preencheu a senha e você pressiona Enter, ela aciona o botão de login uma vez. Para isso, guarda neste navegador o nome de usuário de um login. Ela **nunca lê nem salva a senha**.",
+  "Nas páginas de login da Riot, a extensão marca “Manter-me conectado” e lembrar o dispositivo por 30 dias, e preenche o nome de usuário da conta que estava conectada ou em que você vai entrar de novo. Quando você começa a entrar de novo ou a procurar a conta vinculada, ela aciona uma vez o botão do Google, Xbox ou outro da Riot; se o Chrome preencheu a senha e você pressiona Enter, ela aciona o botão de login uma vez. Para isso, guarda neste navegador o nome de usuário de um login. Ela **nunca lê nem salva a senha**.",
   "Os avisos de resultado são desenhados na página que você está vendo: nas páginas da Riot e, em outro site, somente depois de você abrir a janela ali. O script desenha o aviso e **não lê a página**.",
   "As sessões salvas **não são criptografadas**. Qualquer pessoa que possa usar o seu perfil do navegador pode usá-las; por isso, não use o SwapPass em um computador compartilhado.",
   "Sair no site da Riot invalida a cópia salva dessa conta. Troque de conta pelo SwapPass."

@@ -12,6 +12,11 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 - Signing in again after a move can wait. The guide asks; a setting opens the sign-in page by itself, as before.
 - Signing in again to a saved account takes one Enter when Chrome has filled in the password it saved. If Chrome filled in
   another account, nothing is sent and a notice says which one to choose. SwapPass never reads or stores the password.
+- The button at the top right finds the account Game Pass is linked to by signing in with Xbox: pick the Microsoft
+  account, and SwapPass names the Riot account, saves it and goes back. Going through every account is now in the settings.
+- Signing in again to an account with Google, Xbox or another linked sign-in opens that sign-in by itself.
+- The username used for a sign-in is kept on this device and shown in full instead of Riot's masked one. It is filled in
+  on the sign-in page when Riot has ended the sign-in.
 - A settings page (the gear in the header) with the theme, the switches, past moves, notes as a file, the shortcuts and
   the update check.
 - Past moves: the last 50, only in this browser.
@@ -24,6 +29,7 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ### Changed
 
+- "Stay signed in" and "Remember this device for 30 days" are ticked automatically; the hint next to the box is gone.
 - The account Game Pass was moved away from says "Sign in when you need it" and no longer puts a "!" on the icon.
 - The switches, the shortcuts, the update check and the maker credit moved from the footer to the settings.
 

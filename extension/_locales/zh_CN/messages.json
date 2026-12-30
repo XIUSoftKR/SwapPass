@@ -6,7 +6,10 @@
     "message": "加载中…"
   },
   "scanTitle": {
-    "message": "检查所有账号（查找 Game Pass 关联）"
+    "message": "用 Xbox 登录以查找已关联的账号"
+  },
+  "checkAll": {
+    "message": "检查所有账号的登录"
   },
   "labelGamePass": {
     "message": "Game Pass 关联"
@@ -105,7 +108,7 @@
     "message": "未找到已关联的账号"
   },
   "heroNoneBody": {
-    "message": "点击右上角的刷新按钮检查所有账号"
+    "message": "点击右上角按钮并用 Xbox 登录即可找到"
   },
   "heroEmptyTitle": {
     "message": "还没有保存的账号"
@@ -181,6 +184,9 @@
   },
   "reloginPagePick": {
     "message": "重新登录 $1。“保持登录”已勾选，在用户名栏选择 Chrome 保存的账号"
+  },
+  "reloginSocial": {
+    "message": "重新登录 $1：只需在打开的 $2 页面选择账号"
   },
   "guideKeeping": {
     "message": "已解除 $1 的 Xbox 关联，正在前往下一个账号…"
@@ -290,6 +296,12 @@
   "msgNoXbox": {
     "message": "没有已关联 Xbox 的账号。"
   },
+  "msgXboxFind": {
+    "message": "选择你的 Microsoft 账号，即可找到关联的 Riot 账号。"
+  },
+  "msgXboxFound": {
+    "message": "Game Pass 关联账号：$1"
+  },
   "msgFailedCount": {
     "message": "$1 个检查失败"
   },
@@ -325,15 +337,6 @@
   },
   "sessTempHint": {
     "message": "此登录是没有到期日的临时会话，可能无法长期保持。在 Riot 登录页面勾选“保持登录状态”后重新登录，可保持更久。"
-  },
-  "hintStay": {
-    "message": "勾选此项，保存的账号可以长期使用。"
-  },
-  "hintDone": {
-    "message": "完成"
-  },
-  "hintClose": {
-    "message": "不再显示"
   },
   "showCurrentLabel": {
     "message": "在图标上显示当前账号"

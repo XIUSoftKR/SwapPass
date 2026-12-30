@@ -35,7 +35,7 @@ SwapPass ändert die Verknüpfung nur, wenn du „Verknüpfung verschieben“ w�
 - **Findet das verknüpfte Konto.** Prüft alle gespeicherten Konten und zeigt das Konto mit Game Pass ganz oben.
 - **Wechsel mit einem Klick.** Kein Abmelden, kein Anmelden. Offene Riot-Tabs werden mit dem neuen Konto neu geladen.
 - **Speichert Konten bei der Anmeldung.** Ein neues Konto wird automatisch gespeichert, und ein Hinweis auf der Seite sagt es dir. Lässt sich abschalten.
-- **Hilft zu einer Anmeldung, die hält.** Riot hält dich nur angemeldet, wenn „Angemeldet bleiben“ angehakt ist. SwapPass zeigt auf der Anmeldeseite auf das Kästchen und markiert Konten, die aus einer temporären Anmeldung gespeichert wurden.
+- **Hilft zu einer Anmeldung, die hält.** Riot hält dich nur angemeldet, wenn „Angemeldet bleiben“ angehakt ist. SwapPass setzt dieses Häkchen und das für „Dieses Gerät 30 Tage lang merken“ auf der Code-Seite für dich und kennzeichnet Konten, die aus einer temporären Anmeldung gespeichert wurden.
 - **Gut sichtbare Ergebnisse.** Gespeichert, gewechselt, geprüft: Das Ergebnis erscheint oben auf der Seite, die du gerade ansiehst, nicht im Popup.
 - **Das Symbol zeigt es an.** Das Symbol in der Symbolleiste zeigt die Anfangsbuchstaben des angemeldeten Kontos und ein „!“, wenn ein gespeichertes Konto neu angemeldet werden muss. Lässt sich abschalten.
 - **Tastenkürzel.** Alt+Umschalt+S öffnet das Popup, Alt+Umschalt+Z wechselt zum vorherigen Konto zurück. Die Tasten lassen sich auf der Tastenkürzel-Seite des Browsers ändern.
@@ -64,7 +64,7 @@ Eine so installierte Erweiterung und eine aus dem Chrome Web Store sind getrennt
 
 - Anmelde-Cookies und Kontodaten werden **nur in deinem Browser** gespeichert (`chrome.storage.local`). Nichts wird an XIUSoft oder andere gesendet.
 - Die Erweiterung kommuniziert **nur mit `*.riotgames.com`**. Keine Werbung, keine Analyse, kein Remote-Code.
-- Auf der Anmeldeseite von Riot zeigt die Erweiterung einen Hinweis neben „Angemeldet bleiben“. Nur wenn du ein gespeichertes Konto wieder anmeldest, trägt sie dessen Benutzernamen ein und setzt das Häkchen; hat Chrome das Passwort ausgefüllt und du drückst Enter, betätigt sie einmal den Anmeldeknopf. Dafür speichert sie den Benutzernamen einer Anmeldung in diesem Browser. Das **Passwort liest und speichert sie nie**.
+- Auf den Anmeldeseiten von Riot setzt die Erweiterung die Häkchen für „Angemeldet bleiben“ und „Dieses Gerät 30 Tage lang merken“ und trägt den Benutzernamen des Kontos ein, das angemeldet war oder wieder angemeldet werden soll. Startest du eine erneute Anmeldung oder die Suche nach dem verknüpften Konto, betätigt sie einmal den Riot-Knopf für Google, Xbox usw.; hat Chrome das Passwort ausgefüllt und du drückst Enter, betätigt sie einmal den Anmeldeknopf. Dafür speichert sie den Benutzernamen einer Anmeldung in diesem Browser. Das **Passwort liest und speichert sie nie**.
 - Ergebnismeldungen werden auf der Seite gezeichnet, die du ansiehst: auf Riot-Seiten und auf anderen Websites nur, nachdem du dort das Popup geöffnet hast. Das Skript zeichnet nur die Meldung und **liest die Seite nicht**.
 - Gespeicherte Sitzungen sind **nicht verschlüsselt**. Wer dein Browserprofil nutzen kann, kann sie verwenden. Nutze SwapPass daher nicht auf einem gemeinsam genutzten Computer.
 - Wenn du dich auf der Riot-Website abmeldest, wird die gespeicherte Kopie dieses Kontos ungültig. Wechsle Konten stattdessen mit SwapPass.

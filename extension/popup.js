@@ -180,7 +180,7 @@ function sublineHtml(a, isNow, note) {
     const msg = inf.error === "signedOut" ? t("errSignedOut") : inf.error === "expired" ? t("errExpiredLong") : errorText(inf.error);
     return `<div class="sub warn"><span class="d" aria-hidden="true"></span><span>${esc(msg)}</span></div>`;
   }
-  const parts = [a.name || inf?.username || (inf ? "" : t("tapToLoad"))];
+  const parts = [a.name || a.loginName || inf?.username || (inf ? "" : t("tapToLoad"))];
   if (isNow) parts.push(t("subNow"));
   else if (!inf && a.name) parts.push(t("pillUnknown"));
   const text = parts.filter(Boolean).join(" · ");
@@ -462,7 +462,7 @@ async function render() {
     li.title = note ? note.hint : t("rowTitle");
     const inf = a.info || {};
     li.dataset.id = a.id;
-    li.dataset.k = [inf.riotId, inf.username, a.name, inf.country, inf.region, inf.gamertag, inf.xbox ? "game pass xbox" : ""].filter(Boolean).join(" ").toLowerCase();
+    li.dataset.k = [inf.riotId, inf.username, a.loginName, a.name, inf.country, inf.region, inf.gamertag, inf.xbox ? "game pass xbox" : ""].filter(Boolean).join(" ").toLowerCase();
     // A button is named by its own label and the account next to it ("Delete XIU#KR1").
     const named = (id) => `id="${id}${i}" aria-labelledby="${id}${i} rid${i}"`;
     const relogin = !picking && needsSignIn(a);
@@ -703,6 +703,7 @@ async function openHistory() {
   clear.addEventListener("focusout", calm);
 }
 $("#historyBtn").onclick = openHistory;
+$("#checkAllBtn").onclick = () => { closePage("#settingsBtn"); run("scanAll", {}, "scanning"); };
 
 // Notes, pins, looks and the order as a file (background.js "Notes as a file"). No sign-in is in it.
 $("#exportBtn").onclick = async () => {
@@ -742,7 +743,7 @@ async function showAsk(due) {
 }
 $("#reviewGo").onclick = async () => { await send("review", { answer: "go" }); $("#ask").hidden = true; chrome.tabs.create({ url: REVIEW_URL }); };
 $("#reviewLater").onclick = async () => { await send("review", { answer: "later" }); $("#ask").hidden = true; };
-$("#scanBtn").onclick = () => run("scanAll", {}, "scanning");
+$("#scanBtn").onclick = () => run("xboxFind", {});
 
 // ---------- Version and updates ----------
 // Installed from the Chrome Web Store, Chrome updates SwapPass by itself; the button asks Chrome to look now and

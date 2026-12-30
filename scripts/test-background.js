@@ -105,7 +105,7 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
     }
     if (url.includes("game-pass-status")) return { ok: true, status: 200, json: async () => ({ status: who.gamePass || null }) };
     return { ok: true, status: 200, json: async () => ({ sub: who.sub, username: who.username, alias: { game_name: who.name, tag_line: "T1" },
-                                                           region: "KOR", federated_identities: who.xbox ? ["xbox"] : [] }) };
+                                                           region: "KOR", federated_identities: [...(who.xbox ? ["xbox"] : []), ...(who.social || [])] }) };
   };
   // Timers run at once: the delays in background.js only wait for cookies to settle. Only the end of the time to
   // undo a delete waits for endUndo().
@@ -506,6 +506,77 @@ const tests = {
     assert.strictEqual(b.ssid(), "b-1", "back on the account it was on");
     assert.strictEqual(b.local.notice.msg[0], "msgReloginDone");
     assert.strictEqual(b.local.relogin, undefined);
+  },
+  async "finding the linked account: Xbox signs in to it, the others lose the mark, and the browser goes back"() {
+    const C = { sub: "sub-c", username: "charlie", name: "Charlie" };
+    const [a, x] = [{ ...A }, { ...C }];
+    const b = browser({ sessions: { "a-1": a, "b-1": B } });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "newLogin" });
+    b.signIn("b-1");
+    await b.settle();
+    assert.strictEqual((await b.send({ type: "xboxFind" })).msg[0], "msgXboxFind");
+    assert.strictEqual(b.ssid(), undefined, "signed out for the sign-in");
+    const claims = await Promise.all([b.send({ type: "signInClaim" }), b.send({ type: "signInClaim" })]);
+    assert.deepStrictEqual(claims.map((r) => r.go).sort(), [false, true], "only one tab presses the button");
+    assert.strictEqual(claims.find((r) => r.go).method, "xbox");
+    assert.strictEqual((await b.send({ type: "signInClaim" })).go, false, "and only once");
+    a.xbox = false; x.xbox = true;   // moved outside SwapPass, to an account that is not saved here
+    b.sessions["c-1"] = x;
+    b.signIn("c-1");
+    await b.settle();
+    assert.strictEqual(b.local.accounts.filter((y) => y.info.xbox).map((y) => y.sub).join(), "sub-c");
+    assert.strictEqual(b.ssid(), "b-1", "back on the account it was on");
+    assert.deepStrictEqual(b.local.notice.msg, ["msgXboxFound", "Charlie#T1"]);
+    assert.strictEqual(b.local.relogin, undefined);
+  },
+  async "finding the linked account does not save a new one while automatic saving is off"() {
+    const b = browser({ sessions: { "a-1": A, "b-1": B } });
+    b.signIn("b-1");
+    await b.settle();
+    await b.send({ type: "setAutoSave", on: false });
+    await b.send({ type: "xboxFind" });
+    b.signIn("a-1");
+    await b.settle();
+    assert.strictEqual(b.local.accounts.map((a) => a.sub).join(), "sub-b");
+    assert.deepStrictEqual(b.local.notice.msg, ["msgXboxFound", "Alpha#T1"]);
+    assert.strictEqual(b.ssid(), "b-1");
+  },
+  async "signing in again goes through a linked sign-in, and switching gives it up"() {
+    const b = browser({ sessions: { "a-1": { ...A, xbox: false, social: ["google"] }, "b-1": B } });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "newLogin" });
+    b.signIn("b-1");
+    await b.settle();
+    const [idA, idB] = ["sub-a", "sub-b"].map((sub) => b.local.accounts.find((a) => a.sub === sub).id);
+    const r = await b.send({ type: "reloginStart", id: idA });
+    assert.deepStrictEqual(r.msg, ["reloginSocial", "Alpha#T1", "Google"]);
+    assert.strictEqual(b.local.relogin.method, "google");
+    await b.send({ type: "switch", id: idB });
+    assert.strictEqual(b.local.relogin, undefined);
+    assert.strictEqual((await b.send({ type: "signInClaim" })).go, false);
+  },
+  async "the typed username is kept only with the account it fits, and filled in when Riot ends the sign-in"() {
+    const a = { ...A, username: "al*ha" };
+    const b = browser({ sessions: { "a-1": a, "b-1": { ...B, username: "br**o" } } });
+    b.setLocal({ typedName: { value: "Alpha", at: Date.now() } });
+    b.signIn("a-1");
+    await b.settle();
+    assert.strictEqual(b.local.accounts[0].loginName, "Alpha");
+    assert.strictEqual(b.local.typedName, undefined);
+    b.signOut();
+    b.pageLoad();
+    await b.settle();
+    assert.strictEqual((await b.send({ type: "signInName" })).username, "Alpha", "Riot ended the sign-in");
+    await b.send({ type: "newLogin" });
+    assert.strictEqual((await b.send({ type: "signInName" })).username, "", "not when another account is added");
+    b.setLocal({ typedName: { value: "alpha", at: Date.now() } });   // typed, then signed in to another with Google
+    b.signIn("b-1");
+    await b.settle();
+    assert.strictEqual(b.local.accounts.find((x) => x.sub === "sub-b").loginName, undefined);
+    assert.strictEqual(b.local.typedName, undefined);
   },
   async "a session cookie of another account next to this account's sub cookie is not saved under this account"() {
     const b = browser({ sessions: { "a-1": A, "b-1": B } });

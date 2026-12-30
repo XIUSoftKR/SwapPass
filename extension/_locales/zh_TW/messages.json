@@ -6,7 +6,10 @@
     "message": "載入中…"
   },
   "scanTitle": {
-    "message": "檢查所有帳號（尋找 Game Pass 連結）"
+    "message": "用 Xbox 登入以尋找已連結的帳號"
+  },
+  "checkAll": {
+    "message": "檢查所有帳號的登入"
   },
   "labelGamePass": {
     "message": "Game Pass 連結"
@@ -105,7 +108,7 @@
     "message": "找不到已連結的帳號"
   },
   "heroNoneBody": {
-    "message": "點擊右上角的重新整理按鈕檢查所有帳號"
+    "message": "點擊右上角按鈕並用 Xbox 登入即可找到"
   },
   "heroEmptyTitle": {
     "message": "還沒有儲存的帳號"
@@ -181,6 +184,9 @@
   },
   "reloginPagePick": {
     "message": "重新登入 $1。「保持登入」已勾選，在使用者名稱欄選擇 Chrome 儲存的帳號"
+  },
+  "reloginSocial": {
+    "message": "重新登入 $1：只需在開啟的 $2 頁面選擇帳號"
   },
   "guideKeeping": {
     "message": "已解除 $1 的 Xbox 連結，正在前往下一個帳號…"
@@ -290,6 +296,12 @@
   "msgNoXbox": {
     "message": "沒有已連結 Xbox 的帳號。"
   },
+  "msgXboxFind": {
+    "message": "選擇你的 Microsoft 帳號，即可找到連結的 Riot 帳號。"
+  },
+  "msgXboxFound": {
+    "message": "Game Pass 連結帳號：$1"
+  },
   "msgFailedCount": {
     "message": "$1 個檢查失敗"
   },
@@ -325,15 +337,6 @@
   },
   "sessTempHint": {
     "message": "此登入是沒有到期日的臨時工作階段，可能無法長期保持。在 Riot 登入頁面勾選「保持登入狀態」後重新登入，可保持更久。"
-  },
-  "hintStay": {
-    "message": "勾選此項，儲存的帳號可以長期使用。"
-  },
-  "hintDone": {
-    "message": "完成"
-  },
-  "hintClose": {
-    "message": "不再顯示"
   },
   "showCurrentLabel": {
     "message": "在圖示上顯示目前帳號"

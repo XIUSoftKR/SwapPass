@@ -6,7 +6,10 @@
     "message": "Chargement…"
   },
   "scanTitle": {
-    "message": "Vérifier tous les comptes (trouver le lien Game Pass)"
+    "message": "Se connecter avec Xbox pour trouver le compte lié"
+  },
+  "checkAll": {
+    "message": "Vérifier la connexion de tous les comptes"
   },
   "labelGamePass": {
     "message": "Lien Game Pass"
@@ -105,7 +108,7 @@
     "message": "Aucun compte lié trouvé"
   },
   "heroNoneBody": {
-    "message": "Utilisez le bouton d’actualisation en haut à droite pour vérifier tous les comptes"
+    "message": "Appuyez sur le bouton en haut à droite et connectez-vous avec Xbox pour le trouver"
   },
   "heroEmptyTitle": {
     "message": "Aucun compte enregistré"
@@ -181,6 +184,9 @@
   },
   "reloginPagePick": {
     "message": "Reconnexion à $1. « Rester connecté » est coché ; choisissez le compte enregistré par Chrome dans le champ du nom d'utilisateur."
+  },
+  "reloginSocial": {
+    "message": "Reconnexion à $1. Choisissez simplement votre compte sur la page $2 qui s'ouvre."
   },
   "guideKeeping": {
     "message": "Xbox délié de $1. Passage au compte suivant…"
@@ -290,6 +296,12 @@
   "msgNoXbox": {
     "message": "Aucun compte n’est lié à Xbox."
   },
+  "msgXboxFind": {
+    "message": "Choisissez votre compte Microsoft pour trouver le compte Riot lié."
+  },
+  "msgXboxFound": {
+    "message": "Game Pass est lié à $1."
+  },
   "msgFailedCount": {
     "message": "$1 en échec"
   },
@@ -325,15 +337,6 @@
   },
   "sessTempHint": {
     "message": "Cette connexion est une session temporaire sans date d’expiration et peut ne pas durer. Reconnectez-vous en cochant « Rester connecté » sur la page de connexion de Riot pour la garder plus longtemps."
-  },
-  "hintStay": {
-    "message": "Cochez cette case : votre compte enregistré restera utilisable longtemps."
-  },
-  "hintDone": {
-    "message": "C'est fait"
-  },
-  "hintClose": {
-    "message": "Ne plus afficher"
   },
   "showCurrentLabel": {
     "message": "Afficher le compte connecté sur l’icône"

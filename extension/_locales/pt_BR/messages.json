@@ -6,7 +6,10 @@
     "message": "Carregando…"
   },
   "scanTitle": {
-    "message": "Verificar todas as contas (encontrar o vínculo com o Game Pass)"
+    "message": "Entrar com o Xbox para encontrar a conta vinculada"
+  },
+  "checkAll": {
+    "message": "Verificar o login de todas as contas"
   },
   "labelGamePass": {
     "message": "Vínculo com o Game Pass"
@@ -105,7 +108,7 @@
     "message": "Nenhuma conta vinculada encontrada"
   },
   "heroNoneBody": {
-    "message": "Use o botão de atualizar no canto superior direito para verificar todas as contas"
+    "message": "Toque no botão no canto superior direito e entre com o Xbox para encontrá-la"
   },
   "heroEmptyTitle": {
     "message": "Ainda não há contas salvas"
@@ -181,6 +184,9 @@
   },
   "reloginPagePick": {
     "message": "Entrando de novo em $1. \"Manter conectado\" está marcado; escolha no campo de usuário a conta salva no Chrome."
+  },
+  "reloginSocial": {
+    "message": "Entrando de novo em $1. Basta escolher sua conta na página do $2 que abrir."
   },
   "guideKeeping": {
     "message": "Xbox desvinculado de $1. Indo para a próxima conta…"
@@ -290,6 +296,12 @@
   "msgNoXbox": {
     "message": "Nenhuma conta está vinculada ao Xbox."
   },
+  "msgXboxFind": {
+    "message": "Escolha sua conta da Microsoft para encontrar a conta da Riot vinculada."
+  },
+  "msgXboxFound": {
+    "message": "O Game Pass está vinculado a $1."
+  },
   "msgFailedCount": {
     "message": "$1 com falha"
   },
@@ -325,15 +337,6 @@
   },
   "sessTempHint": {
     "message": "Este login é uma sessão temporária sem data de validade e pode não durar. Entre de novo marcando \"Manter conectado\" na página de login da Riot para mantê-la por mais tempo."
-  },
-  "hintStay": {
-    "message": "Marque esta caixa e sua conta salva continuará funcionando por muito tempo."
-  },
-  "hintDone": {
-    "message": "Pronto"
-  },
-  "hintClose": {
-    "message": "Não mostrar novamente"
   },
   "showCurrentLabel": {
     "message": "Mostrar a conta conectada no ícone"

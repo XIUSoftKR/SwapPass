@@ -6,7 +6,10 @@
     "message": "Loading…"
   },
   "scanTitle": {
-    "message": "Check all accounts (find the Game Pass link)"
+    "message": "Sign in with Xbox to find the linked account"
+  },
+  "checkAll": {
+    "message": "Check the sign-in of every account"
   },
   "labelGamePass": {
     "message": "Game Pass link"
@@ -105,7 +108,7 @@
     "message": "No linked account found"
   },
   "heroNoneBody": {
-    "message": "Use the refresh button at the top right to check all accounts"
+    "message": "Press the button at the top right and sign in with Xbox to find it"
   },
   "heroEmptyTitle": {
     "message": "No saved accounts yet"
@@ -181,6 +184,9 @@
   },
   "reloginPagePick": {
     "message": "Signing in to $1 again. \"Stay signed in\" is ticked; pick the account Chrome saved in the username field."
+  },
+  "reloginSocial": {
+    "message": "Signing in to $1 again. Just pick your account on the $2 page that opens."
   },
   "guideKeeping": {
     "message": "Xbox unlinked from $1. Moving on to the next account…"
@@ -290,6 +296,12 @@
   "msgNoXbox": {
     "message": "No account is linked to Xbox."
   },
+  "msgXboxFind": {
+    "message": "Pick your Microsoft account to find the Riot account it is linked to."
+  },
+  "msgXboxFound": {
+    "message": "Game Pass is linked to $1."
+  },
   "msgFailedCount": {
     "message": "$1 failed to check"
   },
@@ -325,15 +337,6 @@
   },
   "sessTempHint": {
     "message": "This sign-in is a temporary session with no expiry date and may not last long. Sign in again with \"Stay signed in\" checked on the Riot sign-in page to keep it longer."
-  },
-  "hintStay": {
-    "message": "Tick this box and your saved account keeps working for a long time."
-  },
-  "hintDone": {
-    "message": "Done"
-  },
-  "hintClose": {
-    "message": "Do not show this again"
   },
   "showCurrentLabel": {
     "message": "Show the signed-in account on the icon"

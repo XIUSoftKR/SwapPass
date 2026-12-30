@@ -6,7 +6,10 @@
     "message": "Cargando…"
   },
   "scanTitle": {
-    "message": "Comprobar todas las cuentas (buscar el vínculo con Game Pass)"
+    "message": "Iniciar sesión con Xbox para encontrar la cuenta vinculada"
+  },
+  "checkAll": {
+    "message": "Comprobar la sesión de todas las cuentas"
   },
   "labelGamePass": {
     "message": "Vínculo con Game Pass"
@@ -105,7 +108,7 @@
     "message": "No se encontró ninguna cuenta vinculada"
   },
   "heroNoneBody": {
-    "message": "Usa el botón de actualizar de arriba a la derecha para comprobar todas las cuentas"
+    "message": "Pulsa el botón de arriba a la derecha e inicia sesión con Xbox para encontrarla"
   },
   "heroEmptyTitle": {
     "message": "Aún no hay cuentas guardadas"
@@ -181,6 +184,9 @@
   },
   "reloginPagePick": {
     "message": "Volviendo a entrar en $1. \"Mantener sesión\" está marcado; elige en el campo de usuario la cuenta que guardó Chrome."
+  },
+  "reloginSocial": {
+    "message": "Iniciando sesión de nuevo en $1. Solo elige tu cuenta en la página de $2 que se abre."
   },
   "guideKeeping": {
     "message": "Xbox desvinculado de $1. Pasando a la siguiente cuenta…"
@@ -290,6 +296,12 @@
   "msgNoXbox": {
     "message": "Ninguna cuenta está vinculada a Xbox."
   },
+  "msgXboxFind": {
+    "message": "Elige tu cuenta de Microsoft para encontrar la cuenta de Riot vinculada."
+  },
+  "msgXboxFound": {
+    "message": "Game Pass está vinculado a $1."
+  },
   "msgFailedCount": {
     "message": "$1 sin comprobar"
   },
@@ -325,15 +337,6 @@
   },
   "sessTempHint": {
     "message": "Este inicio de sesión es una sesión temporal sin fecha de caducidad y puede no durar. Vuelve a iniciar sesión marcando «Mantener la sesión iniciada» en la página de Riot para conservarla más tiempo."
-  },
-  "hintStay": {
-    "message": "Marca esta casilla y tu cuenta guardada seguirá funcionando mucho tiempo."
-  },
-  "hintDone": {
-    "message": "Listo"
-  },
-  "hintClose": {
-    "message": "No volver a mostrar"
   },
   "showCurrentLabel": {
     "message": "Mostrar la cuenta activa en el icono"

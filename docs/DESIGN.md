@@ -56,7 +56,7 @@ These were confirmed with 1.0.7 and win over the common components.
 
 - **The quiet Game Pass card**: a surface with a thin green edge and a soft tint, not a solid green block. Because the
   card holds the main action, "Add account" in the footer is a tonal button while accounts are saved.
-- **Dark glass on Riot's pages**: notices (`notice.js`), the sign-in hint (`hint.js`) and the move guide (`guide.js`) sit
+- **Dark glass on Riot's pages**: notices (`notice.js`) and the move guide (`guide.js`) sit
   on someone else's page, so they look the same in both themes and do not use the popup's tokens.
 - **Pages over the home screen** (confirmed for 1.0.9): settings, past moves and the question before a move take the whole
   popup at 600px, with a back button and a title (`PAGES` in `popup.js`). Settings are rows in cards (`.set`): a row is a

@@ -6,7 +6,10 @@
     "message": "読み込み中…"
   },
   "scanTitle": {
-    "message": "すべてのアカウントを確認（Game Pass 連携を探す）"
+    "message": "Xbox でログインして連携中のアカウントを探す"
+  },
+  "checkAll": {
+    "message": "すべてのアカウントのログインを確認"
   },
   "labelGamePass": {
     "message": "Game Pass 連携"
@@ -105,7 +108,7 @@
     "message": "連携中のアカウントが見つかりません"
   },
   "heroNoneBody": {
-    "message": "右上の更新ボタンですべてのアカウントを確認してください"
+    "message": "右上のボタンを押して Xbox でログインすると見つかります"
   },
   "heroEmptyTitle": {
     "message": "保存したアカウントはまだありません"
@@ -181,6 +184,9 @@
   },
   "reloginPagePick": {
     "message": "$1 に再ログイン。「ログイン状態を保持」はチェック済み、ユーザー名欄で Chrome に保存したアカウントを選択"
+  },
+  "reloginSocial": {
+    "message": "$1 に再ログイン。開いた $2 の画面でアカウントを選ぶだけです"
   },
   "guideKeeping": {
     "message": "$1 の Xbox 連携を解除しました。次のアカウントへ移っています…"
@@ -290,6 +296,12 @@
   "msgNoXbox": {
     "message": "Xbox に連携中のアカウントはありません。"
   },
+  "msgXboxFind": {
+    "message": "Microsoft アカウントを選ぶと、連携中の Riot アカウントが見つかります。"
+  },
+  "msgXboxFound": {
+    "message": "Game Pass の連携先: $1"
+  },
   "msgFailedCount": {
     "message": "確認失敗 $1件"
   },
@@ -325,15 +337,6 @@
   },
   "sessTempHint": {
     "message": "このログインは有効期限のない一時セッションのため、長く保持されない場合があります。Riot のログイン画面で「ログイン状態を保持」にチェックして再ログインすると長持ちします。"
-  },
-  "hintStay": {
-    "message": "この項目にチェックすると、保存したアカウントが長く使えます。"
-  },
-  "hintDone": {
-    "message": "完了"
-  },
-  "hintClose": {
-    "message": "今後表示しない"
   },
   "showCurrentLabel": {
     "message": "アイコンに現在のアカウントを表示"

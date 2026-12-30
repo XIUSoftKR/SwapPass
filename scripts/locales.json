@@ -1,5 +1,15 @@
 {
-  "locales": ["ko", "en", "ja", "zh_CN", "zh_TW", "de", "fr", "es", "pt_BR"],
+  "locales": [
+    "ko",
+    "en",
+    "ja",
+    "zh_CN",
+    "zh_TW",
+    "de",
+    "fr",
+    "es",
+    "pt_BR"
+  ],
   "sections": [
     {
       "about": "manifest",
@@ -32,15 +42,26 @@
           "Carregando…"
         ],
         "scanTitle": [
-          "전체 계정 확인 (Game Pass 연결 찾기)",
-          "Check all accounts (find the Game Pass link)",
-          "すべてのアカウントを確認（Game Pass 連携を探す）",
-          "检查所有账号（查找 Game Pass 关联）",
-          "檢查所有帳號（尋找 Game Pass 連結）",
-          "Alle Konten prüfen (Game-Pass-Verknüpfung finden)",
-          "Vérifier tous les comptes (trouver le lien Game Pass)",
-          "Comprobar todas las cuentas (buscar el vínculo con Game Pass)",
-          "Verificar todas as contas (encontrar o vínculo com o Game Pass)"
+          "Xbox로 로그인해 연결된 계정 찾기",
+          "Sign in with Xbox to find the linked account",
+          "Xbox でログインして連携中のアカウントを探す",
+          "用 Xbox 登录以查找已关联的账号",
+          "用 Xbox 登入以尋找已連結的帳號",
+          "Mit Xbox anmelden und das verknüpfte Konto finden",
+          "Se connecter avec Xbox pour trouver le compte lié",
+          "Iniciar sesión con Xbox para encontrar la cuenta vinculada",
+          "Entrar com o Xbox para encontrar a conta vinculada"
+        ],
+        "checkAll": [
+          "모든 계정 로그인 확인",
+          "Check the sign-in of every account",
+          "すべてのアカウントのログインを確認",
+          "检查所有账号的登录",
+          "檢查所有帳號的登入",
+          "Anmeldung aller Konten prüfen",
+          "Vérifier la connexion de tous les comptes",
+          "Comprobar la sesión de todas las cuentas",
+          "Verificar o login de todas as contas"
         ],
         "labelGamePass": [
           "Game Pass 연결",
@@ -405,15 +426,15 @@
           "Nenhuma conta vinculada encontrada"
         ],
         "heroNoneBody": [
-          "오른쪽 위 새로고침 버튼으로 전체 계정 확인",
-          "Use the refresh button at the top right to check all accounts",
-          "右上の更新ボタンですべてのアカウントを確認してください",
-          "点击右上角的刷新按钮检查所有账号",
-          "點擊右上角的重新整理按鈕檢查所有帳號",
-          "Prüfe alle Konten mit der Aktualisieren-Schaltfläche oben rechts",
-          "Utilisez le bouton d’actualisation en haut à droite pour vérifier tous les comptes",
-          "Usa el botón de actualizar de arriba a la derecha para comprobar todas las cuentas",
-          "Use o botão de atualizar no canto superior direito para verificar todas as contas"
+          "오른쪽 위 버튼을 누르고 Xbox로 로그인하면 연결된 계정을 찾아요",
+          "Press the button at the top right and sign in with Xbox to find it",
+          "右上のボタンを押して Xbox でログインすると見つかります",
+          "点击右上角按钮并用 Xbox 登录即可找到",
+          "點擊右上角按鈕並用 Xbox 登入即可找到",
+          "Oben rechts die Taste drücken und mit Xbox anmelden, um es zu finden",
+          "Appuyez sur le bouton en haut à droite et connectez-vous avec Xbox pour le trouver",
+          "Pulsa el botón de arriba a la derecha e inicia sesión con Xbox para encontrarla",
+          "Toque no botão no canto superior direito e entre com o Xbox para encontrá-la"
         ],
         "heroEmptyTitle": [
           "저장한 계정 없음",
@@ -694,6 +715,17 @@
           "Reconnexion à $1. « Rester connecté » est coché ; choisissez le compte enregistré par Chrome dans le champ du nom d'utilisateur.",
           "Volviendo a entrar en $1. \"Mantener sesión\" está marcado; elige en el campo de usuario la cuenta que guardó Chrome.",
           "Entrando de novo em $1. \"Manter conectado\" está marcado; escolha no campo de usuário a conta salva no Chrome."
+        ],
+        "reloginSocial": [
+          "$1 다시 로그인 · 열리는 $2 화면에서 계정만 고르면 끝",
+          "Signing in to $1 again. Just pick your account on the $2 page that opens.",
+          "$1 に再ログイン。開いた $2 の画面でアカウントを選ぶだけです",
+          "重新登录 $1：只需在打开的 $2 页面选择账号",
+          "重新登入 $1：只需在開啟的 $2 頁面選擇帳號",
+          "Erneute Anmeldung bei $1. Wähle auf der $2-Seite einfach dein Konto.",
+          "Reconnexion à $1. Choisissez simplement votre compte sur la page $2 qui s'ouvre.",
+          "Iniciando sesión de nuevo en $1. Solo elige tu cuenta en la página de $2 que se abre.",
+          "Entrando de novo em $1. Basta escolher sua conta na página do $2 que abrir."
         ],
         "guideKeeping": [
           "$1의 Xbox 연결을 해제했어요 · 다음 계정으로 넘어가는 중",
@@ -1101,6 +1133,28 @@
           "Ninguna cuenta está vinculada a Xbox.",
           "Nenhuma conta está vinculada ao Xbox."
         ],
+        "msgXboxFind": [
+          "Microsoft 계정을 고르면 연결된 Riot 계정을 찾아요",
+          "Pick your Microsoft account to find the Riot account it is linked to.",
+          "Microsoft アカウントを選ぶと、連携中の Riot アカウントが見つかります。",
+          "选择你的 Microsoft 账号，即可找到关联的 Riot 账号。",
+          "選擇你的 Microsoft 帳號，即可找到連結的 Riot 帳號。",
+          "Wähle dein Microsoft-Konto, um das verknüpfte Riot-Konto zu finden.",
+          "Choisissez votre compte Microsoft pour trouver le compte Riot lié.",
+          "Elige tu cuenta de Microsoft para encontrar la cuenta de Riot vinculada.",
+          "Escolha sua conta da Microsoft para encontrar a conta da Riot vinculada."
+        ],
+        "msgXboxFound": [
+          "Game Pass 연결 계정: $1",
+          "Game Pass is linked to $1.",
+          "Game Pass の連携先: $1",
+          "Game Pass 关联账号：$1",
+          "Game Pass 連結帳號：$1",
+          "Game Pass ist mit $1 verknüpft.",
+          "Game Pass est lié à $1.",
+          "Game Pass está vinculado a $1.",
+          "O Game Pass está vinculado a $1."
+        ],
         "msgFailedCount": [
           "확인 실패 $1개",
           "$1 failed to check",
@@ -1247,41 +1301,7 @@
     },
     {
       "about": "result on the confirmation page, hint on the Riot sign-in page (hint.js)",
-      "messages": {
-        "hintStay": [
-          "이 항목 체크 시 저장한 계정이 오래 유지됨",
-          "Tick this box and your saved account keeps working for a long time.",
-          "この項目にチェックすると、保存したアカウントが長く使えます。",
-          "勾选此项，保存的账号可以长期使用。",
-          "勾選此項，儲存的帳號可以長期使用。",
-          "Kreuze dieses Feld an, dann funktioniert dein gespeichertes Konto lange.",
-          "Cochez cette case : votre compte enregistré restera utilisable longtemps.",
-          "Marca esta casilla y tu cuenta guardada seguirá funcionando mucho tiempo.",
-          "Marque esta caixa e sua conta salva continuará funcionando por muito tempo."
-        ],
-        "hintDone": [
-          "체크 완료",
-          "Done",
-          "完了",
-          "完成",
-          "完成",
-          "Erledigt",
-          "C'est fait",
-          "Listo",
-          "Pronto"
-        ],
-        "hintClose": [
-          "이 안내 다시 보지 않기",
-          "Do not show this again",
-          "今後表示しない",
-          "不再显示",
-          "不再顯示",
-          "Nicht mehr anzeigen",
-          "Ne plus afficher",
-          "No volver a mostrar",
-          "Não mostrar novamente"
-        ]
-      }
+      "messages": {}
     },
     {
       "about": "toolbar icon, keyboard shortcuts and review request (1.0.8)",

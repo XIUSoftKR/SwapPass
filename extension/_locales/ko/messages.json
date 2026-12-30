@@ -6,7 +6,10 @@
     "message": "불러오는 중…"
   },
   "scanTitle": {
-    "message": "전체 계정 확인 (Game Pass 연결 찾기)"
+    "message": "Xbox로 로그인해 연결된 계정 찾기"
+  },
+  "checkAll": {
+    "message": "모든 계정 로그인 확인"
   },
   "labelGamePass": {
     "message": "Game Pass 연결"
@@ -105,7 +108,7 @@
     "message": "연결된 계정 없음"
   },
   "heroNoneBody": {
-    "message": "오른쪽 위 새로고침 버튼으로 전체 계정 확인"
+    "message": "오른쪽 위 버튼을 누르고 Xbox로 로그인하면 연결된 계정을 찾아요"
   },
   "heroEmptyTitle": {
     "message": "저장한 계정 없음"
@@ -181,6 +184,9 @@
   },
   "reloginPagePick": {
     "message": "$1 다시 로그인 · 로그인 상태 유지는 체크해 둠, 아이디 칸에서 Chrome에 저장된 계정 선택"
+  },
+  "reloginSocial": {
+    "message": "$1 다시 로그인 · 열리는 $2 화면에서 계정만 고르면 끝"
   },
   "guideKeeping": {
     "message": "$1의 Xbox 연결을 해제했어요 · 다음 계정으로 넘어가는 중"
@@ -290,6 +296,12 @@
   "msgNoXbox": {
     "message": "Xbox에 연결된 계정 없음"
   },
+  "msgXboxFind": {
+    "message": "Microsoft 계정을 고르면 연결된 Riot 계정을 찾아요"
+  },
+  "msgXboxFound": {
+    "message": "Game Pass 연결 계정: $1"
+  },
   "msgFailedCount": {
     "message": "확인 실패 $1개"
   },
@@ -325,15 +337,6 @@
   },
   "sessTempHint": {
     "message": "만료일이 없는 임시 세션이라 오래 유지되지 않을 수 있음 · Riot 로그인 화면에서 로그인 상태 유지를 체크하고 다시 로그인하면 더 오래 유지"
-  },
-  "hintStay": {
-    "message": "이 항목 체크 시 저장한 계정이 오래 유지됨"
-  },
-  "hintDone": {
-    "message": "체크 완료"
-  },
-  "hintClose": {
-    "message": "이 안내 다시 보지 않기"
   },
   "showCurrentLabel": {
     "message": "아이콘에 지금 계정 표시"

@@ -36,7 +36,7 @@
   ],
   [
    "Aide à obtenir une connexion durable",
-   "Riot ne vous garde connecté que si « Rester connecté » est coché. SwapPass montre la case sur la page de connexion et marque les comptes enregistrés depuis une connexion temporaire."
+   "Riot ne vous garde connecté que si « Rester connecté » est coché. SwapPass coche cette case et celle qui mémorise l’appareil pendant 30 jours sur la page du code, et signale les comptes enregistrés à partir d’une connexion temporaire."
   ],
   [
    "Des résultats bien visibles",
@@ -89,7 +89,7 @@
  "priv": [
   "Les cookies de connexion et les informations de compte sont stockés **uniquement dans votre navigateur** (`chrome.storage.local`). Rien n’est envoyé à XIUSoft ni à qui que ce soit.",
   "L’extension ne communique **qu’avec `*.riotgames.com`**. Pas de publicité, pas d’outil d’analyse, pas de code distant.",
-  "Sur la page de connexion de Riot, l’extension affiche une aide à côté de « Rester connecté ». Uniquement lorsque vous reconnectez un compte enregistré, elle remplit son nom d’utilisateur et coche la case ; si Chrome a rempli le mot de passe et que vous appuyez sur Entrée, elle actionne une fois le bouton de connexion. Pour cela, elle conserve dans ce navigateur le nom d’utilisateur d’une connexion. Elle **ne lit ni n’enregistre jamais le mot de passe**.",
+  "Sur les pages de connexion de Riot, l’extension coche « Rester connecté » et la mémorisation de l’appareil pendant 30 jours, et saisit le nom d’utilisateur du compte qui était connecté ou à reconnecter. Quand vous lancez une reconnexion ou la recherche du compte lié, elle appuie une fois sur le bouton Google, Xbox ou autre de Riot ; si Chrome a rempli le mot de passe et que vous appuyez sur Entrée, elle appuie une fois sur le bouton de connexion. Pour cela, elle conserve dans ce navigateur le nom d’utilisateur d’une connexion. Elle **ne lit et n’enregistre jamais le mot de passe**.",
   "Les notifications de résultat sont dessinées sur la page que vous regardez : sur les pages de Riot, et sur un autre site seulement après y avoir ouvert la fenêtre. Le script dessine la notification et **ne lit pas la page**.",
   "Les sessions enregistrées **ne sont pas chiffrées**. Toute personne pouvant utiliser votre profil de navigateur peut s’en servir : n’utilisez pas SwapPass sur un ordinateur partagé.",
   "Se déconnecter sur le site de Riot invalide la copie enregistrée de ce compte. Changez de compte avec SwapPass."

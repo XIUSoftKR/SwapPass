@@ -6,7 +6,10 @@
     "message": "Wird geladen…"
   },
   "scanTitle": {
-    "message": "Alle Konten prüfen (Game-Pass-Verknüpfung finden)"
+    "message": "Mit Xbox anmelden und das verknüpfte Konto finden"
+  },
+  "checkAll": {
+    "message": "Anmeldung aller Konten prüfen"
   },
   "labelGamePass": {
     "message": "Game-Pass-Verknüpfung"
@@ -105,7 +108,7 @@
     "message": "Kein verknüpftes Konto gefunden"
   },
   "heroNoneBody": {
-    "message": "Prüfe alle Konten mit der Aktualisieren-Schaltfläche oben rechts"
+    "message": "Oben rechts die Taste drücken und mit Xbox anmelden, um es zu finden"
   },
   "heroEmptyTitle": {
     "message": "Noch keine gespeicherten Konten"
@@ -181,6 +184,9 @@
   },
   "reloginPagePick": {
     "message": "Neu anmelden bei $1. „Angemeldet bleiben“ ist angehakt; wähle im Benutzernamenfeld das in Chrome gespeicherte Konto."
+  },
+  "reloginSocial": {
+    "message": "Erneute Anmeldung bei $1. Wähle auf der $2-Seite einfach dein Konto."
   },
   "guideKeeping": {
     "message": "Xbox von $1 gelöst. Weiter zum nächsten Konto …"
@@ -290,6 +296,12 @@
   "msgNoXbox": {
     "message": "Kein Konto ist mit Xbox verknüpft."
   },
+  "msgXboxFind": {
+    "message": "Wähle dein Microsoft-Konto, um das verknüpfte Riot-Konto zu finden."
+  },
+  "msgXboxFound": {
+    "message": "Game Pass ist mit $1 verknüpft."
+  },
   "msgFailedCount": {
     "message": "$1 nicht prüfbar"
   },
@@ -325,15 +337,6 @@
   },
   "sessTempHint": {
     "message": "Diese Anmeldung ist eine temporäre Sitzung ohne Ablaufdatum und hält möglicherweise nicht lange. Melde dich auf der Riot-Anmeldeseite mit „Angemeldet bleiben“ erneut an, damit sie länger hält."
-  },
-  "hintStay": {
-    "message": "Kreuze dieses Feld an, dann funktioniert dein gespeichertes Konto lange."
-  },
-  "hintDone": {
-    "message": "Erledigt"
-  },
-  "hintClose": {
-    "message": "Nicht mehr anzeigen"
   },
   "showCurrentLabel": {
     "message": "Angemeldetes Konto am Symbol zeigen"
