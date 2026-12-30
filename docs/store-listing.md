@@ -339,7 +339,7 @@ Reads the user's riotgames.com session cookies to save an account, and writes th
 **storage**
 
 ```
-Stores the saved accounts (session cookies, Riot ID, note), the settings and the names and dates of past moves locally with chrome.storage.local. chrome.storage.session holds the progress of a running check and, for ten seconds, an account the user just deleted, so that it can be undone.
+Stores the saved accounts (session cookies, Riot ID, username, note), the settings and the names and dates of past moves locally with chrome.storage.local. chrome.storage.session holds the progress of a running check, for ten seconds an account the user just deleted so that it can be undone, and the current session while the user looks for the linked account, so that it can be put back.
 ```
 
 **tabs**
@@ -369,8 +369,10 @@ Adds up to five of the user's own saved accounts to the menu shown when the user
 **Host permission (*.riotgames.com)**
 
 ```
-Needed to read and restore cookies for riotgames.com, to request the signed-in user's own account details (Riot ID, linked Xbox status) from account.riotgames.com, and to show SwapPass's own result notices (for example "account saved") on Riot pages. The script on Riot's sign-in pages ticks "Stay signed in" and "Remember this device for 30 days" and fills in the username of the account that was signed in or is signed in to again. When the user starts signing in again or looking for the account Game Pass is linked to, it presses Riot's own Google, Xbox or similar sign-in button once, and, when Chrome has already filled in the saved password and the user presses Enter, presses Riot's sign-in button once. It keeps the username of a sign-in on the device; it never reads, fills or stores the password. When the user chooses "Move the link", a content script on account.riotgames.com sends the same unlink request as Riot's own button on that page and opens Riot's Xbox link page. The host permission covers no other site.
+Reads and restores cookies for riotgames.com, requests the signed-in user's own account details (Riot ID, linked Xbox status) from account.riotgames.com, and shows SwapPass's result notices on Riot pages. On Riot's sign-in page the script ticks "Stay signed in" and "Remember this device", fills in the username of the account being signed in to again, and keeps the username typed there on the device. When the user starts signing in again or looks for the linked account, it presses Riot's own Google, Xbox or similar button once; when Chrome has filled in the saved password and the user presses Enter, it presses Riot's sign-in button once. It never reads, fills or stores the password. When the user chooses "Move the link", a script on account.riotgames.com sends the same unlink request as Riot's own button and opens Riot's Xbox link page. No other site is covered.
 ```
+
+The texts above stay within the 1,000 characters both stores allow.
 
 **Remote code**: No, the extension does not use remote code.
 
