@@ -2,6 +2,7 @@
 // Tests the keyboard in the popup's account list: the real extension in a test browser with a throwaway profile,
 // made-up accounts, no network, and real key presses. Not part of `tools check`, because it needs a browser.
 //   node scripts/test-keyboard.js      needs Playwright and its Chromium (Chrome itself takes no test extensions)
+// PART=1/3 runs the first of three parts, so that the parts can run side by side.
 // CHROMIUM=<path> uses another Chromium, EXTENSION=<folder> tests another copy of extension/.
 let chromium;
 try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require("playwright-core")); }
@@ -21,7 +22,8 @@ const A = () => [
 ];
 const MANY = () => [...A(), ..."fghijkl".split("").map((x, i) => account(x, `TestMore${i}#${x}`, `note ${x}`))];
 
-let failed = 0, passed = 0;
+let failed = 0, passed = 0, count = 0;
+const [part, parts] = (process.env.PART || "1/1").split("/").map(Number);
 (async () => {
   const dir = fs.mkdtempSync(path.join(process.env.TEST_TMP || os.tmpdir(), "swappass-"));
   const ctx = await chromium.launchPersistentContext(dir, {
@@ -31,6 +33,8 @@ let failed = 0, passed = 0;
   });
   const sw = ctx.serviceWorkers()[0] || await ctx.waitForEvent("serviceworker");
   const id = sw.url().split("/")[2];
+  // The first start of a new install turns on the guide; only then can a test put its own settings there.
+  await sw.evaluate(async () => { for (let i = 0; i < 100 && !(await chrome.storage.local.get("intro")).intro; i++) await new Promise((r) => setTimeout(r, 50)); });
   const stored = () => sw.evaluate(async () => (await chrome.storage.local.get("accounts")).accounts);
   const noteOf = async (x) => (await stored()).find((a) => a.id === x).name;
   const idsOf = async () => (await stored()).map((a) => a.id).join("");
@@ -40,6 +44,7 @@ let failed = 0, passed = 0;
   // `local` is put into storage.local as well.
   async function open(accounts, answer = {}, local = {}) {
     await sw.evaluate(async ([accounts, local]) => {
+      await queue;   // a switch the test before started may still be saving its accounts
       await chrome.storage.local.clear(); await chrome.storage.session.clear(); await clearRiotCookies();
       await chrome.storage.session.set({ lastSub: accounts.find((a) => a.id === "b")?.sub || "" });
       await chrome.storage.local.set({ accounts, ...local });
@@ -105,6 +110,7 @@ let failed = 0, passed = 0;
     return { role: nodes[0].role?.value, name: nodes[0].name?.value, description: nodes[0].description?.value, ignored: nodes[0].ignored };
   }
   async function test(name, accounts, f, answer, local) {
+    if (count++ % parts !== part - 1) return;
     let p;
     try {
       p = await open(accounts, answer, local);
@@ -293,7 +299,7 @@ let failed = 0, passed = 0;
   });
   await test("Link Xbox with a single account starts at once", A().slice(1, 2), async (p) => {
     await go(p, "heroMove"); await press(p, "Enter"); await settle(p); assert.equal(await sent(p), "moveTo b");
-  }, { moveTo: {} });
+  }, { moveTo: null });
   await test("drag: letting go outside the list ends it, and the flag picture is not dragged by itself", A(), async (p) => {
     const r = await p.locator('[data-id="c"]').boundingBox();
     await p.evaluate(() => {   // pressed on a row, then back over the list without the button: the release was elsewhere

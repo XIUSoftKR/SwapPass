@@ -4,6 +4,8 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-30
+
 ### Added
 
 - A question before a move: which account gives Game Pass away and is signed out, which one gets it, and a reminder to
@@ -242,6 +244,7 @@ First public release.
 - Ticking "Stay signed in" turns the hint into a short "done" confirmation with a check animation, then it goes away.
 - After an automatic save the popup no longer opens by itself: the page shows the notice and the toolbar icon a badge.
 
+[1.0.9]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.9
 [1.0.8]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.8
 [1.0.7]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.7
 [1.0.6]: https://github.com/XIUSoftKR/SwapPass/releases/tag/v1.0.6
