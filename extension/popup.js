@@ -230,7 +230,8 @@ function wireMove(hero, accounts) {
 function choose(accounts, on) {
   if (busy) return;
   const linked = linkedOf(accounts), targets = targetsOf(accounts, linked);
-  if (on && linked && targets.length === 1) return askMove(linked, targets[0]);   // only one place it can go
+  // Only one place it can go. Without a linked account no one is signed out, so there is nothing to ask.
+  if (on && targets.length === 1) return linked ? askMove(linked, targets[0]) : moveTo(targets[0].id);
   picking = on;
   render();
 }
@@ -711,6 +712,7 @@ list.addEventListener("pointerdown", (e) => {
 });
 list.addEventListener("pointermove", (e) => {
   if (!drag) return;
+  if (!drag.rows && !(e.buttons & 1)) { drag = null; return; }   // let go outside the list
   drag.now = e.clientY;
   if (drag.rows) { dragTo(); return; }
   if (Math.abs(e.clientY - drag.y) < 5) return;
@@ -757,6 +759,7 @@ async function endDrag(keep) {
 list.addEventListener("click", (e) => { if (dropped) { e.stopPropagation(); e.preventDefault(); } }, true);
 list.addEventListener("pointerup", () => endDrag(true));
 list.addEventListener("pointercancel", () => endDrag(false));
+list.addEventListener("dragstart", (e) => e.preventDefault());   // the browser's own dragging of the flag picture
 
 // ---------- The menu of a row ----------
 // One at a time, above everything else in the popup. Behind it lies a sheet that takes the click next to the menu, so

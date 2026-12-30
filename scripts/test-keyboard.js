@@ -291,6 +291,19 @@ let failed = 0, passed = 0;
     await go(p, "search"); await p.keyboard.type("testmore"); await p.waitForFunction(() => document.querySelector('[data-id="a"]').hidden);
     await dragRow(p, "g", "i", false); assert.equal(await p.locator(".acc.dragging").count(), 0);
   });
+  await test("Link Xbox with a single account starts at once", A().slice(1, 2), async (p) => {
+    await go(p, "heroMove"); await press(p, "Enter"); await settle(p); assert.equal(await sent(p), "moveTo b");
+  }, { moveTo: {} });
+  await test("drag: letting go outside the list ends it, and the flag picture is not dragged by itself", A(), async (p) => {
+    const r = await p.locator('[data-id="c"]').boundingBox();
+    await p.evaluate(() => {   // pressed on a row, then back over the list without the button: the release was elsewhere
+      const li = document.querySelector('[data-id="c"]'), y = li.getBoundingClientRect().top + 20;
+      li.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, clientX: 120, clientY: y, buttons: 1, pointerId: 1, pointerType: "mouse" }));
+    });
+    await p.mouse.move(120, r.y + 60, { steps: 4 });
+    assert.equal(await p.locator(".acc.dragging").count(), 0);
+    assert.equal(await p.evaluate(() => document.querySelector('[data-id="c"]').dispatchEvent(new DragEvent("dragstart", { bubbles: true, cancelable: true }))), false);
+  });
   await test("the right mouse button opens the menu of the row", A(), async (p) => {
     await p.locator('[data-id="c"]').click({ button: "right", position: { x: 100, y: 20 } });
     assert.equal(await p.getAttribute('[data-id="c"] .more', "aria-expanded"), "true"); assert.equal(await sent(p), "");

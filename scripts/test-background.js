@@ -528,6 +528,8 @@ const tests = {
     await b.settle();
     assert.strictEqual(b.local.accounts.filter((y) => y.info.xbox).map((y) => y.sub).join(), "sub-c");
     assert.strictEqual(b.ssid(), "b-1", "back on the account it was on");
+    b.pageLoad("https://account.riotgames.com/");   // the Riot tab comes back: not a new sign-in
+    await b.settle();
     assert.deepStrictEqual(b.local.notice.msg, ["msgXboxFound", "Charlie#T1"]);
     assert.strictEqual(b.local.relogin, undefined);
   },
@@ -552,7 +554,7 @@ const tests = {
     await b.settle();
     const [idA, idB] = ["sub-a", "sub-b"].map((sub) => b.local.accounts.find((a) => a.sub === sub).id);
     const r = await b.send({ type: "reloginStart", id: idA });
-    assert.deepStrictEqual(r.msg, ["reloginSocial", "Alpha#T1", "Google"]);
+    assert.strictEqual(json(r.msg), json(["reloginSocial", "Alpha#T1", "Google"]));
     assert.strictEqual(b.local.relogin.method, "google");
     await b.send({ type: "switch", id: idB });
     assert.strictEqual(b.local.relogin, undefined);
@@ -1024,9 +1026,96 @@ Object.assign(tests, {
     assert.deepStrictEqual([st.theme, st.reloginAuto], ["dark", true]);
     assert.strictEqual(b.local.reloginAuto, true, "guide.js reads it from storage.local");
   },
+  async "an account chosen by hand in the middle of a move says nothing about its step, and the move can be taken up again"() {
+    const b = await two();
+    const [idA, idB] = [b.id("sub-a"), b.id("sub-b")];
+    const xbox = (id) => b.local.accounts.find((x) => x.id === id).info.xbox;
+    await b.send({ type: "moveTo", to: idB });
+    await b.send({ type: "moveClaim" });
+    await b.send({ type: "switch", id: idB });
+    await b.send({ type: "moveCheck" });
+    assert.strictEqual(b.local.move.step, "unlinking", "B has no link, but B is not the account to unlink");
+    assert.strictEqual(xbox(idA), true);
+    b.opened.length = 0;
+    await b.send({ type: "moveStart" });
+    assert.strictEqual(b.ssid(), "a-1");
+    assert.ok(b.opened.includes("https://account.riotgames.com/?swappass=unlink"));
+    assert.strictEqual((await b.send({ type: "moveClaim" })).go, true, "the unlink is sent again");
+    b.sessions["a-1"].xbox = false;
+    await b.send({ type: "moveCheck" });
+    assert.strictEqual(b.local.move.step, "link");
+    b.sessions["a-1"].xbox = true;   // another Xbox profile was linked to A meanwhile
+    await b.send({ type: "switch", id: idA });
+    await b.send({ type: "moveCheck" });
+    assert.strictEqual(b.local.move.step, "link", "a link on A does not finish the move to B");
+    await b.send({ type: "moveStart" });
+    assert.strictEqual(b.ssid(), "b-1");
+    b.sessions["b-1"].xbox = true;
+    await b.send({ type: "moveCheck" });
+    assert.strictEqual(b.local.move.step, "done");
+  },
+  async "a move that stopped while the old account's sign-in was renewed goes on"() {
+    const b = await two();
+    const [idA, idB] = [b.id("sub-a"), b.id("sub-b")];
+    await b.send({ type: "switch", id: idA });
+    b.sessions["a-1"].xbox = false;
+    await b.setLocal({ move: { step: "keeping", from: idA, fromLabel: "Alpha#T1", to: idB, at: Date.now() } });
+    b.restart({ keepSession: true });
+    await b.send({ type: "moveCheck" });
+    assert.strictEqual(b.local.move.step, "link");
+    assert.strictEqual(b.local.move.kept, true);
+    assert.strictEqual(b.ssid(), "b-1");
+  },
+  async "finding the linked account gives back a sign-in that is not saved"() {
+    const b = browser({ sessions: { "a-1": { ...A }, "b-1": { ...B } } });
+    await b.send({ type: "setAutoSave", on: false });
+    b.signIn("b-1");
+    await b.settle();
+    await b.send({ type: "xboxFind" });
+    b.signIn("a-1");
+    await b.settle();
+    assert.strictEqual(b.ssid(), "b-1");
+    assert.strictEqual(b.local.accounts?.length || 0, 0);
+    assert.strictEqual(b.session.unsaved, undefined);
+    const c = await two();   // a deleted account the browser is still on stays deleted
+    await c.send({ type: "remove", id: c.id("sub-b") });
+    await c.send({ type: "xboxFind" });
+    c.sessions["a-2"] = c.sessions["a-1"];
+    c.signIn("a-2");
+    await c.settle();
+    c.pageLoad("https://account.riotgames.com/");
+    await c.settle();
+    assert.strictEqual(c.ssid(), "b-1");
+    assert.strictEqual(c.id("sub-b"), undefined);
+  },
+  async "signing in again does not go through Xbox when another account has that link by now"() {
+    const b = await two();
+    const mark = (info) => b.setLocal({ accounts: b.local.accounts.map((x) => ({ ...x, info: { ...x.info, ...info[x.sub] } })) });
+    await mark({ "sub-a": { ok: false, error: "expired", xbox: true }, "sub-b": { xbox: true } });
+    await b.send({ type: "reloginStart", id: b.id("sub-a") });
+    assert.strictEqual(b.local.relogin.method, "");
+    await mark({ "sub-a": { gamertag: "One" }, "sub-b": { gamertag: "Two" } });
+    await b.send({ type: "reloginStart", id: b.id("sub-a") });
+    assert.strictEqual(b.local.relogin.method, "xbox", "another Xbox profile is no conflict");
+  },
+  async "with automatic saving off the typed username waits for the save, ten minutes at most"() {
+    const b = browser({ sessions: { "a-1": { ...A, username: "al*ha" } } });
+    await b.send({ type: "setAutoSave", on: false });
+    await b.setLocal({ typedName: { value: "alpha", at: Date.now() } });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "save" });
+    assert.strictEqual(b.local.accounts[0].loginName, "alpha");
+    assert.strictEqual(b.local.typedName, undefined);
+    await b.setLocal({ typedName: { value: "alpha", at: Date.now() - 11 * 60 * 1000 } });
+    b.pageLoad();
+    await b.settle();
+    assert.strictEqual(b.local.typedName, undefined);
+  },
   async "the last step of a move signs in again once, whoever asks first; later leaves it, and so does going on"() {
     const b = await two();
     const [idA, idB] = [b.id("sub-a"), b.id("sub-b")];
+    await b.setLocal({ accounts: b.local.accounts.map((x) => ({ ...x, info: { ...x.info, xbox: x.id === idB } })) });
     const done = () => b.setLocal({ move: { step: "done", from: idA, fromLabel: "Alpha#T1", to: idB, label: "Bravo#T1", kept: false, at: Date.now() } });
     await done();
     assert.ok((await b.send({ type: "moveRelogin" })).msg[0].startsWith("reloginPage"));

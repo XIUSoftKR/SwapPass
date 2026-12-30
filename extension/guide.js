@@ -200,7 +200,7 @@
   }
 
   // ---------- Steps ----------
-  let pointText = "";
+  let pointText = "", asking = false;
   async function show() {
     const now = ++turn;
     if (!move) return remove();
@@ -295,10 +295,15 @@
       return;
     }
     point(pointText);
-    // While a step waits for the user, ask whether it is done.
+    // Ask whether the step is done. Also in the steps that go on by themselves, in case the browser stopped the
+    // extension's worker in the middle of one.
     clearInterval(poll);
-    poll = move.step === "unlink" || move.step === "link"
-      ? setInterval(() => { if (document.visibilityState === "visible" && !busy) send("moveCheck"); }, CHECK_EVERY) : null;
+    poll = ["unlinking", "unlink", "keeping", "link"].includes(move.step)
+      ? setInterval(async () => {
+        if (document.visibilityState !== "visible" || busy || asking) return;
+        asking = true;
+        try { await send("moveCheck"); } finally { asking = false; }
+      }, CHECK_EVERY) : null;
   }
 
   // Riot's pages draw themselves after load: look for the button again when the page changes.
