@@ -6,7 +6,10 @@
     "message": "Wird geladen…"
   },
   "scanTitle": {
-    "message": "Alle Konten prüfen (Game-Pass-Verknüpfung finden)"
+    "message": "Mit Xbox anmelden und das verknüpfte Konto finden"
+  },
+  "checkAll": {
+    "message": "Anmeldung aller Konten prüfen"
   },
   "labelGamePass": {
     "message": "Game-Pass-Verknüpfung"
@@ -55,6 +58,9 @@
   },
   "rowTitle": {
     "message": "Klicken zum Wechseln"
+  },
+  "rowSwap": {
+    "message": "Wechseln"
   },
   "rowSwitch": {
     "message": "Zu $1 wechseln"
@@ -105,7 +111,7 @@
     "message": "Kein verknüpftes Konto gefunden"
   },
   "heroNoneBody": {
-    "message": "Prüfe alle Konten mit der Aktualisieren-Schaltfläche oben rechts"
+    "message": "Oben rechts die Taste drücken und mit Xbox anmelden, um es zu finden"
   },
   "heroEmptyTitle": {
     "message": "Noch keine gespeicherten Konten"
@@ -122,6 +128,12 @@
   "heroMove": {
     "message": "Zu einem anderen Konto verschieben"
   },
+  "backFrom": {
+    "message": "Zuvor: $1"
+  },
+  "backGo": {
+    "message": "Zurückverschieben"
+  },
   "heroMoveGoing": {
     "message": "Wird verschoben · weiter"
   },
@@ -129,7 +141,7 @@
     "message": "Xbox verknüpfen"
   },
   "guideStep": {
-    "message": "Schritt $1 von 2"
+    "message": "Schritt $1 von 3"
   },
   "guideUnlinkTitle": {
     "message": "Xbox-Verknüpfung lösen"
@@ -152,9 +164,6 @@
   "guideSwitching": {
     "message": "Wechsle zu $1 …"
   },
-  "guideLinkTitle": {
-    "message": "Mit Xbox anmelden und verknüpfen"
-  },
   "guideLinkBody": {
     "message": "Verknüpfung mit $1. Wähle nur dein Microsoft-Konto."
   },
@@ -164,29 +173,23 @@
   "guideDone": {
     "message": "Verknüpft. Game Pass liegt jetzt bei $1."
   },
-  "moveConfirm": {
-    "message": "Game Pass zu $1 verschieben?"
-  },
   "moveConfirmGo": {
     "message": "Verschieben"
   },
   "errSignedOut": {
-    "message": "Beim Verschieben von Game Pass abgemeldet"
+    "message": "Bei Bedarf wieder anmelden"
   },
   "reloginBtn": {
+    "message": "Anmelden"
+  },
+  "rowSignIn": {
     "message": "Anmelden"
   },
   "reloginHint": {
     "message": "Melde dich als $1 an, dann wird es wieder gespeichert"
   },
-  "guideDoneOut": {
-    "message": "Riot hat $1 abgemeldet. Die Anmeldeseite öffnet sich in $2 s."
-  },
-  "reloginGo": {
-    "message": "Wieder bei $1 anmelden"
-  },
   "reloginPage": {
-    "message": "Neu anmelden bei $1. Benutzername und „Angemeldet bleiben“ sind ausgefüllt, nur noch das Passwort."
+    "message": "Neu anmelden bei $1. Ist das Passwort ausgefüllt, genügt einmal Enter."
   },
   "msgReloginDone": {
     "message": "$1 ist wieder gespeichert. Zurück bei $2."
@@ -194,8 +197,8 @@
   "reloginPagePick": {
     "message": "Neu anmelden bei $1. „Angemeldet bleiben“ ist angehakt; wähle im Benutzernamenfeld das in Chrome gespeicherte Konto."
   },
-  "moveWarn": {
-    "message": "Beim Verschieben meldet Riot $1 überall ab, auch im Spielclient. Danach meldest du dich einmal neu an."
+  "reloginSocial": {
+    "message": "Erneute Anmeldung bei $1. Wähle auf der $2-Seite einfach dein Konto."
   },
   "guideKeeping": {
     "message": "Xbox von $1 gelöst. Weiter zum nächsten Konto …"
@@ -305,6 +308,12 @@
   "msgNoXbox": {
     "message": "Kein Konto ist mit Xbox verknüpft."
   },
+  "msgXboxFind": {
+    "message": "Wähle dein Microsoft-Konto, um das verknüpfte Riot-Konto zu finden."
+  },
+  "msgXboxFound": {
+    "message": "Game Pass ist mit $1 verknüpft."
+  },
   "msgFailedCount": {
     "message": "$1 nicht prüfbar"
   },
@@ -341,15 +350,6 @@
   "sessTempHint": {
     "message": "Diese Anmeldung ist eine temporäre Sitzung ohne Ablaufdatum und hält möglicherweise nicht lange. Melde dich auf der Riot-Anmeldeseite mit „Angemeldet bleiben“ erneut an, damit sie länger hält."
   },
-  "hintStay": {
-    "message": "Kreuze dieses Feld an, dann funktioniert dein gespeichertes Konto lange."
-  },
-  "hintDone": {
-    "message": "Erledigt"
-  },
-  "hintClose": {
-    "message": "Nicht mehr anzeigen"
-  },
   "showCurrentLabel": {
     "message": "Angemeldetes Konto am Symbol zeigen"
   },
@@ -364,9 +364,6 @@
   },
   "keysLink": {
     "message": "Tastenkürzel"
-  },
-  "keysTitle": {
-    "message": "Alt+Umschalt+S öffnet · Alt+Umschalt+Z vorheriges Konto (zum Ändern klicken)"
   },
   "reviewAsk": {
     "message": "Hilft dir SwapPass? Eine Bewertung hilft uns auch"
@@ -385,5 +382,188 @@
   },
   "pinnedMark": {
     "message": "Angeheftet"
+  },
+  "more": {
+    "message": "Mehr"
+  },
+  "copyId": {
+    "message": "Riot ID kopieren"
+  },
+  "copied": {
+    "message": "Riot ID kopiert"
+  },
+  "moveUp": {
+    "message": "Nach oben"
+  },
+  "moveDown": {
+    "message": "Nach unten"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "back": {
+    "message": "Zurück"
+  },
+  "theme": {
+    "message": "Design"
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "themeLight": {
+    "message": "Hell"
+  },
+  "themeDark": {
+    "message": "Dunkel"
+  },
+  "reloginAutoLabel": {
+    "message": "Nach dem Verschieben gleich wieder anmelden"
+  },
+  "reloginAutoHint": {
+    "message": "Wenn aus, meldest du dich an, sobald du das Konto nutzt"
+  },
+  "labelBackup": {
+    "message": "Verlauf und Sicherung"
+  },
+  "labelAbout": {
+    "message": "Info"
+  },
+  "historyTitle": {
+    "message": "Bisherige Wechsel"
+  },
+  "historyEmpty": {
+    "message": "Noch keine Wechsel"
+  },
+  "historyFirst": {
+    "message": "Erste Verknüpfung"
+  },
+  "historyClear": {
+    "message": "Verlauf löschen"
+  },
+  "exportNotes": {
+    "message": "Notizen und Reihenfolge exportieren"
+  },
+  "exportNotesHint": {
+    "message": "Anmeldedaten sind nicht enthalten"
+  },
+  "exportDone": {
+    "message": "In eine Datei exportiert"
+  },
+  "importNotes": {
+    "message": "Importieren"
+  },
+  "importDone": {
+    "message": "Übernommen für Konten: $1"
+  },
+  "importSkipped": {
+    "message": "Übersprungen, hier nicht gespeichert: $1"
+  },
+  "importBad": {
+    "message": "Diese Datei wurde nicht aus SwapPass exportiert"
+  },
+  "keysNow": {
+    "message": "$1 öffnet · $2 vorheriges Konto"
+  },
+  "keysNone": {
+    "message": "(nicht belegt)"
+  },
+  "versionIs": {
+    "message": "Version $1"
+  },
+  "moveTitle": {
+    "message": "Game Pass verschieben"
+  },
+  "moveSignsOut": {
+    "message": "Wird abgemeldet"
+  },
+  "moveQuitGame": {
+    "message": "Spielst du gerade mit $1? Beende zuerst das Spiel."
+  },
+  "moveQuitWhy": {
+    "message": "Riot meldet dieses Konto überall ab, auch im Spiel."
+  },
+  "stepUnlink": {
+    "message": "Trennen"
+  },
+  "stepLink": {
+    "message": "Neues Konto verknüpfen"
+  },
+  "stepSignIn": {
+    "message": "Wieder anmelden"
+  },
+  "stepWait": {
+    "message": "Einen Moment bitte."
+  },
+  "stepLinking": {
+    "message": "Wird mit $1 verknüpft …"
+  },
+  "stepLinkNote": {
+    "message": "Wähle nur noch dein Microsoft-Konto."
+  },
+  "stepAskSignIn": {
+    "message": "Verschoben! Bei $1 wieder anmelden?"
+  },
+  "stepAutoSignIn": {
+    "message": "Die Anmeldeseite öffnet sich in $1 s."
+  },
+  "soonBanner": {
+    "message": "Bald ablaufende Anmeldungen: $1"
+  },
+  "soonOne": {
+    "message": "$1: Anmeldung endet in $2 T."
+  },
+  "soonOneToday": {
+    "message": "$1: Anmeldung endet heute"
+  },
+  "renew": {
+    "message": "Erneuern"
+  },
+  "msgRenewed": {
+    "message": "Anmeldungen erneuert: $1"
+  },
+  "undo": {
+    "message": "Rückgängig"
+  },
+  "undoLate": {
+    "message": "Zum Rückgängigmachen ist es zu spät"
+  },
+  "msgOtherFilled": {
+    "message": "Ein anderes Konto wurde ausgefüllt. Wähle im Benutzernamenfeld das für $1."
+  },
+  "introTitle1": {
+    "message": "Speichere zuerst ein Riot-Konto"
+  },
+  "introBody1": {
+    "message": "Einmal anmelden, dann wird es automatisch gespeichert"
+  },
+  "introGo1": {
+    "message": "Bei Riot anmelden"
+  },
+  "introTitle2": {
+    "message": "Speichere ein weiteres Konto"
+  },
+  "introBody2": {
+    "message": "Du brauchst ein Konto, das Game Pass bekommt"
+  },
+  "introTitle3": {
+    "message": "Jetzt kannst du verschieben"
+  },
+  "introBody3": {
+    "message": "Wähle nur das Konto, das es bekommt"
+  },
+  "introStep1": {
+    "message": "Erstes Konto speichern"
+  },
+  "introStep2": {
+    "message": "Zweites Konto speichern"
+  },
+  "introNote2": {
+    "message": "Das erste bleibt angemeldet"
+  },
+  "introGo3": {
+    "message": "Konto auswählen"
+  },
+  "introSkip": {
+    "message": "Überspringen"
   }
 }

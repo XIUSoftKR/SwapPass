@@ -6,7 +6,10 @@
     "message": "読み込み中…"
   },
   "scanTitle": {
-    "message": "すべてのアカウントを確認（Game Pass 連携を探す）"
+    "message": "Xbox でログインして連携中のアカウントを探す"
+  },
+  "checkAll": {
+    "message": "すべてのアカウントのログインを確認"
   },
   "labelGamePass": {
     "message": "Game Pass 連携"
@@ -55,6 +58,9 @@
   },
   "rowTitle": {
     "message": "クリックして切り替え"
+  },
+  "rowSwap": {
+    "message": "切り替え"
   },
   "rowSwitch": {
     "message": "$1 に切り替え"
@@ -105,7 +111,7 @@
     "message": "連携中のアカウントが見つかりません"
   },
   "heroNoneBody": {
-    "message": "右上の更新ボタンですべてのアカウントを確認してください"
+    "message": "右上のボタンを押して Xbox でログインすると見つかります"
   },
   "heroEmptyTitle": {
     "message": "保存したアカウントはまだありません"
@@ -122,6 +128,12 @@
   "heroMove": {
     "message": "別のアカウントに移す"
   },
+  "backFrom": {
+    "message": "直前：$1"
+  },
+  "backGo": {
+    "message": "ここに戻す"
+  },
   "heroMoveGoing": {
     "message": "移行中・続ける"
   },
@@ -129,7 +141,7 @@
     "message": "Xbox をリンク"
   },
   "guideStep": {
-    "message": "ステップ $1/2"
+    "message": "ステップ $1/3"
   },
   "guideUnlinkTitle": {
     "message": "Xbox のリンクを解除"
@@ -152,9 +164,6 @@
   "guideSwitching": {
     "message": "$1 に切り替えています…"
   },
-  "guideLinkTitle": {
-    "message": "Xbox でサインインしてリンク"
-  },
   "guideLinkBody": {
     "message": "$1 にリンクします。Microsoft アカウントを選ぶだけです"
   },
@@ -164,29 +173,23 @@
   "guideDone": {
     "message": "リンク完了。Game Pass は $1 に移りました。"
   },
-  "moveConfirm": {
-    "message": "Game Pass を $1 に移しますか？"
-  },
   "moveConfirmGo": {
     "message": "移す"
   },
   "errSignedOut": {
-    "message": "Game Pass の移動でログアウトされました"
+    "message": "使うときに再ログイン"
   },
   "reloginBtn": {
+    "message": "ログイン"
+  },
+  "rowSignIn": {
     "message": "ログイン"
   },
   "reloginHint": {
     "message": "$1 でログインすると自動で保存されます"
   },
-  "guideDoneOut": {
-    "message": "$1 は Riot によりログアウトされました。$2 秒後に $1 のログイン画面を開きます。"
-  },
-  "reloginGo": {
-    "message": "$1 に再ログイン"
-  },
   "reloginPage": {
-    "message": "$1 に再ログイン。ユーザー名と「ログイン状態を保持」は入力済み、パスワードだけ入力してください"
+    "message": "$1 に再ログイン。パスワードが入力済みなら Enter を 1 回押すだけです"
   },
   "msgReloginDone": {
     "message": "$1 を再保存しました。$2 に戻りました"
@@ -194,8 +197,8 @@
   "reloginPagePick": {
     "message": "$1 に再ログイン。「ログイン状態を保持」はチェック済み、ユーザー名欄で Chrome に保存したアカウントを選択"
   },
-  "moveWarn": {
-    "message": "移すと Riot が $1 をゲームクライアントを含むすべての場所でログアウトさせます。移した後に一度ログインし直す必要があります。"
+  "reloginSocial": {
+    "message": "$1 に再ログイン。開いた $2 の画面でアカウントを選ぶだけです"
   },
   "guideKeeping": {
     "message": "$1 の Xbox 連携を解除しました。次のアカウントへ移っています…"
@@ -305,6 +308,12 @@
   "msgNoXbox": {
     "message": "Xbox に連携中のアカウントはありません。"
   },
+  "msgXboxFind": {
+    "message": "Microsoft アカウントを選ぶと、連携中の Riot アカウントが見つかります。"
+  },
+  "msgXboxFound": {
+    "message": "Game Pass の連携先: $1"
+  },
   "msgFailedCount": {
     "message": "確認失敗 $1件"
   },
@@ -341,15 +350,6 @@
   "sessTempHint": {
     "message": "このログインは有効期限のない一時セッションのため、長く保持されない場合があります。Riot のログイン画面で「ログイン状態を保持」にチェックして再ログインすると長持ちします。"
   },
-  "hintStay": {
-    "message": "この項目にチェックすると、保存したアカウントが長く使えます。"
-  },
-  "hintDone": {
-    "message": "完了"
-  },
-  "hintClose": {
-    "message": "今後表示しない"
-  },
   "showCurrentLabel": {
     "message": "アイコンに現在のアカウントを表示"
   },
@@ -364,9 +364,6 @@
   },
   "keysLink": {
     "message": "ショートカット"
-  },
-  "keysTitle": {
-    "message": "Alt+Shift+S で開く · Alt+Shift+Z で直前のアカウント（クリックで変更）"
   },
   "reviewAsk": {
     "message": "SwapPass が役に立ったら、レビューをお願いします"
@@ -385,5 +382,188 @@
   },
   "pinnedMark": {
     "message": "固定中"
+  },
+  "more": {
+    "message": "その他"
+  },
+  "copyId": {
+    "message": "Riot ID をコピー"
+  },
+  "copied": {
+    "message": "Riot ID をコピーしました"
+  },
+  "moveUp": {
+    "message": "上へ移動"
+  },
+  "moveDown": {
+    "message": "下へ移動"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "back": {
+    "message": "戻る"
+  },
+  "theme": {
+    "message": "テーマ"
+  },
+  "themeSystem": {
+    "message": "システム"
+  },
+  "themeLight": {
+    "message": "ライト"
+  },
+  "themeDark": {
+    "message": "ダーク"
+  },
+  "reloginAutoLabel": {
+    "message": "移した直後に再ログイン"
+  },
+  "reloginAutoHint": {
+    "message": "オフの場合は、そのアカウントを使うときにログインします"
+  },
+  "labelBackup": {
+    "message": "履歴とバックアップ"
+  },
+  "labelAbout": {
+    "message": "情報"
+  },
+  "historyTitle": {
+    "message": "移した履歴"
+  },
+  "historyEmpty": {
+    "message": "移した履歴はまだありません"
+  },
+  "historyFirst": {
+    "message": "初回リンク"
+  },
+  "historyClear": {
+    "message": "履歴を消去"
+  },
+  "exportNotes": {
+    "message": "メモと順番を書き出す"
+  },
+  "exportNotesHint": {
+    "message": "ログイン情報は含まれません"
+  },
+  "exportDone": {
+    "message": "ファイルに書き出しました"
+  },
+  "importNotes": {
+    "message": "読み込む"
+  },
+  "importDone": {
+    "message": "適用したアカウント：$1 件"
+  },
+  "importSkipped": {
+    "message": "未保存のためスキップ：$1 件"
+  },
+  "importBad": {
+    "message": "SwapPass から書き出したファイルではありません"
+  },
+  "keysNow": {
+    "message": "$1 で開く · $2 で直前のアカウント"
+  },
+  "keysNone": {
+    "message": "（未設定）"
+  },
+  "versionIs": {
+    "message": "バージョン $1"
+  },
+  "moveTitle": {
+    "message": "Game Pass を移す"
+  },
+  "moveSignsOut": {
+    "message": "ログアウトされます"
+  },
+  "moveQuitGame": {
+    "message": "$1 でプレイ中なら、先にゲームを終了してください。"
+  },
+  "moveQuitWhy": {
+    "message": "Riot はこのアカウントをゲームも含めてすべてログアウトさせます。"
+  },
+  "stepUnlink": {
+    "message": "リンク解除"
+  },
+  "stepLink": {
+    "message": "新しいアカウントにリンク"
+  },
+  "stepSignIn": {
+    "message": "再ログイン"
+  },
+  "stepWait": {
+    "message": "少しお待ちください。"
+  },
+  "stepLinking": {
+    "message": "$1 にリンクしています…"
+  },
+  "stepLinkNote": {
+    "message": "Microsoft アカウントを選ぶだけです。"
+  },
+  "stepAskSignIn": {
+    "message": "移動完了！$1 に再ログインしますか？"
+  },
+  "stepAutoSignIn": {
+    "message": "$1 秒後にログイン画面を開きます。"
+  },
+  "soonBanner": {
+    "message": "まもなく切れるログイン：$1 件"
+  },
+  "soonOne": {
+    "message": "$1：あと$2日でログインが切れます"
+  },
+  "soonOneToday": {
+    "message": "$1：今日ログインが切れます"
+  },
+  "renew": {
+    "message": "更新"
+  },
+  "msgRenewed": {
+    "message": "ログインを更新しました：$1 件"
+  },
+  "undo": {
+    "message": "元に戻す"
+  },
+  "undoLate": {
+    "message": "元に戻せる時間を過ぎました"
+  },
+  "msgOtherFilled": {
+    "message": "別のアカウントが入力されています。ユーザー名欄で $1 のアカウントを選んでください。"
+  },
+  "introTitle1": {
+    "message": "まず Riot アカウントを保存"
+  },
+  "introBody1": {
+    "message": "一度ログインすると自動で保存されます"
+  },
+  "introGo1": {
+    "message": "Riot にログイン"
+  },
+  "introTitle2": {
+    "message": "もう 1 つ保存"
+  },
+  "introBody2": {
+    "message": "移す先のアカウントが必要です"
+  },
+  "introTitle3": {
+    "message": "移す準備ができました"
+  },
+  "introBody3": {
+    "message": "移す先を選ぶだけです"
+  },
+  "introStep1": {
+    "message": "最初のアカウントを保存"
+  },
+  "introStep2": {
+    "message": "2 つ目のアカウントを保存"
+  },
+  "introNote2": {
+    "message": "最初のアカウントはログアウトされません"
+  },
+  "introGo3": {
+    "message": "移す先を選ぶ"
+  },
+  "introSkip": {
+    "message": "スキップ"
   }
 }

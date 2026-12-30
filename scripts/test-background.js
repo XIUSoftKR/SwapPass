@@ -14,7 +14,7 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
   let lateWrite = null;   // a cookie that an old request writes back on the next account call (see setLateWrite)
   const jar = new Map();                       // "domain|name" -> cookie
   const local = {}, session = {};
-  const listeners = { cookies: [], tabs: [], message: [] };
+  const listeners = { cookies: [], tabs: [], message: [], installed: [] };
   const opened = [];
   const injected = [];                         // tabs that were given notice.js
   const badge = { text: "", title: "" };
@@ -26,6 +26,7 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
     if (notify) listeners.cookies.forEach((f) => f({ cookie: c, removed: false }));
   };
   const changed = [];   // storage.onChanged listeners
+  const menu = { items: [], duplicates: 0, clicked: [] };   // the toolbar menu; it outlives the worker
   const store = (bag, area) => ({
     get: async (k) => (typeof k === "string" ? { [k]: bag[k] } : Array.isArray(k) ? Object.fromEntries(k.filter((x) => x in bag).map((x) => [x, bag[x]])) : { ...bag }),
     set: async (v) => {
@@ -45,6 +46,14 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
       onChanged: { addListener: (f) => listeners.cookies.push(f) },
     },
     storage: { local: store(local, "local"), session: store(session, "session"), onChanged: { addListener: (f) => changed.push(f) } },
+    contextMenus: {
+      removeAll: async () => { await null; menu.items.length = 0; },
+      create: (item, done) => {
+        if (menu.items.some((x) => x.id === item.id)) menu.duplicates++; else menu.items.push(item);
+        setImmediate(done);
+      },
+      onClicked: { addListener: (f) => menu.clicked.push(f) },
+    },
     commands: { onCommand: { addListener: (f) => commands.push(f) } },
     i18n: { getMessage: (key, args = []) => [key, ...args].join(":") },
     tabs: {
@@ -68,7 +77,7 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
     runtime: {
       getURL: (p) => `chrome-extension://test/${p}`,
       onMessage: { addListener: (f) => listeners.message.push(f) },
-      onInstalled: { addListener: () => {} },
+      onInstalled: { addListener: (f) => listeners.installed.push(f) },
     },
   };
   // Riot: the ssid cookie decides who is signed in. With rotate, every answer issues a new ssid for that account.
@@ -96,23 +105,27 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
     }
     if (url.includes("game-pass-status")) return { ok: true, status: 200, json: async () => ({ status: who.gamePass || null }) };
     return { ok: true, status: 200, json: async () => ({ sub: who.sub, username: who.username, alias: { game_name: who.name, tag_line: "T1" },
-                                                           region: "KOR", federated_identities: who.xbox ? ["xbox"] : [] }) };
+                                                           region: "KOR", federated_identities: [...(who.xbox ? ["xbox"] : []), ...(who.social || [])] }) };
   };
-  // Timers run at once: the delays in background.js only wait for cookies to settle.
+  // Timers run at once: the delays in background.js only wait for cookies to settle. Only the end of the time to
+  // undo a delete waits for endUndo().
   const timers = [];
+  let undoEnd = null;
   const start = () => vm.createContext({
     chrome, fetch, console, URL, crypto: { randomUUID: () => `id-${++serial}` },
-    setTimeout: (f) => { const t = setImmediate(f); timers.push(t); return t; },
+    setTimeout: (f, ms) => { if (ms > 9000) { undoEnd = f; return null; } const t = setImmediate(f); timers.push(t); return t; },
     clearTimeout: (t) => clearImmediate(t),
   });
   let context = start();
   vm.runInContext(SOURCE, context);
   // The browser is closed and opened again: cookies and storage.local stay, everything else starts anew.
-  const restart = () => {
+  // With keepSession only the worker stopped, not the browser.
+  const restart = ({ keepSession = false } = {}) => {
     for (const list of Object.values(listeners)) list.length = 0;
     commands.length = 0;
+    menu.clicked.length = 0;
     changed.length = 0;
-    for (const k of Object.keys(session)) delete session[k];
+    if (!keepSession) for (const k of Object.keys(session)) delete session[k];
     context = start();
     vm.runInContext(SOURCE, context);
   };
@@ -134,7 +147,12 @@ function browser({ sessions, rotate = false, activeTab = null, unlinkWorks = tru
   const alarm = () => context.keepFresh().then(settle);
   const press = async (name) => { commands.forEach((f) => f(name)); await settle(); await settle(); };
   const setLocal = (v) => chrome.storage.local.set(v);
-  return { press, setLocal, local, session, badge, opened, injected, unlinks, fetches, tabs, alarm, restart, send, signOut, pageLoad, setLateWrite, setDevice, device, settle, signIn, ssid, sessions };
+  const endUndo = async () => { undoEnd?.(); await settle(); };
+  const clickMenu = async (id) => { menu.clicked.forEach((f) => f({ menuItemId: id })); await settle(); await settle(); };
+  const rebuildMenu = (n) => { for (let i = 0; i < n; i++) { vm.runInContext("menuShown = null; updateMenu()", context); } return settle(); };
+  const install = async (reason) => { listeners.installed.forEach((f) => f({ reason })); await settle(); };
+  const noSession = () => { delete chrome.storage.session; };
+  return { install, menu, endUndo, clickMenu, rebuildMenu, noSession, press, setLocal, local, session, badge, opened, injected, unlinks, fetches, tabs, alarm, restart, send, signOut, pageLoad, setLateWrite, setDevice, device, settle, signIn, ssid, sessions };
 }
 
 const A = { sub: "sub-a", username: "alpha", name: "Alpha", xbox: true, gamePass: "ACTIVE" };
@@ -489,6 +507,79 @@ const tests = {
     assert.strictEqual(b.local.notice.msg[0], "msgReloginDone");
     assert.strictEqual(b.local.relogin, undefined);
   },
+  async "finding the linked account: Xbox signs in to it, the others lose the mark, and the browser goes back"() {
+    const C = { sub: "sub-c", username: "charlie", name: "Charlie" };
+    const [a, x] = [{ ...A }, { ...C }];
+    const b = browser({ sessions: { "a-1": a, "b-1": B } });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "newLogin" });
+    b.signIn("b-1");
+    await b.settle();
+    assert.strictEqual((await b.send({ type: "xboxFind" })).msg[0], "msgXboxFind");
+    assert.strictEqual(b.ssid(), undefined, "signed out for the sign-in");
+    const claims = await Promise.all([b.send({ type: "signInClaim" }), b.send({ type: "signInClaim" })]);
+    assert.deepStrictEqual(claims.map((r) => r.go).sort(), [false, true], "only one tab presses the button");
+    assert.strictEqual(claims.find((r) => r.go).method, "xbox");
+    assert.strictEqual((await b.send({ type: "signInClaim" })).go, false, "and only once");
+    a.xbox = false; x.xbox = true;   // moved outside SwapPass, to an account that is not saved here
+    b.sessions["c-1"] = x;
+    b.signIn("c-1");
+    await b.settle();
+    assert.strictEqual(b.local.accounts.filter((y) => y.info.xbox).map((y) => y.sub).join(), "sub-c");
+    assert.strictEqual(b.ssid(), "b-1", "back on the account it was on");
+    b.pageLoad("https://account.riotgames.com/");   // the Riot tab comes back: not a new sign-in
+    await b.settle();
+    assert.deepStrictEqual(b.local.notice.msg, ["msgXboxFound", "Charlie#T1"]);
+    assert.strictEqual(b.local.relogin, undefined);
+  },
+  async "finding the linked account does not save a new one while automatic saving is off"() {
+    const b = browser({ sessions: { "a-1": A, "b-1": B } });
+    b.signIn("b-1");
+    await b.settle();
+    await b.send({ type: "setAutoSave", on: false });
+    await b.send({ type: "xboxFind" });
+    b.signIn("a-1");
+    await b.settle();
+    assert.strictEqual(b.local.accounts.map((a) => a.sub).join(), "sub-b");
+    assert.deepStrictEqual(b.local.notice.msg, ["msgXboxFound", "Alpha#T1"]);
+    assert.strictEqual(b.ssid(), "b-1");
+  },
+  async "signing in again goes through a linked sign-in, and switching gives it up"() {
+    const b = browser({ sessions: { "a-1": { ...A, xbox: false, social: ["google"] }, "b-1": B } });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "newLogin" });
+    b.signIn("b-1");
+    await b.settle();
+    const [idA, idB] = ["sub-a", "sub-b"].map((sub) => b.local.accounts.find((a) => a.sub === sub).id);
+    const r = await b.send({ type: "reloginStart", id: idA });
+    assert.strictEqual(json(r.msg), json(["reloginSocial", "Alpha#T1", "Google"]));
+    assert.strictEqual(b.local.relogin.method, "google");
+    await b.send({ type: "switch", id: idB });
+    assert.strictEqual(b.local.relogin, undefined);
+    assert.strictEqual((await b.send({ type: "signInClaim" })).go, false);
+  },
+  async "the typed username is kept only with the account it fits, and filled in when Riot ends the sign-in"() {
+    const a = { ...A, username: "al*ha" };
+    const b = browser({ sessions: { "a-1": a, "b-1": { ...B, username: "br**o" } } });
+    b.setLocal({ typedName: { value: "Alpha", at: Date.now() } });
+    b.signIn("a-1");
+    await b.settle();
+    assert.strictEqual(b.local.accounts[0].loginName, "Alpha");
+    assert.strictEqual(b.local.typedName, undefined);
+    b.signOut();
+    b.pageLoad();
+    await b.settle();
+    assert.strictEqual((await b.send({ type: "signInName" })).username, "Alpha", "Riot ended the sign-in");
+    await b.send({ type: "newLogin" });
+    assert.strictEqual((await b.send({ type: "signInName" })).username, "", "not when another account is added");
+    b.setLocal({ typedName: { value: "alpha", at: Date.now() } });   // typed, then signed in to another with Google
+    b.signIn("b-1");
+    await b.settle();
+    assert.strictEqual(b.local.accounts.find((x) => x.sub === "sub-b").loginName, undefined);
+    assert.strictEqual(b.local.typedName, undefined);
+  },
   async "a session cookie of another account next to this account's sub cookie is not saved under this account"() {
     const b = browser({ sessions: { "a-1": A, "b-1": B } });
     b.signIn("a-1");
@@ -563,15 +654,18 @@ const tests = {
     await b.settle();
     assert.deepStrictEqual(b.injected.at(-1), [7, "notice.js"], "the automatic save is announced on the active tab");
     const r = await b.send({ type: "remove", id: b.local.accounts[0].id, label: "Alpha#T1" });
-    assert.strictEqual(r.onPage, true);
+    assert.strictEqual(JSON.stringify(r.msg), JSON.stringify(["deleted", "Alpha#T1"]));
+    assert.strictEqual(b.local.notice.msg[0], "msgSaved", "a delete that can be undone is shown in the popup, with the button to undo it");
+    const saved = await b.send({ type: "save", memo: "" });
+    assert.strictEqual(saved.onPage, true);
     assert.strictEqual(b.local.notice.popup, true);
-    assert.strictEqual(JSON.stringify(b.local.notice.msg), JSON.stringify(["deleted", "Alpha#T1"]));
+    assert.strictEqual(JSON.stringify(b.local.notice.msg), JSON.stringify(saved.msg));
   },
   async "on a browser page that takes no script the popup shows the result"() {
     const b = browser({ sessions: { "a-1": A }, activeTab: { id: 7, url: "chrome://newtab/", restricted: true } });
     b.signIn("a-1");
     await b.settle();
-    const r = await b.send({ type: "remove", id: b.local.accounts[0].id, label: "Alpha#T1" });
+    const r = await b.send({ type: "save", memo: "" });
     assert.strictEqual(r.onPage, false);
   },
 };
@@ -792,6 +886,359 @@ Object.assign(tests, {
     await b.send({ type: "pin", id: idA, on: false });
     assert.strictEqual(pinned(), "");
     assert.ok(!("pinned" in b.local.accounts.find((a) => a.id === idA)));
+  },
+});
+
+// ---------- 1.0.9 ----------
+const json = (v) => JSON.stringify(v);
+const order = (b) => b.local.accounts.map((a) => a.sub.slice(4)).join(" ");
+// A and B saved, the browser on B.
+async function two(options = {}) {
+  const b = browser({ sessions: { "a-1": { ...A }, "b-1": { ...B } }, ...options });
+  b.signIn("a-1");
+  await b.settle();
+  await b.send({ type: "newLogin" });
+  b.signIn("b-1");
+  await b.settle();
+  b.id = (sub) => b.local.accounts.find((a) => a.sub === sub)?.id;
+  return b;
+}
+Object.assign(tests, {
+  async "a deleted account can be put back where it was, and is no longer remembered as deleted"() {
+    const b = await two();
+    const [idA, idB] = [b.id("sub-a"), b.id("sub-b")];
+    await b.send({ type: "rename", id: idA, memo: "main" });
+    assert.strictEqual((await b.send({ type: "remove", id: idA })).undo, true);
+    assert.strictEqual(order(b), "b");
+    await b.send({ type: "status" });   // the popup draws the list without it
+    assert.strictEqual((await b.send({ type: "undoRemove" })).ok, true);
+    assert.strictEqual(order(b), "a b");
+    assert.strictEqual(b.local.accounts[0].name, "main");
+    assert.strictEqual(b.session.undo, undefined);
+    await b.send({ type: "remove", id: idB });   // the one the browser is on
+    assert.strictEqual(json(b.local.deleted), '["sub-b"]');
+    await b.send({ type: "undoRemove" });
+    assert.strictEqual(b.local.deleted, undefined);
+    assert.strictEqual(order(b), "a b");
+    assert.strictEqual((await b.send({ type: "undoRemove" })).ok, false, "only once");
+  },
+  async "after the time to undo, the deleted account's cookies are gone"() {
+    for (const how of ["timer", "status", "worker start", "undoRemove"]) {
+      const b = await two();
+      await b.send({ type: "remove", id: b.id("sub-a") });
+      assert.ok(b.session.undo.acc.cookies.length);
+      if (how !== "timer") b.session.undo.at -= 11000;
+      if (how === "timer") await b.endUndo();
+      if (how === "status") await b.send({ type: "status" });
+      if (how === "worker start") { b.restart({ keepSession: true }); await b.settle(); }
+      if (how === "undoRemove") assert.strictEqual((await b.send({ type: "undoRemove" })).ok, false);
+      assert.strictEqual(b.session.undo, undefined, how);
+      assert.strictEqual(order(b), "b");
+    }
+  },
+  async "a worker that starts again within the time still undoes; without session storage there is no undo"() {
+    const b = await two();
+    await b.send({ type: "remove", id: b.id("sub-a") });
+    b.restart({ keepSession: true });
+    await b.settle();
+    assert.strictEqual((await b.send({ type: "undoRemove" })).ok, true);
+    const none = await two();
+    none.noSession();
+    assert.strictEqual((await none.send({ type: "remove", id: none.id("sub-a") })).undo, undefined);
+    assert.strictEqual((await none.send({ type: "undoRemove" })).ok, false);
+  },
+  async "undoing after the account was saved again does not save it twice"() {
+    const b = await two();
+    const idB = b.id("sub-b");
+    await b.send({ type: "rename", id: idB, memo: "note" });
+    await b.send({ type: "remove", id: idB });
+    await b.send({ type: "save", memo: "" });
+    await b.send({ type: "undoRemove" });
+    assert.strictEqual(order(b), "a b");
+    assert.strictEqual(b.local.accounts[1].name, "note");
+  },
+  async "the order is kept as given; unknown ids are ignored and the others follow"() {
+    const b = await two();
+    const third = { id: "c", sub: "sub-c", name: "", cookies: [] };
+    await b.setLocal({ accounts: [...b.local.accounts, third] });
+    assert.strictEqual((await b.send({ type: "status" })).ordered, false, "the popup sorts the list until the first time");
+    await b.send({ type: "reorder", ids: ["c", "nobody", "c"] });
+    assert.strictEqual((await b.send({ type: "status" })).ordered, true);
+    assert.strictEqual(order(b), "c a b");
+    await b.send({ type: "reorder", ids: [b.id("sub-b"), "c", b.id("sub-a")] });
+    assert.strictEqual(order(b), "b c a");
+    await b.send({ type: "reorder" });
+    assert.strictEqual(order(b), "b c a");
+  },
+  async "a finished move is recorded with both names, a first link without the old one"() {
+    const b = await two();
+    await b.send({ type: "moveTo", to: b.id("sub-b") });
+    await b.send({ type: "moveClaim" });
+    b.sessions["a-1"].xbox = false;
+    await b.send({ type: "moveCheck" });
+    assert.strictEqual((await b.send({ type: "history" })).items.length, 0, "not before it is done");
+    b.sessions["b-1"].xbox = true;
+    await b.send({ type: "moveCheck" });
+    await b.send({ type: "moveCheck" });
+    let { items } = await b.send({ type: "history" });
+    assert.strictEqual(items.length, 1, "once");
+    assert.deepStrictEqual([items[0].from, items[0].to], ["Alpha#T1", "Bravo#T1"]);
+    assert.ok(items[0].at > 0);
+    await b.send({ type: "historyClear" });
+    assert.strictEqual((await b.send({ type: "history" })).items.length, 0);
+
+    const first = browser({ sessions: { "b-1": { ...B } } });
+    first.signIn("b-1");
+    await first.settle();
+    await first.setLocal({ moves: Array.from({ length: 50 }, (_, i) => ({ at: i, from: null, to: "x" })) });
+    await first.send({ type: "moveTo", to: first.local.accounts[0].id });
+    first.sessions["b-1"].xbox = true;
+    await first.send({ type: "moveCheck" });
+    ({ items } = await first.send({ type: "history" }));
+    assert.strictEqual(items.length, 50);
+    assert.deepStrictEqual([items[0].from, items[0].to], [null, "Bravo#T1"]);
+  },
+  async "the popup is told which account the link was on before, as long as it can go back there"() {
+    const b = await two();
+    const back = async () => (await b.send({ type: "status" })).back;
+    const [a, c] = b.local.accounts;
+    const idOf = (sub) => b.id(sub);
+    assert.strictEqual(await back(), null, "no move yet");
+    await b.setLocal({ accounts: [{ ...a, info: { ...a.info, ok: true, riotId: "Alpha#T1", xbox: true } }, { ...c, info: { ...c.info, ok: true, riotId: "Bravo#T1", xbox: false } }] });
+    await b.setLocal({ moves: [{ at: 1, from: "Bravo#T1", to: "Alpha#T1" }] });
+    assert.strictEqual(await back(), idOf("sub-b"));
+    for (const moves of [[{ at: 1, from: null, to: "Alpha#T1" }], [{ at: 1, from: "Bravo#T1", to: "Other#T1" }], [{ at: 1, from: "Gone#T1", to: "Alpha#T1" }]]) {
+      await b.setLocal({ moves });
+      assert.strictEqual(await back(), null, json(moves));
+    }
+    await b.setLocal({ moves: [{ at: 1, from: "Bravo#T1", to: "Alpha#T1" }] });
+    await b.setLocal({ accounts: b.local.accounts.map((x) => (x.sub === "sub-b" ? { ...x, info: { ...x.info, ok: false, error: "signedOut" } } : x)) });
+    assert.strictEqual(await back(), null, "it needs a new sign-in first");
+  },
+  async "theme and signing in again by itself are settings the popup reads back"() {
+    const b = await two();
+    let st = await b.send({ type: "status" });
+    assert.deepStrictEqual([st.theme, st.reloginAuto], ["system", false]);
+    await b.send({ type: "setTheme", theme: "dark" });
+    await b.send({ type: "setTheme", theme: "pink" });
+    await b.send({ type: "setReloginAuto", on: true });
+    st = await b.send({ type: "status" });
+    assert.deepStrictEqual([st.theme, st.reloginAuto], ["dark", true]);
+    assert.strictEqual(b.local.reloginAuto, true, "guide.js reads it from storage.local");
+  },
+  async "an account chosen by hand in the middle of a move says nothing about its step, and the move can be taken up again"() {
+    const b = await two();
+    const [idA, idB] = [b.id("sub-a"), b.id("sub-b")];
+    const xbox = (id) => b.local.accounts.find((x) => x.id === id).info.xbox;
+    await b.send({ type: "moveTo", to: idB });
+    await b.send({ type: "moveClaim" });
+    await b.send({ type: "switch", id: idB });
+    await b.send({ type: "moveCheck" });
+    assert.strictEqual(b.local.move.step, "unlinking", "B has no link, but B is not the account to unlink");
+    assert.strictEqual(xbox(idA), true);
+    b.opened.length = 0;
+    await b.send({ type: "moveStart" });
+    assert.strictEqual(b.ssid(), "a-1");
+    assert.ok(b.opened.includes("https://account.riotgames.com/?swappass=unlink"));
+    assert.strictEqual((await b.send({ type: "moveClaim" })).go, true, "the unlink is sent again");
+    b.sessions["a-1"].xbox = false;
+    await b.send({ type: "moveCheck" });
+    assert.strictEqual(b.local.move.step, "link");
+    b.sessions["a-1"].xbox = true;   // another Xbox profile was linked to A meanwhile
+    await b.send({ type: "switch", id: idA });
+    await b.send({ type: "moveCheck" });
+    assert.strictEqual(b.local.move.step, "link", "a link on A does not finish the move to B");
+    await b.send({ type: "moveStart" });
+    assert.strictEqual(b.ssid(), "b-1");
+    b.sessions["b-1"].xbox = true;
+    await b.send({ type: "moveCheck" });
+    assert.strictEqual(b.local.move.step, "done");
+  },
+  async "a move that stopped while the old account's sign-in was renewed goes on"() {
+    const b = await two();
+    const [idA, idB] = [b.id("sub-a"), b.id("sub-b")];
+    await b.send({ type: "switch", id: idA });
+    b.sessions["a-1"].xbox = false;
+    await b.setLocal({ move: { step: "keeping", from: idA, fromLabel: "Alpha#T1", to: idB, at: Date.now() } });
+    b.restart({ keepSession: true });
+    await b.send({ type: "moveCheck" });
+    assert.strictEqual(b.local.move.step, "link");
+    assert.strictEqual(b.local.move.kept, true);
+    assert.strictEqual(b.ssid(), "b-1");
+  },
+  async "finding the linked account gives back a sign-in that is not saved"() {
+    const b = browser({ sessions: { "a-1": { ...A }, "b-1": { ...B } } });
+    await b.send({ type: "setAutoSave", on: false });
+    b.signIn("b-1");
+    await b.settle();
+    await b.send({ type: "xboxFind" });
+    b.signIn("a-1");
+    await b.settle();
+    assert.strictEqual(b.ssid(), "b-1");
+    assert.strictEqual(b.local.accounts?.length || 0, 0);
+    assert.strictEqual(b.session.unsaved, undefined);
+    const c = await two();   // a deleted account the browser is still on stays deleted
+    await c.send({ type: "remove", id: c.id("sub-b") });
+    await c.send({ type: "xboxFind" });
+    c.sessions["a-2"] = c.sessions["a-1"];
+    c.signIn("a-2");
+    await c.settle();
+    c.pageLoad("https://account.riotgames.com/");
+    await c.settle();
+    assert.strictEqual(c.ssid(), "b-1");
+    assert.strictEqual(c.id("sub-b"), undefined);
+  },
+  async "signing in again does not go through Xbox when another account has that link by now"() {
+    const b = await two();
+    const mark = (info) => b.setLocal({ accounts: b.local.accounts.map((x) => ({ ...x, info: { ...x.info, ...info[x.sub] } })) });
+    await mark({ "sub-a": { ok: false, error: "expired", xbox: true }, "sub-b": { xbox: true } });
+    await b.send({ type: "reloginStart", id: b.id("sub-a") });
+    assert.strictEqual(b.local.relogin.method, "");
+    await mark({ "sub-a": { gamertag: "One" }, "sub-b": { gamertag: "Two" } });
+    await b.send({ type: "reloginStart", id: b.id("sub-a") });
+    assert.strictEqual(b.local.relogin.method, "xbox", "another Xbox profile is no conflict");
+  },
+  async "with automatic saving off the typed username waits for the save, ten minutes at most"() {
+    const b = browser({ sessions: { "a-1": { ...A, username: "al*ha" } } });
+    await b.send({ type: "setAutoSave", on: false });
+    await b.setLocal({ typedName: { value: "alpha", at: Date.now() } });
+    b.signIn("a-1");
+    await b.settle();
+    await b.send({ type: "save" });
+    assert.strictEqual(b.local.accounts[0].loginName, "alpha");
+    assert.strictEqual(b.local.typedName, undefined);
+    await b.setLocal({ typedName: { value: "alpha", at: Date.now() - 11 * 60 * 1000 } });
+    b.pageLoad();
+    await b.settle();
+    assert.strictEqual(b.local.typedName, undefined);
+  },
+  async "the last step of a move signs in again once, whoever asks first; later leaves it, and so does going on"() {
+    const b = await two();
+    const [idA, idB] = [b.id("sub-a"), b.id("sub-b")];
+    await b.setLocal({ accounts: b.local.accounts.map((x) => ({ ...x, info: { ...x.info, xbox: x.id === idB } })) });
+    const done = () => b.setLocal({ move: { step: "done", from: idA, fromLabel: "Alpha#T1", to: idB, label: "Bravo#T1", kept: false, at: Date.now() } });
+    await done();
+    assert.ok((await b.send({ type: "moveRelogin" })).msg[0].startsWith("reloginPage"));
+    assert.strictEqual(b.local.move, undefined);
+    assert.strictEqual(b.local.relogin.id, idA);
+    assert.strictEqual(b.local.relogin.back, idB);
+    assert.strictEqual(b.ssid(), undefined, "signed out for the sign-in");
+    b.signIn("b-1");
+    await b.settle();
+    assert.strictEqual((await b.send({ type: "moveRelogin" })).skipped, true, "a second tab does nothing");
+    assert.strictEqual(b.ssid(), "b-1");
+    await done();
+    const r = await b.send({ type: "switch", id: idA });
+    assert.strictEqual(b.local.move, undefined, "switching is an answer too");
+    assert.strictEqual(json(b.local.notice.msg), json(r.msg), "and its result is shown again");
+    await b.setLocal({ move: { step: "link", from: idA, to: idB, at: Date.now() } });
+    await b.send({ type: "moveRelogin" });
+    assert.strictEqual(b.local.move.step, "link", "not before the move is done");
+  },
+  async "the account Game Pass was moved away from is no alarm on the icon"() {
+    const b = await two();
+    await b.send({ type: "seenSaved" });
+    const accounts = b.local.accounts;
+    accounts[0].info = { ok: false, error: "signedOut" };
+    await b.setLocal({ accounts });
+    await b.settle();
+    assert.strictEqual(b.badge.text, "Br");
+  },
+  async "the first-use guide starts with a new install only, and ends when skipped or with the first move"() {
+    const b = browser({ sessions: { "b-1": { ...B } } });
+    const intro = async () => (await b.send({ type: "status" })).intro;
+    await b.install("update");
+    assert.strictEqual(await intro(), false);
+    await b.install("install");
+    assert.strictEqual(await intro(), true);
+    await b.send({ type: "introEnd" });
+    assert.strictEqual(await intro(), false);
+    await b.install("install");
+    b.signIn("b-1");
+    await b.settle();
+    assert.strictEqual(await intro(), true, "saving an account does not end it");
+    await b.send({ type: "moveTo", to: b.local.accounts[0].id });
+    b.sessions["b-1"].xbox = true;
+    await b.send({ type: "moveCheck" });
+    assert.strictEqual(await intro(), false);
+    await b.install("install");
+    assert.strictEqual(await intro(), false, "not with accounts already saved");
+  },
+  async "notes go to a file without any sign-in and come back by Riot account id"() {
+    const b = await two();
+    const [idA, idB] = [b.id("sub-a"), b.id("sub-b")];
+    b.local.accounts[0].loginName = "secret-name";
+    await b.send({ type: "rename", id: idA, memo: "main" });
+    await b.send({ type: "pin", id: idA, on: true });
+    await b.send({ type: "reorder", ids: [idB, idA] });
+    const { data } = await b.send({ type: "exportNotes" });
+    assert.ok(!/cookies|ssid|a-1|b-1|secret-name/.test(json(data)), json(data));
+    assert.strictEqual(data.accounts.map((a) => a.sub).join(" "), "sub-b sub-a");
+    assert.strictEqual(data.ordered, true);
+
+    const other = await two();
+    data.accounts.push({ sub: "sub-z", name: "", pinned: false, riotId: null });
+    const file = JSON.parse(json(data));
+    assert.strictEqual(json(await other.send({ type: "importNotes", data: file })), '{"applied":2,"skipped":1}');
+    assert.strictEqual(order(other), "b a");
+    assert.strictEqual((await other.send({ type: "status" })).ordered, true, "the order goes along");
+    const [x, y] = other.local.accounts;
+    assert.deepStrictEqual([y.name, y.pinned], ["main", true]);
+    assert.ok(x.cookies.length && y.cookies.length, "sign-ins are untouched");
+  },
+  async "a file that is not exactly of the right form changes nothing"() {
+    const b = await two();
+    const row = { sub: "sub-a", name: "x", pinned: true };
+    const good = { app: "SwapPass", kind: "notes", version: 1, at: 1, accounts: [row] };
+    const before = json(b.local.accounts);
+    const bad = [undefined, null, "text", [], { ...good, app: "Other" }, { ...good, version: 2 }, { ...good, accounts: {} },
+      ...[{ sub: "" }, { sub: 5 }, { name: null }, { pinned: "yes" }]
+        .map((change) => ({ ...good, accounts: [row, { ...row, sub: "sub-b", ...change }] })),
+      { ...good, accounts: [row, row] }, { ...good, accounts: [null] }];
+    for (const data of bad) assert.strictEqual(json(await b.send({ type: "importNotes", data })), '{"error":"format"}', json(data));
+    assert.strictEqual(json(b.local.accounts), before);
+  },
+  async "sign-ins that end within three days are listed and only those are renewed"() {
+    const b = await two({ rotate: true });
+    const ends = (sub, days) => { b.local.accounts.find((a) => a.sub === sub).cookies.find((c) => c.name === "ssid").expirationDate = Date.now() / 1000 + days * 86400; };
+    ends("sub-a", 2); ends("sub-b", 4);
+    assert.strictEqual(json((await b.send({ type: "status" })).expiring), json([b.id("sub-a")]));
+    b.fetches.length = 0;
+    const renew = async () => { const { renewed, failed, msg } = await b.send({ type: "renewExpiring" }); return json([renewed, failed, msg]); };
+    assert.strictEqual(await renew(), '[1,0,[["msgRenewed",1]]]');
+    assert.strictEqual(b.fetches.filter((u) => u.endsWith("/log-in")).length, 1);
+    assert.strictEqual(b.sessions[b.ssid()].sub, "sub-b", "the browser is back on its account");
+    assert.strictEqual(b.session.progress, "");
+    ends("sub-a", 2);
+    for (const [value, who] of Object.entries(b.sessions)) if (who.sub === "sub-a") delete b.sessions[value];
+    assert.strictEqual(await renew(), '[0,1,[["msgFailedCount",1]]]');
+    assert.strictEqual((await b.send({ type: "status" })).expiring.length, 0, "an ended sign-in is not ending soon");
+    assert.strictEqual(await renew(), "[0,0,null]");
+  },
+  async "the toolbar menu offers the other accounts, last used first, and switches also after a worker start"() {
+    const b = await two();
+    const menu = () => b.menu.items.map((x) => x.id.replace("switch:", ""));
+    await b.settle();
+    const [idA, idB] = [b.id("sub-a"), b.id("sub-b")];
+    assert.deepStrictEqual(menu(), [idA], "not the one the browser is on");
+    assert.strictEqual(b.menu.items[0].title, "rowSwitch:Alpha#T1");
+    b.restart({ keepSession: true });
+    await b.clickMenu(b.menu.items[0].id);
+    assert.strictEqual(b.ssid(), "a-1");
+    assert.deepStrictEqual(menu(), [idB]);
+    const cookies = (n) => [{ name: "ssid", value: `x-${n}`, session: true }];
+    const more = Array.from({ length: 7 }, (_, i) => ({ id: `m${i}`, sub: `sub-m${i}`, name: `R&D ${i}`, lastUsed: i, cookies: cookies(i) }));
+    more[6].info = { ok: false, error: "expired" };
+    await b.setLocal({ accounts: [...b.local.accounts, ...more] });
+    await b.settle();
+    assert.deepStrictEqual(menu(), [idB, "m5", "m4", "m3", "m2"]);
+    assert.strictEqual(b.menu.items[1].title, "rowSwitch:R&&D 5");
+  },
+  async "menu rebuilds that come together never add an account twice"() {
+    const b = await two();
+    await b.rebuildMenu(5);
+    assert.strictEqual(b.menu.duplicates, 0);
+    assert.strictEqual(b.menu.items.length, 1);
   },
 });
 

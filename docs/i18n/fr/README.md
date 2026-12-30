@@ -25,7 +25,7 @@ Les avantages du Xbox Game Pass ne peuvent être associés qu’à un seul compt
 
 1. Il indique lequel de vos comptes enregistrés est actuellement associé au Game Pass.
 2. Vous choisissez le compte qui doit le recevoir (un clic ; le compte d’où vous l’avez déplacé la dernière fois est proposé dans la carte).
-3. SwapPass délie l’ancien compte et ouvre la page de liaison Xbox de Riot avec le nouveau. Si Microsoft le demande, vous choisissez une fois votre compte Microsoft. Riot déconnecte alors l’ancien compte partout, client de jeu compris ; SwapPass vous prévient avant et ouvre juste après la page de connexion de ce compte.
+3. SwapPass délie l’ancien compte et ouvre la page de liaison Xbox de Riot avec le nouveau. Si Microsoft le demande, vous choisissez une fois votre compte Microsoft. Riot déconnecte alors l’ancien compte partout, client de jeu compris ; SwapPass vous prévient avant et vous aide ensuite à vous y reconnecter, tout de suite ou au besoin.
 
 SwapPass ne modifie l’association que lorsque vous choisissez « Déplacer le lien », en envoyant depuis [account.riotgames.com](https://account.riotgames.com/) les mêmes requêtes que les boutons de Riot.
 
@@ -35,12 +35,15 @@ SwapPass ne modifie l’association que lorsque vous choisissez « Déplacer le 
 - **Trouve le compte associé.** Vérifie tous les comptes enregistrés et affiche en haut celui qui a le Game Pass.
 - **Changement en un clic.** Ni déconnexion ni reconnexion. Les onglets Riot ouverts se rechargent avec le nouveau compte.
 - **Enregistre les comptes à la connexion.** Un nouveau compte est enregistré automatiquement et une notification sur la page vous le dit. Désactivable.
-- **Aide à obtenir une connexion durable.** Riot ne vous garde connecté que si « Rester connecté » est coché. SwapPass montre la case sur la page de connexion et marque les comptes enregistrés depuis une connexion temporaire.
+- **Aide à obtenir une connexion durable.** Riot ne vous garde connecté que si « Rester connecté » est coché. SwapPass coche cette case et celle qui mémorise l’appareil pendant 30 jours sur la page du code, et signale les comptes enregistrés à partir d’une connexion temporaire.
 - **Des résultats bien visibles.** Enregistré, changé, vérifié : le résultat s’affiche en haut de la page que vous regardez, pas dans la fenêtre.
 - **L’icône vous renseigne.** L’icône de la barre d’outils affiche les initiales du compte connecté, et un « ! » quand un compte enregistré doit se reconnecter. Désactivable.
 - **Raccourcis clavier.** Alt+Maj+S ouvre la fenêtre, Alt+Maj+Z revient au compte précédent. Les touches se changent sur la page des raccourcis du navigateur.
 - **Lisible même avec beaucoup de comptes.** Quand la liste ne tient plus, chaque compte occupe une ligne, et un champ de recherche apparaît à partir de 10 comptes. Riot ID, nom d’utilisateur, drapeau, état du Game Pass et votre note sont affichés.
 - **Épingle en haut les comptes les plus utilisés.** Les comptes épinglés restent en haut de la liste, même au-dessus du compte lié au Game Pass, et portent une petite épingle. L’épinglage est enregistré uniquement dans ce navigateur.
+- **Déplacement en trois étapes, reconnexion facile.** Avant le déplacement, SwapPass indique quel compte sera déconnecté ; le popup et la page de Riot montrent les mêmes trois étapes. Le compte déconnecté se reconnecte tout de suite ou plus tard. Si Chrome a rempli le mot de passe enregistré, il suffit d’appuyer une fois sur Entrée.
+- **Renouveler à temps, annuler une suppression.** Un bouton renouvelle les connexions qui expirent dans les trois jours ; un compte supprimé se récupère pendant dix secondes.
+- **Paramètres, historique et sauvegarde.** Choisissez le thème, consultez les déplacements passés et enregistrez notes et ordre dans un fichier (jamais les connexions). Un clic droit sur l’icône permet de passer à un compte récent.
 - **Thèmes clair et sombre, neuf langues.** Coréen, anglais, japonais, chinois (simplifié et traditionnel), allemand, français, espagnol et portugais du Brésil.
 
 ## Installation
@@ -61,7 +64,7 @@ Une installation de ce type et une installation depuis le Chrome Web Store sont 
 
 - Les cookies de connexion et les informations de compte sont stockés **uniquement dans votre navigateur** (`chrome.storage.local`). Rien n’est envoyé à XIUSoft ni à qui que ce soit.
 - L’extension ne communique **qu’avec `*.riotgames.com`**. Pas de publicité, pas d’outil d’analyse, pas de code distant.
-- Sur la page de connexion de Riot, l’extension affiche seulement une aide à côté de « Rester connecté ». Elle **ne lit ni ne modifie** ce que vous saisissez et ne coche pas la case à votre place.
+- Sur les pages de connexion de Riot, l’extension coche « Rester connecté » et la mémorisation de l’appareil pendant 30 jours, et saisit le nom d’utilisateur du compte qui était connecté ou à reconnecter. Quand vous lancez une reconnexion ou la recherche du compte lié, elle appuie une fois sur le bouton Google, Xbox ou autre de Riot ; si Chrome a rempli le mot de passe et que vous appuyez sur Entrée, elle appuie une fois sur le bouton de connexion. Pour cela, elle conserve dans ce navigateur le nom d’utilisateur d’une connexion. Elle **ne lit et n’enregistre jamais le mot de passe**.
 - Les notifications de résultat sont dessinées sur la page que vous regardez : sur les pages de Riot, et sur un autre site seulement après y avoir ouvert la fenêtre. Le script dessine la notification et **ne lit pas la page**.
 - Les sessions enregistrées **ne sont pas chiffrées**. Toute personne pouvant utiliser votre profil de navigateur peut s’en servir : n’utilisez pas SwapPass sur un ordinateur partagé.
 - Se déconnecter sur le site de Riot invalide la copie enregistrée de ce compte. Changez de compte avec SwapPass.

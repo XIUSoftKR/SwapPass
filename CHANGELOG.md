@@ -4,6 +4,47 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+
+- A question before a move: which account gives Game Pass away and is signed out, which one gets it, and a reminder to
+  close the game first.
+- The three steps of a move (unlink, link, sign in again) are shown the same way in the popup and on Riot's page.
+- Signing in again after a move can wait. The guide asks; a setting opens the sign-in page by itself, as before.
+- Signing in again to a saved account takes one Enter when Chrome has filled in the password it saved. If Chrome filled in
+  another account, nothing is sent and a notice says which one to choose. SwapPass never reads or stores the password.
+- The button at the top right finds the account Game Pass is linked to by signing in with Xbox: pick the Microsoft
+  account, and SwapPass names the Riot account, saves it and goes back. Going through every account is now in the settings.
+- Signing in again to an account with Google, Xbox or another linked sign-in opens that sign-in by itself.
+- The username used for a sign-in is kept on this device and shown in full instead of Riot's masked one. It is filled in
+  on the sign-in page when Riot has ended the sign-in.
+- A settings page (the gear in the header) with the theme, the switches, past moves, notes as a file, the shortcuts and
+  the update check.
+- Past moves: the last 50, only in this browser.
+- Notes, pins and order can be exported to a file and imported again. Sign-ins are never in the file.
+- Moving Game Pass back: the card names the account it was on before and leads straight to the question, as long as that
+  account is still signed in.
+- Sign-ins that end within three days are named in the popup and renewed with one button.
+- A deleted account can be put back for ten seconds.
+- Accounts can be put in any order: drag a row, or use "Move up" and "Move down" in its menu. Until the first time, the
+  list sorts itself as before.
+- "Copy Riot ID" in the menu of a row. The right mouse button on a row opens the same menu.
+- Movement shows what went where: rows slide to their new place, the signed-in mark goes over to the new account, pages
+  come in from the side, "Game Pass" goes over to the other account when a move starts, and a line shows the time left
+  to undo a delete. With reduced motion nothing moves.
+- The menu of the toolbar icon (right click) switches to one of the last used accounts. This needs the new
+  `contextMenus` permission.
+- A new install starts with a guide of three steps, which can be skipped.
+
+### Changed
+
+- "Stay signed in" and "Remember this device for 30 days" are ticked automatically; the hint next to the box is gone.
+- The account Game Pass was moved away from says "Sign in when you need it" and no longer puts a "!" on the icon.
+- Pin, edit note, move and delete are in one menu (⋯) at the end of each row. Deleting no longer asks first, because it can
+  be undone.
+- The popup is there at once; its rows no longer come up one after another.
+- The tag of a Riot ID is never cut off; a long name is. A row says "Switch" under the mouse.
+- The switches, the shortcuts, the update check and the maker credit moved from the footer to the settings.
+
 ## [1.0.8] - 2026-12-24
 
 ### Added

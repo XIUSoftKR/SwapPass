@@ -6,7 +6,10 @@
     "message": "Chargement…"
   },
   "scanTitle": {
-    "message": "Vérifier tous les comptes (trouver le lien Game Pass)"
+    "message": "Se connecter avec Xbox pour trouver le compte lié"
+  },
+  "checkAll": {
+    "message": "Vérifier la connexion de tous les comptes"
   },
   "labelGamePass": {
     "message": "Lien Game Pass"
@@ -55,6 +58,9 @@
   },
   "rowTitle": {
     "message": "Cliquez pour changer"
+  },
+  "rowSwap": {
+    "message": "Changer"
   },
   "rowSwitch": {
     "message": "Passer à $1"
@@ -105,7 +111,7 @@
     "message": "Aucun compte lié trouvé"
   },
   "heroNoneBody": {
-    "message": "Utilisez le bouton d’actualisation en haut à droite pour vérifier tous les comptes"
+    "message": "Appuyez sur le bouton en haut à droite et connectez-vous avec Xbox pour le trouver"
   },
   "heroEmptyTitle": {
     "message": "Aucun compte enregistré"
@@ -122,6 +128,12 @@
   "heroMove": {
     "message": "Déplacer vers un autre compte"
   },
+  "backFrom": {
+    "message": "Avant : $1"
+  },
+  "backGo": {
+    "message": "Y revenir"
+  },
   "heroMoveGoing": {
     "message": "En cours · continuer"
   },
@@ -129,7 +141,7 @@
     "message": "Lier Xbox"
   },
   "guideStep": {
-    "message": "Étape $1 sur 2"
+    "message": "Étape $1 sur 3"
   },
   "guideUnlinkTitle": {
     "message": "Délier Xbox"
@@ -152,9 +164,6 @@
   "guideSwitching": {
     "message": "Passage à $1…"
   },
-  "guideLinkTitle": {
-    "message": "Se connecter avec Xbox pour lier"
-  },
   "guideLinkBody": {
     "message": "Liaison à $1. Choisissez simplement votre compte Microsoft."
   },
@@ -164,29 +173,23 @@
   "guideDone": {
     "message": "Lié. Le Game Pass est maintenant sur $1."
   },
-  "moveConfirm": {
-    "message": "Déplacer Game Pass vers $1 ?"
-  },
   "moveConfirmGo": {
     "message": "Déplacer"
   },
   "errSignedOut": {
-    "message": "Déconnecté lors du déplacement de Game Pass"
+    "message": "Reconnectez-vous au besoin"
   },
   "reloginBtn": {
+    "message": "Se connecter"
+  },
+  "rowSignIn": {
     "message": "Se connecter"
   },
   "reloginHint": {
     "message": "Connectez-vous avec $1 : il sera enregistré à nouveau"
   },
-  "guideDoneOut": {
-    "message": "Riot a déconnecté $1. Sa page de connexion s’ouvre dans $2 s."
-  },
-  "reloginGo": {
-    "message": "Se reconnecter à $1"
-  },
   "reloginPage": {
-    "message": "Reconnexion à $1. Nom d'utilisateur et « Rester connecté » sont remplis : saisissez le mot de passe."
+    "message": "Reconnexion à $1. Si le mot de passe est rempli, appuyez une fois sur Entrée."
   },
   "msgReloginDone": {
     "message": "$1 est de nouveau enregistré. Retour sur $2."
@@ -194,8 +197,8 @@
   "reloginPagePick": {
     "message": "Reconnexion à $1. « Rester connecté » est coché ; choisissez le compte enregistré par Chrome dans le champ du nom d'utilisateur."
   },
-  "moveWarn": {
-    "message": "Riot déconnecte $1 partout quand le lien change de compte, client de jeu compris. Reconnectez-vous ensuite une fois."
+  "reloginSocial": {
+    "message": "Reconnexion à $1. Choisissez simplement votre compte sur la page $2 qui s'ouvre."
   },
   "guideKeeping": {
     "message": "Xbox délié de $1. Passage au compte suivant…"
@@ -305,6 +308,12 @@
   "msgNoXbox": {
     "message": "Aucun compte n’est lié à Xbox."
   },
+  "msgXboxFind": {
+    "message": "Choisissez votre compte Microsoft pour trouver le compte Riot lié."
+  },
+  "msgXboxFound": {
+    "message": "Game Pass est lié à $1."
+  },
   "msgFailedCount": {
     "message": "$1 en échec"
   },
@@ -341,15 +350,6 @@
   "sessTempHint": {
     "message": "Cette connexion est une session temporaire sans date d’expiration et peut ne pas durer. Reconnectez-vous en cochant « Rester connecté » sur la page de connexion de Riot pour la garder plus longtemps."
   },
-  "hintStay": {
-    "message": "Cochez cette case : votre compte enregistré restera utilisable longtemps."
-  },
-  "hintDone": {
-    "message": "C'est fait"
-  },
-  "hintClose": {
-    "message": "Ne plus afficher"
-  },
   "showCurrentLabel": {
     "message": "Afficher le compte connecté sur l’icône"
   },
@@ -364,9 +364,6 @@
   },
   "keysLink": {
     "message": "Raccourcis"
-  },
-  "keysTitle": {
-    "message": "Alt+Maj+S ouvre · Alt+Maj+Z compte précédent (cliquez pour modifier)"
   },
   "reviewAsk": {
     "message": "SwapPass vous aide ? Un avis nous aiderait aussi"
@@ -385,5 +382,188 @@
   },
   "pinnedMark": {
     "message": "Épinglé"
+  },
+  "more": {
+    "message": "Plus"
+  },
+  "copyId": {
+    "message": "Copier le Riot ID"
+  },
+  "copied": {
+    "message": "Riot ID copié"
+  },
+  "moveUp": {
+    "message": "Monter"
+  },
+  "moveDown": {
+    "message": "Descendre"
+  },
+  "settings": {
+    "message": "Paramètres"
+  },
+  "back": {
+    "message": "Retour"
+  },
+  "theme": {
+    "message": "Thème"
+  },
+  "themeSystem": {
+    "message": "Système"
+  },
+  "themeLight": {
+    "message": "Clair"
+  },
+  "themeDark": {
+    "message": "Sombre"
+  },
+  "reloginAutoLabel": {
+    "message": "Se reconnecter juste après le déplacement"
+  },
+  "reloginAutoHint": {
+    "message": "Sinon, vous vous connectez quand vous utilisez ce compte"
+  },
+  "labelBackup": {
+    "message": "Historique et sauvegarde"
+  },
+  "labelAbout": {
+    "message": "À propos"
+  },
+  "historyTitle": {
+    "message": "Déplacements passés"
+  },
+  "historyEmpty": {
+    "message": "Aucun déplacement pour le moment"
+  },
+  "historyFirst": {
+    "message": "Premier lien"
+  },
+  "historyClear": {
+    "message": "Effacer l'historique"
+  },
+  "exportNotes": {
+    "message": "Exporter les notes et l'ordre"
+  },
+  "exportNotesHint": {
+    "message": "Les connexions ne sont pas incluses"
+  },
+  "exportDone": {
+    "message": "Exporté dans un fichier"
+  },
+  "importNotes": {
+    "message": "Importer"
+  },
+  "importDone": {
+    "message": "Comptes mis à jour : $1"
+  },
+  "importSkipped": {
+    "message": "Ignorés, non enregistrés ici : $1"
+  },
+  "importBad": {
+    "message": "Ce fichier n'a pas été exporté depuis SwapPass"
+  },
+  "keysNow": {
+    "message": "$1 ouvre · $2 compte précédent"
+  },
+  "keysNone": {
+    "message": "(non défini)"
+  },
+  "versionIs": {
+    "message": "Version $1"
+  },
+  "moveTitle": {
+    "message": "Déplacer le Game Pass"
+  },
+  "moveSignsOut": {
+    "message": "Sera déconnecté"
+  },
+  "moveQuitGame": {
+    "message": "Vous jouez avec $1 ? Fermez d’abord le jeu."
+  },
+  "moveQuitWhy": {
+    "message": "Riot déconnecte ce compte partout, y compris dans le jeu."
+  },
+  "stepUnlink": {
+    "message": "Dissocier"
+  },
+  "stepLink": {
+    "message": "Lier le nouveau compte"
+  },
+  "stepSignIn": {
+    "message": "Se reconnecter"
+  },
+  "stepWait": {
+    "message": "Un instant, s’il vous plaît."
+  },
+  "stepLinking": {
+    "message": "Liaison à $1…"
+  },
+  "stepLinkNote": {
+    "message": "Choisissez simplement votre compte Microsoft."
+  },
+  "stepAskSignIn": {
+    "message": "Déplacé ! Se reconnecter à $1 ?"
+  },
+  "stepAutoSignIn": {
+    "message": "La page de connexion s’ouvre dans $1 s."
+  },
+  "soonBanner": {
+    "message": "Connexions bientôt expirées : $1"
+  },
+  "soonOne": {
+    "message": "$1 : connexion expirée dans $2 j"
+  },
+  "soonOneToday": {
+    "message": "$1 : connexion expirée aujourd’hui"
+  },
+  "renew": {
+    "message": "Renouveler"
+  },
+  "msgRenewed": {
+    "message": "Connexions renouvelées : $1"
+  },
+  "undo": {
+    "message": "Annuler"
+  },
+  "undoLate": {
+    "message": "Il est trop tard pour annuler"
+  },
+  "msgOtherFilled": {
+    "message": "Un autre compte a été rempli. Choisissez celui de $1 dans le champ du nom d’utilisateur."
+  },
+  "introTitle1": {
+    "message": "Enregistrez d’abord un compte Riot"
+  },
+  "introBody1": {
+    "message": "Connectez-vous une fois, il est enregistré tout seul"
+  },
+  "introGo1": {
+    "message": "Se connecter à Riot"
+  },
+  "introTitle2": {
+    "message": "Enregistrez un autre compte"
+  },
+  "introBody2": {
+    "message": "Il faut un compte pour recevoir le Game Pass"
+  },
+  "introTitle3": {
+    "message": "Prêt à déplacer"
+  },
+  "introBody3": {
+    "message": "Choisissez simplement le compte qui le reçoit"
+  },
+  "introStep1": {
+    "message": "Enregistrer le premier compte"
+  },
+  "introStep2": {
+    "message": "Enregistrer le deuxième compte"
+  },
+  "introNote2": {
+    "message": "Le premier reste connecté"
+  },
+  "introGo3": {
+    "message": "Choisir le compte"
+  },
+  "introSkip": {
+    "message": "Passer"
   }
 }
