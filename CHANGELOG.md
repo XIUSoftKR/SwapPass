@@ -23,6 +23,7 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 - Notes, pins and order can be exported to a file and imported again. Sign-ins are never in the file.
 - Sign-ins that end within three days are named in the popup and renewed with one button.
 - A deleted account can be put back for ten seconds.
+- Accounts can be moved up and down in the list. Until the first time, the list sorts itself as before.
 - The menu of the toolbar icon (right click) switches to one of the last used accounts. This needs the new
   `contextMenus` permission.
 - A new install starts with a guide of three steps, which can be skipped.
@@ -31,6 +32,8 @@ All notable changes to SwapPass are recorded here. The format follows [Keep a Ch
 
 - "Stay signed in" and "Remember this device for 30 days" are ticked automatically; the hint next to the box is gone.
 - The account Game Pass was moved away from says "Sign in when you need it" and no longer puts a "!" on the icon.
+- Pin, edit note, move and delete are in one menu (⋯) at the end of each row. Deleting no longer asks first, because it can
+  be undone.
 - The switches, the shortcuts, the update check and the maker credit moved from the footer to the settings.
 
 ## [1.0.8] - 2026-12-24

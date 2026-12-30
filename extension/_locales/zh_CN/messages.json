@@ -371,6 +371,15 @@
   "pinnedMark": {
     "message": "已置顶"
   },
+  "more": {
+    "message": "更多"
+  },
+  "moveUp": {
+    "message": "上移"
+  },
+  "moveDown": {
+    "message": "下移"
+  },
   "settings": {
     "message": "设置"
   },

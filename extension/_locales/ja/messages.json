@@ -371,6 +371,15 @@
   "pinnedMark": {
     "message": "固定中"
   },
+  "more": {
+    "message": "その他"
+  },
+  "moveUp": {
+    "message": "上へ移動"
+  },
+  "moveDown": {
+    "message": "下へ移動"
+  },
   "settings": {
     "message": "設定"
   },

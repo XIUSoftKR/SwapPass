@@ -1397,7 +1397,7 @@
       }
     },
     {
-      "about": "pinning accounts to the top of the list (popup rows)",
+      "about": "the menu of a row, pinning and the order of the list (popup)",
       "messages": {
         "pin": [
           "맨 위에 고정",
@@ -1431,6 +1431,39 @@
           "Épinglé",
           "Fijado",
           "Fixado"
+        ],
+        "more": [
+          "더 보기",
+          "More",
+          "その他",
+          "更多",
+          "更多",
+          "Mehr",
+          "Plus",
+          "Más",
+          "Mais"
+        ],
+        "moveUp": [
+          "위로 이동",
+          "Move up",
+          "上へ移動",
+          "上移",
+          "上移",
+          "Nach oben",
+          "Monter",
+          "Subir",
+          "Mover para cima"
+        ],
+        "moveDown": [
+          "아래로 이동",
+          "Move down",
+          "下へ移動",
+          "下移",
+          "下移",
+          "Nach unten",
+          "Descendre",
+          "Bajar",
+          "Mover para baixo"
         ]
       }
     },

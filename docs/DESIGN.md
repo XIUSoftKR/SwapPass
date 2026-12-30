@@ -29,7 +29,7 @@ around Riot's button is `#168516`.
 
 | Component | Where | Notes |
 |---|---|---|
-| Button A | `.btn`, `.btn2`, `.pickbtn`, `.iconbtn`, `.act`, `.mini`, `.solid`, `.line` in `popup.html` | Pressed: 0.97 and one step darker. Disabled: grey surface and faint text, no transparency. Busy: `aria-busy="true"` on the button that started the work; a spinner takes the place of its icon and the label stays. Keyboard focus: a 2px outline. A long label wraps; it is not cut. |
+| Button A | `.btn`, `.btn2`, `.pickbtn`, `.iconbtn`, `.more`, `.mini`, `.solid`, `.line` in `popup.html` | Pressed: 0.97 and one step darker. Disabled: grey surface and faint text, no transparency. Busy: `aria-busy="true"` on the button that started the work; a spinner takes the place of its icon and the label stays. Keyboard focus: a 2px outline. A long label wraps; it is not cut. |
 | Input A1 | `.field` | Edge 1px; focus 2px in `--primaryText` with a soft 4px ring. The note field has the floating label. The search field has the leading icon and no floating label, as the search form on the sample page. |
 | Toast A2 | `#toasts`, `.toast`; `toast()` in `popup.js` | Only for browser pages that take no script; everywhere else the result is a notice on the page. One line of success is on the gradient, the rest on the card surface. Newest in front, one older seen behind. Each stays 8 s and can be closed. |
 | Getting started A2 | `.hero.first`, `.way`; `renderStart()` in `popup.js` | No account saved yet. The rows do what the footer's buttons do, so those are hidden meanwhile. The first row is the recommended one. The picture is SwapPass's own XIU with an empty safe, without a border. |
@@ -45,7 +45,7 @@ with them.
 These common components have no matching situation in SwapPass. Add one only together with the feature that needs it.
 
 - **Status card**: the Game Pass card is SwapPass's own (below).
-- **Popup and sheet**: the question before a move is a page of its own, and deleting asks in the row.
+- **Popup and sheet**: the question before a move is a page of its own. Deleting an account does not ask; it can be undone.
 - **Step progress**: "Check all accounts" has as many steps as there are accounts and shows `1/5` in the header. A move
   has its own three steps (below).
 - **Connection checklist**: there is no screen that only says "could not connect".
@@ -68,27 +68,30 @@ These were confirmed with 1.0.7 and win over the common components.
   The home screen makes room for it, so it covers no account.
 - **The band for sign-ins that end soon** (`#soon`): in the warning tint, between the Game Pass card and the list.
 - **The first-use guide** (`renderIntro()`): alone on the screen after a new install, three steps, always with "Skip".
-- **The account list**: rows in one card; from 10 accounts one line each, with the search field.
+- **The account list**: rows in one card; from 10 accounts one line each, with the search field. Every row ends in a ⋯
+  button that is always seen (`.more`; `openMenu()` in `popup.js`): pin, edit note, move up, move down, and delete below a
+  line. An entry that does nothing here (the first row's "Move up") is grey.
 
 ## Keyboard
 
-Every row of the account list has real buttons: the row itself (`.go`, or the button it shows instead, "Sign in" or
-"Move here"), pin, edit and delete.
+Every row of the account list has two real buttons: the row itself (`.go`, or the button it shows instead, "Sign in" or
+"Move here") and its menu (`.more`).
 
-- **Reach**: Tab goes through them row by row, the up and down arrows go to the same button of the next row. Edit and
-  delete appear while the pointer or the keyboard is on the row.
+- **Reach**: Tab goes through them row by row, the up and down arrows go to the same button of the next row.
+- **The menu** opens with the focus on its first entry. The up and down arrows, Home and End go through it; Escape and Tab
+  close it and go back to the row's ⋯ button. Enter held down presses nothing in it. A click next to it only closes it.
 - **Focus ring**: 2px in `--primaryText`. For switching it goes around the whole row, just inside its edge, because the
   list cuts off what is outside.
-- **Delete asks first**. The second press deletes. Escape, going to another button, or 6 seconds take the question back.
-  Enter held down presses once.
+- **Delete** does not ask: it takes two steps (menu, delete) and can be undone for ten seconds.
 - **Note**: Enter saves, Escape cancels, leaving the field keeps what was typed. Escape does not close the popup while a
-  note is edited or a delete is asked.
-- **Focus after an action**: on the button it started from. After a delete it is on the delete button of the next row, or
-  the row above, so that one press too many only asks. With no row left it is on the title of the first-run message.
+  note is edited or a menu is open.
+- **Focus after an action**: on the menu button of the row, also when the row has moved. After a delete it is on the menu
+  button of the next row, or the row above, so that one press too many only opens a menu. With no row left it is on the
+  title of the first-run message.
 - **Pages**: opening one puts the focus on its title, so that Enter held down presses nothing. Escape and the back button
   go back and return the focus to where the page was opened from; Escape does not close the popup there.
-- **Names**: the action and the account ("Delete XIU#KR1"); the second line and "Game Pass" are the description. The
-  question before a delete, and results shown on the page behind the popup, are also said through `#say`.
+- **Names**: the action and the account ("More XIU#KR1"); the second line and "Game Pass" are the description. Results
+  shown on the page behind the popup are also said through `#say`.
 - **The mouse** meets the row as before: `.go` takes no pointer events, and the focus is only moved after a key press.
 
 ## Themes, motion, languages

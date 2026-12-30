@@ -959,7 +959,9 @@ Object.assign(tests, {
     const b = await two();
     const third = { id: "c", sub: "sub-c", name: "", cookies: [] };
     await b.setLocal({ accounts: [...b.local.accounts, third] });
+    assert.strictEqual((await b.send({ type: "status" })).ordered, false, "the popup sorts the list until the first time");
     await b.send({ type: "reorder", ids: ["c", "nobody", "c"] });
+    assert.strictEqual((await b.send({ type: "status" })).ordered, true);
     assert.strictEqual(order(b), "c a b");
     await b.send({ type: "reorder", ids: [b.id("sub-b"), "c", b.id("sub-a")] });
     assert.strictEqual(order(b), "b c a");
@@ -1080,12 +1082,14 @@ Object.assign(tests, {
     const { data } = await b.send({ type: "exportNotes" });
     assert.ok(!/cookies|ssid|a-1|b-1|secret-name/.test(json(data)), json(data));
     assert.strictEqual(data.accounts.map((a) => a.sub).join(" "), "sub-b sub-a");
+    assert.strictEqual(data.ordered, true);
 
     const other = await two();
     data.accounts.push({ sub: "sub-z", name: "", pinned: false, look: null, riotId: null });
     const file = JSON.parse(json(data));
     assert.strictEqual(json(await other.send({ type: "importNotes", data: file })), '{"applied":2,"skipped":1}');
     assert.strictEqual(order(other), "b a");
+    assert.strictEqual((await other.send({ type: "status" })).ordered, true, "the order goes along");
     const [x, y] = other.local.accounts;
     assert.deepStrictEqual([x.look.color, y.name, y.pinned], ["pink", "main", true]);
     assert.ok(x.cookies.length && y.cookies.length, "sign-ins are untouched");

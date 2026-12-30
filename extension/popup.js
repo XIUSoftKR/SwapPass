@@ -109,20 +109,18 @@ document.addEventListener("keydown", (e) => {
 });
 
 // Phosphor Icons (Regular, MIT), 256 x 256 paths. pinned is the Fill weight of PushPin: a pinned account shows its pin
-// filled, so the state reads at a glance and the button that takes it back looks pressed.
+// filled.
 const ICONS = {
-  pin: "M235.32,81.37,174.63,20.69a16,16,0,0,0-22.63,0L98.37,74.49c-10.66-3.34-35-7.37-60.4,13.14a16,16,0,0,0-1.29,23.78L85,159.71,42.34,202.34a8,8,0,0,0,11.32,11.32L96.29,171l48.29,48.29A16,16,0,0,0,155.9,224c.38,0,.75,0,1.13,0a15.93,15.93,0,0,0,11.64-6.33c19.64-26.1,17.75-47.32,13.19-60L235.33,104A16,16,0,0,0,235.32,81.37ZM224,92.69h0l-57.27,57.46a8,8,0,0,0-1.49,9.22c9.46,18.93-1.8,38.59-9.34,48.62L48,100.08c12.08-9.74,23.64-12.31,32.48-12.31A40.13,40.13,0,0,1,96.81,91a8,8,0,0,0,9.25-1.51L163.32,32,224,92.68Z",
   pinned: "M235.33,104l-53.47,53.65c4.56,12.67,6.45,33.89-13.19,60A15.93,15.93,0,0,1,157,224c-.38,0-.75,0-1.13,0a16,16,0,0,1-11.32-4.69L96.29,171,53.66,213.66a8,8,0,0,1-11.32-11.32L85,159.71l-48.3-48.3A16,16,0,0,1,38,87.63c25.42-20.51,49.75-16.48,60.4-13.14L152,20.7a16,16,0,0,1,22.63,0l60.69,60.68A16,16,0,0,1,235.33,104Z",
   warn: "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z",
   arrow: "M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z",
   out: "M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z",
-  pencil: "M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z",
-  trash: "M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z",
   check: "M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z",
   plus: "M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z",
   next: "M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z",
   x: "M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z",
 };
+const DOTS = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
 const icon = (n, size = 16) => `<svg width="${size}" height="${size}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -343,12 +341,12 @@ async function go(type, data, from) {
 }
 
 // ---------- Keyboard in the account list ----------
-// Every row has real buttons: the row itself (.go, or the button it shows instead), pin, edit and delete. Tab goes through
-// them, the up and down arrows go to the same button of the next row.
+// Every row has two real buttons: the row itself (.go, or the button it shows instead) and its menu (.more). Tab goes
+// through them, the up and down arrows go to the same button of the next row.
 // The rows are drawn anew after each action, so the focus is put back: on the same button, or on the one of the nearest
 // row when that row is gone. This is only for the keyboard; a click (detail 1 or more) leaves the focus alone.
 const MAIN = ".go, .pickbtn";
-const controlOf = (el) => [".pin", ".ren", ".del"].find((s) => el.matches(s)) || MAIN;
+const controlOf = (el) => (el.matches(".more") ? ".more" : MAIN);
 const shownRows = () => [...document.querySelectorAll("#list .acc:not([hidden])")];
 let focusNext = null;   // { ids: rows to try in this order, at: which button }
 function placeFrom(li, at) {
@@ -377,7 +375,7 @@ function focusRow({ ids, at }) {
   ($("#search").hidden ? title || $("#list button") : $("#search"))?.focus();
 }
 $("#list").addEventListener("keydown", (e) => {
-  // Enter held down must not press again what comes up next (confirm a delete), and while a character is being
+  // Enter held down must not press again what comes up next, and while a character is being
   // composed (Korean, Japanese, Chinese) Enter and Escape belong to the input method.
   if (e.isComposing) { e.stopPropagation(); return; }
   if (e.key === "Enter" && e.repeat) { e.preventDefault(); e.stopPropagation(); return; }
@@ -391,13 +389,15 @@ $("#list").addEventListener("keydown", (e) => {
 let arriving = null;  // the account just switched to: its row plays the "arrived" mark once
 let autoOn = true;   // save automatically on sign-in (a switch in the settings)
 let reloginAuto = false;   // sign in again right after a move (a switch in the settings and on the confirm page)
-// Pinned accounts come first; within each group the one with the Game Pass link, then by Riot ID.
-const inListOrder = (accounts) => [...accounts].sort((x, y) =>
-  (y.pinned ? 1 : 0) - (x.pinned ? 1 : 0) ||
+// Pinned accounts come first. Within each group: the order the user gave them (kept in storage, see "reorder"), or, as
+// long as there is none, the one with the Game Pass link and then by Riot ID.
+const inListOrder = (accounts, ordered) => [...accounts].sort((x, y) =>
+  (y.pinned ? 1 : 0) - (x.pinned ? 1 : 0) || (ordered ? 0 :
   (y.info?.xbox ? 1 : 0) - (x.info?.xbox ? 1 : 0) ||
-  (x.info?.riotId || x.name || "").localeCompare(y.info?.riotId || y.name || ""));
+  (x.info?.riotId || x.name || "").localeCompare(y.info?.riotId || y.name || "")));
 async function render() {
   const st = await send("status");
+  closeMenu();   // its row is about to be drawn anew
   const { accounts, currentSub } = st;
   moving = st.move && (st.move.step !== "done" || asksSignIn(st.move)) ? st.move : null;
   if (moving || accounts.length < 2) picking = false;
@@ -439,7 +439,7 @@ async function render() {
   if (intro) renderIntro($("#hero"), accounts, canSave);
   else renderHero(accounts, true, canSave);
 
-  const sorted = inListOrder(accounts);
+  const sorted = inListOrder(accounts, st.ordered);
 
   const ul = $("#list");
   const place = focusPlace();
@@ -463,7 +463,7 @@ async function render() {
     const inf = a.info || {};
     li.dataset.id = a.id;
     li.dataset.k = [inf.riotId, inf.username, a.loginName, a.name, inf.country, inf.region, inf.gamertag, inf.xbox ? "game pass xbox" : ""].filter(Boolean).join(" ").toLowerCase();
-    // A button is named by its own label and the account next to it ("Delete XIU#KR1").
+    // A button is named by its own label and the account next to it ("More XIU#KR1").
     const named = (id) => `id="${id}${i}" aria-labelledby="${id}${i} rid${i}"`;
     const relogin = !picking && needsSignIn(a);
     const pinned = !!a.pinned;
@@ -475,11 +475,7 @@ async function render() {
       ${gpChip(a)}
       ${relogin ? `<button class="pickbtn relogin" ${named("main")} title="${esc(t("reloginHint", labelOf(a)))}">${esc(t("reloginBtn"))}${icon("arrow", 13)}</button>` : ""}
       ${pickable ? `<button class="pickbtn" ${named("main")}>${esc(t(linkedNow ? "rowMoveHere" : "rowLinkHere"))}${icon("arrow", 13)}</button>` : ""}
-      <div class="acts">
-        <button class="act pin" ${named("pin")} aria-pressed="${pinned}" title="${esc(t(pinned ? "unpin" : "pin"))}" aria-label="${esc(t("pin"))}">${icon(pinned ? "pinned" : "pin")}</button>
-        <button class="act ren" ${named("ren")} title="${esc(t("editMemo"))}" aria-label="${esc(t("editMemo"))}">${icon("pencil")}</button>
-        <button class="act del" ${named("del")} title="${esc(t("delete"))}" aria-label="${esc(t("delete"))}">${icon("trash")}</button>
-      </div>`;
+      ${picking ? "" : `<button class="more" ${named("more")} aria-haspopup="menu" aria-expanded="false" title="${esc(t("more"))}" aria-label="${esc(t("more"))}">${DOTS}</button>`}`;
     li.querySelector(".sub").id = `sub${i}`;
     if (li.querySelector(".chip")) li.querySelector(".chip").id = `chip${i}`;
 
@@ -495,7 +491,7 @@ async function render() {
     }
 
     li.onclick = (e) => {
-      if (busy || e.target.closest(".acts") || li.classList.contains("editing")) return;
+      if (busy || e.target.closest(".more") || li.classList.contains("editing")) return;
       returnTo(e, li, MAIN);
       // A sign-in Riot ended because the link moved cannot be switched to: the row signs in again instead.
       if (relogin) { run("reloginStart", { id: a.id }, "switching", li.querySelector(".relogin")); return; }
@@ -506,17 +502,33 @@ async function render() {
       run("switch", { id: a.id }, "switching");
     };
 
-    // Pin to the top, or take the pin back. The row moves, so the focus follows it to its pin button.
-    li.querySelector(".pin").onclick = async (e) => {
+    // The row's menu. The row moves when it is pinned or ordered, so the focus follows it to its menu button.
+    const change = async (e, type, data) => { returnTo(e, li, ".more"); await send(type, data); render(); };
+    // Up and down go past the next row that is seen (a search hides some), and never across the line between pinned
+    // accounts and the others.
+    const move = (step) => {
+      const rows = shownRows(), next = sorted.find((x) => x.id === rows[rows.indexOf(li) + step]?.dataset.id);
+      if (!next || !!next.pinned !== pinned) return null;
+      return (e) => {
+        const ids = sorted.map((x) => x.id).filter((x) => x !== a.id);
+        ids.splice(ids.indexOf(next.id) + (step > 0 ? 1 : 0), 0, a.id);
+        change(e, "reorder", { ids });
+      };
+    };
+    li.querySelector(".more").onclick = (e) => {
       e.stopPropagation();
-      returnTo(e, li, ".pin");
-      await send("pin", { id: a.id, on: !pinned });
-      render();
+      if (busy) return;
+      openMenu(e.currentTarget, [
+        ["pin", pinned ? "unpin" : "pin", (e) => change(e, "pin", { id: a.id, on: !pinned })],
+        ["ren", "editMemo", editNote],
+        ["up", "moveUp", move(-1)],
+        ["down", "moveDown", move(1)],
+        ["del", "delete", removeIt],
+      ]);
     };
 
     // Edit the note in place: the second line turns into a field with save and cancel buttons.
-    li.querySelector(".ren").onclick = (e) => {
-      e.stopPropagation();
+    function editNote() {
       if (li.classList.contains("editing")) return;
       li.classList.add("editing");
       li.title = "";
@@ -534,7 +546,7 @@ async function render() {
       const done = async (save, e) => {
         if (closed) return;
         closed = true;
-        if (e) returnTo(e, li, ".ren");
+        if (e) returnTo(e, li, ".more");
         if (save && inp.value.trim() !== (a.name || "")) await send("rename", { id: a.id, memo: inp.value.trim() });
         render();
       };
@@ -549,54 +561,16 @@ async function render() {
       edit.querySelector(".no").onclick = (e) => done(false, e);
       // Clicking elsewhere keeps what was typed
       edit.addEventListener("focusout", (e) => { if (!edit.contains(e.relatedTarget)) done(true); });
-    };
+    }
 
-    // Deleting needs a second click to confirm. The confirm state stays while the pointer is on the row and for
-    // CONFIRM_MS after, and only this button goes back to normal (the list is not redrawn under the pointer).
-    // Asked with the keyboard, Escape or leaving the button takes the question back at once.
-    const del = li.querySelector(".del");
-    let disarm = null, byKey = false;
-    const unconfirm = () => {
-      clearTimeout(disarm);
-      li.classList.remove("confirming");
-      del.classList.remove("danger");
-      del.innerHTML = icon("trash");
-      del.setAttribute("aria-label", t("delete"));
-      say("");
-      if (pendingRender) render();
-    };
-    const armFor = (ms) => { clearTimeout(disarm); disarm = setTimeout(unconfirm, ms); };
-    // The click stops here: the button swaps its icon for text, so by the time the click reached the row its target
-    // would no longer be inside the buttons, and the row would take it for a click on itself (a switch).
-    del.onclick = async (e) => {
-      e.stopPropagation();
-      if (del.classList.contains("danger")) {
-        clearTimeout(disarm);
-        returnTo(e, li, ".del");   // on the next row's delete button: pressing once more by mistake only asks
-        del.disabled = true;
-        del.setAttribute("aria-busy", "true");
-        const r = await send("remove", { id: a.id, label: labelOf(a) });
-        if (r?.undo) offerUndo(r, a.id); else tell(r);
-        li.classList.remove("confirming");
-        render();
-        return;
-      }
-      li.classList.add("confirming");
-      del.classList.add("danger");
-      del.textContent = t("deleteConfirm");
-      del.setAttribute("aria-label", t("deleteConfirm"));
-      say(`${t("deleteConfirm")} ${labelOf(a)}`);
-      byKey = e.detail === 0;
-      armFor(CONFIRM_MS);
-    };
-    del.onkeydown = (e) => {
-      if (e.key !== "Escape" || !li.classList.contains("confirming")) return;
-      e.preventDefault();   // the popup stays open
-      unconfirm();
-    };
-    del.addEventListener("focusout", () => { if (byKey && !del.disabled && li.classList.contains("confirming")) unconfirm(); });
-    li.addEventListener("mouseenter", () => { if (li.classList.contains("confirming")) armFor(CONFIRM_MS); });
-    li.addEventListener("mouseleave", () => { if (li.classList.contains("confirming")) armFor(1500); });
+    // Deleting does not ask first: it takes two steps (menu, delete) and can be undone for ten seconds. The focus goes to
+    // the next row's menu button, where pressing once more by mistake only opens that menu.
+    async function removeIt(e) {
+      returnTo(e, li, ".more");
+      const r = await send("remove", { id: a.id, label: labelOf(a) });
+      if (r?.undo) offerUndo(r, a.id); else tell(r);
+      render();
+    }
     ul.appendChild(li);
   });
   if (!busy && current?.id === arriving) arriving = null;   // the mark plays once
@@ -613,6 +587,45 @@ async function render() {
   $("#undo").style.setProperty("--undoAt", `${$("#bottom").offsetHeight + 10}px`);
   if (place && !page) focusRow(place);
   if (!st.busy && busy) setBusy(false);
+}
+
+// ---------- The menu of a row ----------
+// One at a time, above everything else in the popup. Behind it lies a sheet that takes the click next to the menu, so
+// that closing it does not switch to the account underneath. items: [class, message key, action or null (greyed out)].
+let menu = null;   // { back, from: the button it belongs to }
+function openMenu(from, items) {
+  closeMenu();
+  const back = document.createElement("div");
+  back.className = "menuback";
+  back.innerHTML = `<div class="menu" role="menu" aria-labelledby="${from.getAttribute("aria-labelledby")}">${items.map(([cls, key, act]) =>
+    `${cls === "del" ? '<hr role="separator">' : ""}<button role="menuitem" class="${cls}" tabindex="-1"${act ? "" : ' aria-disabled="true"'}>${esc(t(key))}</button>`).join("")}</div>`;
+  const box = back.firstChild, buttons = [...box.querySelectorAll("button")];
+  buttons.forEach((b, i) => { b.onclick = (e) => { const act = items[i][2]; if (!act) return; closeMenu(); act(e); }; });
+  back.onclick = (e) => { if (e.target === back) closeMenu(true); };
+  back.onkeydown = (e) => {
+    const i = buttons.indexOf(document.activeElement), n = buttons.length;
+    const to = { ArrowDown: (i + 1) % n, ArrowUp: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+    if (to !== undefined) buttons[to].focus();
+    else if (e.key === "Escape" || e.key === "Tab") closeMenu(true);   // Tab goes back to the row's button
+    else if (!(e.key === "Enter" && e.repeat)) return;   // Enter held down on the menu button presses nothing in the menu
+    e.preventDefault();
+    e.stopPropagation();
+  };
+  document.body.append(back);
+  const at = from.getBoundingClientRect(), room = document.body.clientHeight - box.offsetHeight - 8;
+  box.style.top = `${Math.max(8, Math.min(at.bottom + 4, room))}px`;
+  from.setAttribute("aria-expanded", "true");
+  menu = { back, from };
+  buttons[0].focus();
+}
+function closeMenu(byUser) {
+  if (!menu) return;
+  const { back, from } = menu, had = back.contains(document.activeElement);
+  menu = null;
+  from.setAttribute("aria-expanded", "false");
+  if (had && from.isConnected) from.focus();
+  back.remove();
+  if (byUser && pendingRender) { pendingRender = false; render(); }
 }
 
 // Search: hides the rows that do not contain what was typed (Riot ID, username, note, region).
@@ -782,14 +795,13 @@ $("#updBtn").onclick = async () => {
 };
 
 // The popup follows changes made elsewhere at once: a link moved on Riot's page, an account saved on sign-in.
-// It does not redraw under a row that is being edited or asked to confirm a delete; that row redraws when done.
-const CONFIRM_MS = 6000;
+// It does not redraw under a row that is being edited or has its menu open; that row redraws when done.
 let pendingRender = false, renderTimer = null;
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local" || !(changes.accounts || changes.move)) return;
   clearTimeout(renderTimer);
   renderTimer = setTimeout(() => {
-    if (busy || document.querySelector(".acc.editing, .acc.confirming")) { pendingRender = true; return; }
+    if (busy || menu || document.querySelector(".acc.editing")) { pendingRender = true; return; }
     pendingRender = false;
     render();
   }, 150);

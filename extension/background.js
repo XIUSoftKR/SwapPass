@@ -269,7 +269,8 @@ const handlers = {
     const currentDeleted = unsaved && deleted.length > 0 && (!currentSub || deleted.includes(currentSub));
     return { accounts, currentSub, loggedIn: isLoggedIn(cookies), busy: !!p, progress: p, autoSave: await autoSaveOn(), lastSaved,
              currentDeleted, move: await getMove(), showCurrent: await showCurrentOn(), askReview: await reviewDue(),
-             expiring: accounts.filter(isExpiring).map((a) => a.id), theme, reloginAuto: reloginAuto === true, intro: intro === true };
+             expiring: accounts.filter(isExpiring).map((a) => a.id), theme, reloginAuto: reloginAuto === true, intro: intro === true,
+             ordered: await isOrdered() };
   },
 
   // The first-use guide in the popup was skipped (see "First use").
@@ -596,10 +597,12 @@ const handlers = {
     return {};
   },
 
-  // The order the user put the accounts in. Accounts the list does not name keep their order after it.
+  // The order the user put the accounts in. Accounts the list does not name keep their order after it. Until the first
+  // time (storage.local "ordered") the popup sorts the list by itself.
   async reorder({ ids }) {
     if (!Array.isArray(ids)) return {};
     const accounts = await getAccounts();
+    await chrome.storage.local.set({ ordered: true });
     await saveAccounts(inOrder(accounts, ids.map((id) => accounts.find((a) => a.id === id))));
     return {};
   },
@@ -630,7 +633,7 @@ const handlers = {
   async exportNotes() {
     const accounts = (await getAccounts()).filter((a) => a.sub).map((a) =>
       ({ sub: a.sub, name: a.name || "", pinned: !!a.pinned, look: a.look || null, riotId: a.info?.riotId || null }));
-    return { data: { app: "SwapPass", kind: "notes", version: 1, at: Date.now(), accounts } };
+    return { data: { app: "SwapPass", kind: "notes", version: 1, at: Date.now(), ordered: await isOrdered(), accounts } };
   },
   async importNotes({ data }) {
     if (!isNotes(data)) return { error: "format" };
@@ -644,6 +647,7 @@ const handlers = {
       setLookOf(acc, n.look || {});
       found.push(acc);
     }
+    if (found.length && data.ordered === true) await chrome.storage.local.set({ ordered: true });
     if (found.length) await saveAccounts(inOrder(accounts, found));
     return { applied: found.length, skipped: data.accounts.length - found.length };
   },
@@ -838,6 +842,7 @@ function inOrder(accounts, first) {
   const named = [...new Set(first.filter(Boolean))];
   return [...named, ...accounts.filter((a) => !named.includes(a))];
 }
+const isOrdered = async () => (await chrome.storage.local.get("ordered")).ordered === true;
 const COLORS = ["green", "blue", "violet", "pink", "orange", "yellow", "teal", "gray"];
 const isColor = (v) => COLORS.includes(v);
 const isIcon = (v) => typeof v === "string" && v.length <= 8 && /^[\p{Extended_Pictographic}\p{Emoji_Component}]+$/u.test(v) && /[\p{Extended_Pictographic}\p{Regional_Indicator}\u20e3]/u.test(v);

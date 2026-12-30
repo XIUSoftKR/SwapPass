@@ -105,7 +105,6 @@
   .pick-top .btn2 { flex:none; height:32px; }
   .pick-note { font-size:12px; line-height:1.4; opacity:.9; }
   .hero.empty.picking .pick-top .btn2.line { border-color:var(--raised2); color:var(--text2); }
-  .picking .acts { display:none !important; }
   .acc.nopick { opacity:.45; cursor:default; }
   .acc.nopick:hover { background:none; }
   .acc.pickable:hover { background:var(--cardSelected); }
@@ -168,18 +167,21 @@
   .flag.code { width:auto; height:auto; box-shadow:none; color:var(--text2); font-size:10.5px; font-weight:700; line-height:1.5; }
   .chip { flex:none; height:24px; display:inline-flex; align-items:center; gap:6px; padding:0 8px; border-radius:6px; white-space:nowrap;
           font-size:12px; font-weight:700; background:var(--okTint); color:var(--ok); }
-  /* Seen while the pointer or the keyboard is on the row; until then they take no room but can be reached. */
-  .acts { display:flex; gap:2px; flex:none; }
-  .acc:not(:hover, .confirming, :has(button:focus-visible)) .acts { position:absolute; right:12px; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-  .acc:hover .chip, .acc:has(button:focus-visible) .chip { display:none; }
-  .act { width:32px; height:32px; border-radius:10px; display:grid; place-items:center; color:var(--iconButton); transition:background-color .2s var(--ease), color .2s var(--ease); }
-  .act:hover { background:var(--raised2); color:var(--text); }
-  .act.del:hover { color:var(--danger); }
-  .act.pin[aria-pressed="true"] { color:var(--primaryText); }
-  /* A pinned row shows its pin without the pointer on it. While the buttons are seen, the pressed pin button says it. */
+  .more { flex:none; width:32px; height:32px; margin-right:-4px; border-radius:10px; display:grid; place-items:center; color:var(--iconButton); transition:background-color .2s var(--ease), color .2s var(--ease); }
+  .more:hover, .more[aria-expanded="true"] { background:var(--raised2); color:var(--text); }
   .pinmark { flex:none; display:grid; place-items:center; color:var(--text3); }
-  body:not(.picking) .acc:is(:hover, .confirming, .editing, :has(button:focus-visible)) .pinmark { display:none; }
-  .act.danger, .act.danger:hover { width:auto; padding:0 12px; background:var(--dangerFill); color:var(--onDanger); font-size:12px; font-weight:700; }
+  /* The menu of a row (openMenu in popup.js) */
+  .menuback { position:absolute; inset:0; z-index:5; }
+  .menu { position:absolute; right:12px; min-width:190px; max-width:calc(100% - 24px); padding:6px; border-radius:14px; background:var(--raised2); border:1px solid var(--border);
+          box-shadow:0 12px 32px rgba(0,0,0,.45); transform-origin:top right; animation:menu-in .14s var(--ease-out); }
+  @keyframes menu-in { from { opacity:0; transform:scale(.97); } }
+  .menu button { display:block; width:100%; min-height:38px; padding:6px 10px; border-radius:9px; font-size:14px; line-height:1.35; text-align:left; }
+  .menu button:hover:not([aria-disabled]) { background:color-mix(in srgb, var(--text) 10%, transparent); }
+  .menu button:active:not([aria-disabled]) { background:var(--pressed); }
+  .menu button:focus-visible { outline-offset:-2px; }
+  .menu button[aria-disabled] { color:var(--onDisabled); cursor:default; }
+  .menu .del { color:var(--danger); }
+  .menu hr { border:0; border-top:1px solid var(--switchOff); margin:4px 0; }
   .none { text-align:center; color:var(--text3); font-size:13px; padding:24px 12px; }
   .none[hidden], .acc[hidden] { display:none; }
   /* The list's heading, with a search field once there are many accounts */
@@ -196,8 +198,7 @@
   .dense .info:has(.sub.warn) { display:block; }   /* why an account needs a new sign-in is never cut: its row takes two lines */
   .dense .chip { height:20px; padding:0 6px; font-size:11px; }
   .dense .pinmark svg { width:12px; height:12px; }
-  .dense .act { width:26px; height:26px; border-radius:8px; outline-offset:0; }
-  .dense .act.danger { width:auto; }
+  .dense .more { width:26px; height:26px; border-radius:8px; outline-offset:0; }
   .dense .go { border-radius:8px; outline-offset:-2px; }
   .dense .acc.editing .info { display:block; padding:3px 0; }
   .dense main { gap:8px; padding-bottom:8px; }
@@ -207,9 +208,7 @@
   .dense .btn { height:40px; border-radius:14px; }
   /* Editing a note: the row gives its whole width to the field and its two buttons */
   .acc.editing { cursor:default; gap:8px; }
-  .acc.editing .chip, .acc.editing .acts { display:none; }
-  .acc.confirming .acts { display:flex; }   /* stays visible while it asks to confirm a delete */
-  .acc.confirming .chip { display:none; }
+  .acc.editing :is(.chip, .more, .pinmark) { display:none; }
   .memo-edit { display:flex; align-items:center; gap:6px; margin-top:6px; }
   .mini { flex:none; width:34px; height:36px; border-radius:12px; display:grid; place-items:center; color:var(--iconButton); background:var(--raised);
           transition:background-color .2s var(--ease), color .2s var(--ease); }
@@ -363,7 +362,7 @@
   .hero-id .rid { text-shadow:0 1px 12px rgba(0,0,0,.18); }
 
   /* Pressable things give a little under the finger */
-  .btn, .btn2, .pickbtn, .iconbtn, .act, .mini, .solid, .line, .seg button, .undo button { transition:transform .16s var(--ease-out), background-color .2s var(--ease), filter .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
+  .btn, .btn2, .pickbtn, .iconbtn, .more, .mini, .solid, .line, .seg button, .undo button { transition:transform .16s var(--ease-out), background-color .2s var(--ease), filter .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
   .acc { transition:background-color .2s var(--ease), transform .16s var(--ease-out); }
   .acc:active:not(.nopick):not(.editing) { transform:scale(.985); }
 
@@ -455,11 +454,10 @@
      Button A states. Pressed: .97 and one step darker. Disabled: a grey surface with faint text, not transparency.
      Busy (aria-busy, the button that started the work): keeps its colours, a spinner takes the place of its icon. */
   .btn:active:not(:disabled), .btn2:active:not(:disabled), .pickbtn:active:not(:disabled), .iconbtn:active:not(:disabled),
-  .act:active:not(:disabled), .mini:active { transform:scale(.97); }
-  .hero .btn2.fill:active:not(:disabled), .go-row .btn2.main:active:not(:disabled), .pickbtn:active:not(:disabled), .mini.ok:active,
-  .act.danger:active:not(:disabled) { filter:brightness(.86); }
+  .more:active, .mini:active { transform:scale(.97); }
+  .hero .btn2.fill:active:not(:disabled), .go-row .btn2.main:active:not(:disabled), .pickbtn:active:not(:disabled), .mini.ok:active { filter:brightness(.86); }
   .btn.primary:active:not(:disabled) { background:rgba(31,160,31,.34); }
-  .btn.ghost:active:not(:disabled), .iconbtn:active:not(:disabled), .act:active:not(.danger), .mini.no:active, .hero .btn2.line:active,
+  .btn.ghost:active:not(:disabled), .iconbtn:active:not(:disabled), .more:active, .mini.no:active, .hero .btn2.line:active,
   .line:active:not(.danger):not(:disabled) { background:var(--pressed); }
   .btn:disabled:not([aria-busy]), .hero .btn2:disabled:not([aria-busy]), .pickbtn:disabled:not([aria-busy]), .iconbtn:disabled {
     background:var(--disabled); color:var(--onDisabled); border-color:transparent; box-shadow:none; }
@@ -468,8 +466,6 @@
   [aria-busy="true"] > svg { display:none; }
   [aria-busy="true"]::before { content:""; flex:none; width:14px; height:14px; border-radius:50%; border:2.2px solid currentColor; border-right-color:transparent;
                                animation:spin .8s linear infinite; }
-  .act[aria-busy="true"] { display:flex; align-items:center; gap:6px; }
-  .act[aria-busy="true"]::before { width:11px; height:11px; border-width:1.8px; }
 
   /* Input A1: one edge all round; focus is a 2px edge in the accent text colour with a soft 4px ring, and the label or
      the leading icon takes that colour. Compact heights, because the popup is 380px wide and 600px tall at most. */
@@ -557,7 +553,7 @@
   .hero.first .skip:hover { background:var(--raised); }
 
   @media (prefers-reduced-motion: reduce) {
-    .opening .hero, .opening .listhead, .opening #list, .opening footer, .opening .acc, .hero.picking, .acc.pickable .pickbtn, #toasts .toast, .undo, .way { animation:fade .2s ease both; }
+    .opening .hero, .opening .listhead, .opening #list, .opening footer, .opening .acc, .hero.picking, .acc.pickable .pickbtn, #toasts .toast, .undo, .menu, .way { animation:fade .2s ease both; }
     .opening .hero:not(.empty)::after, .acc.switching::after, .acc.arrived .ft, .hero .dot, .chip .dot { animation:none; }
     .acc.switching .ft::after { animation:none; }
     @keyframes fade { from { opacity:0; } }

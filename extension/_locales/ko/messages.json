@@ -371,6 +371,15 @@
   "pinnedMark": {
     "message": "고정됨"
   },
+  "more": {
+    "message": "더 보기"
+  },
+  "moveUp": {
+    "message": "위로 이동"
+  },
+  "moveDown": {
+    "message": "아래로 이동"
+  },
   "settings": {
     "message": "설정"
   },

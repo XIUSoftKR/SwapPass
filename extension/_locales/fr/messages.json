@@ -371,6 +371,15 @@
   "pinnedMark": {
     "message": "Épinglé"
   },
+  "more": {
+    "message": "Plus"
+  },
+  "moveUp": {
+    "message": "Monter"
+  },
+  "moveDown": {
+    "message": "Descendre"
+  },
   "settings": {
     "message": "Paramètres"
   },

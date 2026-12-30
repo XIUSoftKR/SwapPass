@@ -371,6 +371,15 @@
   "pinnedMark": {
     "message": "Pinned"
   },
+  "more": {
+    "message": "More"
+  },
+  "moveUp": {
+    "message": "Move up"
+  },
+  "moveDown": {
+    "message": "Move down"
+  },
   "settings": {
     "message": "Settings"
   },
